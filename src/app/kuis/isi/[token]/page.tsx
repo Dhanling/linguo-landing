@@ -44,7 +44,7 @@ import {
   Loader2, CheckCircle2, Send, ClipboardList,
   Languages, Camera, Keyboard, X, ImageIcon,
   ArrowLeft, ArrowRight, ListChecks, Play, HelpCircle, Volume2, Minimize2, Maximize2,
-  FileImage, Trash2, Plus, Mic, Square, Headphones, RotateCcw,
+  FileImage, Trash2, Plus, Mic, Square, Headphones, RotateCcw, ChevronDown,
 } from "lucide-react";
 import {
   loadPublicQuiz, submitPublicQuiz, uploadHandwriting, uploadRecording, isChoiceQuestion, skillLabel,
@@ -677,8 +677,8 @@ export default function QuizTakePage() {
                 pergantian aturan main (dari memilih ke menulis) harus terbaca
                 sebagai batas, bukan sebagai soal yang tiba-tiba beda bentuk. */}
             {parts.multi && (step === 0 || step === firstOfPart2) && (
-              <div className="mb-4 rounded-2xl px-5 py-4" style={{ background: "#e7f6f5", borderLeft: `6px solid ${BRAND}` }}>
-                <p className="text-lg font-extrabold" style={{ color: "#0f766e" }}>
+              <div className="mb-3 rounded-2xl px-4 py-2.5 sm:mb-4 sm:px-5 sm:py-4" style={{ background: "#e7f6f5", borderLeft: `6px solid ${BRAND}` }}>
+                <p className="text-base font-extrabold sm:text-lg" style={{ color: "#0f766e" }}>
                   {partOf(cur) === 1 ? "Bagian 1 — Pilihan Ganda" : "Bagian 2 — Menulis Jawaban"}
                 </p>
                 <p className="mt-0.5 text-sm font-medium text-slate-600">
@@ -695,9 +695,9 @@ export default function QuizTakePage() {
                 layar, huruf besar & tebal. Kuis ini dikerjakan dari HP sambil kelas
                 berjalan — teks 15px yang muat rapi di monitor pengajar justru yang
                 paling sering bikin siswa salah baca soalnya sendiri. */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-8">
-              <div className="mb-3 flex items-center gap-2">
-                <span className="grid h-9 w-9 place-items-center rounded-xl text-base font-extrabold text-white"
+            <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-8">
+              <div className="mb-2 flex items-center gap-2 sm:mb-3">
+                <span className="grid h-8 w-8 place-items-center rounded-xl text-sm font-extrabold text-white sm:h-9 sm:w-9 sm:text-base"
                   style={{ background: BRAND }}>
                   {step + 1}
                 </span>
@@ -712,7 +712,7 @@ export default function QuizTakePage() {
                 )}
               </div>
               <div className="flex items-start gap-2">
-                <p className="min-w-0 flex-1 whitespace-pre-line text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">{cur.prompt}</p>
+                <p className="min-w-0 flex-1 whitespace-pre-line text-[17px] font-extrabold leading-snug text-slate-900 sm:text-2xl">{cur.prompt}</p>
                 {/* Reading & listening menguji membaca/menyimak — tombol dengar di
                     soalnya akan mengubah keterampilan yang diuji. */}
                 {cur.type !== "reading" && cur.type !== "listening" && (
@@ -720,10 +720,10 @@ export default function QuizTakePage() {
                 )}
               </div>
               {showTranslit && translitBeda(cur.prompt, cur.prompt_translit) && (
-                <p className="mt-1.5 text-base font-medium italic text-slate-500">{cur.prompt_translit}</p>
+                <p className="mt-1 text-sm font-medium italic text-slate-500 sm:mt-1.5 sm:text-base">{cur.prompt_translit}</p>
               )}
 
-              <div className="mt-5">
+              <div className="mt-3 sm:mt-5">
                 {cur.type === "listening" && (
                   <PemutarListening key={step} teks={cur.audio_text} lang={ttsLang} />
                 )}
@@ -742,7 +742,7 @@ export default function QuizTakePage() {
                   />
                 )}
                 {isMC(cur) ? (
-                  <div className="grid gap-3">
+                  <div className="grid gap-2 sm:gap-3">
                     {cur.options.map((opt, oi) => {
                       const active = Number(responses[step]) === oi;
                       const tl = showTranslit && translitBeda(opt, cur.options_translit?.[oi]) ? cur.options_translit?.[oi] : "";
@@ -755,7 +755,7 @@ export default function QuizTakePage() {
                            sentuhan sama sekali. Semua di balik `motion-safe:`: siswa
                            yang mematikan animasi di sistemnya tidak ikut kena. */
                         <button key={oi} type="button" onClick={() => pickOption(step, oi)}
-                          className="flex items-center gap-3.5 rounded-2xl border-2 px-4 py-4 text-left transition-all duration-200 ease-out active:scale-[0.98] motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.015] motion-safe:hover:shadow-lg sm:px-5"
+                          className="flex items-center gap-3 rounded-2xl border-2 px-3 py-2.5 text-left sm:gap-3.5 sm:px-4 sm:py-4 transition-all duration-200 ease-out active:scale-[0.98] motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.015] motion-safe:hover:shadow-lg sm:px-5"
                           style={{
                             borderColor: active ? BRAND : "#e2e8f0",
                             background: active ? "#f0fdfa" : "#fff",
@@ -763,7 +763,7 @@ export default function QuizTakePage() {
                             // datang dari kelas Tailwind, dan style inline mengalahkannya.
                             boxShadow: active ? `0 0 0 3px ${BRAND}22` : undefined,
                           }}>
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-base font-extrabold"
+                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-extrabold sm:h-10 sm:w-10 sm:rounded-xl sm:text-base"
                             style={{
                               background: active ? BRAND : "#f1f5f9",
                               color: active ? "#fff" : "#64748b",
@@ -771,8 +771,8 @@ export default function QuizTakePage() {
                             {String.fromCharCode(65 + oi)}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block text-lg font-bold leading-snug text-slate-800">{opt}</span>
-                            {tl && <span className="block text-sm font-medium italic text-slate-400">{tl}</span>}
+                            <span className="block text-[15px] font-bold leading-snug text-slate-800 sm:text-lg">{opt}</span>
+                            {tl && <span className="block text-xs font-medium italic text-slate-400 sm:text-sm">{tl}</span>}
                           </span>
                           <TombolDengar teks={opt} lang={ttsLang} />
                           {active && <CheckCircle2 className="h-6 w-6 shrink-0" style={{ color: BRAND }} />}
@@ -842,7 +842,7 @@ export default function QuizTakePage() {
                     jawaban di atasnya: ini bukan "opsi E", tapi jalan keluar yang
                     jujur. Gayanya pun beda — abu/amber, bukan teal seperti jawaban. */}
                 <button type="button" onClick={() => toggleTidakTahu(step)}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-3.5 text-base font-bold transition"
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-2.5 text-sm font-bold transition sm:mt-4 sm:py-3.5 sm:text-base"
                   style={
                     isTidakTahu(responses[step])
                       ? { borderColor: "#f59e0b", background: "#fffbeb", color: "#b45309", borderStyle: "solid" }
@@ -872,17 +872,17 @@ export default function QuizTakePage() {
               // & rekaman di lembar utama tetap butuh tombol Lanjut.
               const sembunyikanLanjut = isMC(cur) && !soalTerakhir;
               return (
-                <div className="sticky bottom-0 mt-4 -mx-4 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border lg:static lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
+                <div className="sticky bottom-0 mt-3 -mx-4 border-t border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur sm:mt-4 sm:py-3 sm:mx-0 sm:rounded-2xl sm:border lg:static lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
                   <div className="flex items-center gap-2.5">
                     <button onClick={() => goto(step - 1)}
-                      className={`flex items-center gap-1.5 rounded-xl border-2 border-slate-300 px-4 py-3.5 text-base font-bold text-slate-600 sm:px-5 ${
+                      className={`flex items-center gap-1.5 rounded-xl border-2 border-slate-300 px-4 py-2.5 text-base font-bold text-slate-600 sm:px-5 sm:py-3.5 ${
                         sembunyikanLanjut ? "flex-1 justify-center" : ""
                       }`}>
                       <ArrowLeft className="h-5 w-5" /> {step === 0 ? "Nama" : "Sebelumnya"}
                     </button>
                     {!sembunyikanLanjut && (
                       <button onClick={() => goto(step + 1)}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-base font-extrabold text-white"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-extrabold text-white sm:py-3.5"
                         style={{ background: BRAND }}>
                         {soalTerakhir
                           ? <><ListChecks className="h-5 w-5" /> Periksa Jawaban</>
@@ -1021,20 +1021,29 @@ function KuisNavBar({
   onToggleTranslit: () => void;
 }) {
   const stripRef = useRef<HTMLDivElement>(null);
+  // [kuis-hp-muat-selayar-v1] Di HP deretan nomor terlipat secara bawaan: soal +
+  // 4 pilihan harus muat satu layar tanpa digulir, dan baris nomor (±50px) yang
+  // jarang dipakai — memilih jawaban sudah melompat sendiri — tidak sepadan
+  // dengan ruangnya. Mulai tablet (sm) deretannya selalu tampil.
+  const [buka, setBuka] = useState(false);
 
   // Geser strip ke nomor yang sedang dikerjakan tiap ganti soal. `block:"nearest"`
   // supaya halaman soalnya sendiri tidak ikut melompat.
   useEffect(() => {
     const el = stripRef.current?.querySelector<HTMLElement>(`[data-soal="${step}"]`);
     el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  }, [step]);
+  }, [step, buka]);
 
   return (
-    <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-slate-200 bg-white/90 px-4 pb-2 pt-2.5 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border lg:hidden">
-      <div className="mb-2 flex items-center gap-2">
-        <span className="shrink-0 text-sm font-extrabold text-slate-700">
+    <div className="sticky top-0 z-20 -mx-4 mb-3 border-b border-slate-200 bg-white/90 px-4 pb-2 pt-2 backdrop-blur sm:mx-0 sm:mb-4 sm:rounded-2xl sm:border sm:pt-2.5 lg:hidden">
+      <div className="mb-1.5 flex items-center gap-2 sm:mb-2">
+        <button type="button" onClick={() => setBuka((v) => !v)}
+          aria-expanded={buka}
+          title={buka ? "Sembunyikan nomor soal" : "Tampilkan nomor soal"}
+          className="flex shrink-0 items-center gap-1 text-sm font-extrabold text-slate-700 sm:pointer-events-none">
           Soal {step + 1}<span className="font-semibold text-slate-400"> / {total}</span>
-        </span>
+          <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform sm:hidden ${buka ? "rotate-180" : ""}`} />
+        </button>
         {/* Legenda ala CBT — cuma di layar lebar; di HP ruangnya dipakai nomor. */}
         <div className="ml-auto hidden items-center gap-x-3 text-[11px] font-semibold text-slate-500 md:flex">
           <span className="flex items-center gap-1">
@@ -1073,12 +1082,12 @@ function KuisNavBar({
             tombol "Periksa Jawaban" di soal terakhir. */}
       </div>
 
-      <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
+      <div className={`h-1.5 overflow-hidden rounded-full bg-slate-200 sm:mb-2 ${buka ? "mb-2" : ""}`}>
         <div className="h-full rounded-full transition-all duration-300"
           style={{ width: `${total ? (answeredCount / total) * 100 : 0}%`, background: BRAND }} />
       </div>
 
-      <div ref={stripRef} className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div ref={stripRef} className={`items-center gap-1.5 overflow-x-auto pb-1 sm:flex ${buka ? "flex" : "hidden"}`}>
         {Array.from({ length: total }, (_, i) => {
           const filled = isFilled(i);
           const ragu = unknownAt(i);
@@ -1254,7 +1263,7 @@ function TombolDengar({ teks, lang, besar }: { teks?: string | null; lang: strin
   const [sibuk, setSibuk] = useState(false);
   const bisa = !!lang && !!teksUntukTts(teks, lang);
   if (!bisa) return null;
-  const ukuran = besar ? "h-10 w-10" : "h-9 w-9";
+  const ukuran = besar ? "h-9 w-9 sm:h-10 sm:w-10" : "h-8 w-8 sm:h-9 sm:w-9";
   return (
     <span
       role="button"
@@ -1720,7 +1729,7 @@ function Shell({ title, subtitle, wide, children }: { title?: string; subtitle?:
   const lebar = wide ? "max-w-6xl" : "max-w-2xl";
   return (
     <div className="min-h-screen bg-slate-50" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-      <div className="px-4 py-3 text-white" style={{ background: `linear-gradient(90deg, ${BRAND}, #0f766e)` }}>
+      <div className="px-4 py-2 text-white sm:py-3" style={{ background: `linear-gradient(90deg, ${BRAND}, #0f766e)` }}>
         <div className={`mx-auto flex ${lebar} items-center gap-2`}>
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15">
             <ClipboardList className="h-[18px] w-[18px]" />
@@ -1734,7 +1743,7 @@ function Shell({ title, subtitle, wide, children }: { title?: string; subtitle?:
           {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
         </div>
       )}
-      <div className="px-4 pb-16 pt-4">{children}</div>
+      <div className="px-4 pb-16 pt-0 sm:pt-4">{children}</div>
     </div>
   );
 }
