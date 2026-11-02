@@ -695,8 +695,8 @@ export default function QuizTakePage() {
                 layar, huruf besar & tebal. Kuis ini dikerjakan dari HP sambil kelas
                 berjalan — teks 15px yang muat rapi di monitor pengajar justru yang
                 paling sering bikin siswa salah baca soalnya sendiri. */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-8">
-              <div className="mb-2 flex items-center gap-2 sm:mb-3">
+            <div className="rounded-3xl border border-slate-200 bg-white px-4 py-3.5 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-8">
+              <div className="mb-1.5 flex items-center gap-2 sm:mb-3">
                 <span className="grid h-8 w-8 place-items-center rounded-xl text-sm font-extrabold text-white sm:h-9 sm:w-9 sm:text-base"
                   style={{ background: BRAND }}>
                   {step + 1}
@@ -844,7 +844,7 @@ export default function QuizTakePage() {
                     jawaban di atasnya: ini bukan "opsi E", tapi jalan keluar yang
                     jujur. Gayanya pun beda — abu/amber, bukan teal seperti jawaban. */}
                 <button type="button" onClick={() => toggleTidakTahu(step)}
-                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-2.5 text-sm font-bold transition sm:mt-4 sm:py-3.5 sm:text-base"
+                  className="mt-4 hidden w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-3.5 text-base font-bold transition sm:flex"
                   style={
                     isTidakTahu(responses[step])
                       ? { borderColor: "#f59e0b", background: "#fffbeb", color: "#b45309", borderStyle: "solid" }
@@ -880,11 +880,24 @@ export default function QuizTakePage() {
                       className={`flex items-center gap-1.5 rounded-xl border-2 border-slate-300 px-4 py-2.5 text-base font-bold text-slate-600 sm:px-5 sm:py-3.5 ${
                         sembunyikanLanjut ? "flex-1 justify-center" : ""
                       }`}>
-                      <ArrowLeft className="h-5 w-5" /> {step === 0 ? "Nama" : "Sebelumnya"}
+                      <ArrowLeft className="h-5 w-5" />
+                      <span className={sembunyikanLanjut ? "" : "hidden sm:inline"}>{step === 0 ? "Nama" : "Sebelumnya"}</span>
+                    </button>
+                    {/* [kuis-hp-muat-selayar-v2] Di HP "Tidak tahu" pindah ke bilah bawah
+                        supaya keempat pilihan muat satu layar. Tetap terpisah dari
+                        pilihan (bukan "opsi E") dan tetap abu/amber, bukan teal. */}
+                    <button type="button" onClick={() => toggleTidakTahu(step)}
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 border-dashed px-3 py-2.5 text-sm font-bold transition sm:hidden"
+                      style={
+                        isTidakTahu(responses[step])
+                          ? { borderColor: "#f59e0b", background: "#fffbeb", color: "#b45309", borderStyle: "solid" }
+                          : { borderColor: "#cbd5e1", background: "#fff", color: "#64748b" }
+                      }>
+                      <HelpCircle className="h-4 w-4" /> Tidak tahu
                     </button>
                     {!sembunyikanLanjut && (
                       <button onClick={() => goto(step + 1)}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-extrabold text-white sm:py-3.5"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-base font-extrabold text-white sm:px-5 sm:py-3.5"
                         style={{ background: BRAND }}>
                         {soalTerakhir
                           ? <><ListChecks className="h-5 w-5" /> Periksa Jawaban</>
@@ -1042,9 +1055,11 @@ function KuisNavBar({
         <button type="button" onClick={() => setBuka((v) => !v)}
           aria-expanded={buka}
           title={buka ? "Sembunyikan nomor soal" : "Tampilkan nomor soal"}
-          className="flex shrink-0 items-center gap-1 text-sm font-extrabold text-slate-700 sm:pointer-events-none">
-          Soal {step + 1}<span className="font-semibold text-slate-400"> / {total}</span>
-          <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform sm:hidden ${buka ? "rotate-180" : ""}`} />
+          className="flex shrink-0 items-center gap-2 text-sm font-extrabold text-slate-700 sm:pointer-events-none">
+          <span>Soal {step + 1}<span className="font-semibold text-slate-400"> / {total}</span></span>
+          <span className="flex items-center gap-0.5 rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-500 sm:hidden">
+            Nomor <ChevronDown className={`h-3.5 w-3.5 transition-transform ${buka ? "rotate-180" : ""}`} />
+          </span>
         </button>
         {/* Legenda ala CBT — cuma di layar lebar; di HP ruangnya dipakai nomor. */}
         <div className="ml-auto hidden items-center gap-x-3 text-[11px] font-semibold text-slate-500 md:flex">
@@ -1731,7 +1746,10 @@ function Shell({ title, subtitle, wide, children }: { title?: string; subtitle?:
   const lebar = wide ? "max-w-6xl" : "max-w-2xl";
   return (
     <div className="min-h-screen bg-slate-50" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-      <div className="px-4 py-2 text-white sm:py-3" style={{ background: `linear-gradient(90deg, ${BRAND}, #0f766e)` }}>
+      {/* [kuis-hp-muat-selayar-v2] Di layar soal (wide) header disembunyikan di HP —
+          bilah nomor soal sudah jadi bagian teratas, dan 45px itu yang membuat
+          pilihan D terdorong ke bawah lipatan. */}
+      <div className={`px-4 py-2 text-white sm:block sm:py-3 ${wide ? "hidden" : ""}`} style={{ background: `linear-gradient(90deg, ${BRAND}, #0f766e)` }}>
         <div className={`mx-auto flex ${lebar} items-center gap-2`}>
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15">
             <ClipboardList className="h-[18px] w-[18px]" />
