@@ -493,12 +493,25 @@ export default function QuizTakePage() {
   // Judul kuis cuma dipasang di kartu pembuka & halaman periksa. Di layar soal,
   // ruang paling atas milik nomor soal — judul di sana hanya menggeser soalnya
   // turun tanpa memberi tahu apa pun yang baru.
+  // [kuis-panel-kanan-v1] Transliterasi yang isinya sama persis dengan teks aslinya
+  // (soal berbahasa Indonesia tanpa aksara asing) cuma menggandakan kalimat soal.
+  const translitBeda = (asli?: string | null, tl?: string | null) =>
+    !!tl && tl.trim() !== String(asli ?? "").trim();
+
   return (
     <Shell
       title={step === -1 || step === total ? quiz?.title : undefined}
       subtitle={step === -1 ? subtitle : undefined}
+      wide={!!cur}
     >
-      <div className="mx-auto max-w-2xl">
+      <div className={cur ? "mx-auto max-w-6xl" : "mx-auto max-w-2xl"}>
+        {/* [kuis-panel-kanan-v1] Layar lebar: soal di kiri, panel nomor soal
+            menempel di kanan. Sebelumnya deretan nomor horizontal di atas soal —
+            di laptop 20 nomor tak muat satu baris (11–20 terpotong & harus
+            digeser), dan bilah itu memakan ruang tepat di atas soalnya. Di HP
+            tetap bilah atas (KuisNavBar): tidak ada ruang untuk kolom kedua. */}
+        <div className={cur ? "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-6" : ""}>
+        <div className="min-w-0">
         {/* ── Kartu nama (sebelum mulai) ─────────────────────────────────── */}
         {step === -1 && (
           <div className="space-y-3">
@@ -682,7 +695,7 @@ export default function QuizTakePage() {
                 layar, huruf besar & tebal. Kuis ini dikerjakan dari HP sambil kelas
                 berjalan — teks 15px yang muat rapi di monitor pengajar justru yang
                 paling sering bikin siswa salah baca soalnya sendiri. */}
-            <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-lg sm:p-7">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-8">
               <div className="mb-3 flex items-center gap-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl text-base font-extrabold text-white"
                   style={{ background: BRAND }}>
@@ -706,7 +719,7 @@ export default function QuizTakePage() {
                   <TombolDengar teks={cur.prompt} lang={ttsLang} besar />
                 )}
               </div>
-              {showTranslit && cur.prompt_translit && (
+              {showTranslit && translitBeda(cur.prompt, cur.prompt_translit) && (
                 <p className="mt-1.5 text-base font-medium italic text-slate-500">{cur.prompt_translit}</p>
               )}
 
@@ -732,7 +745,7 @@ export default function QuizTakePage() {
                   <div className="grid gap-3">
                     {cur.options.map((opt, oi) => {
                       const active = Number(responses[step]) === oi;
-                      const tl = showTranslit ? cur.options_translit?.[oi] : "";
+                      const tl = showTranslit && translitBeda(opt, cur.options_translit?.[oi]) ? cur.options_translit?.[oi] : "";
                       return (
                         /* [kuis-hover-animasi-v1] Kartu terangkat sedikit saat disentuh
                            kursor dan mengecil saat ditekan. Di kuis ini pilihan jawaban
@@ -859,7 +872,7 @@ export default function QuizTakePage() {
               // & rekaman di lembar utama tetap butuh tombol Lanjut.
               const sembunyikanLanjut = isMC(cur) && !soalTerakhir;
               return (
-                <div className="sticky bottom-0 mt-4 -mx-4 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+                <div className="sticky bottom-0 mt-4 -mx-4 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border lg:static lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
                   <div className="flex items-center gap-2.5">
                     <button onClick={() => goto(step - 1)}
                       className={`flex items-center gap-1.5 rounded-xl border-2 border-slate-300 px-4 py-3.5 text-base font-bold text-slate-600 sm:px-5 ${
@@ -956,6 +969,28 @@ export default function QuizTakePage() {
             </p>
           </div>
         )}
+        </div>
+
+        {cur && (
+          <aside className="sticky top-4 hidden lg:block">
+            <PanelSoal
+              total={total}
+              step={step}
+              answeredCount={answeredCount}
+              isFilled={(i) => isAnswered(responses[i])}
+              isTidakTahu={(i) => isTidakTahu(responses[i])}
+              partOfIndex={(i) => partOf(questions[i])}
+              multiPart={parts.multi}
+              onJump={goto}
+              hasTranslit={hasTranslit}
+              showTranslit={showTranslit}
+              onToggleTranslit={() => setShowTranslit((v) => !v)}
+              sessionLabel={quiz?.session_label ?? null}
+              judul={[quiz?.target_lang, quiz?.difficulty].filter(Boolean).join(" · ")}
+            />
+          </aside>
+        )}
+        </div>
       </div>
     </Shell>
   );
@@ -995,7 +1030,7 @@ function KuisNavBar({
   }, [step]);
 
   return (
-    <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-slate-200 bg-slate-100/95 px-4 pb-2 pt-2.5 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+    <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-slate-200 bg-white/90 px-4 pb-2 pt-2.5 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border lg:hidden">
       <div className="mb-2 flex items-center gap-2">
         <span className="shrink-0 text-sm font-extrabold text-slate-700">
           Soal {step + 1}<span className="font-semibold text-slate-400"> / {total}</span>
@@ -1038,6 +1073,11 @@ function KuisNavBar({
             tombol "Periksa Jawaban" di soal terakhir. */}
       </div>
 
+      <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
+        <div className="h-full rounded-full transition-all duration-300"
+          style={{ width: `${total ? (answeredCount / total) * 100 : 0}%`, background: BRAND }} />
+      </div>
+
       <div ref={stripRef} className="flex items-center gap-1.5 overflow-x-auto pb-1">
         {Array.from({ length: total }, (_, i) => {
           const filled = isFilled(i);
@@ -1070,6 +1110,128 @@ function KuisNavBar({
             </span>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+/* [kuis-panel-kanan-v1] Panel nomor soal di kanan (layar ≥ lg). Statusnya sama
+   persis dengan KuisNavBar — sedang dibuka / terisi / tidak tahu / kosong — tapi
+   disusun sebagai GRID per bagian, jadi seluruh 20 nomor terlihat sekaligus tanpa
+   digeser, dan batas "memilih" vs "menulis" jadi judul kelompok, bukan sekat tipis.
+   Tombol "Periksa" sengaja tetap tidak ada di sini (lihat kuis-tanpa-lanjut-part1-v1):
+   jalan ke halaman kirim cuma lewat soal terakhir. */
+function PanelSoal({
+  total, step, answeredCount, isFilled, isTidakTahu: unknownAt, partOfIndex, multiPart,
+  onJump, hasTranslit, showTranslit, onToggleTranslit, sessionLabel, judul,
+}: {
+  total: number;
+  step: number;
+  answeredCount: number;
+  isFilled: (i: number) => boolean;
+  isTidakTahu: (i: number) => boolean;
+  partOfIndex: (i: number) => 1 | 2;
+  multiPart: boolean;
+  onJump: (i: number) => void;
+  hasTranslit: boolean;
+  showTranslit: boolean;
+  onToggleTranslit: () => void;
+  sessionLabel: string | null;
+  judul: string;
+}) {
+  const persen = total ? Math.round((answeredCount / total) * 100) : 0;
+  const idx = Array.from({ length: total }, (_, i) => i);
+  const kelompok = multiPart
+    ? [
+        { label: "Bagian 1 · Pilihan ganda", nomor: idx.filter((i) => partOfIndex(i) === 1) },
+        { label: "Bagian 2 · Menulis", nomor: idx.filter((i) => partOfIndex(i) === 2) },
+      ].filter((k) => k.nomor.length > 0)
+    : [{ label: "Daftar soal", nomor: idx }];
+
+  return (
+    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)]">
+      <div className="border-b border-slate-100 px-5 pb-4 pt-5">
+        {(judul || sessionLabel) && (
+          <p className="truncate text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            {[judul, sessionLabel].filter(Boolean).join(" — ")}
+          </p>
+        )}
+        <div className="mt-1 flex items-end justify-between gap-2">
+          <p className="text-2xl font-extrabold tracking-tight text-slate-800">
+            Soal {step + 1}<span className="text-base font-bold text-slate-400"> / {total}</span>
+          </p>
+          <p className="pb-0.5 text-xs font-bold tabular-nums text-slate-500">
+            <span style={{ color: BRAND }}>{answeredCount}</span>/{total} terisi
+          </p>
+        </div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+          <div className="h-full rounded-full transition-all duration-300"
+            style={{ width: `${persen}%`, background: `linear-gradient(90deg, ${BRAND}, #0f766e)` }} />
+        </div>
+      </div>
+
+      <div className="max-h-[calc(100vh-20rem)] space-y-4 overflow-y-auto px-5 py-4">
+        {kelompok.map((k) => (
+          <div key={k.label}>
+            <p className="mb-2 text-xs font-bold text-slate-500">{k.label}</p>
+            <div className="grid grid-cols-5 gap-2">
+              {k.nomor.map((i) => {
+                const filled = isFilled(i);
+                const ragu = unknownAt(i);
+                const current = i === step;
+                return (
+                  <button key={i} type="button" onClick={() => onJump(i)}
+                    title={`Soal ${i + 1} · ${ragu ? "dijawab tidak tahu" : filled ? "terisi" : "kosong"}`}
+                    aria-current={current ? "step" : undefined}
+                    className="grid aspect-square place-items-center rounded-xl border-2 text-sm font-extrabold tabular-nums transition-all duration-150 ease-out active:scale-95 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md"
+                    style={
+                      current
+                        ? { background: "#0f766e", borderColor: "#0f766e", color: "#fff", boxShadow: "0 0 0 3px #0f766e33" }
+                        : ragu
+                          ? { background: "#fffbeb", borderColor: "#f59e0b", color: "#b45309" }
+                          : filled
+                            ? { background: BRAND, borderColor: BRAND, color: "#fff" }
+                            : { background: "#fff", borderColor: "#e2e8f0", color: "#64748b" }
+                    }>
+                    {i + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="border-t border-slate-100 px-5 py-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] font-semibold text-slate-500">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ background: "#0f766e" }} />Soal ini
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ background: BRAND }} />Terisi
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ background: "#f59e0b" }} />Tidak tahu
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full border border-slate-300 bg-white" />Kosong
+          </span>
+        </div>
+        <div className="mt-3 flex items-center gap-2">
+          {hasTranslit && (
+            <button type="button" onClick={onToggleTranslit}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 px-3 py-2 text-xs font-bold transition"
+              style={{
+                borderColor: showTranslit ? BRAND : "#e2e8f0",
+                background: showTranslit ? "#f0fdfa" : "#fff",
+                color: showTranslit ? "#0f766e" : "#64748b",
+              }}>
+              <Languages className="h-4 w-4" />
+              Cara baca {showTranslit ? "tampil" : "sembunyi"}
+            </button>
+          )}
+          <TombolLayarPenuh />
+        </div>
       </div>
     </div>
   );
@@ -1552,17 +1714,22 @@ function Part2Answer({
   );
 }
 
-function Shell({ title, subtitle, children }: { title?: string; subtitle?: string; children: React.ReactNode }) {
+/* [kuis-panel-kanan-v1] `wide` = layar soal: kolom soal + panel nomor di kanan
+   butuh ±1100px, jadi header ikut melebar supaya tepinya segaris dengan isi. */
+function Shell({ title, subtitle, wide, children }: { title?: string; subtitle?: string; wide?: boolean; children: React.ReactNode }) {
+  const lebar = wide ? "max-w-6xl" : "max-w-2xl";
   return (
-    <div className="min-h-screen bg-slate-100" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-      <div className="px-4 py-3 text-white" style={{ background: BRAND }}>
-        <div className="mx-auto flex max-w-2xl items-center gap-2">
-          <ClipboardList className="h-5 w-5" />
-          <span className="font-bold">Linguo · Kuis</span>
+    <div className="min-h-screen bg-slate-50" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+      <div className="px-4 py-3 text-white" style={{ background: `linear-gradient(90deg, ${BRAND}, #0f766e)` }}>
+        <div className={`mx-auto flex ${lebar} items-center gap-2`}>
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15">
+            <ClipboardList className="h-[18px] w-[18px]" />
+          </span>
+          <span className="font-bold tracking-tight">Linguo · Kuis</span>
         </div>
       </div>
       {(title || subtitle) && (
-        <div className="mx-auto max-w-2xl px-4 pt-5">
+        <div className={`mx-auto ${lebar} px-4 pt-5`}>
           {title && <h1 className="text-lg font-bold text-slate-800">{title}</h1>}
           {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
         </div>
