@@ -720,7 +720,7 @@ export default function QuizTakePage() {
                 )}
               </div>
               {showTranslit && translitBeda(cur.prompt, cur.prompt_translit) && (
-                <p className="mt-1 text-sm font-medium italic text-slate-500 sm:mt-1.5 sm:text-base">{cur.prompt_translit}</p>
+                <p className="mt-1 whitespace-pre-line text-sm font-medium italic text-slate-500 sm:mt-1.5 sm:text-base">{cur.prompt_translit}</p>
               )}
 
               <div className="mt-3 sm:mt-5">
@@ -774,7 +774,9 @@ export default function QuizTakePage() {
                             <span className="block text-[15px] font-bold leading-snug text-slate-800 sm:text-lg">{opt}</span>
                             {tl && <span className="block text-xs font-medium italic text-slate-400 sm:text-sm">{tl}</span>}
                           </span>
-                          <TombolDengar teks={opt} lang={ttsLang} />
+                          {/* [kuis-4-skill-v1] Di soal listening, suara tiap pilihan bisa
+                              dicocokkan dengan audionya — jawabannya bocor. */}
+                          {cur.type !== "listening" && <TombolDengar teks={opt} lang={ttsLang} />}
                           {active && <CheckCircle2 className="h-6 w-6 shrink-0" style={{ color: BRAND }} />}
                         </button>
                       );
