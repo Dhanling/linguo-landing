@@ -38,12 +38,12 @@ const SELECT_COLS = [
 // Mode kelas dibaca hidup-hidup dari registrasi/tagihannya, bukan disalin ke
 // baris form: admin kadang mengubah online→offline setelah link dibagikan, dan
 // salinan yang basi berarti siswa offline tidak pernah ditanyai alamatnya.
-const MODE_EMBED = "registrations(class_mode,semi_private_size),manual_invoices(class_mode,split_total)";
+const MODE_EMBED = "registrations(class_mode,semi_private_size,duration),manual_invoices(class_mode,split_total,duration_min)";
 
 type ModeRow = {
   program?: string | null;
-  registrations?: { class_mode?: string | null; semi_private_size?: number | null } | null;
-  manual_invoices?: { class_mode?: string | null; split_total?: number | null } | null;
+  registrations?: { class_mode?: string | null; semi_private_size?: number | null; duration?: number | string | null } | null;
+  manual_invoices?: { class_mode?: string | null; split_total?: number | null; duration_min?: number | null } | null;
 };
 
 // [pendataan-peserta-semi-v1] Kelas Semi-Private diisi satu orang untuk
@@ -96,6 +96,14 @@ function parseParticipants(raw: unknown, rule: { count: number; fixed: boolean }
     out.push({ name, nickname, wa, email, age, prior_experience: experience });
   }
   return out;
+}
+
+// [pendataan-durasi-sesi-v1] Durasi satu sesi (menit) dari registrasi/tagihan.
+// Kisi jadwal per 30 menit; tanpa angka ini siswa paket 45 menit bisa memilih
+// satu kotak "09.30-10.00" yang tidak muat untuk sesinya. null = belum tercatat.
+function sessionMinutesOf(row: ModeRow): number | null {
+  const n = Number(row?.registrations?.duration || row?.manual_invoices?.duration_min || 0);
+  return Number.isFinite(n) && n >= 15 && n <= 240 ? n : null;
 }
 
 function classModeOf(row: ModeRow): "online" | "offline" {
@@ -199,6 +207,7 @@ export async function GET(req: NextRequest) {
     class_mode: classModeOf(rows[0]),
     peer_count: peers.count,
     peer_fixed: peers.fixed,
+    session_minutes: sessionMinutesOf(rows[0]),
     teacher_gender_choice: await teacherGenderChoice(form.language),
   });
 }
