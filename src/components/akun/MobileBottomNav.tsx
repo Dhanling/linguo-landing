@@ -65,7 +65,9 @@ export default function MobileBottomNav({ activeTab, onChange, canAccessMateri =
           }`;
           if ("href" in item) {
             return (
-              <Link key={key} href={withPreview(item.href)} data-nav={key} prefetch className={cls}>
+              // [watch-tab-baru-v1] samakan dengan sidebar desktop: Watch & Learn dibuka
+              // di tab baru supaya dashboard siswa tak tergantikan.
+              <Link key={key} href={withPreview(item.href)} data-nav={key} prefetch target="_blank" rel="noopener noreferrer" className={cls}>
                 {inner}
               </Link>
             );
