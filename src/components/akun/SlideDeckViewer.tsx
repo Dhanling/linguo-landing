@@ -44,6 +44,7 @@ import { RectFlag } from "@/components/RectFlag";
 import {
   bisaDibunyikan, bukaKunciAudio, hentikanEbookTts, siapkanEbook, ucapkanEbook, audioEbookAktif, jagaHangatTts, pramuatTeks, teksUcapDiElemen
 } from "@/lib/ebookTts";
+import { bahasaIbrani, teksTtsIbrani, translitBertanya, vokalKataIbrani } from "@/lib/ibraniTts";
 // [slide-arti-v1] Arti kata yang SAMA dengan kartu ketuk-kata reader e-book
 // (cache memori → localStorage → cache bersama di server).
 import { artiKataEbook, artiTersimpan, chipGender, type HasilArti } from "@/lib/ebookKata";
@@ -237,14 +238,17 @@ function Ucap({ teks, lang, kalimat = true, peran, translit }: { teks: string; l
     });
   };
 
-  const bunyikan = (apa: string, idx: number) => (e: ReactMouseEvent) => {
+  /* [tts-ibrani-niqqud-v1] `ucap` = teks yang dikirim ke TTS (Ibrani: diberi
+     niqqud dari translit supaya shelakh/shelkha tak tertukar); `apa` tetap
+     teks yang tampil — dipakai tooltip & kamus arti. Kembar dashboard. */
+  const bunyikan = (apa: string, idx: number, ucap: string = apa) => (e: ReactMouseEvent) => {
     e.stopPropagation();
     bukaKunciAudio();
     setAktif(idx);
     if (idx >= 0) bukaTip(apa, e.currentTarget as HTMLElement, trKata.get(idx));
     const ke = ++putaran.current;
     setBaca(null);
-    void ucapkanEbook(apa, lang)
+    void ucapkanEbook(ucap, lang)
       .then((h) => { if (idx === -1 && h === "ok" && ke === putaran.current) karaoke(ke); })
       .finally(() => setTimeout(() => setAktif((a) => (a === idx ? null : a)), 700));
   };
@@ -287,6 +291,8 @@ function Ucap({ teks, lang, kalimat = true, peran, translit }: { teks: string; l
     if (idxKata.length === 1) trKata.set(idxKata[0], translit.trim());
     else if (idxKata.length === potong.length) idxKata.forEach((i, n) => trKata.set(i, potong[n]));
   }
+  const ibrani = bahasaIbrani(lang) && !!translit;
+  const utuhTts = ibrani ? teksTtsIbrani(utuh, translit) : utuh;
   const banyakKata = bagian.filter((b, i) => !penanda[i] && /\p{L}/u.test(b)).length > 1;
   let urutKata = 0;
 
@@ -298,13 +304,14 @@ function Ucap({ teks, lang, kalimat = true, peran, translit }: { teks: string; l
         const pr = peran?.[urutKata++];
         if (penanda[i]) return b; // [tts-tanpa-gender-v1] "(f.)" tampil saja, tak berbunyi
         const warnaPeran = pr ? { color: WARNA_PERAN[pr].teks, fontWeight: 800 } : undefined;
+        const kataTts = ibrani && trKata.has(i) ? vokalKataIbrani(kata, trKata.get(i)!) : kata;
         return (
           // [vc-slide-ketuk-tts-v1] data-ucap = teks yang dibunyikan; dibaca saat
           // slide dipotret untuk Kelas Video supaya kotak katanya ikut terbawa.
-          <span key={i} role="button" tabIndex={-1} data-ucap={kata} data-ucap-konteks={utuh}
-            onMouseEnter={(e) => { siapkanEbook(kata, lang); bukaLup(b.replace(TEPI_LUP, ""), e.currentTarget); }}
+          <span key={i} role="button" tabIndex={-1} data-ucap={kataTts} data-ucap-konteks={utuh}
+            onMouseEnter={(e) => { siapkanEbook(kataTts, lang); bukaLup(b.replace(TEPI_LUP, ""), e.currentTarget); }}
             onMouseLeave={() => setLup((l) => (l && l.kata === b.replace(TEPI_LUP, "") ? null : l))}
-            onClick={bunyikan(kata, i)}
+            onClick={bunyikan(kata, i, kataTts)}
             className="cursor-pointer rounded-[0.25em] transition-colors hover:bg-teal-100/80"
             style={aktif === i ? { ...warnaPeran, background: "#99E6DC" }
               : baca === null ? warnaPeran
@@ -315,7 +322,7 @@ function Ucap({ teks, lang, kalimat = true, peran, translit }: { teks: string; l
         );
       })}
       {kalimat && (/\s/.test(utuh) || banyakKata) && (
-        <button type="button" onClick={bunyikan(utuh, -1)} title={en ? "Listen to the sentence" : "Dengarkan kalimat"} data-ucap={utuh} data-ucap-kalimat
+        <button type="button" onClick={bunyikan(utuh, -1, utuhTts)} title={en ? "Listen to the sentence" : "Dengarkan kalimat"} data-ucap={utuhTts} data-ucap-kalimat
           className="ml-[0.4em] inline-flex translate-y-[0.12em] rounded-full p-[0.15em] opacity-50 transition hover:bg-teal-100 hover:opacity-100"
           style={{ color: aktif === -1 ? "#0E7C7B" : TEAL }}>
           <Volume2 className="h-[0.95em] w-[0.95em]" />
@@ -671,7 +678,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
             {kosakata.map((it, i) => (
               <li key={i} data-kartu-ucap className={`${kartu} ${KARTU_KETUK}`} style={{ borderLeft: `0.35em solid ${tema.aksen}` }}>
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="font-bold text-gray-900"><Ucap teks={it.term} lang={lang} /></span>
+                  <span className="font-bold text-gray-900"><Ucap teks={it.term} lang={lang} translit={bahasaIbrani(lang) ? it.translit : undefined} /></span>
                   {it.translit && <span className="text-gray-900">/{it.translit}/</span>}
                   <span className="text-gray-600">— {it.meaning}</span>
                 </div>
@@ -723,9 +730,9 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
                     {/* [dialog-3-baris-v1] Tiga baris: pembicara, kalimat bahasa target, arti. */}
                     {l.speaker && <div className="text-[0.76em] font-extrabold leading-tight" style={{ color: kiri ? TEAL : tema.aksen }}>{l.speaker}</div>}
                     <div className="font-semibold text-gray-900">
-                      <Ucap teks={l.text} lang={lang} />
+                      <Ucap teks={l.text} lang={lang} translit={l.translit} />
                     </div>
-                    {l.translit && <div className="text-[0.88em] text-gray-900">{l.translit}</div>}
+                    {l.translit && <div className="text-[0.88em] text-gray-900">{translitBertanya(l.text, l.translit)}</div>}
                     {l.meaning && <div className="text-[0.88em] text-gray-500">{l.meaning}</div>}
                   </div>
                 </div>
