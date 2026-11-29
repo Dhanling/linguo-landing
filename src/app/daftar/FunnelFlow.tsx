@@ -484,16 +484,15 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
   };
 
   const handleGoogleSignIn = async () => {
-    document.cookie =
-      "linguo_funnel=" +
-      // [funnel-naik-v2] `ret` = langkah ini lengkap dengan pilihannya. Dulu sesudah login
-      // Google orang dilempar ke /akun dan harus mengulang semua pilihan di wizard lain —
-      // 14 klik "Daftar dengan Google" dalam 30 hari, tak satu pun sampai bayar lewat sini.
-      encodeURIComponent(JSON.stringify({ program, language: lang, level, wa: form.wa, name: form.name, ret: window.location.pathname + window.location.search })) +
-      ";path=/;max-age=600;SameSite=Lax";
+    // [funnel-google-balik-form-v1] Alamat langkah ini (lengkap dengan pilihan paketnya)
+    // dibawa lewat ?next=, yang memang dibaca /akun sesudah sesi terbentuk. Dulu dititipkan
+    // di cookie `linguo_funnel`, padahal cookie itu cuma dibaca /auth/callback — sementara
+    // login ini mendarat di /akun. Jadi orang tertahan di dashboard, tak pernah balik ke
+    // formulir (Bug Tracker 2e64ae44, 29 Nov 2026: 3x login sukses, 3x harus Back manual).
+    const next = window.location.pathname + window.location.search;
     await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin + "/akun" },
+      options: { redirectTo: `${window.location.origin}/akun?next=${encodeURIComponent(next)}` },
     });
   };
 
