@@ -172,6 +172,9 @@ export interface SpeakingDetail {
   strengths: string[];
   tips: string[];
   discussion: string[];
+  /** [kuis-ucapan-kata-v1] Kata yang pengucapannya perlu dilatih (petunjuk, bukan nilai).
+   *  `heard` = yang didengar mesin. Tak ada di kuis lama. */
+  pronunciation?: { word: string; heard: string; ipa: string; tip: string }[] | null;
 }
 
 async function callQuizPublic<T = any>(

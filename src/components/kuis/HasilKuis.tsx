@@ -1031,6 +1031,23 @@ function KartuSoal({
                   </ol>
                 </div>
               )}
+              {/* [kuis-ucapan-kata-v1] */}
+              {sp.pronunciation?.length ? (
+                <div className="rounded-lg border p-2.5" style={{ borderColor: "#ddd6fe", background: "#f5f3ff" }}>
+                  <p className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "#6d28d9" }}>Pengucapan yang perlu dilatih</p>
+                  <ul className="mt-1 space-y-1.5">
+                    {sp.pronunciation.map((u, i) => (
+                      <li key={i} className="text-[12.5px] leading-relaxed text-slate-600">
+                        <span className="font-semibold text-slate-800">{u.word}</span>
+                        {u.ipa ? <span> /{u.ipa}/</span> : null}
+                        <span> · terdengar seperti “{u.heard}”</span>
+                        {u.tip ? <span className="block">{u.tip}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5 text-[11px] text-slate-500">Petunjuk dari mesin, jadi dengarkan lagi rekamanmu. Tidak memengaruhi nilai.</p>
+                </div>
+              ) : null}
               {sp.improved ? (
                 <div className="rounded-lg border p-2.5" style={{ borderColor: "#a7f3d0", background: "#f0fdf4" }}>
                   <p className="text-[10px] font-bold uppercase tracking-wide" style={{ color: OK }}>Versi perbaikan jawabanmu</p>
