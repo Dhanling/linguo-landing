@@ -276,11 +276,12 @@ export const SIGN_LANGUAGE_VARIANTS = ["Sign Language - BISINDO", "Sign Language
 // [isyarat-sibi-v1] Harga tampil, tapi pengajarnya belum pasti ada: trial, keranjang,
 // dan API pembayaran kelas menolak bahasa ini; siswa diarahkan ke CS. Hapus dari sini
 // begitu pengajarnya sudah memastikan bisa.
-const WAJIB_CEK_PENGAJAR = new Set<string>(["Sign Language - SIBI"]);
+// Dicocokkan per kata, jadi "Bahasa Isyarat SIBI" (placement/speaking test) ikut tertahan.
+const WAJIB_CEK_PENGAJAR = /\bsibi\b/i;
 export const PESAN_CEK_PENGAJAR =
   "Kelas ini belum bisa dibayar online karena ketersediaan pengajarnya perlu dicek dulu. Silakan hubungi CS Linguo, ya.";
 export function wajibCekPengajar(language: unknown): boolean {
-  return typeof language === "string" && WAJIB_CEK_PENGAJAR.has(language.trim());
+  return typeof language === "string" && WAJIB_CEK_PENGAJAR.test(language);
 }
 
 /** Daftar bahasa yang bisa dihitung harganya (gabungan semua kategori), urut A-Z. */

@@ -14,6 +14,8 @@ export default async function PlacementTestPage({ params }: Props) {
   const lang = resolveLanguageSlug(raw) ?? raw;
   // [silabus-business-english-v1] Business English memakai placement test English umum.
   if (lang === "business-english") redirect("/silabus/english/coba");
+  // [isyarat-sibi-v1] Belum ada soal SIBI; tanpa ini halamannya jatuh ke tes Inggris.
+  if (lang === "sibi") redirect("/silabus/sibi");
   const questions = CEFR_QUESTIONS[lang] ?? null;
   // linguo-patch:placement-all-v1 — <PlacementTest/> cuma pakai curriculum.meta,
   // jadi kirim stub (overview/levels kosong) — bukan seluruh silabus.

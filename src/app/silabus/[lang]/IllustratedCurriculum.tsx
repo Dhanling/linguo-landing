@@ -16,7 +16,7 @@ const labels = { A1: "Pemula", A2: "Pra-Menengah", B1: "Menengah", B2: "Menengah
 // Satu set adegan per bahasa, bukan potret yang diulang di semua kartu.
 // [silabus-business-english-v1] Jalur tanpa ilustrasi sendiri meminjam adegan bahasa induknya.
 // Grid first-chapter-v1 digambar per judul sesi, jadi TIDAK dipinjam (judulnya beda).
-const ART_SLUG: Record<string, string> = { "business-english": "english" };
+const ART_SLUG: Record<string, string> = { "business-english": "english", sibi: "bipa" }; // [isyarat-sibi-v1] BIPA: tanpa gambar bentuk isyarat
 
 function SessionArt({ session, slug, hero = false, firstChapter = false, index = 0 }: {
   session?: SessionPreview; slug: string; hero?: boolean; firstChapter?: boolean; index?: number;
@@ -68,6 +68,7 @@ export default function IllustratedCurriculum({ curriculum }: { curriculum: Lang
   const registrationSlug = daftarSlugFromLanguageSlug(meta.slug);
   const registrationUrl = meta.slug === "ielts" || meta.slug === "toefl-itp"
     ? "/daftar/inggris/ielts-toefl"
+    : meta.slug === "sibi" ? `https://wa.me/6282116859493?text=${encodeURIComponent("Halo, saya mau tanya ketersediaan pengajar Bahasa Isyarat SIBI")}` // [isyarat-sibi-v1]
     : meta.slug === "business-english" ? "/daftar/inggris" // [silabus-business-english-v1]
     : registrationSlug ? `/daftar/${registrationSlug}` : "/daftar";
   const [overviewExpanded, setOverviewExpanded] = useState(false);
@@ -85,7 +86,7 @@ export default function IllustratedCurriculum({ curriculum }: { curriculum: Lang
           <div><div className="mb-4 flex items-center gap-3 md:mb-5 md:gap-5"><LangSlugFlag slug={meta.slug} h={58} className="max-sm:!h-10 max-sm:!w-auto"/><div><p className="text-xs font-semibold uppercase tracking-widest text-slate-400">Silabus</p><h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl md:text-5xl">{title}</h1><p className="mt-1 text-lg italic text-slate-500">{meta.nativeName}</p></div></div>
             <p id={`${meta.slug}-overview`} className={`max-w-2xl text-sm leading-7 text-slate-500 md:text-base ${longOverview && !overviewExpanded ? "line-clamp-4" : ""}`}>{curriculum.overview}</p>
             {longOverview && <button type="button" aria-expanded={overviewExpanded} aria-controls={`${meta.slug}-overview`} onClick={() => setOverviewExpanded(open => !open)} className="mt-2 text-sm font-semibold text-[#1A9E9E] hover:underline">{overviewExpanded ? "Tutup" : "Baca selengkapnya"}</button>}
-            <div className="mt-6 flex flex-wrap gap-3"><Link href={registrationUrl} className="inline-flex items-center gap-3 rounded-full bg-[#1A9E9E] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-teal-600/15 hover:bg-[#147a7a]">Mulai Belajar {title}<ArrowRight size={20}/></Link><Link href={`/silabus/${meta.slug}/coba`} className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-4 text-sm font-semibold text-slate-600 hover:bg-slate-50"><Target size={19}/>Placement Test</Link></div>
+            <div className="mt-6 flex flex-wrap gap-3"><Link href={registrationUrl} className="inline-flex items-center gap-3 rounded-full bg-[#1A9E9E] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-teal-600/15 hover:bg-[#147a7a]">Mulai Belajar {title}<ArrowRight size={20}/></Link>{meta.slug !== "sibi" && <Link href={`/silabus/${meta.slug}/coba`} className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-4 text-sm font-semibold text-slate-600 hover:bg-slate-50"><Target size={19}/>Placement Test</Link>}</div>
           </div><div className="mx-auto w-full max-w-sm lg:max-w-none"><SessionArt slug={meta.slug} hero/></div>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">{[{ Icon: ChartNoAxesColumnIncreasing, title: "Struktur lengkap", detail: `A1–B2 (${total} sesi)` }, { Icon: BookOpen, title: "Standar internasional", detail: "Kurikulum berbasis CEFR" }, { Icon: Users, title: "Mulai dari levelmu", detail: "Pemula hingga menengah atas" }, { Icon: Clock3, title: "Belajar fleksibel", detail: "Pilihan program sesuai kebutuhan" }].map(({ Icon, title, detail }) => <div key={title} className="flex items-center gap-3"><span className="rounded-2xl bg-[#ECF9F7] p-3 text-[#1A9E9E]"><Icon size={21}/></span><p className="text-xs leading-5 text-slate-500">{title}<span className="block">{detail}</span></p></div>)}</div>

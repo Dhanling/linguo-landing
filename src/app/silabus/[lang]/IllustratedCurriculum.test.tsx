@@ -14,8 +14,10 @@ describe("Halaman silabus berilustrasi", () => {
   it.each(available.map(c => [c.meta.slug, c] as const))("%s memakai karakter, sesi, dan jalur daftar bahasanya", (slug, curriculum) => {
     const html = renderToStaticMarkup(<IllustratedCurriculum curriculum={curriculum} />);
     // business-english meminjam adegan English & tidak punya grid first-chapter sendiri.
-    const borrowed = slug === "business-english";
-    expect(html).toContain(`/images/silabus/scenes-v1/${borrowed ? "english" : slug}.webp`);
+    // SIBI meminjam adegan BIPA, daftar lewat CS, dan belum punya placement [isyarat-sibi-v1].
+    const sibi = slug === "sibi";
+    const borrowed = slug === "business-english" || sibi;
+    expect(html).toContain(`/images/silabus/scenes-v1/${sibi ? "bipa" : borrowed ? "english" : slug}.webp`);
     if (!borrowed) {
       expect(html).toContain(`/images/silabus/first-chapter-v1/${slug}.webp`);
       expect(new Set([...html.matchAll(/data-scene="(session-\d+)"/g)].map(m => m[1])).size).toBe(16);
@@ -25,10 +27,12 @@ describe("Halaman silabus berilustrasi", () => {
     expect(html).toContain(displayLangTitle(curriculum.meta));
     const registration = ["ielts", "toefl-itp"].includes(slug)
       ? "/daftar/inggris/ielts-toefl"
+      : sibi ? "https://wa.me/6282116859493?text="
       : borrowed ? "/daftar/inggris"
       : `/daftar/${daftarSlugFromLanguageSlug(slug) || ""}`.replace(/\/$/, "");
-    expect(html).toContain(`href="${registration}"`);
-    expect(html).toContain(`href="/silabus/${slug}/coba"`);
+    expect(html).toContain(sibi ? `href="${registration}` : `href="${registration}"`);
+    if (sibi) expect(html).not.toContain(`href="/silabus/${slug}/coba"`);
+    else expect(html).toContain(`href="/silabus/${slug}/coba"`);
     const chapter = curriculum.levels[0].sublevels[0];
     expect((html.match(/aria-controls="[^"]+-session-/g) || []).length).toBe(chapter.sessions.length);
     for (const session of chapter.sessions) expect(html).toContain(`id="${slug}-${chapter.code}-session-${session.number}-`);
