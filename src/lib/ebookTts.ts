@@ -21,7 +21,7 @@
 import { toLangCode } from "@/lib/quiz/language";
 import { KODE_CHIRP } from "@/lib/quizTts";
 import {
-  BATAS_TEKS_TTS, BUCKET_TTS, bersihkanTeksTts, jalurCacheTts, kataLepasTts, namaVoice, voiceKunciTts,
+  BATAS_TEKS_TTS, BUCKET_TTS, bersihkanTeksTts, jalurCacheTts, kataLepasTts, versiSuara, namaVoice, voiceKunciTts,
 } from "@/lib/ttsVoice";
 
 /** Bahasa ini punya suara di /api/tts (Chirp 3 HD atau Azure Neural)? Beda
@@ -2922,7 +2922,7 @@ const memori = new Map<string, string>(); // `${kode}|${teks}` → base64 mp3
 // [tts-kata-lepas-v1] v2: kata lepas lama (Chirp, bisa salah bahasa) jangan dipakai lagi.
 const NAMA_CACHE = "linguo-tts-v2";
 try { if (typeof caches !== "undefined") void caches.delete("linguo-tts-v1").catch(() => {}); } catch { /* diam */ }
-const alamat = (kode: string, teks: string) => `/__tts/${kode}/${encodeURIComponent(teks)}`;
+const alamat = (kode: string, teks: string) => `/__tts/${kode}${versiSuara(kode) && `~${versiSuara(kode)}`}/${encodeURIComponent(teks)}`;
 
 async function dariCacheTetap(kode: string, teks: string): Promise<string | null> {
   try {
@@ -3056,7 +3056,7 @@ function ambilAudio(kode: string, teks: string, bolehSintesis: boolean): Promise
 
     // GET, bukan POST: balasannya boleh disimpan CDN Vercel + cache browser
     // (lihat header abadi di /api/tts) — POST tak pernah disimpan keduanya.
-    const alamatApi = `/api/tts?text=${encodeURIComponent(teks)}&lang=${encodeURIComponent(kode)}${kataLepasTts(bersihkanTeksTts(teks)) ? "&kata=1" : ""}${segar ? "&segar=1" : ""}`;
+    const alamatApi = `/api/tts?text=${encodeURIComponent(teks)}&lang=${encodeURIComponent(kode)}${kataLepasTts(bersihkanTeksTts(teks)) ? "&kata=1" : ""}${segar ? "&segar=1" : ""}${versiSuara(kode) && `&sv=${versiSuara(kode)}`}`;
     const res = await fetch(alamatApi);
     if (!res.ok) return null;
     const { audioContent } = await res.json();
@@ -3190,7 +3190,7 @@ export function teksUcapDiElemen(akar: ParentNode | null): Array<{ teks: string;
   const depan: Array<{ teks: string; sintesis: boolean }> = [];
   const belakang: Array<{ teks: string; sintesis: boolean }> = [];
   akar.querySelectorAll<HTMLElement>("[data-ucap],[data-ucap-opsi]").forEach((el) => {
-    const t = (el.dataset.ucap || el.dataset.ucapOpsi || "").trim();
+    const t = (el.dataset.lafal || el.dataset.ucap || el.dataset.ucapOpsi || "").trim();
     if (!t) return;
     const kata = el.dataset.ucapKonteks !== undefined && !/\s/.test(t);
     (kata ? belakang : depan).push({ teks: t, sintesis: true });

@@ -4,10 +4,11 @@ import type { MateriSlide } from '@/lib/materiSlides';
 import type { NumberTheme } from '@/data/numberSlideThemes';
 import { personalPronouns, PERSON_TABS, type PersonTab } from '@/lib/personalPronouns';
 import { bukaKunciAudio, hentikanEbookTts, ucapkanEbook, bisaDibunyikan } from '@/lib/ebookTts';
+import { lafalKalimat } from '@/lib/ibraniTts';
 import styles from './PersonalPronounSlide.module.css';
 const PAGE_SIZE = 4;
 export default function PersonalPronounSlide({ slide, theme, lang, renderSpeech }: {
-  slide: MateriSlide; theme: NumberTheme; lang?: string | null; renderSpeech: (text: string) => ReactNode;
+  slide: MateriSlide; theme: NumberTheme; lang?: string | null; renderSpeech: (text: string, translit?: string) => ReactNode;
 }) {
   const all = personalPronouns(slide);
   const tabs = PERSON_TABS.filter(tab => all.some(entry => entry.tab === tab.id));
@@ -27,7 +28,7 @@ export default function PersonalPronounSlide({ slide, theme, lang, renderSpeech 
   };
   const select = (next: PersonTab, read: boolean) => {
     setSelected(next); setPage(0); hentikanEbookTts();
-    if (read) speak(all.filter(entry => entry.tab === next).map(entry => entry.item.term).join(', '));
+    if (read) speak(all.filter(entry => entry.tab === next).map(entry => lafalKalimat(code, entry.item.term, entry.item.translit)).join(', '));
   };
   return <section className={styles.scene} aria-label={`Kata ganti orang bahasa ${theme.label}`}>
     <div className={styles.panel}>
@@ -52,12 +53,12 @@ export default function PersonalPronounSlide({ slide, theme, lang, renderSpeech 
             <div className={styles.identity} aria-hidden="true"><UsersRound /><span>{active.person}</span></div>
             <div className={styles.word}>
               <div className={styles.role}>{active.label}</div>
-              <div className={styles.arabic} dir="auto" style={{ fontSize: `${Math.max(1.15, Math.min(2.1, 22 / Math.max(1, item.term.length)))}cqw` }}>{renderSpeech(item.term)}</div>
+              <div className={styles.arabic} dir="auto" style={{ fontSize: `${Math.max(1.15, Math.min(2.1, 22 / Math.max(1, item.term.length)))}cqw` }}>{renderSpeech(item.term, item.translit)}</div>
               {item.translit && <div className={styles.translit}>/{item.translit}/</div>}
               <p className={styles.meaning}>{item.meaning}</p>
-              {item.example && <p className={styles.example}><span dir="auto">{renderSpeech(item.example)}</span>{item.example_translit && <span>/{item.example_translit}/</span>}{item.example_meaning && <span>{item.example_meaning}</span>}</p>}
+              {item.example && <p className={styles.example}><span dir="auto">{renderSpeech(item.example, item.example_translit)}</span>{item.example_translit && <span>/{item.example_translit}/</span>}{item.example_meaning && <span>{item.example_meaning}</span>}</p>}
             </div>
-            {bisaDibunyikan(code) && <button type="button" className={styles.sound} aria-label={`Dengarkan ${item.term}`} onClick={() => speak(item.term)}><Volume2 /></button>}
+            {bisaDibunyikan(code) && <button type="button" className={styles.sound} aria-label={`Dengarkan ${item.term}`} onClick={() => speak(lafalKalimat(code, item.term, item.translit))}><Volume2 /></button>}
           </li>)}
         </ul>
       </div>

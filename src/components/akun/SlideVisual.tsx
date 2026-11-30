@@ -10,6 +10,7 @@
 // Warna ditulis inline (bukan kelas Tailwind) supaya mode gelap /akun dan
 // dashboard tidak menimpanya — slide selalu terang [slide-terang-v1].
 
+import { teksTtsIbrani } from "@/lib/ibraniTts";
 import { useSlideEn } from "@/lib/slideUiEn";
 import { createContext, Fragment, lazy, Suspense, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Volume2, Wind, X, Check, Play, Square, RotateCcw, Equal, Shuffle, ChevronLeft, ChevronRight } from "lucide-react";
@@ -96,16 +97,18 @@ function putar(teks: string, ucap: Ucap | undefined, pakaiKlip: boolean): Promis
 }
 
 /** Tombol yang membunyikan `teks`; tanpa fungsi ucap jadi blok biasa. */
-function Bunyi({ teks, ucap, siapkan, children, className = "", style }: {
-  teks?: string; ucap?: Ucap; siapkan?: (t: string) => void;
+function Bunyi({ teks: teksAsli, tr, ucap, siapkan, children, className = "", style }: {
+  teks?: string; /** Translit yang tampil (Ibrani → niqqud TTS). */ tr?: string; ucap?: Ucap; siapkan?: (t: string) => void;
   children: React.ReactNode; className?: string; style?: React.CSSProperties;
 }) {
   const [nyala, setNyala] = useState(false);
   const klip = useContext(KlipCtx);
+  // [tts-ibrani-konteks-v2] Hanya teks beraksara Ibrani yang berubah.
+  const teks = teksAsli && teksTtsIbrani(teksAsli, tr);
   if (!ucap || !teks) return <div className={className} style={style}>{children}</div>;
   return (
     // [vc-slide-ketuk-tts-v1] data-ucap dibaca saat slide dipotret untuk Kelas Video.
-    <button type="button" data-ucap={teks} className={`text-left transition hover:-translate-y-[1px] hover:shadow-md ${className}`}
+    <button type="button" data-ucap={teksAsli} data-lafal={teks !== teksAsli ? teks : undefined} className={`text-left transition hover:-translate-y-[1px] hover:shadow-md ${className}`}
       style={{ ...style, ...(nyala ? { boxShadow: "0 0 0 0.18em #99E6DC" } : null) }}
       onMouseEnter={() => siapkan?.(teks)}
       onClick={(e) => {
@@ -608,7 +611,7 @@ function VisualSejarah({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind:
                   {ini && (p.asli || p.info) && (
                     <span className="mt-[0.3em] block" style={{ animation: "slideVisMuncul .35s ease-out" }}>
                       {p.asli && (
-                        <Bunyi teks={p.asli} ucap={ucap} siapkan={siapkan}
+                        <Bunyi teks={p.asli} tr={p.translit} ucap={ucap} siapkan={siapkan}
                           className="mb-[0.25em] inline-flex items-center gap-[0.45em] rounded-[0.5em] px-[0.5em] py-[0.1em]"
                           style={{ background: "#fff", border: `1px solid ${aksen}55` }}>
                           <span className="text-[1.05em] font-bold" style={{ color: "#111827" }}>{p.asli}</span>
@@ -1323,7 +1326,7 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
               );
               const kelas = "sv-anim flex min-w-0 flex-col justify-center gap-[0.12em] px-[0.8em] py-[0.32em]";
               return target && ucap && c.t
-                ? <Bunyi key={`${r}-${i}`} teks={c.t} ucap={ucap} siapkan={siapkan} className={`${kelas} !rounded-none !shadow-none`} style={gaya}>{isiSel}</Bunyi>
+                ? <Bunyi key={`${r}-${i}`} teks={c.t} tr={c.tr} ucap={ucap} siapkan={siapkan} className={`${kelas} !rounded-none !shadow-none`} style={gaya}>{isiSel}</Bunyi>
                 : <div key={`${r}-${i}`} className={kelas} style={gaya}>{isiSel}</div>;
             }))}
           </div>

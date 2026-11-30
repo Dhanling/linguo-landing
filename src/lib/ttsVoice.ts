@@ -71,7 +71,31 @@ export const VOICE_OVERRIDE: Record<string, string> = {
   // Euskara & Íslenska belum punya Chirp 3 HD; satu-satunya suara di katalog Google.
   "eu-ES": "eu-ES-Standard-B",
   "is-IS": "is-IS-Standard-B",
+  /* [tts-ibrani-wavenet-v1] 30 Nov 2026: kunci Azure prod ditolak (401) sehingga
+     Ibrani diam-diam dibaca Chirp — yang MENGABAIKAN niqqud dan menebak vokal akhir
+     secara acak ("חוֹלֶה" jadi chola, "רוצֶה" jadi rotza). Diukur lewat formant
+     vokal akhir: Wavenet-A mematuhi niqqud 15/15 dan hasilnya tetap. Pasangannya
+     src/lib/ibraniTts.ts (niqqud dari translit yang tampil). */
+  "he-IL": "he-IL-Wavenet-A",
 };
+
+/** [tts-ibrani-wavenet-v1] Persona (lihat PERSONA_SUARA) untuk locale yang tak
+ *  memakai Chirp tapi punya beberapa suara — dialog listening tetap pria/wanita. */
+const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
+  "he-IL": {
+    wanita: "he-IL-Wavenet-A", pria: "he-IL-Wavenet-B",
+    "remaja-pi": "he-IL-Wavenet-C", "remaja-pa": "he-IL-Wavenet-D",
+    "wanita-tua": "he-IL-Wavenet-C", "pria-tua": "he-IL-Wavenet-D",
+  },
+};
+
+/** [tts-ibrani-wavenet-v1] Suara sebuah bahasa diganti → naikkan versinya di sini.
+ *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
+ *  supaya rekaman suara lama di perangkat tak terputar lagi. */
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1" };
+export function versiSuara(kode?: string | null): string {
+  return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
+}
 
 /* [tts-azure-minoritas-v1] Bahasa yang suara neural-nya ada di Azure Speech.
    Nama voice = nama resmi Azure (`<locale>-<Nama>Neural`), dipakai APA ADANYA
@@ -94,10 +118,6 @@ export const AZURE_VOICES: Record<string, { locale: string; voice: string }> = {
   uz: { locale: "uz-UZ", voice: "uz-UZ-MadinaNeural" },
   fa: { locale: "fa-IR", voice: "fa-IR-DilaraNeural" },
   ka: { locale: "ka-GE", voice: "ka-GE-EkaNeural" },
-  // [tts-ibrani-azure-v1] Ibrani pindah dari Chirp 3 HD: teks tanpa niqqud dan
-  // campuran angka (nomor telepon, "שיעור 5") lebih tepat dibaca Azure. Chirp
-  // he-IL tetap jadi cadangan kalau kunci Azure tak ada.
-  he: { locale: "he-IL", voice: "he-IL-HilaNeural" },
   /* [tts-melayu-azure-v1] Bug Tracker 38e2b62f (Intan, 21 Nov 2026): Google TIDAK punya
      ms-MY-Chirp3-HD-* ("Voice does not exist") dan Gemini kreditnya habis, jadi 🔊 Melayu
      di blog & /api/tts selalu gagal. Azure punya suara neural Melayu asli. */
@@ -165,6 +185,7 @@ export function namaVoice(kode?: string | null): string | null {
 export const CHIRP_SPEAKER_2 = "Charon";
 export function namaVoiceGoogle2(kode?: string | null): string | null {
   const locale = localeChirp(kode);
+  if (locale && PERSONA_OVERRIDE[locale]) return PERSONA_OVERRIDE[locale].pria;
   if (!locale || VOICE_OVERRIDE[locale]) return null;
   return `${locale}-Chirp3-HD-${CHIRP_SPEAKER_2}`;
 }
@@ -230,6 +251,7 @@ export function localeAksen(kode?: string | null, aksen?: string | null): string
 export function namaVoicePersona(kode?: string | null, persona?: string | null, aksen?: string | null): string | null {
   const p = personaSuara(persona);
   const locale = localeAksen(kode, aksen);
+  if (locale && PERSONA_OVERRIDE[locale]) return p ? PERSONA_OVERRIDE[locale][p.id] ?? null : null;
   if (!locale || VOICE_OVERRIDE[localeChirp(kode) as string] || VOICE_OVERRIDE[locale]) return null;
   if (!p && !aksen) return null;
   return `${locale}-Chirp3-HD-${(p ?? PERSONA_SUARA[0]).speaker}`;
