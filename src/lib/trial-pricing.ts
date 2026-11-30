@@ -267,11 +267,21 @@ export const TRIAL_LEVELS: { id: string; label: string; desc: string }[] = [
 /** ID level yang sah dikirim client (dipakai validasi server-side). */
 export const TRIAL_LEVEL_IDS: string[] = TRIAL_LEVELS.map((l) => l.id);
 
-// [sign-variant-v1] Bahasa isyarat dijual sebagai DUA varian yang berbeda:
-// BISINDO (Indonesia) dan ASL (Amerika). Tarifnya sama — keduanya ikut kategori
+// [sign-variant-v1] Bahasa isyarat dijual sebagai TIGA varian yang berbeda:
+// BISINDO, SIBI [isyarat-sibi-v1], dan ASL (Amerika). Tarifnya sama — semua ikut kategori
 // "Sign Language" (B) lewat getLanguageCategory(), jadi PRICE_CATEGORIES tidak
 // perlu entri baru. "Sign Language" polos tetap sah untuk data/keranjang lama.
-export const SIGN_LANGUAGE_VARIANTS = ["Sign Language - BISINDO", "Sign Language - ASL"];
+export const SIGN_LANGUAGE_VARIANTS = ["Sign Language - BISINDO", "Sign Language - SIBI", "Sign Language - ASL"];
+
+// [isyarat-sibi-v1] Harga tampil, tapi pengajarnya belum pasti ada: trial, keranjang,
+// dan API pembayaran kelas menolak bahasa ini; siswa diarahkan ke CS. Hapus dari sini
+// begitu pengajarnya sudah memastikan bisa.
+const WAJIB_CEK_PENGAJAR = new Set<string>(["Sign Language - SIBI"]);
+export const PESAN_CEK_PENGAJAR =
+  "Kelas ini belum bisa dibayar online karena ketersediaan pengajarnya perlu dicek dulu. Silakan hubungi CS Linguo, ya.";
+export function wajibCekPengajar(language: unknown): boolean {
+  return typeof language === "string" && WAJIB_CEK_PENGAJAR.has(language.trim());
+}
 
 /** Daftar bahasa yang bisa dihitung harganya (gabungan semua kategori), urut A-Z. */
 export const TRIAL_LANGUAGES: string[] = Object.values(PRICE_CATEGORIES)

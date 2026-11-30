@@ -68,12 +68,13 @@ const LANG_CATEGORIES = [
   { label: "Afrika", langs: ["Swahili"] },
   // [klaim-diskon-isyarat-v1] BISINDO & ASL dua bahasa berbeda — nilai kanonik
   // sama dgn TrialWizard/harga (SIGN_LANGUAGE_VARIANTS) biar WA Inbox kebaca.
-  { label: "Bahasa Isyarat", langs: ["Sign Language - BISINDO","Sign Language - ASL"] },
+  { label: "Bahasa Isyarat", langs: ["Sign Language - BISINDO","Sign Language - SIBI","Sign Language - ASL"] },
 ];
 
 // Label tampilan di dropdown; nilai yang dikirim tetap nama kanonik.
 const QUICK_LANG_LABEL: Record<string,string> = {
   "Sign Language - BISINDO": "Bahasa Isyarat - BISINDO",
+  "Sign Language - SIBI": "Bahasa Isyarat - SIBI",
   "Sign Language - ASL": "Bahasa Isyarat - ASL (American)",
 };
 

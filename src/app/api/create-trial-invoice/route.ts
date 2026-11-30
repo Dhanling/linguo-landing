@@ -9,6 +9,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   computePrivateTrialPrice,
+  wajibCekPengajar,
+  PESAN_CEK_PENGAJAR,
   computeKidsTrialPrice,
   KIDS_DURATION,
   TRIAL_DURATIONS,
@@ -76,6 +78,9 @@ export async function POST(req: NextRequest) {
         { error: "Data belum lengkap. Mohon isi semua kolom wajib." },
         { status: 400 }
       );
+    }
+    if (wajibCekPengajar(language)) {
+      return NextResponse.json({ error: PESAN_CEK_PENGAJAR }, { status: 400 }); // [isyarat-sibi-v1]
     }
     if (program !== "private" && program !== "kids") {
       return NextResponse.json(

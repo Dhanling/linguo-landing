@@ -90,6 +90,11 @@ const LANGUAGE_COUNTRIES: Record<string, string> = {
   "isyarat indonesia": "id",
   "indonesian sign language": "id",
   "sign language bisindo": "id",
+  // [isyarat-sibi-v1] latar Indonesia, tanpa gambar isyarat
+  "sibi": "id",
+  "bahasa isyarat sibi": "id",
+  "sistem isyarat bahasa indonesia": "id",
+  "sign language sibi": "id",
   "aceh": "id",
   "acehnese": "id",
   "afrikaans": "za",
@@ -324,6 +329,11 @@ const REGIONAL_THEMES: Record<string, string> = {
   "isyarat indonesia": "bisindo",
   "indonesian sign language": "bisindo",
   "sign language bisindo": "bisindo",
+  // [isyarat-sibi-v1] latar Indonesia, tanpa gambar isyarat
+  "sibi": "bisindo",
+  "bahasa isyarat sibi": "bisindo",
+  "sistem isyarat bahasa indonesia": "bisindo",
+  "sign language sibi": "bisindo",
 
   "aceh": "acehnese",
   "acehnese": "acehnese",

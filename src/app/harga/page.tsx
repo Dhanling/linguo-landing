@@ -18,9 +18,10 @@ import {
   NATIVE_MULTIPLIER,
   NATIVE_AVAILABLE_LANGS,
   getSemiPrivatePrice,
+  wajibCekPengajar,
 } from "@/lib/trial-pricing";
 import {
-  normalizeKelasItem, quoteKelasItem, cartItemKey, loadCart, saveCart,
+  rakitKelasItem, quoteKelasItem, cartItemKey, loadCart, saveCart,
   CART_MAX_ITEMS, type KelasCartItem,
 } from "@/lib/kelasCart";
 import { KeranjangBar, CheckoutKelasModal } from "@/components/harga/KeranjangKelas";
@@ -56,6 +57,7 @@ const LANGUAGES: LangEntry[] = [
   { code: "th", name: "Thai",             cat: "B" },
   // [sign-variant-v1] BISINDO & ASL = dua bahasa isyarat berbeda, tarif sama.
   { icon: "sign", name: "Sign Language - BISINDO", cat: "B" },
+  { icon: "sign", name: "Sign Language - SIBI", cat: "B" }, // [isyarat-sibi-v1]
   { icon: "sign", name: "Sign Language - ASL", cat: "B" },
   // A — langka & Eropa
   { code: "pt", name: "Portuguese",       cat: "A" },
@@ -174,7 +176,7 @@ export default function HargaPage() {
 
   /** Item keranjang untuk satu kartu pada level yang sedang dipilih di kartu itu. */
   const buatItem = (lang: LangEntry, level: string): KelasCartItem | null =>
-    normalizeKelasItem({
+    rakitKelasItem({
       language: priceName(lang),
       level,
       sessions,
@@ -414,6 +416,7 @@ export default function HargaPage() {
                 // Level kartu: penyimpangan lokal kalau ada, kalau tidak ikut filter atas.
                 const lvl = levelKartu[lang.name] ?? levelKey;
                 const item = buatItem(lang, lvl);
+                const lewatCs = wajibCekPengajar(priceName(lang)); // [isyarat-sibi-v1]
                 const quote = item ? quoteKelasItem(item) : null;
                 const price = quote?.perSession ?? 0;
                 const total = quote?.amount ?? 0;
@@ -450,7 +453,7 @@ export default function HargaPage() {
 
                       {/* Aksi muncul saat kursor di atas kartu (desktop). Di HP
                           tidak ada hover → tombol yang sama dirender di badan kartu. */}
-                      {!comingSoon && item && (
+                      {!comingSoon && item && !lewatCs && (
                         <div className="absolute inset-0 z-10 hidden items-center justify-center gap-2 bg-slate-900/70 opacity-0 backdrop-blur-[1px] transition-opacity duration-200 group-hover:opacity-100 sm:flex">
                           <button onClick={() => beliSekarang(item)}
                             className="rounded-xl bg-[#1A9E9E] px-3.5 py-2 text-xs font-bold text-white shadow transition-colors hover:bg-[#178585]">
@@ -523,7 +526,14 @@ export default function HargaPage() {
                           )}
 
                           {/* Versi HP dari aksi hover di banner. */}
-                          {item && (
+                          {lewatCs && (
+                            <a href={`https://wa.me/6282116859493?text=${encodeURIComponent(`Halo, saya mau tanya ketersediaan pengajar ${lang.name}`)}`}
+                              target="_blank" rel="noopener noreferrer"
+                              className="mt-auto rounded-xl bg-[#1A9E9E] py-2.5 text-center text-xs font-bold text-white transition-colors hover:bg-[#178585]">
+                              Tanya CS
+                            </a>
+                          )}
+                          {item && !lewatCs && (
                             <div className="mt-auto flex gap-2 sm:hidden">
                               <button onClick={() => beliSekarang(item)}
                                 className="flex-1 rounded-xl bg-[#1A9E9E] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#178585]">

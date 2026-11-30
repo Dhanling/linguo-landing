@@ -18,6 +18,7 @@ import {
   isNativeAvailable,
   offersTeacherTypeChoice,
   TRIAL_LANGUAGES,
+  wajibCekPengajar,
   TRIAL_LEVEL_IDS,
   SEMI_PRIVATE_MIN,
   SEMI_PRIVATE_MAX,
@@ -66,8 +67,14 @@ export function cartItemKey(it: KelasCartItem): string {
   ].join("|");
 }
 
-/** Normalisasi + validasi satu item. null = kombinasi tidak sah. */
+/** Normalisasi + validasi item yang BOLEH DIBAYAR. null = tidak sah / wajib cek pengajar. */
 export function normalizeKelasItem(raw: unknown): KelasCartItem | null {
+  const it = rakitKelasItem(raw);
+  return it && !wajibCekPengajar(it.language) ? it : null; // [isyarat-sibi-v1]
+}
+
+/** Seperti normalizeKelasItem tanpa pagar cek pengajar. HANYA untuk menampilkan harga. */
+export function rakitKelasItem(raw: unknown): KelasCartItem | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
 

@@ -3,6 +3,7 @@ import english from "./data/english";
 import businessEnglish from "./data/business-english"; // [silabus-business-english-v1]
 import asl from "./data/asl"; // [isyarat-3d-v1]
 import bisindo from "./data/bisindo"; // [isyarat-bisindo-v1]
+import sibi from "./data/sibi"; // [isyarat-sibi-v1]
 import japanese from "./data/japanese";
 import greek from "./data/greek";
 import spanish from "./data/spanish";
@@ -62,6 +63,7 @@ const registry: Record<string, LanguageCurriculum> = {
   "business-english": businessEnglish,
   asl,
   bisindo,
+  sibi,
   balinese,
   batak,
   "batak-mandailing": batakMandailing,

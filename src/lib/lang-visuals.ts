@@ -196,9 +196,11 @@ export const LANG_PHOTO_SLUG: Record<string, string> = {
   "sign language": "sign-language",
   "sign language - asl": "sign-language",
   "sign language - bisindo": "sign-language",
+  "sign language - sibi": "sign-language",
   "bahasa isyarat": "sign-language",
   "asl": "sign-language",
   "bisindo": "sign-language",
+  "sibi": "sign-language",
 };
 export const getLangPhoto = (lang?: string | null): string | null => {
   if (!lang) return null;

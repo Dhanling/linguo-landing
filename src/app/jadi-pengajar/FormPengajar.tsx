@@ -537,6 +537,7 @@ type PickerLang = { slug: string; name: string; flag: string; nativeName?: strin
 // Bahasa isyarat — bukan bagian dari katalog `languages`, jadi didefinisikan terpisah.
 const signLanguages = (t: Copy): PickerLang[] => [
   { slug: "bisindo", name: "BISINDO", flag: "🤟", nativeName: "Bahasa Isyarat Indonesia" },
+  { slug: "sibi", name: "SIBI", flag: "🤟", nativeName: "Sistem Isyarat Bahasa Indonesia" },
   { slug: "asl", name: "ASL", flag: "🤟", nativeName: "American Sign Language" },
   { slug: "sign-both", name: t.pick.signBoth, flag: "🤟" },
 ];

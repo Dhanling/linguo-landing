@@ -20,6 +20,8 @@ import { getRegulerPrice } from "@/lib/regulerPricing";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getPrivateBase60,
+  wajibCekPengajar,
+  PESAN_CEK_PENGAJAR,
   computeKidsPerSession,
   applyNativeMultiplier,
   isNativeAvailable,
@@ -253,6 +255,9 @@ export async function POST(req: NextRequest) {
     // [reguler-lang-gate-server-v1] Program × bahasa dulu, sebelum harga —
     // biar pesannya jelas ("Reguler nggak ada bahasa Denmark"), bukan sekadar
     // "kombinasi tidak valid".
+    if (wajibCekPengajar(language)) {
+      return NextResponse.json({ error: PESAN_CEK_PENGAJAR }, { status: 400 }); // [isyarat-sibi-v1]
+    }
     const langRejection = programLangRejection(program, language);
     if (langRejection) {
       return NextResponse.json({ error: langRejection }, { status: 400 });

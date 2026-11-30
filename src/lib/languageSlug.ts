@@ -69,6 +69,10 @@ const ALIAS: Record<string, string> = {
   "sign language - bisindo": "bisindo",
   "sign language (bisindo)": "bisindo",
   "bahasa isyarat bisindo": "bisindo",
+  // [isyarat-sibi-v1]
+  "sign language - sibi": "sibi",
+  "sign language (sibi)": "sibi",
+  "bahasa isyarat sibi": "sibi",
 };
 
 // slug ↔ nama Indonesia ↔ nama asli, langsung dari master kurikulum (jangan

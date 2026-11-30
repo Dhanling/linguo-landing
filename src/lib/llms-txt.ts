@@ -96,7 +96,7 @@ export const PRICELIST_ONLY: Record<string, { name: string; nativeName: string; 
   Irish: { name: "Irlandia", nativeName: "Gaeilge", region: "european" },
   Bosnian: { name: "Bosnia", nativeName: "Bosanski", region: "european" },
   "Ancient Egyptian": { name: "Mesir Kuno", nativeName: "Hieroglif", region: "other" },
-  "Sign Language": { name: "Bahasa Isyarat (BISINDO & ASL)", nativeName: "BISINDO / American Sign Language", region: "other" },
+  "Sign Language": { name: "Bahasa Isyarat (BISINDO, SIBI & ASL)", nativeName: "BISINDO / SIBI / American Sign Language", region: "other" },
 };
 
 type LangRow = {
