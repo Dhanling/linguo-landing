@@ -2227,6 +2227,11 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
   // [enroll-jumlah-sesi-v1] balik ke paket standar tiap ganti program / buka modal
   useEffect(() => { setEnrollSessions(DEFAULT_SESSIONS); }, [enrollProgram, showEnroll]);
 
+  // [enroll-hook-order-v1] WAJIB di atas `return null`. Dulu dipanggil sesudahnya,
+  // jadi begitu wizard dibuka jumlah hook bertambah → React #310 → seluruh /akun
+  // mati dengan layar "This page couldn't load" (Bug Tracker 2e64ae44).
+  const openRegulerLangs = useOpenRegulerLangs();
+
   if (!showEnroll) return null;
 
   const isTestPrep = enrollProgram === "English Test Preparation";
@@ -2257,7 +2262,6 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
   const isRegulerEnroll = enrollProgram === "Kelas Reguler";
   // [reguler-buka-dari-batch-v1] Bug Tracker e384f3be — bahasa reguler yang batch-nya
   // tidak dibuka tidak ditawarkan, dan ringkasan tanpa batch terbuka tidak bisa dibayar.
-  const openRegulerLangs = useOpenRegulerLangs();
   const enrollAvailLangs = (LANGS_BY_PROGRAM[enrollProgram] || POPULAR_LANGUAGES)
     .filter(l => !isRegulerEnroll || !openRegulerLangs || openRegulerLangs.includes(l))
     .filter(l => l.toLowerCase().includes(langSearch.toLowerCase()));
