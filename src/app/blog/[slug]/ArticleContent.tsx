@@ -792,6 +792,9 @@ function showNoVoiceNote(ttsEl: HTMLElement, lang: string) {
   }, 2500);
 }
 
+// [blog-tts-daerah-v3] Bali & Banjar belum punya suara → teksnya tampil biasa, tanpa tombol suara.
+const TANPA_SUARA = new Set(["ban", "bjn"]);
+
 // Pilihan suara Gemini TTS (prebuilt voices). Semua multilingual — autodetect bahasa dari teks.
 // Daftar lengkap: https://ai.google.dev/gemini-api/docs/speech-generation
 const TTS_VOICES: { id: string; label: string }[] = [
@@ -888,6 +891,14 @@ export default function ArticleContent({ post, relatedPosts }: { post: BlogPost;
     const enhance = () => {
       document.querySelectorAll<HTMLElement>(".article-body .linguo-tts").forEach(el => {
         if (el.dataset.enhanced) return;
+        if (TANPA_SUARA.has(el.dataset.lang || "")) {
+          const ikon = el.firstChild;
+          if (ikon?.nodeType === Node.TEXT_NODE) ikon.textContent = (ikon.textContent || "").replace(/^\s*🔊\s*/, "");
+          el.classList.remove("linguo-tts");
+          el.removeAttribute("title");
+          el.style.background = el.style.border = el.style.cursor = "";
+          return;
+        }
         const raw = (el.getAttribute("data-text") || el.textContent || "").replace(/^\s*🔊\s*/, "").trim();
         if (!raw) { el.dataset.enhanced = "1"; return; }
         if (!el.getAttribute("data-text")) el.setAttribute("data-text", raw);
@@ -1040,6 +1051,7 @@ export default function ArticleContent({ post, relatedPosts }: { post: BlogPost;
       if (!ttsEl) return;
 
       e.stopPropagation();
+      if (TANPA_SUARA.has(ttsEl.dataset.lang || "")) return;
 
       // Toggle: klik lagi saat speaking/loading → stop
       if (ttsEl.classList.contains("speaking") || ttsEl.classList.contains("loading")) {
