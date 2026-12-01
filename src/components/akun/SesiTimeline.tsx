@@ -36,6 +36,7 @@ import { loadSilabusKelas } from '@/lib/silabusKelas';
 import { loadDekKelas, type DekSublevelSiswa } from '@/lib/dekSilabusSiswa';
 import { preloadDekSlides } from '@/lib/slideImageCache';
 import { toLangCode } from '@/lib/quiz/language';
+import { jamBerzona } from '@/lib/jamSiswa';
 import { getUiLang, tr, useT } from '@/lib/uiLang'; // [ui-lang-switcher-v1]
 
 export type TimelineSchedule = {
@@ -75,7 +76,7 @@ function statusChip(s: TimelineSchedule, past: boolean) {
 }
 
 const fmtTanggal = (d: Date) => d.toLocaleDateString(getUiLang() === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-const fmtJam = (d: Date) => d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+const fmtJam = (d: Date) => jamBerzona(d, getUiLang() === 'en' ? 'en-GB' : 'id-ID');
 
 function ItemRow({ it }: { it: Item }) {
   const kind = it.kind && KIND_META[it.kind] ? it.kind : detectKind(it.url || '');

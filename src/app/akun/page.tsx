@@ -189,6 +189,7 @@ const CatatanWorkspace = dynamic(() => import('@/components/akun/CatatanWorkspac
 const LatihanMenulisTab = dynamic(() => import('@/components/akun/LatihanMenulisTab'), { ssr: false, loading: TabLoading });
 import AttentionAlert from '@/components/akun/AttentionAlert';
 import { getRegulerPrice, REGULER_MIN_PESERTA, REGULER_MAX_PESERTA } from '@/lib/regulerPricing';
+import { jamBerzona } from '@/lib/jamSiswa';
 // ── Supabase Client ──────────────────────────────────────────────────────
 // [akun-batalkan-hard-delete-v1] pakai client anon kanonik dari @/lib/supabase-client
 // (bukan service-role) — session-aware (persistSession) biar RLS jalan benar.
@@ -6253,11 +6254,11 @@ export default function AkunPage() {
                                     .filter((iso) => new Date(iso).getTime() > Date.now())
                                     .map((iso) => ({ scheduled_at: iso }))[0];
                               const nextLabel = nextSched
-                                ? new Date(nextSched.scheduled_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + " · " + new Date(nextSched.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+                                ? new Date(nextSched.scheduled_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + " · " + jamBerzona(new Date(nextSched.scheduled_at))
                                 : tt("Belum terjadwal");
                               // [materi-mobile-ringkas-v1] versi pendek (tanpa tahun) untuk baris ringkas di HP
                               const nextLabelShort = nextSched
-                                ? new Date(nextSched.scheduled_at).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) + " · " + new Date(nextSched.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+                                ? new Date(nextSched.scheduled_at).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) + " · " + jamBerzona(new Date(nextSched.scheduled_at))
                                 : tt("Belum terjadwal");
                               const durasiHero = String(selected.duration ?? "").match(/\d+/)?.[0] || "";
                               return (

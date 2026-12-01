@@ -56,6 +56,7 @@ import { tr, useT, useUiLang } from '@/lib/uiLang'; // [ui-lang-switcher-v1]
 import { ArrowLeft, Calendar, TrendingUp, BookOpen, BarChart2, User, Clock, MessageCircle, ClipboardList, Check, ClipboardCheck, CalendarClock, NotebookPen, type LucideIcon } from 'lucide-react';
 // [student-workspace-v1] Catatan milik siswa untuk kelas ini (lazy — tab yg jarang dibuka duluan).
 import dynamic from 'next/dynamic';
+import { jamBerzona } from '@/lib/jamSiswa';
 const CatatanWorkspace = dynamic(() => import('@/components/akun/CatatanWorkspace'), { ssr: false });
 
 interface Props {
@@ -561,7 +562,7 @@ export default function ClassDetailView({ reg, initialTab, previewStudentId = nu
                     {new Date(nextSched.scheduled_at).toLocaleDateString(dateLocale, { weekday: 'long', day: 'numeric', month: 'long' })}
                   </div>
                   <div className="mt-0.5 text-sm text-gray-600">
-                    {new Date(nextSched.scheduled_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB
+                    {jamBerzona(new Date(nextSched.scheduled_at), dateLocale)}
                     {/* [durasi-paket-v1] Durasi paket menang atas duration_minutes baris
                         jadwal — baris lama bisa menyimpan 45 menit di kelas 60 menit. */}
                     {' · '}{Number(reg.duration) || nextSched.duration_minutes || 60} {tl('menit')}

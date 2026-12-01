@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { getFlagUrl } from "@/lib/lang-visuals";
 import { displayLanguage } from "@/lib/classLanguage";
+import { jamBerzona } from '@/lib/jamSiswa';
 import { useT, useUiLang } from "@/lib/uiLang"; // [ui-lang-switcher-v1]
 import { sapaan } from "@/lib/teacherName"; // [panggilan-pengajar-v1]
 
@@ -268,7 +269,7 @@ export default function UnifiedCourseCard({
               {t("Kelas berikutnya")}:
             </span>
             <span className="text-emerald-700 font-bold">
-              {nextClassDate.toLocaleDateString(dateLocale, { weekday: "short", day: "numeric", month: "short" })} · {nextClassDate.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB
+              {nextClassDate.toLocaleDateString(dateLocale, { weekday: "short", day: "numeric", month: "short" })} · {jamBerzona(nextClassDate, dateLocale)}
             </span>
           </div>
         </div>

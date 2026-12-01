@@ -50,6 +50,7 @@ import { SlideDeckViewer } from '@/components/akun/SlideDeckViewer';
 import { loadDekKelas, type DekSublevelSiswa } from '@/lib/dekSilabusSiswa';
 import { preloadDekSlides } from '@/lib/slideImageCache';
 import { toLangCode } from '@/lib/quiz/language';
+import { jamBerzona } from '@/lib/jamSiswa';
 import { tr, useT, useUiLang } from '@/lib/uiLang'; // [ui-lang-switcher-v1]
 
 // Deteksi jenis dari URL — fallback kalau kolom kind kosong / materi lama.
@@ -455,7 +456,7 @@ function SesiDetailDrawer({
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  {dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB{durasi ? ` · ${durasi} ${t('menit')}` : ''}
+                  {jamBerzona(dt, dateLocale)}{durasi ? ` · ${durasi} ${t('menit')}` : ''}
                 </span>
               </p>
             ) : (
@@ -682,7 +683,7 @@ function MilestoneRow({
             <div className="mt-0.5 text-xs text-gray-500">
               {dt.toLocaleDateString(dateLocale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
               {' · '}
-              {dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB
+              {jamBerzona(dt, dateLocale)}
               {durasi ? ` · ${durasi} ${t('menit')}` : ''}
             </div>
           )}
@@ -993,7 +994,7 @@ export default function ClassMateriTab({
                 <div className="text-sm font-semibold text-gray-500 line-through">
                   {new Date(s.scheduled_at).toLocaleDateString(dateLocale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                   {' · '}
-                  {new Date(s.scheduled_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB
+                  {jamBerzona(new Date(s.scheduled_at), dateLocale)}
                 </div>
                 {s.cancel_reason && (
                   <div className="mt-1 text-xs text-gray-500">{t('Alasan')}: <span className="text-gray-700">{s.cancel_reason}</span></div>
