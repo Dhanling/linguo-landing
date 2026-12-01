@@ -105,7 +105,8 @@ const CHIRP_LOCALES: Record<string, string> = {
 // [blog-tts-daerah-v1] Bug cb6c800d (Intan, 1 Des 2026): Azure 401 → Jawa/Sunda jatuh ke Gemini
 // (402) lalu suara Inggris browser. Cadangan sama dengan /api/tts: suara Indonesia Chirp.
 // Dipakai HANYA kalau Azure gagal — begitu kunci Azure sehat, suara aslinya otomatis dipakai lagi.
-const CADANGAN_CHIRP: Record<string, string> = { jv: "id", su: "id" };
+// [blog-tts-daerah-v2] Bali & Banjar tak punya suara di Google maupun Azure → selalu suara Indonesia.
+const CADANGAN_CHIRP: Record<string, string> = { jv: "id", su: "id", ban: "id", bjn: "id" };
 // Speaker valid di semua locale Chirp 3 HD — sama persis dgn voice picker blog/Gemini.
 const CHIRP_SPEAKERS = new Set(["Kore", "Aoede", "Leda", "Zephyr", "Puck", "Charon", "Orus", "Fenrir"]);
 const CHIRP_ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize";
@@ -286,8 +287,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 1c) [blog-tts-daerah-v1] Azure gagal untuk Jawa/Sunda → suara Indonesia, tanpa cache lama.
-    if (butuhAzure && CADANGAN_CHIRP[lang]) {
+    // 1c) [blog-tts-daerah-v1] Azure gagal (Jawa/Sunda) atau memang tak ada suaranya
+    //     (Bali/Banjar) → suara Indonesia, tanpa cache lama.
+    if (CADANGAN_CHIRP[lang]) {
       try {
         const token = await getAccessToken();
         const out = await synthesizeChirp(token, text, CADANGAN_CHIRP[lang], voice);

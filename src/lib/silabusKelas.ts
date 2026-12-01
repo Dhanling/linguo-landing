@@ -108,6 +108,9 @@ export async function loadSilabusKelas(reg: any): Promise<SilabusKelas | null> {
  * = "Alphabet & Pronunciation" (materi sesi 1 yang sudah dia pelajari). Sesi yang sudah
  * dipakai registrasi Private bahasa & sublevel yang sama SEBELUM paket ini jadi titik
  * awal: sesi paket 1 = A1.1 sesi 5, dst., menyeberang ke sublevel berikutnya bila lewat.
+ *
+ * [silabus-mulai-v1] Bug #e802c235 (1 Des 2026): registrations.silabus_mulai, pilihan
+ * pengajar di Bahan Ajar, menang atas hitungan itu (dashboard: lib/silabusPaket).
  */
 async function silabusLanjutan(
   reg: any,
@@ -136,6 +139,9 @@ async function silabusLanjutan(
     const s = await loadSilabusLevel(r.language, r.level).catch(() => null);
     if (s?.code === dasar.code) awal += Math.max(0, Number(r.sessions_used) || 0);
   }
+  const { data: atur } = await supabase.from("registrations").select("silabus_mulai").eq("id", reg.id).maybeSingle();
+  const pilihan = Number((atur as any)?.silabus_mulai) || 0;
+  if (pilihan > 0) awal = pilihan - 1;
   if (awal <= 0) return null;
 
   const rangkaian = await loadSilabusRangkaian(reg.language, dasar.code);
