@@ -665,7 +665,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
         <div className="mt-[1.6cqh] flex min-h-0 flex-1 flex-col gap-[1.2cqh]" style={{ fontSize: "clamp(0.62rem, 1.45cqw, 1.05rem)" }}>
           <div className="min-h-0 flex-1">
             <SlideVisual visual={s.visual} aksen={tema.aksen} lang={lang}
-              ucap={lang && bisaDibunyikan(lang) ? (t) => { bukaKunciAudio(); void ucapkanEbook(t, lang); } : undefined}
+              ucap={lang && bisaDibunyikan(lang) ? (t) => { bukaKunciAudio(); return ucapkanEbook(t, lang); } : undefined /* [slide-banding-karaoke-v1] hasil "ok" = audio mulai → karaoke */}
               siapkan={lang && bisaDibunyikan(lang) ? (t) => siapkanEbook(t, lang) : undefined} />
           </div>
           {s.note && <p className={`shrink-0 rounded-xl border border-amber-200 bg-amber-50 px-[2.2cqw] text-amber-800 ${s.visual.kind === "tabel" ? "py-[0.6cqh] text-[0.74em] leading-snug" : "py-[0.9cqh] text-[0.86em]"}`}>{s.note}</p>}

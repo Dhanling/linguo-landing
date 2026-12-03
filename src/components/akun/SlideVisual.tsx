@@ -11,6 +11,7 @@
 // dashboard tidak menimpanya — slide selalu terang [slide-terang-v1].
 
 import { teksTtsIbrani } from "@/lib/ibraniTts";
+import { audioEbookAktif } from "@/lib/ebookTts"; // [slide-banding-karaoke-v1]
 import { useSlideEn } from "@/lib/slideUiEn";
 import { createContext, Fragment, lazy, Suspense, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Volume2, Wind, X, Check, Play, Square, RotateCcw, Equal, Shuffle, ChevronLeft, ChevronRight } from "lucide-react";
@@ -646,7 +647,7 @@ const WARNA_STATUS: Record<BandingStatus, { teks: string; latar: string; label: 
 const WARNA_PADANAN = ["#0E7C7B", "#C2410C", "#7C3AED", "#2563EB", "#DB2777", "#65A30D", "#0891B2"];
 const IKON_STATUS: Record<BandingStatus, typeof Check> = { sama: Equal, mirip: Shuffle, beda: X };
 
-function Token({ t, sisi, ucap, siapkan }: { t: BandingToken; sisi: "id" | "target"; ucap?: Ucap; siapkan?: (t: string) => void }) {
+function Token({ t, sisi, ucap, siapkan, nyala = false }: { t: BandingToken; sisi: "id" | "target"; ucap?: Ucap; siapkan?: (t: string) => void; nyala?: boolean }) {
   const w = t.g ? WARNA_PADANAN[(t.g - 1) % WARNA_PADANAN.length] : "#9CA3AF";
   const target = sisi === "target";
   const isi = (
@@ -659,7 +660,11 @@ function Token({ t, sisi, ucap, siapkan }: { t: BandingToken; sisi: "id" | "targ
   const gaya: React.CSSProperties = t.g
     ? { background: `${w}14`, border: `0.13em solid ${w}`, borderBottomWidth: "0.3em" }
     : { background: "#F9FAFB", border: "0.13em dashed #CBD5E1", borderBottomWidth: "0.3em" };
-  const kelas = "flex min-w-[3em] flex-col items-center rounded-[0.7em] px-[0.8em] py-[0.3em] leading-tight";
+  // [slide-banding-karaoke-v1] Kata yang sedang dibaca TTS + padanan Indonesianya menyala bersamaan.
+  if (nyala) Object.assign(gaya, { background: `${w}38`, boxShadow: `0 0 0 0.22em ${w}66, 0 0.4em 0.9em ${w}40`, transform: "translateY(-0.14em) scale(1.06)" });
+  gaya.transition = "transform .15s ease-out, box-shadow .15s ease-out, background .15s ease-out";
+  // [slide-banding-2baris-v1] Satu bahasa = satu baris; kata tak pernah turun ke baris berikutnya.
+  const kelas = "flex min-w-[3em] shrink-0 flex-col items-center whitespace-nowrap rounded-[0.7em] px-[0.8em] py-[0.3em] leading-tight";
   const data = { "data-sisi": sisi, "data-g": t.g ?? "" };
   return target && ucap ? (
     <span {...data} className="inline-flex"><Bunyi teks={t.t} ucap={ucap} siapkan={siapkan} className={kelas} style={gaya}>{isi}</Bunyi></span>
@@ -704,12 +709,69 @@ function VisualBanding({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind:
   const [pilih, setPilih] = useState(0);
   const r = v.rows[Math.min(pilih, v.rows.length - 1)];
   const kotak = useRef<HTMLDivElement>(null);
-  const garis = useGarisPadanan(kotak, pilih);
+  const isiKotak = useRef<HTMLDivElement>(null);
+  // [slide-banding-muat-v1] Kalimat panjang (mis. Jepang 3 kata besar) turun 2 baris lalu meluber
+  // menindih ringkasan & tips — perkecil skala contoh sampai tingginya muat di kotak.
+  const [skala, setSkala] = useState(1);
+  useLayoutEffect(() => { setSkala(1); }, [pilih]);
+  useLayoutEffect(() => {
+    const el = kotak.current, isi = isiKotak.current;
+    if (!el || !isi) return;
+    // [slide-banding-2baris-v1] Baris tak lagi membungkus → muat LEBAR juga diperiksa.
+    const luber = isi.offsetHeight > el.clientHeight + 1 || isi.scrollWidth > el.clientWidth + 1;
+    if (luber && skala > 0.4) setSkala((s) => Math.max(0.4, +(s - 0.06).toFixed(2)));
+  }, [skala, pilih]);
+  useEffect(() => {
+    const el = kotak.current;
+    if (!el) return;
+    let lebar = el.clientWidth, tinggi = el.clientHeight;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === lebar && el.clientHeight === tinggi) return;
+      lebar = el.clientWidth; tinggi = el.clientHeight;
+      setSkala(1);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const garis = useGarisPadanan(kotak, `${pilih}:${skala}`);
   const st = WARNA_STATUS[r.status];
   const hitung = (s: BandingStatus) => v.rows.filter((x) => x.status === s).length;
   const kalimat = r.teks || r.target.map((t) => t.t).join(/[　-鿿가-힯]/.test(r.target[0]?.t || "") ? "" : " ");
   // [slide-banding-rtl-v1] Aksara Arab/Ibrani: kata pertama di KANAN (urutan baca), garis padanan ikut posisi aslinya.
   const rtl = r.target.some((t) => /[\u0590-\u08FF]/.test(t.t));
+  /* [slide-banding-karaoke-v1] Owner 3 Des 2026: "Dengar" = karaoke — kata target yang sedang
+     dibaca menyala, padanan Indonesianya (warna/g sama) ikut menyala. TTS tak memberi waktu per
+     kata, jadi posisinya diperkirakan dari progres audio dibagi panjang huruf tiap kata. */
+  const [baca, setBaca] = useState<number | null>(null);
+  const putaran = useRef(0);
+  useEffect(() => { putaran.current++; setBaca(null); }, [pilih]);
+  useEffect(() => () => { putaran.current++; }, []);
+  const dengar = () => {
+    if (!ucap) return;
+    const ke = ++putaran.current;
+    setBaca(null);
+    const bobot = r.target.map((t) => Array.from(t.t.replace(/[^\p{L}\p{N}]/gu, "")).length + 1);
+    const total = bobot.reduce((x, y) => x + y, 0) || 1;
+    void Promise.resolve(ucap(kalimat)).then((h) => {
+      if (h !== "ok" || ke !== putaran.current) return;
+      const a = audioEbookAktif();
+      if (!a) return;
+      const src = a.src;
+      const langkah = () => {
+        if (ke !== putaran.current) return;
+        if (a.src !== src || a.ended || a.paused) { setBaca(null); return; }
+        if (a.duration && Number.isFinite(a.duration)) {
+          const sampai = (a.currentTime / a.duration) * total;
+          let c = 0, k = 0;
+          for (let i = 0; i < bobot.length; i++) { k = i; c += bobot[i]; if (c >= sampai) break; }
+          setBaca(k);
+        }
+        requestAnimationFrame(langkah);
+      };
+      requestAnimationFrame(langkah);
+    });
+  };
+  const gBaca = baca == null ? null : r.target[baca]?.g ?? null;
   return (
     <div className="grid h-full gap-[1.2cqw]" style={{ gridTemplateColumns: "36% 1fr" }}>
       <style>{MUNCUL}</style>
@@ -726,7 +788,7 @@ function VisualBanding({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind:
           const Ikon = IKON_STATUS[x.status];
           const ini = i === pilih;
           return (
-            <button key={i} type="button" onClick={(e) => { e.stopPropagation(); setPilih(i); }}
+            <button key={i} type="button" onClick={(e) => { e.stopPropagation(); setPilih(i); }} data-varian={ini ? undefined : i}
               className="flex min-h-0 flex-1 items-center gap-[0.6em] px-[0.8em] text-left transition"
               style={{ ...KARTU, borderLeft: `0.35em solid ${s.teks}`, ...(ini ? { background: s.latar, boxShadow: `0 0 0 0.14em ${s.teks}` } : null) }}>
               <span className="grid h-[1.6em] w-[1.6em] shrink-0 place-items-center rounded-full" style={{ background: s.latar, color: s.teks }}>
@@ -739,34 +801,36 @@ function VisualBanding({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind:
         })}
       </div>
 
-      <div key={pilih} className="flex min-h-0 flex-col gap-[0.9cqh] p-[1.3cqw]" style={{ ...KARTU, borderTop: `0.3em solid ${st.teks}`, animation: "slideVisMuncul .3s ease-out" }}>
+      <div key={pilih} className="sv-anim flex min-h-0 flex-col gap-[0.9cqh] p-[1.3cqw]" style={{ ...KARTU, borderTop: `0.3em solid ${st.teks}`, animation: "slideVisMuncul .3s ease-out" }}>
         <div className="flex items-center gap-[0.6em]">
           <span className="rounded-full px-[0.7em] py-[0.1em] text-[0.72em] font-extrabold uppercase tracking-wider" style={{ background: st.latar, color: st.teks }}>{lbl(r.status)}</span>
           <span className="text-[1.1em] font-extrabold" style={{ color: "#111827" }}>{r.aspek}</span>
         </div>
         <p className="text-[0.88em] leading-snug" style={{ color: "#374151" }}>{r.ringkas}</p>
 
-        <div ref={kotak} className="relative flex min-h-0 flex-1 flex-col justify-center gap-[9cqh]">
+        <div ref={kotak} className="relative flex min-h-0 flex-1 flex-col justify-center overflow-hidden">
           <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
             {garis.map((l, i) => (
               <path key={i} d={l.d} fill="none" stroke={l.w} strokeWidth={2.5} strokeDasharray="5 4" strokeLinecap="round" opacity={0.75} />
             ))}
           </svg>
+          <div ref={isiKotak} className="flex flex-col" style={{ fontSize: `${skala}em`, gap: `${9 * skala}cqh` }}>
           <div className="flex items-center gap-[1em]">
             <span className="w-[5.5em] shrink-0 text-[0.66em] font-bold uppercase leading-tight tracking-wider" style={{ color: "#6B7280" }}>{en ? "Indonesian" : "Bahasa Indonesia"}</span>
-            <div className="flex flex-wrap items-end gap-[0.6em]">{r.id.map((t, i) => <Token key={i} t={t} sisi="id" />)}</div>
+            <div className="flex flex-nowrap items-end gap-[0.6em]">{r.id.map((t, i) => <Token key={i} t={t} sisi="id" nyala={gBaca != null && t.g === gBaca} />)}</div>
           </div>
           <div className="flex items-center gap-[1em]">
             <span className="flex w-[5.5em] shrink-0 flex-col items-start gap-[0.4em] text-[0.66em] font-bold uppercase leading-tight tracking-wider" style={{ color: aksen }}>
               {v.bahasa}
               {ucap && (
-                <button type="button" data-ucap={kalimat} onClick={(e) => { e.stopPropagation(); ucap(kalimat); }} onMouseEnter={() => siapkan?.(kalimat)}
+                <button type="button" data-ucap={kalimat} onClick={(e) => { e.stopPropagation(); dengar(); }} onMouseEnter={() => siapkan?.(kalimat)}
                   className="inline-flex items-center gap-[0.3em] rounded-full px-[0.7em] py-[0.2em] text-white normal-case tracking-normal" style={{ background: aksen }}>
                   <Volume2 className="h-[1.1em] w-[1.1em]" /> {en ? "Listen" : "Dengar"}
                 </button>
               )}
             </span>
-            <div dir={rtl ? "rtl" : undefined} className="flex flex-wrap items-end gap-[0.6em]">{r.target.map((t, i) => <Token key={i} t={t} sisi="target" ucap={ucap} siapkan={siapkan} />)}</div>
+            <div dir={rtl ? "rtl" : undefined} className="flex flex-nowrap items-end gap-[0.6em]">{r.target.map((t, i) => <Token key={i} t={t} sisi="target" ucap={ucap} siapkan={siapkan} nyala={i === baca} />)}</div>
+          </div>
           </div>
         </div>
         {r.catatan && (
