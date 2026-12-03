@@ -19,6 +19,7 @@
  */
 
 import { toLangCode } from "@/lib/quiz/language";
+import { bacaSatuan } from "@/lib/satuanTts";
 import { KODE_CHIRP } from "@/lib/quizTts";
 import {
   BATAS_TEKS_TTS, BUCKET_TTS, bersihkanTeksTts, jalurCacheTts, kataLepasTts, versiSuara, namaVoice, voiceKunciTts,
@@ -3133,7 +3134,8 @@ export function kanonikTeksTts(t: string): string {
 }
 
 /** Kunci & teks yang dibunyikan — sama di prasiapan, pemutaran, dan Kelas Video. */
-const rapikan = kanonikTeksTts;
+// [tts-satuan-v1] "5 mm" → "5 millimeters" (bahasa kelas) — lihat satuanTts.ts (kembar dashboard).
+const rapikan = (t: string, kode: string) => kanonikTeksTts(bacaSatuan(t, kode));
 
 /**
  * [tts-prasiap-v1] Siapkan audio sebuah kata TANPA membunyikannya — dipanggil
@@ -3142,7 +3144,7 @@ const rapikan = kanonikTeksTts;
  * geseran halaman tak boleh menambah tagihan Chirp.
  */
 export function siapkanEbook(teksMentah: string, kode: string) {
-  const teks = rapikan(teksMentah);
+  const teks = rapikan(teksMentah, kode);
   if (!teks || !bisaDibunyikan(kode)) return;
   void ambilAudio(kode, teks, false);
 }
@@ -3172,7 +3174,7 @@ export function pramuatTeks(daftar: Array<{ teks: string; sintesis?: boolean }>,
   const sudah = new Set<string>();
   const baru: Array<() => Promise<unknown>> = [];
   for (const d of daftar) {
-    const teks = rapikan(d.teks);
+    const teks = rapikan(d.teks, kode);
     if (!teks || sudah.has(teks) || memori.has(`${kode}|${teks}`)) continue;
     sudah.add(teks);
     const sintesis = d.sintesis !== false;
@@ -3205,7 +3207,7 @@ export type HasilUcap = "ok" | "gagal" | "dilewati";
  * @returns "dilewati" kalau memang tak layak dibunyikan (bukan galat).
  */
 export async function ucapkanEbook(teksMentah: string, kode: string, laju = 1): Promise<HasilUcap> {
-  const teks = rapikan(teksMentah);
+  const teks = rapikan(teksMentah, kode);
   if (!teks || !bisaDibunyikan(kode)) return "dilewati";
 
   const saya = ++seq;
