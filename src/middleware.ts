@@ -15,7 +15,9 @@
 import {
   type NextRequest,
   type NextFetchEvent,
+  NextResponse,
 } from "next/server";
+import { pathLengkap } from "@/lib/kodePendek";
 import { updateSupabaseSession } from "@/lib/supabase-middleware";
 
 const EF_URL =
@@ -24,6 +26,14 @@ const REF_COOKIE = "linguo_ref";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 60; // 60 days, in seconds
 
 export async function middleware(req: NextRequest, event: NextFetchEvent) {
+  // [link-pendek-v1] Link ber-kode 22 karakter → halaman aslinya (query ikut).
+  const lengkap = pathLengkap(req.nextUrl.pathname);
+  if (lengkap) {
+    const tujuan = req.nextUrl.clone();
+    tujuan.pathname = lengkap;
+    return NextResponse.redirect(tujuan, 307);
+  }
+
   // [auth-cookie-session-v1] Refresh sesi Supabase & set-ulang cookie sesi
   // (server-side) lebih dulu. Response ini yang kita pakai seterusnya supaya
   // cookie sesi + cookie referral menempel di respons yang sama.
