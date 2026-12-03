@@ -15,6 +15,11 @@
 // [rating-sesi-nps-v1] Nilai tiap aspek 0–10 (gaya NPS) dan disimpan dengan
 // `skala: 10`; baris lama berbintang 1–5 tetap `skala 5` (SQL
 // 20261007_rating_sesi_nps.sql di repo admin-dashboard).
+//
+// [rating-blok-satu-v1] Kelas beberapa sesi sekaligus (blok back-to-back di hari
+// yang sama, selisih ≤4 jam — aturan sama dengan `_angket_sesi_grup` di DB) cukup
+// dinilai SEKALI: daftar menyodorkan satu kartu per blok ("Sesi 6–7"), dan kiriman
+// dicatat ke semua jadwal di blok itu. Dulu tiap sesi ditanyakan terpisah.
 
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -79,7 +84,9 @@ async function sesiTertunda(admin: Admin, studentIds: string[]) {
     .in("schedule_id", berlangsung.map((s) => s.id))
     .in("student_id", studentIds);
   const sudahSet = new Set(((sudah ?? []) as { schedule_id: string }[]).map((r) => r.schedule_id));
-  const belum = berlangsung.filter((s) => !sudahSet.has(s.id)).slice(0, 3);
+  // Blok yang salah satu sesinya sudah dinilai (mis. di layar "Kelas selesai") dianggap sudah dinilai.
+  const sudahBlok = new Set(berlangsung.filter((s) => sudahSet.has(s.id)).map((s) => `${s.registration_id}|${tglWib(s.scheduled_at)}`));
+  const belum = berlangsung.filter((s) => !sudahSet.has(s.id) && !sudahBlok.has(`${s.registration_id}|${tglWib(s.scheduled_at)}`));
   if (!belum.length) return [];
 
   const regById = new Map(regList.map((r) => [r.id, r]));
@@ -90,17 +97,56 @@ async function sesiTertunda(admin: Admin, studentIds: string[]) {
   // [rating-sesi-sapaan-v1] Siswa membaca "Kak Dhani", bukan nama lengkap + gelar.
   const namaGuru = new Map(((guru ?? []) as { id: string; name: string | null; title: string | null }[]).map((t) => [t.id, sapaan(t.name, t.title)]));
 
-  return belum.map((s) => {
+  return satukanBlok(belum.map((s) => {
     const r = regById.get(s.registration_id);
     const tid = s.teacher_id || r?.teacher_id || null;
     return {
+      regId: s.registration_id,
       scheduleId: s.id,
       waktu: s.scheduled_at,
       sesi: s.session_number,
       kelas: [r?.language, r?.level].filter(Boolean).join(" · "),
       pengajar: tid ? namaGuru.get(tid) || null : null,
     };
-  });
+  })).slice(0, 3);
+}
+
+const BLOK_MS = 4 * 3_600_000;
+const tglWib = (iso: string) => new Date(new Date(iso).getTime() + 7 * 3_600_000).toISOString().slice(0, 10);
+
+type Kartu = { scheduleId: string; scheduleIds: string[]; waktu: string; sesi: number | null; label: string | null; kelas: string; pengajar: string | null };
+
+/** "Sesi 7" · "Sesi 6–7" · "Sesi 3, 5" · "2 sesi". */
+function labelSesi(ns: number[], jumlah: number): string | null {
+  if (!ns.length) return jumlah > 1 ? `${jumlah} sesi` : null;
+  if (ns.length === 1) return `Sesi ${ns[0]}`;
+  const urut = ns.every((n, i) => i === 0 || n === ns[i - 1] + 1);
+  return urut ? `Sesi ${ns[0]}–${ns[ns.length - 1]}` : `Sesi ${ns.join(", ")}`;
+}
+
+/** Satukan sesi satu registrasi di hari & blok yang sama jadi satu kartu penilaian. */
+function satukanBlok(list: (Omit<Kartu, "scheduleIds" | "label"> & { regId: string })[]): Kartu[] {
+  const urut = [...list].sort((a, b) => a.waktu.localeCompare(b.waktu));
+  const blok: (typeof urut)[] = [];
+  for (const s of urut) {
+    const b = blok.find((x) => x[0].regId === s.regId && tglWib(x[0].waktu) === tglWib(s.waktu)
+      && new Date(s.waktu).getTime() - new Date(x[0].waktu).getTime() <= BLOK_MS);
+    if (b) b.push(s); else blok.push([s]);
+  }
+  return blok
+    .map((b) => {
+      const ns = Array.from(new Set(b.map((s) => s.sesi).filter((n): n is number => typeof n === "number"))).sort((x, y) => x - y);
+      return {
+        scheduleId: b[0].scheduleId,
+        scheduleIds: b.map((s) => s.scheduleId),
+        waktu: b[0].waktu,
+        sesi: ns[0] ?? null,
+        label: labelSesi(ns, b.length),
+        kelas: b[0].kelas,
+        pengajar: b[0].pengajar,
+      };
+    })
+    .sort((a, b) => b.waktu.localeCompare(a.waktu));
 }
 
 const nilaiSah = (n: unknown) => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= 10;
@@ -125,25 +171,24 @@ export async function POST(req: NextRequest) {
       }
       // Hanya sesi yang memang sedang menunggu penilaian dari siswa ini.
       const tertunda = await sesiTertunda(admin, studentIds);
-      if (!tertunda.some((s) => s.scheduleId === scheduleId)) {
+      const kartu = tertunda.find((s) => s.scheduleId === scheduleId || s.scheduleIds.includes(scheduleId));
+      if (!kartu) {
         return NextResponse.json({ error: "Sesi ini tidak bisa dinilai lagi" }, { status: 400 });
       }
-      const { data: s } = await admin
+      const { data: ss } = await admin
         .from("schedules")
         .select("id, registration_id, teacher_id, session_number, registrations(student_id, teacher_id)")
-        .eq("id", scheduleId)
-        .single();
-      const row = s as unknown as {
+        .in("id", kartu.scheduleIds);
+      const rows = ((ss ?? []) as unknown as {
         id: string; registration_id: string; teacher_id: string | null; session_number: number | null;
         registrations: { student_id: string; teacher_id: string | null } | null;
-      } | null;
-      const studentId = row?.registrations?.student_id;
-      if (!row || !studentId || !studentIds.includes(studentId)) {
+      }[]).filter((row) => row.registrations?.student_id && studentIds.includes(row.registrations.student_id));
+      if (!rows.length) {
         return NextResponse.json({ error: "Sesi tidak ditemukan" }, { status: 404 });
       }
       const saran = typeof body.saran === "string" ? body.saran.trim().slice(0, 2000) : "";
       const { error } = await admin.from("session_ratings").upsert(
-        {
+        rows.map((row) => { const studentId = row.registrations!.student_id; return {
           schedule_id: row.id,
           registration_id: row.registration_id,
           student_id: studentId,
@@ -158,7 +203,7 @@ export async function POST(req: NextRequest) {
           client_key: `akun:${studentId}`,
           room_id: "akun",
           updated_at: new Date().toISOString(),
-        } as never,
+        }; }) as never,
         { onConflict: "schedule_id,client_key" },
       );
       if (error) throw error;

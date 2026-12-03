@@ -23,6 +23,8 @@ interface Sesi {
   scheduleId: string;
   waktu: string;
   sesi: number | null;
+  /** [rating-blok-satu-v1] "Sesi 6–7" bila beberapa sesi sekaligus — dinilai sekali. */
+  label?: string | null;
   kelas: string;
   pengajar: string | null;
 }
@@ -158,7 +160,7 @@ export default function RatingSesiPengingat() {
 
   const tgl = new Date(sekarang.waktu).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Jakarta" });
   const jam = new Date(sekarang.waktu).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
-  const konteks = [sekarang.kelas, sekarang.sesi ? `Sesi ${sekarang.sesi}` : "", `${tgl}, ${jam}`].filter(Boolean).join(" · ");
+  const konteks = [sekarang.kelas, sekarang.label || (sekarang.sesi ? `Sesi ${sekarang.sesi}` : ""), `${tgl}, ${jam}`].filter(Boolean).join(" · ");
 
   return (
     <div
