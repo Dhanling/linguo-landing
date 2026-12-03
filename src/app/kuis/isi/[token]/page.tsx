@@ -53,6 +53,7 @@ import {
 } from "@/lib/quizPublic";
 import { toLangCode } from "@/lib/quiz/language";
 import { pisahStimulus } from "@/lib/quiz/stimulus";
+import { ambilVisual, IeltsVisual } from "@/components/kuis/IeltsVisual";
 import { bisaTts, teksUntukTts, ucapkan, hentikanTts } from "@/lib/quizTts";
 import ImeTextarea from "@/components/kuis/ImeTextarea";
 import HasilKuis from "@/components/kuis/HasilKuis";
@@ -488,6 +489,7 @@ export default function QuizTakePage() {
     : "";
   const cur = step >= 0 && step < total ? questions[step] : null;
   const curStim = pisahStimulus(cur?.prompt);
+  const curVisual = ambilVisual(curStim.stimulus);
   const count1 = questions.filter((q) => partOf(q) === 1).length;
   const count2 = total - count1;
   // [kuis-4-skill-v1] Jumlah soal per keterampilan (kosong = kuis model lama).
@@ -710,7 +712,12 @@ export default function QuizTakePage() {
               </div>
               {/* [kuis-ielts-section-v1] Bacaan panjang / tabel data di kartu bergulir,
                   huruf biasa — pertanyaannya tetap besar di bawahnya. */}
-              {curStim.stimulus && (
+              {/* [kuis-ielts-visual-v1] Writing Task 1 bergambar (grafik/peta/proses) tanpa batas tinggi. */}
+              {curVisual.visual ? (
+                <div className="mb-4 rounded-2xl border border-slate-200 bg-white px-3 py-4 sm:px-5">
+                  <IeltsVisual visual={curVisual.visual} judul={curVisual.judul} />
+                </div>
+              ) : curStim.stimulus && (
                 <div className="mb-4 max-h-[48vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
                   <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-800">{curStim.stimulus}</p>
                 </div>
