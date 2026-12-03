@@ -37,6 +37,12 @@ export function numberItems(slide: MateriSlide): VocabItem[] {
   return slide.type === 'vocab' ? slide.items || [] : slide.type === 'pattern'
     ? (slide.examples || []).map(example => ({ term: example.target, meaning: example.meaning || '', translit: example.translit })) : [];
 }
+// "0 (nol — bandingkan: sunyi)" → "nol (bandingkan: sunyi)", bukan "nol (nol — …)".
+function ejaCatatan(meaning: string, eja: string): string {
+  const sisa = meaning.replace(/^\d+\s*/, '');
+  const ulang = new RegExp(`^\\(\\s*${eja.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[—–:-]\\s*`, 'i');
+  return `${eja} ${ulang.test(sisa) ? sisa.replace(ulang, '(') : sisa}`;
+}
 export function parseNumberItem(item: VocabItem): NumberEntry[] {
   const numbers = values(item.meaning);
   if (!numbers.length) return [];
@@ -44,7 +50,9 @@ export function parseNumberItem(item: VocabItem): NumberEntry[] {
   if (numberedTerms.length > 1 && numberedTerms.length === numbers.length) {
     return numberedTerms.map((match, i) => ({ ...item, value: Number(match[1]), term: match[2].trim(), meaning: numberMeaning(Number(match[1])), example: i === 0 ? item.example : undefined }));
   }
-  if (numbers.length === 1) return [{ ...item, value: numbers[0], meaning: /^\d+$/.test(item.meaning) ? numberMeaning(numbers[0]) : item.meaning }];
+  // [angka-arti-catatan-v1] "4 (fem. / mask.)" → "empat (fem. / mask.)": angka di depan dieja, catatannya ikut.
+  if (numbers.length === 1) return [{ ...item, value: numbers[0], meaning: /^\d+$/.test(item.meaning) ? numberMeaning(numbers[0])
+    : /^\d+\s*\(/.test(item.meaning) ? ejaCatatan(item.meaning, numberMeaning(numbers[0])) : item.meaning }];
   let terms = item.term.split(/\s*[·,]\s*/);
   if (terms.length !== numbers.length) terms = item.term.split(/\s*\/\s*/);
   if (terms.length !== numbers.length) return [];
