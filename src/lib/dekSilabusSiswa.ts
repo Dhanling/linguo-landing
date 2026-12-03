@@ -1,3 +1,4 @@
+import { pteB11SessionCover } from './pteB11Cover';
 import { upgradeImagegenA2Cover } from '../data/imagegenA2Cover';
 // [dek-siswa-v1] Slide SIAP PAKAI per sesi silabus untuk siswa (tab Materi kelas).
 //
@@ -45,6 +46,9 @@ async function ambil(k: string): Promise<DekSublevelSiswa | null> {
         s.cover = upgradeImagegenA2Cover(r.cover) || undefined;
         if (r.ruang === 'kiri' && s.type !== 'title') s.ruang = 'kiri';
       }
+      // Cover khusus PTE B1.1 dipasang juga pada dek lama yang belum bergambar.
+      const pteCover = s.type === 'title' ? pteB11SessionCover(k, Number(no)) : undefined;
+      if (pteCover) s.cover = pteCover;
       bersih.push(s);
     });
     if (bersih.length) out[Number(no)] = bersih;
