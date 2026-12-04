@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Fragment } from "react";
+import { useState, useEffect, Fragment } from "react";
 import Image from "next/image";
 import {
   Languages, Mic, Users, MessageCircleMore, CheckCircle2, Building2,
@@ -16,23 +16,11 @@ import {
   EQUIPMENT_NEEDS, DAILY_HOURS, TRAVEL_COVER,
 } from "@/components/interpreter/constants";
 import TautanLegal from "@/components/TautanLegal"; // [xendit-legal-links-v1]
+import { COPY, MODE_COPY_EN, LOCATION_LABELS_EN, valueLabel, type Lang, type Copy } from "@/components/interpreter/i18n"; // [interpreter-form-en-v1]
 
 // ---------------------------------------------------------------------------
 // FAQ + Industry badges (unchanged from v1)
 // ---------------------------------------------------------------------------
-const FAQ = [
-  { q: "Berapa lama lead time minimum buat book interpreter?",
-    a: "Idealnya 5-7 hari kerja sebelum event biar kami bisa match interpreter dengan domain expertise yang tepat. Urgent booking <48 jam tetap bisa dilayani dengan availability subject to interpreter pool." },
-  { q: "Equipment buat simultaneous interpreting siapa yang sediain?",
-    a: "Default-nya kami sediakan booth + headset (rental partner Jakarta/Bandung/Surabaya). Kalau venue lo udah punya, kita bisa quote service-only." },
-  { q: "Bisa NDA?",
-    a: "Bisa. Untuk topik sensitif (M&A, litigasi, R&D), kami sign NDA per-engagement. Interpreter kami semua sign master NDA dengan Linguo." },
-  { q: "Bahasa yang gak ada di list, available gak?",
-    a: "60+ bahasa di pool kami. Ketik di field 'Lainnya' pas isi form, tim kami konfirmasi availability dalam 24 jam." },
-  { q: "Pricing model gimana?",
-    a: "Per jam, per hari, atau per project rate (untuk event multi-day). Quote dikirim WhatsApp/email dalam 24 jam setelah inquiry masuk." },
-];
-
 const INDUSTRY_BADGES = [
   { icon: Briefcase,     label: "Finance" },
   { icon: Stethoscope,   label: "Healthcare" },
@@ -45,12 +33,31 @@ const INDUSTRY_BADGES = [
 // ---------------------------------------------------------------------------
 // Wizard steps definition
 // ---------------------------------------------------------------------------
+// Judul langkah ada di COPY[lang].steps (i18n.ts); di sini cukup ikonnya.
 const STEPS = [
-  { title: "Tentang Event",      short: "Event",      icon: Calendar },
-  { title: "Industri & Bahasa",  short: "Bahasa",     icon: Globe },
-  { title: "Lokasi & Materi",    short: "Lokasi",     icon: MapPin },
-  { title: "Kontak",             short: "Kontak",     icon: Phone },
+  { icon: Calendar },
+  { icon: Globe },
+  { icon: MapPin },
+  { icon: Phone },
 ];
+
+// [interpreter-form-en-v1] Nomor internasional (+86, +65, ...) harus lolos. Dulu
+// selalu di-parse dengan default "ID", jadi "8613800000000" (tanpa +) gagal.
+// Urutan: apa adanya dengan default ID → "00<kode negara>" → digit diberi "+".
+function parsePhone(raw: string) {
+  const trimmed = raw.trim();
+  const first = parsePhoneNumberFromString(trimmed, "ID");
+  if (first?.isValid()) return first;
+  const digits = trimmed.replace(/[^\d]/g, "");
+  if (!trimmed.startsWith("+") && digits) {
+    const candidates = digits.startsWith("00") ? [digits.slice(2)] : digits.startsWith("0") ? [] : [digits];
+    for (const c of candidates) {
+      const p = parsePhoneNumberFromString("+" + c);
+      if (p?.isValid()) return p;
+    }
+  }
+  return undefined;
+}
 
 // ---------------------------------------------------------------------------
 // Form state
@@ -95,6 +102,24 @@ export default function InterpreterPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  // [interpreter-form-en-v1] ?lang=en → English. Dibaca sesudah mount (bukan
+  // useSearchParams) supaya tak perlu Suspense dan tak ada hydration mismatch.
+  const [lang, setLang] = useState<Lang>("id");
+  const t: Copy = COPY[lang];
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "en") setLang("en");
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  function switchLang(next: Lang) {
+    setLang(next);
+    const url = new URL(window.location.href);
+    if (next === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    window.history.replaceState(null, "", url.toString());
+  }
 
   const isOnsiteOrHybrid = form.location_type === "onsite" || form.location_type === "hybrid";
   const isOnlineOrHybrid = form.location_type === "online" || form.location_type === "hybrid";
@@ -114,33 +139,32 @@ export default function InterpreterPage() {
   // --------- Per-step validation ---------
   function validateStep(s: number): string | null {
     if (s === 0) {
-      if (!form.event_title.trim()) return "Judul event wajib diisi";
-      if (!form.event_date) return "Tanggal event wajib diisi";
-      if (form.is_multi_day && !form.event_end_date) return "Tanggal akhir wajib untuk event multi-day";
+      if (!form.event_title.trim()) return t.errEventTitle;
+      if (!form.event_date) return t.errEventDate;
+      if (form.is_multi_day && !form.event_end_date) return t.errEndDate;
     }
     if (s === 1) {
       const src = resolveLanguage(form.source_language, form.source_language_other);
       const tgt = resolveLanguage(form.target_language, form.target_language_other);
-      if (!src) return "Bahasa sumber wajib diisi";
-      if (!tgt) return "Bahasa target wajib diisi";
-      if (src === tgt) return "Bahasa sumber dan target gak boleh sama";
-      if (!form.mode) return "Pilih mode interpretasi";
+      if (!src) return t.errSrc;
+      if (!tgt) return t.errTgt;
+      if (src === tgt) return t.errSame;
+      if (!form.mode) return t.errMode;
     }
     if (s === 2) {
-      if (!form.location_type) return "Pilih tipe lokasi";
+      if (!form.location_type) return t.errLocation;
       if ((form.location_type === "onsite" || form.location_type === "hybrid") && !form.venue_city.trim()) {
-        return "Kota venue wajib untuk event onsite/hybrid";
+        return t.errCity;
       }
       if ((form.location_type === "online" || form.location_type === "hybrid") && !form.online_platform.trim()) {
-        return "Pilih platform online";
+        return t.errPlatform;
       }
     }
     if (s === 3) {
-      if (!form.company_name.trim()) return "Nama perusahaan wajib";
-      if (!form.contact_name.trim()) return "Nama PIC wajib";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.contact_email)) return "Format email tidak valid";
-      const phoneParsed = parsePhoneNumberFromString(form.contact_phone, "ID");
-      if (!phoneParsed || !phoneParsed.isValid()) return "Nomor WhatsApp tidak valid";
+      if (!form.company_name.trim()) return t.errCompany;
+      if (!form.contact_name.trim()) return t.errContact;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.contact_email)) return t.errEmail;
+      if (!parsePhone(form.contact_phone)) return t.errPhone;
     }
     return null;
   }
@@ -175,7 +199,7 @@ export default function InterpreterPage() {
     }
 
     setSubmitting(true);
-    const phoneParsed = parsePhoneNumberFromString(form.contact_phone, "ID");
+    const phoneParsed = parsePhone(form.contact_phone);
     const srcLang = resolveLanguage(form.source_language, form.source_language_other);
     const tgtLang = resolveLanguage(form.target_language, form.target_language_other);
 
@@ -207,7 +231,10 @@ export default function InterpreterPage() {
       equipment_notes: form.equipment_notes.trim() || null,
       daily_hours: form.daily_hours || null,
       travel_cover: form.travel_cover || null,
-      client_notes: form.client_notes.trim() || null,
+      // [interpreter-form-en-v1] Penanda untuk tim: brief dari form English → balas dalam English.
+      client_notes: lang === "en"
+        ? ["[EN form] Client filled the English form — reply in English.", form.client_notes.trim()].filter(Boolean).join("\n")
+        : form.client_notes.trim() || null,
       budget_range: form.budget_range || null,
       status: "new",
     };
@@ -217,10 +244,10 @@ export default function InterpreterPage() {
 
     if (error) {
       console.error("[interpreter_requests insert]", error);
-      toast.error("Gagal kirim inquiry. Coba lagi atau hubungi kami via WhatsApp.");
+      toast.error(t.errSubmit);
       return;
     }
-    toast.success("Inquiry berhasil dikirim!");
+    toast.success(t.okSubmit);
     setSubmitted(true);
     if (typeof window !== "undefined") {
       document.getElementById("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -243,10 +270,13 @@ export default function InterpreterPage() {
           <a href="/" className="flex items-center gap-2 text-slate-800 hover:text-[#1A9E9E] transition-colors">
             <Image src="/images/logo-white.png" alt="Linguo" width={90} height={32} priority className="h-8 w-auto brightness-0" />
           </a>
-          <a href={`${BRAND_FACTS.contact.whatsappUrl}?text=Halo%2C%20saya%20tertarik%20Interpreter%20Service%20Linguo`} target="_blank" rel="noopener noreferrer"
-            className="bg-[#1A9E9E] hover:bg-[#178888] text-white font-semibold px-5 py-2.5 rounded-full text-sm transition-all active:scale-95">
-            Hubungi Kami
-          </a>
+          <div className="flex items-center gap-3">
+            <LangSwitch lang={lang} onChange={switchLang} />
+            <a href={`${BRAND_FACTS.contact.whatsappUrl}?text=${encodeURIComponent(t.waText)}`} target="_blank" rel="noopener noreferrer"
+              className="bg-[#1A9E9E] hover:bg-[#178888] text-white font-semibold px-5 py-2.5 rounded-full text-sm transition-all active:scale-95">
+              {t.contactUs}
+            </a>
+          </div>
         </div>
       </header>
       {/* HERO */}
@@ -255,22 +285,22 @@ export default function InterpreterPage() {
         <div className="relative max-w-6xl mx-auto px-4 py-20 sm:py-28 lg:py-32">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-4 py-1.5 rounded-full mb-6 tracking-wider uppercase">
-              <Languages className="h-3.5 w-3.5" /> Layanan Interpreter B2B
+              <Languages className="h-3.5 w-3.5" /> {t.heroBadge}
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
-              <span className="text-[#fbbf24]">Interpreter Profesional</span><br />buat Event B2B Lo
+              <span className="text-[#fbbf24]">{t.heroTitleA}</span><br />{t.heroTitleB}
             </h1>
             <p className="text-white/80 text-base sm:text-lg mb-8 leading-relaxed max-w-xl">
-              Conference, investor pitch, technical training, atau on-site visit &mdash; kami match interpreter dengan domain expertise yang tepat. 60+ bahasa, sertifikasi HPI &amp; AIIC, pool teruji dari engagement enterprise.
+              {t.heroBody}
             </p>
             <div className="flex flex-wrap gap-3">
               <button onClick={scrollToForm}
                 className="bg-[#fbbf24] hover:bg-[#f59e0b] text-slate-900 font-bold px-8 py-4 rounded-full transition-all active:scale-95 text-sm">
-                Kirim Inquiry
+                {t.sendInquiry}
               </button>
-              <a href={BRAND_FACTS.contact.whatsappUrl} target="_blank" rel="noopener noreferrer"
+              <a href={`${BRAND_FACTS.contact.whatsappUrl}?text=${encodeURIComponent(t.waText)}`} target="_blank" rel="noopener noreferrer"
                 className="bg-white/15 hover:bg-white/25 text-white font-semibold px-8 py-4 rounded-full transition-all active:scale-95 text-sm backdrop-blur-sm border border-white/20 inline-flex items-center gap-2">
-                <MessageCircleMore className="h-4 w-4" /> Chat via WhatsApp
+                <MessageCircleMore className="h-4 w-4" /> {t.chatWa}
               </a>
             </div>
           </div>
@@ -279,7 +309,7 @@ export default function InterpreterPage() {
 
       {/* CLIENTS (logo wall) */}
       <section className="py-10 border-b border-slate-100 bg-slate-50">
-        <p className="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6">Dipercaya oleh perusahaan &amp; institusi terkemuka</p>
+        <p className="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6">{t.trustedBy}</p>
         <div className="flex items-center justify-center flex-wrap gap-8 sm:gap-12 px-6 max-w-5xl mx-auto">
           {[
             { name: "AIESEC",   img: "/images/clients/aiesec.png" },
@@ -297,20 +327,21 @@ export default function InterpreterPage() {
       <section className="py-12 sm:py-16 border-y border-gray-100">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-2">
-            Pilih Mode yang Cocok
+            {t.modesTitle}
           </h2>
           <p className="text-gray-600 text-center mb-10 max-w-2xl mx-auto">
-            Bingung consecutive vs simultaneous? Singkat aja:
+            {t.modesSub}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {MODES.map((m, i) => {
               const Icon = [Users, Mic, MessageCircleMore][i];
+              const mc = lang === "en" ? MODE_COPY_EN[m.value] ?? m : m;
               return (
                 <div key={m.value} className="rounded-2xl border border-gray-200 p-6 hover:border-[#1A9E9E]/40 hover:shadow-md transition">
                   <Icon className="h-8 w-8 text-[#1A9E9E] mb-3" />
-                  <h3 className="font-semibold text-lg text-gray-900">{m.label}</h3>
-                  <p className="text-sm text-gray-600 mt-1 font-medium">{m.short}</p>
-                  <p className="text-sm text-gray-500 mt-3">{m.long}</p>
+                  <h3 className="font-semibold text-lg text-gray-900">{mc.label}</h3>
+                  <p className="text-sm text-gray-600 mt-1 font-medium">{mc.short}</p>
+                  <p className="text-sm text-gray-500 mt-3">{mc.long}</p>
                 </div>
               );
             })}
@@ -322,15 +353,10 @@ export default function InterpreterPage() {
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-10">
-            Kenapa Linguo.id?
+            {t.whyTitle}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {[
-              { t: "60+ bahasa, native speakers", d: "Bukan cuma English. Mandarin, Jepang, Arab, Vietnamese (Alfamart case), Korean, Spanyol — semua native atau near-native." },
-              { t: "Sertifikasi HPI, AIIC, ATA",  d: "Pool interpreter kami punya kredensial industri standar — bukan agency markup ke freelancer random." },
-              { t: "Enterprise track record",     d: "Trusted by Alfamart (Vietnamese program 40 sesi), GroundProbe Indonesia (English A1–B1), dan B2B lainnya." },
-              { t: "Quote dalam 24 jam",          d: "Inquiry masuk → tim Linguo reply via WhatsApp/email dengan quote transparan. No ghosting." },
-            ].map((b, i) => (
+            {t.why.map((b, i) => (
               <div key={i} className="flex gap-4">
                 <CheckCircle2 className="h-6 w-6 text-[#1A9E9E] flex-shrink-0 mt-1" />
                 <div>
@@ -347,7 +373,7 @@ export default function InterpreterPage() {
       <section className="py-12 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-8">
-            Industri yang sering kami support
+            {t.industriesTitle}
           </h2>
           <div className="flex flex-wrap justify-center gap-4">
             {INDUSTRY_BADGES.map((b, i) => {
@@ -367,7 +393,7 @@ export default function InterpreterPage() {
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-10">FAQ</h2>
           <div className="space-y-3">
-            {FAQ.map((f, i) => (
+            {t.faq.map((f, i) => (
               <div key={i} className="rounded-xl border border-gray-200">
                 <button type="button" onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="flex w-full items-center justify-between px-5 py-4 text-left font-medium text-gray-900 hover:bg-gray-50 rounded-xl">
@@ -385,18 +411,18 @@ export default function InterpreterPage() {
       <section id="form" className="py-16 sm:py-24 bg-gradient-to-br from-[#0d4f4f] via-[#1A9E9E] to-[#24b8b8] relative overflow-hidden">
         <div className="mx-auto max-w-3xl px-4">
           {submitted ? (
-            <SuccessCard onReset={handleReset} />
+            <SuccessCard onReset={handleReset} t={t} />
           ) : (
             <>
               <h2 className="text-2xl sm:text-3xl font-bold text-white text-center mb-2">
-                Kirim Inquiry
+                {t.sendInquiry}
               </h2>
               <p className="text-white/70 text-center mb-8">
-                4 langkah singkat — tim Linguo reply dalam 24 jam.
+                {t.formSub}
               </p>
 
               {/* Step indicator */}
-              <StepIndicator step={step} jumpTo={jumpTo} />
+              <StepIndicator step={step} jumpTo={jumpTo} t={t} />
 
               {/* Wizard card */}
               <div id="wizard-card" className="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl">
@@ -406,43 +432,43 @@ export default function InterpreterPage() {
                     <StepIcon className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 font-medium">Step {step + 1} dari {STEPS.length}</p>
-                    <h3 className="font-semibold text-gray-900 text-lg">{STEPS[step].title}</h3>
+                    <p className="text-xs text-gray-500 font-medium">{t.stepOf(step + 1, STEPS.length)}</p>
+                    <h3 className="font-semibold text-gray-900 text-lg">{t.steps[step].title}</h3>
                   </div>
                 </div>
 
                 {/* Step body */}
                 <div key={step} className="animate-fadeSlide space-y-4">
-                  {step === 0 && <Step1Event form={form} set={set} />}
-                  {step === 1 && <Step2LangMode form={form} set={set} />}
-                  {step === 2 && <Step3Location form={form} set={set}
+                  {step === 0 && <Step1Event form={form} set={set} t={t} />}
+                  {step === 1 && <Step2LangMode form={form} set={set} t={t} lang={lang} />}
+                  {step === 2 && <Step3Location form={form} set={set} t={t} lang={lang}
                                     isOnsiteOrHybrid={isOnsiteOrHybrid} isOnlineOrHybrid={isOnlineOrHybrid} />}
-                  {step === 3 && <Step4Contact form={form} set={set} />}
+                  {step === 3 && <Step4Contact form={form} set={set} t={t} lang={lang} />}
                 </div>
 
                 {/* Navigation */}
                 <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
                   <button type="button" onClick={handleBack} disabled={step === 0}
                     className="px-4 py-2.5 rounded-lg text-gray-700 font-medium hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1.5 transition">
-                    <ChevronLeft className="h-4 w-4" /> Kembali
+                    <ChevronLeft className="h-4 w-4" /> {t.back}
                   </button>
                   {step < STEPS.length - 1 ? (
                     <button type="button" onClick={handleNext}
                       className="px-6 py-2.5 rounded-lg bg-[#1A9E9E] text-white font-semibold hover:bg-[#178888] flex items-center gap-1.5 transition shadow-lg shadow-[#1A9E9E]/20">
-                      Lanjut <ChevronRight className="h-4 w-4" />
+                      {t.next} <ChevronRight className="h-4 w-4" />
                     </button>
                   ) : (
                     <button type="button" onClick={handleSubmit} disabled={submitting}
                       className="px-6 py-2.5 rounded-lg bg-[#1A9E9E] text-white font-semibold hover:bg-[#178888] disabled:opacity-60 flex items-center gap-1.5 transition shadow-lg shadow-[#1A9E9E]/20">
                       {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                      {submitting ? "Mengirim..." : "Kirim Inquiry"}
+                      {submitting ? t.sending : t.sendInquiry}
                     </button>
                   )}
                 </div>
               </div>
 
               <p className="text-xs text-white/60 text-center mt-6">
-                Dengan kirim form, lo setuju Linguo akan kontak via WhatsApp/email untuk follow-up.
+                {t.consent}
               </p>
             </>
           )}
@@ -480,14 +506,14 @@ export default function InterpreterPage() {
 // ===========================================================================
 // Step Indicator
 // ===========================================================================
-function StepIndicator({ step, jumpTo }: { step: number; jumpTo: (s: number) => void }) {
+function StepIndicator({ step, jumpTo, t }: { step: number; jumpTo: (s: number) => void; t: Copy }) {
   return (
     <div className="mb-8">
       {/* Mobile: compact bar */}
       <div className="sm:hidden">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold text-white">Step {step + 1} / {STEPS.length}</span>
-          <span className="text-xs text-white/80">{STEPS[step].title}</span>
+          <span className="text-xs font-semibold text-white">{t.stepShort(step + 1, STEPS.length)}</span>
+          <span className="text-xs text-white/80">{t.steps[step].title}</span>
         </div>
         <div className="h-1.5 bg-white/25 rounded-full overflow-hidden">
           <div className="h-full bg-white transition-all duration-300"
@@ -497,7 +523,7 @@ function StepIndicator({ step, jumpTo }: { step: number; jumpTo: (s: number) => 
 
       {/* Desktop: dot stepper */}
       <div className="hidden sm:flex items-center max-w-2xl mx-auto">
-        {STEPS.map((s, i) => (
+        {STEPS.map((_s, i) => (
           <Fragment key={i}>
             <button type="button" onClick={() => jumpTo(i)}
               disabled={i > step}
@@ -508,7 +534,7 @@ function StepIndicator({ step, jumpTo }: { step: number; jumpTo: (s: number) => 
                   "bg-white/15 text-white border border-white/40"}`}>
                 {i < step ? <Check className="h-5 w-5" /> : i + 1}
               </div>
-              <span className={`text-xs font-medium ${i <= step ? "text-white" : "text-white/70"}`}>{s.short}</span>
+              <span className={`text-xs font-medium ${i <= step ? "text-white" : "text-white/70"}`}>{t.steps[i].short}</span>
             </button>
             {i < STEPS.length - 1 && (
               <div className={`h-0.5 flex-1 mx-3 mb-6 transition-all duration-300 ${i < step ? "bg-white" : "bg-white/30"}`} />
@@ -523,44 +549,44 @@ function StepIndicator({ step, jumpTo }: { step: number; jumpTo: (s: number) => 
 // ===========================================================================
 // Step 1: Event
 // ===========================================================================
-function Step1Event({ form, set }: any) {
+function Step1Event({ form, set, t }: any) {
   return (
     <>
-      <Field label="Judul event" required>
+      <Field label={t.eventTitle} required>
         <input type="text" value={form.event_title} onChange={(e) => set("event_title", e.target.value)}
-          placeholder="Investor Pitch Q3 2026" className={inputCls} />
+          placeholder={t.eventTitlePh} className={inputCls} />
       </Field>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Tanggal event" required>
+        <Field label={t.eventDate} required>
           <input type="date" value={form.event_date} onChange={(e) => set("event_date", e.target.value)} className={inputCls} />
           <QuickChips
             options={[
-              { label: "Besok", val: addDays(1) },
-              { label: "Minggu depan", val: addDays(7) },
-              { label: "2 minggu lagi", val: addDays(14) },
-              { label: "Bulan depan", val: addDays(30) },
+              { label: t.dateChips[0], val: addDays(1) },
+              { label: t.dateChips[1], val: addDays(7) },
+              { label: t.dateChips[2], val: addDays(14) },
+              { label: t.dateChips[3], val: addDays(30) },
             ]}
             onSelect={(v) => set("event_date", v)}
             isActive={(v) => form.event_date === v}
           />
         </Field>
-        <Field label="Multi-day?">
+        <Field label={t.multiDay}>
           <label className="flex items-center gap-2 h-[42px] px-3 cursor-pointer">
             <input type="checkbox" checked={form.is_multi_day}
               onChange={(e) => set("is_multi_day", e.target.checked)}
               className="h-4 w-4 rounded border-gray-300 text-[#1A9E9E] focus:ring-[#1A9E9E]" />
-            <span className="text-sm text-gray-700">Event lebih dari 1 hari</span>
+            <span className="text-sm text-gray-700">{t.multiDayLabel}</span>
           </label>
         </Field>
       </div>
       {form.is_multi_day && (
-        <Field label="Tanggal akhir" required>
+        <Field label={t.endDate} required>
           <input type="date" value={form.event_end_date}
             onChange={(e) => set("event_end_date", e.target.value)} className={inputCls} />
         </Field>
       )}
       <div className="grid grid-cols-2 gap-4">
-        <Field label="Jam mulai">
+        <Field label={t.startTime}>
           <input type="time" value={form.event_start_time}
             onChange={(e) => set("event_start_time", e.target.value)} className={inputCls} />
           <QuickChips
@@ -569,7 +595,7 @@ function Step1Event({ form, set }: any) {
             isActive={(v) => form.event_start_time === v}
           />
         </Field>
-        <Field label="Jam selesai">
+        <Field label={t.endTime}>
           <input type="time" value={form.event_end_time}
             onChange={(e) => set("event_end_time", e.target.value)} className={inputCls} />
           <QuickChips
@@ -579,10 +605,10 @@ function Step1Event({ form, set }: any) {
           />
         </Field>
       </div>
-      <Field label="Jumlah peserta (opsional)">
+      <Field label={t.participants}>
         <input type="number" min={1} value={form.participant_count}
           onChange={(e) => set("participant_count", e.target.value)}
-          placeholder="Perkiraan boleh" className={inputCls} />
+          placeholder={t.participantsPh} className={inputCls} />
         <QuickChips
           options={[
             { label: "<10", val: "5" },
@@ -596,9 +622,9 @@ function Step1Event({ form, set }: any) {
           isActive={(v) => form.participant_count === v}
         />
       </Field>
-      <Field label="Topik / konteks (opsional)">
+      <Field label={t.topic}>
         <input type="text" value={form.topic} onChange={(e) => set("topic", e.target.value)}
-          placeholder="Diskusi M&A keuangan, demo produk SaaS, training safety" className={inputCls} />
+          placeholder={t.topicPh} className={inputCls} />
         <QuickChips
           options={["Investor Pitch", "Product Launch", "Training", "Conference", "Board Meeting", "Site Visit", "Workshop", "Negotiation"]}
           onSelect={(v) => set("topic", v)}
@@ -612,37 +638,37 @@ function Step1Event({ form, set }: any) {
 // ===========================================================================
 // Step 2: Language & Mode
 // ===========================================================================
-function Step2LangMode({ form, set }: any) {
+function Step2LangMode({ form, set, t, lang }: any) {
   return (
     <>
-      <Field label="Industri (opsional)">
+      <Field label={t.industry}>
         <select value={form.industry} onChange={(e) => set("industry", e.target.value)} className={inputCls}>
-          <option value="">Pilih industri</option>
-          {INDUSTRIES.map((i) => <option key={i} value={i}>{i}</option>)}
+          <option value="">{t.industryPh}</option>
+          {INDUSTRIES.map((i) => <option key={i} value={i}>{valueLabel(lang, i)}</option>)}
         </select>
       </Field>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Bahasa sumber" required>
+        <Field label={t.sourceLang} required>
           <select value={form.source_language} onChange={(e) => set("source_language", e.target.value)} className={inputCls}>
-            {LANGUAGES.map((l) => <option key={l} value={l}>{l}</option>)}
-            <option value="Lainnya">Lainnya (ketik)</option>
+            {LANGUAGES.map((l) => <option key={l} value={l}>{valueLabel(lang, l)}</option>)}
+            <option value="Lainnya">{t.otherType}</option>
           </select>
           {form.source_language === "Lainnya" && (
             <input type="text" value={form.source_language_other}
               onChange={(e) => set("source_language_other", e.target.value)}
-              placeholder="Misalnya: Hindi, Turki, Polandia" className={`${inputCls} mt-2`} />
+              placeholder={t.otherLangPh} className={`${inputCls} mt-2`} />
           )}
         </Field>
-        <Field label="Bahasa target" required>
+        <Field label={t.targetLang} required>
           <select value={form.target_language} onChange={(e) => set("target_language", e.target.value)} className={inputCls}>
-            <option value="">Pilih bahasa</option>
-            {LANGUAGES.map((l) => <option key={l} value={l}>{l}</option>)}
-            <option value="Lainnya">Lainnya (ketik)</option>
+            <option value="">{t.chooseLang}</option>
+            {LANGUAGES.map((l) => <option key={l} value={l}>{valueLabel(lang, l)}</option>)}
+            <option value="Lainnya">{t.otherType}</option>
           </select>
           {form.target_language === "Lainnya" && (
             <input type="text" value={form.target_language_other}
               onChange={(e) => set("target_language_other", e.target.value)}
-              placeholder="Misalnya: Hindi, Turki, Polandia" className={`${inputCls} mt-2`} />
+              placeholder={t.otherLangPh} className={`${inputCls} mt-2`} />
           )}
         </Field>
       </div>
@@ -651,10 +677,10 @@ function Step2LangMode({ form, set }: any) {
           onChange={(e) => set("bidirectional", e.target.checked)}
           className="h-4 w-4 rounded border-gray-300 text-[#1A9E9E] focus:ring-[#1A9E9E]" />
         <span className="text-sm text-gray-700">
-          Interpreter harus translate 2 arah (sumber → target dan sebaliknya)
+          {t.bidirectional}
         </span>
       </label>
-      <Field label="Mode interpretasi" required>
+      <Field label={t.mode} required>
         <div className="space-y-2">
           {MODES.map((m) => (
             <label key={m.value}
@@ -663,14 +689,14 @@ function Step2LangMode({ form, set }: any) {
                 onChange={(e) => set("mode", e.target.value)}
                 className="mt-1 h-4 w-4 text-[#1A9E9E] focus:ring-[#1A9E9E]" />
               <div>
-                <div className="font-medium text-gray-900">{m.label}</div>
-                <div className="text-xs text-gray-600 mt-0.5">{m.long}</div>
+                <div className="font-medium text-gray-900">{lang === "en" ? MODE_COPY_EN[m.value]?.label ?? m.label : m.label}</div>
+                <div className="text-xs text-gray-600 mt-0.5">{lang === "en" ? MODE_COPY_EN[m.value]?.long ?? m.long : m.long}</div>
               </div>
             </label>
           ))}
         </div>
       </Field>
-      <Field label="Jumlah interpreter">
+      <Field label={t.interpreterCount}>
         <input type="number" min={1} max={10} value={form.interpreter_count}
           onChange={(e) => set("interpreter_count", Math.max(1, Number(e.target.value) || 1))}
           className={inputCls} />
@@ -680,7 +706,7 @@ function Step2LangMode({ form, set }: any) {
           isActive={(v) => form.interpreter_count === v}
         />
         <p className="text-xs text-gray-500 mt-1">
-          Event panjang (&gt;2 jam) biasanya butuh 2 interpreter rotate, terutama simultaneous.
+          {t.interpreterHint}
         </p>
       </Field>
     </>
@@ -690,10 +716,10 @@ function Step2LangMode({ form, set }: any) {
 // ===========================================================================
 // Step 3: Location & Materials
 // ===========================================================================
-function Step3Location({ form, set, isOnsiteOrHybrid, isOnlineOrHybrid }: any) {
+function Step3Location({ form, set, t, lang, isOnsiteOrHybrid, isOnlineOrHybrid }: any) {
   return (
     <>
-      <Field label="Tipe lokasi" required>
+      <Field label={t.locationType} required>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {LOCATION_TYPES.map((lt) => (
             <label key={lt.value}
@@ -702,22 +728,22 @@ function Step3Location({ form, set, isOnsiteOrHybrid, isOnlineOrHybrid }: any) {
                 checked={form.location_type === lt.value}
                 onChange={(e) => set("location_type", e.target.value)}
                 className="h-4 w-4 text-[#1A9E9E] focus:ring-[#1A9E9E]" />
-              {lt.label}
+              {lang === "en" ? LOCATION_LABELS_EN[lt.value] ?? lt.label : lt.label}
             </label>
           ))}
         </div>
       </Field>
       {isOnsiteOrHybrid && (
         <>
-          <Field label="Alamat venue">
+          <Field label={t.venueAddress}>
             <input type="text" value={form.venue_address}
               onChange={(e) => set("venue_address", e.target.value)}
-              placeholder="Hotel Indonesia Kempinski, Jl. M.H. Thamrin No.1" className={inputCls} />
+              placeholder={t.venueAddressPh} className={inputCls} />
           </Field>
-          <Field label="Kota" required>
+          <Field label={t.city} required>
             <input type="text" value={form.venue_city}
               onChange={(e) => set("venue_city", e.target.value)}
-              placeholder="Jakarta" className={inputCls} />
+              placeholder={t.cityPh} className={inputCls} />
             <QuickChips
               options={["Jakarta", "Bandung", "Surabaya", "Bali", "Yogyakarta", "Medan", "Semarang"]}
               onSelect={(v) => set("venue_city", v)}
@@ -727,16 +753,16 @@ function Step3Location({ form, set, isOnsiteOrHybrid, isOnlineOrHybrid }: any) {
         </>
       )}
       {isOnlineOrHybrid && (
-        <Field label="Platform online" required>
+        <Field label={t.platform} required>
           <select value={form.online_platform}
             onChange={(e) => set("online_platform", e.target.value)} className={inputCls}>
-            <option value="">Pilih platform</option>
-            {ONLINE_PLATFORMS.map((p) => <option key={p} value={p}>{p}</option>)}
+            <option value="">{t.platformPh}</option>
+            {ONLINE_PLATFORMS.map((p) => <option key={p} value={p}>{valueLabel(lang, p)}</option>)}
           </select>
         </Field>
       )}
       {/* [interpreter-equipment-v1] Alat & logistik: penentu besar harga penawaran. */}
-      <Field label="Kebutuhan alat">
+      <Field label={t.equipment}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {EQUIPMENT_NEEDS.map((eq) => {
             const active = form.equipment_needs.includes(eq);
@@ -748,48 +774,48 @@ function Step3Location({ form, set, isOnsiteOrHybrid, isOnlineOrHybrid }: any) {
                     ? form.equipment_needs.filter((v: string) => v !== eq)
                     : [...form.equipment_needs, eq])}
                   className="h-4 w-4 text-[#1A9E9E] focus:ring-[#1A9E9E] rounded" />
-                {eq}
+                {valueLabel(lang, eq)}
               </label>
             );
           })}
         </div>
         <input type="text" value={form.equipment_notes}
           onChange={(e) => set("equipment_notes", e.target.value)}
-          placeholder="Mis. headset untuk 30 peserta, 1 teknisi standby" className={`${inputCls} mt-2`} />
+          placeholder={t.equipmentPh} className={`${inputCls} mt-2`} />
       </Field>
-      <Field label="Durasi kerja per hari">
+      <Field label={t.dailyHours}>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {DAILY_HOURS.map((h) => (
             <button key={h} type="button" onClick={() => set("daily_hours", h)}
               className={`p-2.5 rounded-lg border text-xs transition ${form.daily_hours === h ? "border-[#1A9E9E] bg-[#1A9E9E]/10 text-[#1A9E9E]" : "border-gray-200 hover:border-gray-300 text-gray-700"}`}>
-              {h}
+              {valueLabel(lang, h)}
             </button>
           ))}
         </div>
       </Field>
       {isOnsiteOrHybrid && (
-        <Field label="Perjalanan, akomodasi & konsumsi interpreter">
+        <Field label={t.travel}>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {TRAVEL_COVER.map((t) => (
-              <button key={t} type="button" onClick={() => set("travel_cover", t)}
-                className={`p-2.5 rounded-lg border text-xs transition ${form.travel_cover === t ? "border-[#1A9E9E] bg-[#1A9E9E]/10 text-[#1A9E9E]" : "border-gray-200 hover:border-gray-300 text-gray-700"}`}>
-                {t}
+            {TRAVEL_COVER.map((tc) => (
+              <button key={tc} type="button" onClick={() => set("travel_cover", tc)}
+                className={`p-2.5 rounded-lg border text-xs transition ${form.travel_cover === tc ? "border-[#1A9E9E] bg-[#1A9E9E]/10 text-[#1A9E9E]" : "border-gray-200 hover:border-gray-300 text-gray-700"}`}>
+                {valueLabel(lang, tc)}
               </button>
             ))}
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            Untuk event di luar Jakarta/Bandung, penawaran bisa mencakup tiket, hari perjalanan, penginapan, transport lokal, dan konsumsi.
+            {t.travelHint}
           </p>
         </Field>
       )}
-      <Field label="Link materi prep (opsional)">
+      <Field label={t.prepUrl}>
         <input type="url" value={form.prep_materials_url}
           onChange={(e) => set("prep_materials_url", e.target.value)}
-          placeholder="Google Drive slide/script (kalau udah ada)" className={inputCls} />
+          placeholder={t.prepUrlPh} className={inputCls} />
       </Field>
-      <Field label="Catatan tambahan (opsional)">
+      <Field label={t.notes}>
         <textarea value={form.client_notes} onChange={(e) => set("client_notes", e.target.value)}
-          rows={3} placeholder="Hal yang interpreter perlu tahu sebelumnya" className={inputCls} />
+          rows={3} placeholder={t.notesPh} className={inputCls} />
       </Field>
     </>
   );
@@ -798,35 +824,36 @@ function Step3Location({ form, set, isOnsiteOrHybrid, isOnlineOrHybrid }: any) {
 // ===========================================================================
 // Step 4: Contact
 // ===========================================================================
-function Step4Contact({ form, set }: any) {
+function Step4Contact({ form, set, t, lang }: any) {
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Nama perusahaan" required>
+        <Field label={t.company} required>
           <input type="text" value={form.company_name}
             onChange={(e) => set("company_name", e.target.value)} className={inputCls} />
         </Field>
-        <Field label="Nama PIC" required>
+        <Field label={t.contactName} required>
           <input type="text" value={form.contact_name}
             onChange={(e) => set("contact_name", e.target.value)} className={inputCls} />
         </Field>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Email" required>
+        <Field label={t.email} required>
           <input type="email" value={form.contact_email}
             onChange={(e) => set("contact_email", e.target.value)}
-            placeholder="nama@perusahaan.com" className={inputCls} />
+            placeholder={t.emailPh} className={inputCls} />
         </Field>
-        <Field label="WhatsApp" required>
+        <Field label={t.phone} required>
           <input type="tel" value={form.contact_phone}
             onChange={(e) => set("contact_phone", e.target.value)}
-            placeholder="+62812..." className={inputCls} />
+            placeholder={t.phonePh} className={inputCls} />
+          {t.phoneHint && <p className="text-xs text-gray-500 mt-1">{t.phoneHint}</p>}
         </Field>
       </div>
-      <Field label="Budget range (opsional)">
+      <Field label={t.budget}>
         <select value={form.budget_range} onChange={(e) => set("budget_range", e.target.value)} className={inputCls}>
-          <option value="">Pilih range</option>
-          {BUDGET_RANGES.map((b) => <option key={b} value={b}>{b}</option>)}
+          <option value="">{t.budgetPh}</option>
+          {BUDGET_RANGES.map((b) => <option key={b} value={b}>{valueLabel(lang, b)}</option>)}
         </select>
       </Field>
     </>
@@ -836,30 +863,45 @@ function Step4Contact({ form, set }: any) {
 // ===========================================================================
 // Success card
 // ===========================================================================
-function SuccessCard({ onReset }: { onReset: () => void }) {
+function SuccessCard({ onReset, t }: { onReset: () => void; t: Copy }) {
   return (
     <div className="bg-white rounded-3xl p-8 sm:p-12 text-center shadow-2xl">
       <div className="mx-auto h-16 w-16 rounded-full bg-green-100 flex items-center justify-center mb-5">
         <CheckCircle2 className="h-9 w-9 text-green-600" />
       </div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Inquiry kamu masuk!</h2>
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">{t.successTitle}</h2>
       <p className="text-gray-600 max-w-md mx-auto">
-        Tim Linguo akan reply via WhatsApp/email dalam <strong>24 jam</strong> dengan quote transparan.
-        Cek inbox &amp; folder spam ya 😉
+        {t.successBodyA}<strong>{t.successBodyStrong}</strong>{t.successBodyB}
       </p>
       <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A9E9E]/10 text-[#1A9E9E] text-sm">
-        <Sparkles className="h-4 w-4" /> Reference id udah masuk system kami
+        <Sparkles className="h-4 w-4" /> {t.successRef}
       </div>
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
         <button onClick={onReset}
           className="px-5 py-2.5 rounded-lg bg-[#1A9E9E] text-white font-medium hover:bg-[#178888] transition">
-          Kirim Inquiry Lagi
+          {t.sendAgain}
         </button>
         <a href={BRAND_FACTS.contact.whatsappUrl} target="_blank" rel="noopener noreferrer"
           className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition inline-flex items-center justify-center gap-2">
-          <MessageCircleMore className="h-4 w-4" /> WhatsApp Linguo
+          <MessageCircleMore className="h-4 w-4" /> {t.waLinguo}
         </a>
       </div>
+    </div>
+  );
+}
+
+// ===========================================================================
+// [interpreter-form-en-v1] Saklar bahasa ID | EN
+// ===========================================================================
+function LangSwitch({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
+  return (
+    <div className="flex items-center rounded-full border border-slate-200 p-0.5 text-xs font-semibold" role="group" aria-label="Language">
+      {(["id", "en"] as const).map((l) => (
+        <button key={l} type="button" onClick={() => onChange(l)} aria-pressed={lang === l}
+          className={`px-2.5 py-1 rounded-full transition ${lang === l ? "bg-[#1A9E9E] text-white" : "text-slate-500 hover:text-slate-800"}`}>
+          {l.toUpperCase()}
+        </button>
+      ))}
     </div>
   );
 }
