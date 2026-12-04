@@ -44,6 +44,7 @@ import { RectFlag } from "@/components/RectFlag";
 import {
   bisaDibunyikan, bukaKunciAudio, hentikanEbookTts, siapkanEbook, ucapkanEbook, audioEbookAktif, jagaHangatTts, pramuatTeks, teksUcapDiElemen
 } from "@/lib/ebookTts";
+import { personaDialog } from "@/lib/suaraPenutur";
 import { bahasaIbrani, lafalKalimat, lafalKata, translitBertanya, vokalKataIbrani } from "@/lib/ibraniTts";
 // [slide-arti-v1] Arti kata yang SAMA dengan kartu ketuk-kata reader e-book
 // (cache memori → localStorage → cache bersama di server).
@@ -162,7 +163,8 @@ function tampilGulir(e: { currentTarget: EventTarget }) {
 /** Kelas kartu yang bisa diketuk: membesar halus saat kursor singgah. */
 const KARTU_KETUK = "cursor-pointer transition-[transform,box-shadow] duration-200 ease-out hover:z-10 hover:scale-[1.025] hover:shadow-lg";
 
-function Ucap({ teks, lang, kalimat = true, peran, translit }: { teks: string; lang?: string | null; kalimat?: boolean; peran?: Array<Peran | null>; translit?: string }) {
+// [dialog-suara-penutur-v1] `suara` = persona TTS pembicara dialog (lihat suaraPenutur.ts). Kembar dashboard.
+function Ucap({ teks, lang, kalimat = true, peran, translit, suara }: { teks: string; lang?: string | null; kalimat?: boolean; peran?: Array<Peran | null>; translit?: string; suara?: string }) {
   const [aktif, setAktif] = useState<number | null>(null);
   // [tts-karaoke-v1] Indeks kepingan yang sedang dibaca saat TTS satu kalimat diputar.
   const [baca, setBaca] = useState<number | null>(null);
@@ -248,7 +250,7 @@ function Ucap({ teks, lang, kalimat = true, peran, translit }: { teks: string; l
     if (idx >= 0) bukaTip(apa, e.currentTarget as HTMLElement, trKata.get(idx));
     const ke = ++putaran.current;
     setBaca(null);
-    void ucapkanEbook(ucap, lang)
+    void ucapkanEbook(ucap, lang, 1, suara)
       .then((h) => { if (idx === -1 && h === "ok" && ke === putaran.current) karaoke(ke); })
       .finally(() => setTimeout(() => setAktif((a) => (a === idx ? null : a)), 700));
   };
@@ -730,7 +732,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
                     {/* [dialog-3-baris-v1] Tiga baris: pembicara, kalimat bahasa target, arti. */}
                     {l.speaker && <div className="text-[0.76em] font-extrabold leading-tight" style={{ color: kiri ? TEAL : tema.aksen }}>{l.speaker}</div>}
                     <div className="font-semibold text-gray-900">
-                      <Ucap teks={l.text} lang={lang} translit={l.translit} />
+                      <Ucap teks={l.text} lang={lang} translit={l.translit} suara={personaDialog((s.lines || []).map((x) => x.speaker)).get(l.speaker?.trim() ?? "")} />
                     </div>
                     {l.translit && <div className="text-[0.88em] text-gray-900">{translitBertanya(l.text, l.translit)}</div>}
                     {l.meaning && <div className="text-[0.88em] text-gray-500">{l.meaning}</div>}
