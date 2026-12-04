@@ -16,13 +16,14 @@
 //   2. GOOGLE_APPLICATION_CREDENTIALS — path ke file JSON
 //   3. ~/linguo-audio-gen/linguo-tts-key.json — fallback dev lokal
 // Env Gemini: GEMINI_API_KEY. Optional: GEMINI_TTS_MODEL, GEMINI_TTS_VOICE.
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { batasLaju, ipPemanggil } from "@/lib/rateLimit"; // [audit9-ai-pagar-v1]
 import crypto from "node:crypto";
 import { readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { AZURE_FORMAT, AZURE_VOICES } from "@/lib/ttsVoice";
+import { ambilCacheAudio, kunciAi, simpanCacheAudio } from "@/lib/aiCache"; // [ai-cache-bersama-v1]
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -258,13 +259,31 @@ export async function POST(req: NextRequest) {
 
     const cacheHeaders = { "Cache-Control": "public, max-age=86400" };
 
+    // [ai-cache-bersama-v1] Anotasi 🔊 yang sama di satu artikel diputar tiap pembaca →
+    // audio disintesis sekali lalu dipakai bersama. Kunci memuat bahasa + suara + teks;
+    // penyedia tak ikut kunci karena urutannya tetap (Chirp → Azure → Gemini).
+    // Jalur CADANGAN_CHIRP (suara Indonesia pengganti) sengaja TIDAK disimpan.
+    const jalurCache = kunciAi("blog-tts", ["v1", lang, voice, text], "audio");
+    const tersimpan = await ambilCacheAudio(jalurCache);
+    if (tersimpan) {
+      // Chirp/Azure = mp3, Gemini = wav (header RIFF).
+      const mimeType = Buffer.from(tersimpan.slice(0, 8), "base64").toString("latin1").startsWith("RIFF")
+        ? "audio/wav"
+        : "audio/mpeg";
+      return jsonCors({ audioContent: tersimpan, mimeType }, { headers: { ...cacheHeaders, "x-tts-provider": "cache" } });
+    }
+    const simpan = (out: { audioContent: string; mimeType: string }) => {
+      after(() => simpanCacheAudio(jalurCache, out.audioContent, out.mimeType));
+      return out;
+    };
+
     // 1) Utama: Chirp 3 HD — kalau bahasanya didukung. Error/kredensial-hilang →
     //    jatuh ke Gemini (try/catch), jadi aman walau SA belum diset di env.
     if (lang && CHIRP_LOCALES[lang]) {
       try {
         const token = await getAccessToken();
         const out = await synthesizeChirp(token, text, lang, voice);
-        return jsonCors(out, { headers: { ...cacheHeaders, "x-tts-provider": "chirp" } });
+        return jsonCors(simpan(out), { headers: { ...cacheHeaders, "x-tts-provider": "chirp" } });
       } catch (e: any) {
         console.error("blog-tts: chirp gagal, fallback ke gemini:", e?.message || e);
       }
@@ -278,7 +297,7 @@ export async function POST(req: NextRequest) {
       if (azureSiap()) {
         try {
           const out = await synthesizeAzure(text, lang);
-          return jsonCors(out, { headers: { ...cacheHeaders, "x-tts-provider": "azure" } });
+          return jsonCors(simpan(out), { headers: { ...cacheHeaders, "x-tts-provider": "azure" } });
         } catch (e: any) {
           console.error("blog-tts: azure gagal:", e?.message || e);
         }
@@ -311,7 +330,7 @@ export async function POST(req: NextRequest) {
     }
     try {
       const out = await synthesizeGemini(text, voice);
-      return jsonCors(out, { headers: { ...cacheHeaders, "x-tts-provider": "gemini" } });
+      return jsonCors(simpan(out), { headers: { ...cacheHeaders, "x-tts-provider": "gemini" } });
     } catch (e: any) {
       return jsonCors({ error: "tts failed", detail: String(e?.message || e).slice(0, 300) }, { status: 502 });
     }

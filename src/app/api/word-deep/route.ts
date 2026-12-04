@@ -13,8 +13,9 @@
 //
 // Best-effort: balikin { error } / teks kosong saat gagal biar UI tetap jalan.
 
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { batasLaju, ipPemanggil } from "@/lib/rateLimit"; // [audit9-ai-pagar-v1]
+import { ambilCacheJson, kunciAi, simpanCacheJson } from "@/lib/aiCache"; // [ai-cache-bersama-v1]
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -454,6 +455,20 @@ export async function POST(req: NextRequest) {
     // satu kata. Ditangani terpisah lalu return; sisanya = jalur kata seperti biasa.
     const kind = body?.kind === "sentence" ? "sentence" : "word";
 
+    // [ai-cache-bersama-v1] Kata/kalimat yang sama diketuk banyak siswa → jawaban
+    // dipakai bersama. Kuncinya = PROMPT LENGKAP (memuat kata, kalimat, bahasa,
+    // pertanyaan, dan seluruh instruksi), jadi mengubah prompt otomatis membuat
+    // cache lama tak terpakai — tak ada nomor versi yang harus diingat.
+    // Disimpan HANYA jawaban yang jadi (lihat `kirim`).
+    const cacheHit = (data: Record<string, unknown>) =>
+      NextResponse.json(data, { headers: { "x-ai-cache": "hit" } });
+    const kirim = (jalur: string, data: Record<string, unknown>, layak: boolean) => {
+      if (layak) after(() => simpanCacheJson(jalur, data));
+      return NextResponse.json(data);
+    };
+    const askLayak = (a: { answer: string }) =>
+      !!a.answer && !a.answer.startsWith("Maaf, jawaban gagal");
+
     const language = ENGLISH_NAME[langCode] ?? ENGLISH_NAME[langCode.split("-")[0]] ?? "English";
     // Bahasa penjelasan = bahasa terjemahan pilihan pengguna (baseCode). Mis. belajar
     // Indonesia dgn terjemahan Inggris → penjelasan drawer dalam bahasa Inggris.
@@ -482,8 +497,12 @@ export async function POST(req: NextRequest) {
           subject: `The learner is studying this ${language} sentence: "${sentence}".`,
           question,
         });
+        const jalurCache = kunciAi("word-deep", [prompt]);
+        const tersimpan = await ambilCacheJson<Record<string, unknown>>(jalurCache);
+        if (tersimpan) return cacheHit(tersimpan);
         const raw = await generate(prompt, true);
-        return NextResponse.json(parseAsk(raw));
+        const hasil = parseAsk(raw);
+        return kirim(jalurCache, hasil, askLayak(hasil));
       }
 
       // overview: kartu analisa kalimat (arti, struktur/tata bahasa, nada, pecahan).
@@ -515,6 +534,9 @@ export async function POST(req: NextRequest) {
         // atau "Gimana cara bilang 'sebelum' dan 'setelah'?". Maksimal 3 biar ringkas.
         `  "followups": array of EXACTLY 3 short follow-up questions in ${explanationLanguage} that a learner would tap next. Each MUST target a concrete grammar point that actually occurs in THIS sentence — the specific construction/pattern (quote the ${language} words in it), the tense/aspect used, the particle/preposition used, or how to express that same function in general. Phrase them as a learner talking to a tutor (e.g. "Ajarin cara pakai «...»", "Gimana cara bilang ... dalam bahasa ${language}?", "Kapan pakai ...?"). NEVER generic questions like "jelaskan tata bahasanya lebih dalam" or "buat contoh kalimat mirip"\n` +
         `}` + translitHint + idAddress + ` No markdown, no commentary outside the JSON.`;
+      const jalurCache = kunciAi("word-deep", [prompt]);
+      const tersimpan = await ambilCacheJson<Record<string, unknown>>(jalurCache);
+      if (tersimpan) return cacheHit(tersimpan);
       const raw = await generate(prompt, true);
       const s = raw.indexOf("{");
       const e = raw.lastIndexOf("}");
@@ -564,7 +586,7 @@ export async function POST(req: NextRequest) {
             .filter((q) => q.length > 0 && q.length <= 120)
             .slice(0, 3)
         : [];
-      return NextResponse.json({
+      const hasilKalimat = {
         translation: str(parsed.translation),
         literal: str(parsed.literal),
         grammar: str(parsed.grammar),
@@ -575,7 +597,8 @@ export async function POST(req: NextRequest) {
         chunks,
         terms,
         followups,
-      });
+      };
+      return kirim(jalurCache, hasilKalimat, !!hasilKalimat.translation);
     }
 
     if (!word) return NextResponse.json({ error: "no_word" }, { status: 200 });
@@ -598,8 +621,12 @@ export async function POST(req: NextRequest) {
         subject: `The learner is studying the ${language} word "${word}".${ctx}`,
         question,
       });
+      const jalurCache = kunciAi("word-deep", [prompt]);
+      const tersimpan = await ambilCacheJson<Record<string, unknown>>(jalurCache);
+      if (tersimpan) return cacheHit(tersimpan);
       const raw = await generate(prompt, true);
-      return NextResponse.json(parseAsk(raw));
+      const hasil = parseAsk(raw);
+      return kirim(jalurCache, hasil, askLayak(hasil));
     }
 
     // ── Mode overview: kartu belajar terstruktur ─────────────────────────────
@@ -625,6 +652,9 @@ export async function POST(req: NextRequest) {
       `  "terms": array (0-4) of grammatical terms in ${explanationLanguage} that you used above and that a beginner may not know (e.g. "vokatif", "nominatif", "aspek", "gender gramatikal"); empty array if none\n` +
       `}` + translitHint + idAddress + ` No markdown, no commentary outside the JSON.`;
 
+    const jalurCache = kunciAi("word-deep", [prompt]);
+    const tersimpan = await ambilCacheJson<Record<string, unknown>>(jalurCache);
+    if (tersimpan) return cacheHit(tersimpan);
     const raw = await generate(prompt, true);
     const s = raw.indexOf("{");
     const e = raw.lastIndexOf("}");
@@ -693,14 +723,15 @@ export async function POST(req: NextRequest) {
           .slice(0, 4)
       : [];
 
-    return NextResponse.json({
+    const hasilKata = {
       register: str(parsed.register).toLowerCase(),
       usage: str(parsed.usage),
       similar,
       examples,
       conjugation,
       terms,
-    });
+    };
+    return kirim(jalurCache, hasilKata, !!hasilKata.usage && examples.length > 0);
   } catch {
     return NextResponse.json({ error: "failed" }, { status: 200 });
   }

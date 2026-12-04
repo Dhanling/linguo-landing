@@ -6,6 +6,8 @@
 // diisi tanpa lewat klien (alignment stored-cue ↔ hasil dijamin benar karena
 // yang diromanisasi persis baris yang tersimpan).
 
+import { ambilCacheJson, kunciAi, simpanCacheJson } from "@/lib/aiCache"; // [ai-cache-bersama-v1]
+
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 
 // [watch-translit-claude-fallback-v1] Cadangan LINTAS-PROVIDER. Kuota harian
@@ -247,6 +249,17 @@ export async function transliterateBatch(lines: string[], langCode: string): Pro
     `(dialectal) forms; do NOT normalize to a formal/standard register. ` +
     `Do NOT translate the meaning. No notes, no markdown.\n\n${numbered}`;
 
+  // [ai-cache-bersama-v1] Baris transkrip yang sama diminta tiap penonton video →
+  // dirominisasi sekali, lalu dipakai bersama. Kunci = prompt lengkap (memuat
+  // skema, aturan, dan barisnya), jadi mengubah prompt otomatis memakai cache baru.
+  // Isi cache = bacaan per item (urutan `items`), lalu dipetakan ke posisi asli.
+  const jalurCache = kunciAi("translit", [prompt]);
+  const tersimpan = await ambilCacheJson<string[]>(jalurCache);
+  if (Array.isArray(tersimpan) && tersimpan.length === items.length) {
+    items.forEach((x, k) => { out[x.i] = typeof tersimpan[k] === "string" ? tersimpan[k] : ""; });
+    return out;
+  }
+
   // Coba tiap model berurutan sampai ada yang membalas teks non-kosong. Model
   // utama yang mentok kuota harian (429 → "") jadi sinyal untuk coba cadangan.
   // [watch-translit-claude-fallback-v1] …dan kalau SELURUH rantai Gemini kosong
@@ -285,6 +298,12 @@ export async function transliterateBatch(lines: string[], langCode: string): Pro
   } catch {
     /* biarkan slot yang gagal tetap "" — best-effort */
   }
+
+  // Simpan HANYA kalau SEMUA baris dapat bacaan — hasil parsial (model melewatkan
+  // baris, kuota habis di tengah) jangan dibekukan ke cache. Ditunggu (bukan
+  // fire-and-forget) karena dipanggil dari dua route; tulis Storage cuma ±100 ms.
+  const perItem = items.map((x) => out[x.i]);
+  if (perItem.every((t) => t)) await simpanCacheJson(jalurCache, perItem);
 
   return out;
 }

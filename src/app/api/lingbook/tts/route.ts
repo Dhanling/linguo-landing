@@ -5,8 +5,9 @@
 // bila endpoint gagal (mis. kuota Gemini free-tier habis / 429).
 //
 // Env: GEMINI_API_KEY. Optional: GEMINI_TTS_MODEL, GEMINI_TTS_VOICE.
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { batasLaju, ipPemanggil } from "@/lib/rateLimit"; // [audit9-ai-pagar-v1]
+import { ambilCacheAudio, kunciAi, simpanCacheAudio } from "@/lib/aiCache"; // [ai-cache-bersama-v1]
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,7 +86,19 @@ export async function POST(req: NextRequest) {
     }
     const voice = VOICES.has(String(body?.voice)) ? String(body?.voice) : DEFAULT_VOICE;
 
+    // [ai-cache-bersama-v1] Kata/baris yang sama di buku yang sama dibaca banyak
+    // siswa → disintesis sekali (Gemini TTS ditagih per panggilan), lalu dipakai bersama.
+    const jalurCache = kunciAi("lingbook-tts", [GEMINI_MODEL, voice, text], "wav");
+    const tersimpan = await ambilCacheAudio(jalurCache);
+    if (tersimpan) {
+      return NextResponse.json(
+        { audioContent: tersimpan, mimeType: "audio/wav" },
+        { headers: { "Cache-Control": "public, max-age=86400", "x-tts-provider": "cache" } },
+      );
+    }
+
     const out = await synthesizeGemini(text, voice);
+    after(() => simpanCacheAudio(jalurCache, out.audioContent, out.mimeType));
     return NextResponse.json(out, {
       headers: { "Cache-Control": "public, max-age=86400", "x-tts-provider": "gemini" },
     });
