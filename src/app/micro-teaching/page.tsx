@@ -5,7 +5,11 @@ import { useSearchParams } from "next/navigation";
 
 const TEAL = "#1A9E9E";
 
+type MtTautan = { label: string; url: string };
+type MtPaket = { brief?: string; panduan?: string; materi?: MtTautan[]; contoh?: MtTautan[] };
+
 type Applicant = {
+  paket?: MtPaket | null;
   name: string | null;
   deadline: string | null;
   status: string | null;
@@ -37,6 +41,57 @@ function fmtDeadline(iso: string | null | undefined): string {
   } catch {
     return "-";
   }
+}
+
+// [mt-paket-v1] Brief pengajar + materi + panduan micro-teaching (isi dari dashboard).
+function tautanValid(t: MtTautan): boolean {
+  return !!t && typeof t.url === "string" && /^https?:\/\//i.test(t.url.trim());
+}
+
+function PaketMicroTeaching({ paket }: { paket: MtPaket | null | undefined }) {
+  if (!paket) return null;
+  const brief = (paket.brief || "").trim();
+  const panduan = (paket.panduan || "").trim();
+  const materi = (paket.materi || []).filter(tautanValid);
+  const contoh = (paket.contoh || []).filter(tautanValid);
+  if (!brief && !panduan && !materi.length && !contoh.length) return null;
+
+  const daftar = (xs: MtTautan[]) => (
+    <ul className="space-y-1.5">
+      {xs.map((t, i) => (
+        <li key={i}>
+          <a
+            href={t.url.trim()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium underline underline-offset-2"
+            style={{ color: TEAL }}
+          >
+            {t.label?.trim() || `Berkas ${i + 1}`} ↗
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+  const blok = (judul: string, isi: React.ReactNode) => (
+    <details className="group rounded-lg border border-gray-200 bg-white" open>
+      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-gray-800">
+        {judul}
+      </summary>
+      <div className="px-4 pb-4">{isi}</div>
+    </details>
+  );
+  const teks = (t: string) => <p className="whitespace-pre-line text-sm leading-relaxed text-gray-600">{t}</p>;
+
+  return (
+    <div className="mt-5 space-y-2.5">
+      <p className="text-sm font-semibold text-gray-800">Baca dulu sebelum merekam</p>
+      {brief && blok("Teacher Brief", teks(brief))}
+      {materi.length > 0 && blok("Materi yang wajib dipakai", daftar(materi))}
+      {panduan && blok("Panduan & kriteria penilaian", teks(panduan))}
+      {contoh.length > 0 && blok("Contoh micro-teaching", daftar(contoh))}
+    </div>
+  );
 }
 
 function MicroTeachingInner() {
@@ -204,6 +259,8 @@ function MicroTeachingInner() {
           <span className="font-medium text-gray-800">{fmtDeadline(applicant?.deadline)}</span>
         </div>
       </div>
+
+      <PaketMicroTeaching paket={applicant?.paket} />
 
       {deadlinePassed && (
         <div className="mt-3 rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-700">

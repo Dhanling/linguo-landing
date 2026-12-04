@@ -42,7 +42,23 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Pelamar tidak ditemukan." }, { status: 404 });
     }
 
+    // [mt-paket-v1] brief + materi + panduan micro-teaching (diisi tim di dashboard).
+    let paket: unknown = null;
+    try {
+      const pr = await fetch(
+        `${SUPABASE_URL}/rest/v1/app_settings?key=eq.microteaching_paket&select=value&limit=1`,
+        { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }, cache: "no-store" }
+      );
+      if (pr.ok) {
+        const pj = await pr.json();
+        paket = Array.isArray(pj) && pj[0] ? pj[0].value ?? null : null;
+      }
+    } catch (e) {
+      console.error("micro-teaching paket lookup error:", e);
+    }
+
     return NextResponse.json({
+      paket,
       name: a.name ?? null,
       deadline: a.microteaching_deadline ?? null,
       status: a.microteaching_status ?? null,
