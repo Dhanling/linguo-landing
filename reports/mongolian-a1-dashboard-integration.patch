@@ -1,0 +1,74 @@
+diff --git a/src/components/materi/SlideDeckViewer.tsx b/src/components/materi/SlideDeckViewer.tsx
+index ac17a5f1..e8227a34 100644
+--- a/src/components/materi/SlideDeckViewer.tsx
++++ b/src/components/materi/SlideDeckViewer.tsx
+@@ -1,3 +1,4 @@
++import { isMongolianA1Objectives } from "@/src/data/mongolianA1Artwork";
+ import { a1CuteCover } from '../../lib/a1CuteCover';
+ import { isFullBodySessionCover, isSessionVectorCover } from '@/src/data/sessionVectorArtwork';
+ import { isSilabusThematicBodyCover } from "@/src/data/silabusBodyBackground";
+@@ -881,7 +882,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
+      dulu bergeser beberapa piksel → dua panel bertumpuk (laporan owner 30 Okt 2026,
+      Rumania di Linguo Meet). Kini panel CSS transparan dan isinya duduk di panel gambar. */
+   const panelBawaan = isSilabusThematicBodyCover(s.cover) || isCantoneseAdvancedBody(s.cover) || !!frenchTheme || isA1LanguageBodyCover(s.cover) || isA2LanguageBodyCover(s.cover) || isB1LanguageBodyCover(s.cover) || isB2LanguageBodyCover(s.cover) || isPortugueseBrBodyCover(s.cover) || isTestPrepB1BodyCover(s.cover);
+-  const ruangTeks = panelBawaan ? "pr-[25.8cqw]" : kiriSaja ? (isImagegenA2GoalCover(s.cover) ? "pr-[55cqw]" : "pr-[45cqw]") : "pr-[4cqw]";
++  const ruangTeks = panelBawaan ? "pr-[25.8cqw]" : kiriSaja ? ((isMongolianA1Objectives(s.cover) || isImagegenA2GoalCover(s.cover)) ? "pr-[55cqw]" : "pr-[45cqw]") : "pr-[4cqw]";
+   /* Slide yang isinya banyak dikecilkan sedikit supaya tetap muat tanpa gulir. */
+   const kosakata = s.type === "vocab" ? pasangkanLawanKata(s.items || [], s.heading) : [];
+   const pola = s.type === "pattern" ? uraiPola(s.pattern, s.examples) : null;
+diff --git a/src/data/silabusBodyBackground.ts b/src/data/silabusBodyBackground.ts
+index 6c8aa737..463e1676 100644
+--- a/src/data/silabusBodyBackground.ts
++++ b/src/data/silabusBodyBackground.ts
+@@ -1,3 +1,4 @@
++import { isMongolianA1Body } from "./mongolianA1Artwork";
+ /** Latar bergaya tab Tematik: panel putih kiri di atas ilustrasi penuh.
+  * Satu desain per bahasa untuk slide ketiga–penutup di seluruh sesi/sublevel. */
+ const LATAR: Readonly<Record<string, string>> = {
+@@ -67,5 +68,5 @@ const LATAR_TEMATIK = new Set(Object.values(LATAR));
+ 
+ /** Panel putih sudah tertanam di gambar; renderer cukup menaruh materi di atasnya. */
+ export function isSilabusThematicBodyCover(cover?: string): boolean {
+-  return !!cover && LATAR_TEMATIK.has(cover);
++  return isMongolianA1Body(cover) || (!!cover && LATAR_TEMATIK.has(cover));
+ }
+diff --git a/src/lib/dekSilabus.ts b/src/lib/dekSilabus.ts
+index 42e5d726..7b88380a 100644
+--- a/src/lib/dekSilabus.ts
++++ b/src/lib/dekSilabus.ts
+@@ -1,3 +1,4 @@
++import { mongolianA1Artwork } from "@/src/data/mongolianA1Artwork";
+ import { a1CuteCover } from './a1CuteCover';
+ import { sessionVectorArtwork } from '@/src/data/sessionVectorArtwork';
+ import { silabusBodyBackground } from "@/src/data/silabusBodyBackground";
+@@ -78,7 +79,7 @@ export function daftarDek(): Array<{ slug: string; code: string }> {
+ /** Ilustrasi cover/tujuan/latar satu sesi dek (null = belum ada artwork). */
+ function artworkDek(k: string, no: number): { cover: string; objectives: string; latar?: string } | null {
+   // Ilustrasi per sesi didahulukan; paket bersama hanya menjadi cadangan.
+-  return aslSlideArtwork(k, no) ?? bisindoSlideArtwork(k, no) ?? isyaratB1B2Artwork(k, no) ?? cantonBrazilSlideArtwork(k, no) ?? cantoneseSlideArtwork(k, no) ?? testPrepB1Artwork(k, no) ?? a11ImagegenArtwork(k, no) ?? cuteVectorA2Artwork(k, no) ?? dutchSlideArtwork(k, no) ?? germanSlideArtwork(k, no) ?? spanishSlideArtwork(k, no) ?? italianSlideArtwork(k, no)
++  return mongolianA1Artwork(k, no) ?? aslSlideArtwork(k, no) ?? bisindoSlideArtwork(k, no) ?? isyaratB1B2Artwork(k, no) ?? cantonBrazilSlideArtwork(k, no) ?? cantoneseSlideArtwork(k, no) ?? testPrepB1Artwork(k, no) ?? a11ImagegenArtwork(k, no) ?? cuteVectorA2Artwork(k, no) ?? dutchSlideArtwork(k, no) ?? germanSlideArtwork(k, no) ?? spanishSlideArtwork(k, no) ?? italianSlideArtwork(k, no)
+     ?? englishSlideArtwork(k, no) ?? mandarinSlideThemeArtwork(k, no) ?? portugueseBrSlideArtwork(k, no) ?? imagegenA2Artwork(k, no) ?? a11LanguageArtwork(k, no);
+ }
+ 
+@@ -210,7 +211,7 @@ export function rapikanDek(slug: string, code: string, raw: Record<string, any[]
+     if (latarTesB1) bersih.slice(2).forEach((s) => { if (!s.cover) s.cover = latarTesB1; });
+     // Template Tematik menjadi latar akhir setelah pemetaan artwork per level.
+     // Sampul dan tujuan tetap memakai ilustrasi sesinya masing-masing.
+-    const latarIsi = silabusBodyBackground(slug);
++    const latarIsi = mongolianA1Artwork(k, Number(no))?.latar ?? silabusBodyBackground(slug);
+     if (latarIsi) bersih.slice(2).forEach((s) => {
+       s.cover = latarIsi;
+       // Lebar materi mengikuti panel putih bawaan gambar di renderer.
+diff --git a/src/lib/materiSlides.ts b/src/lib/materiSlides.ts
+index b26e8791..86b9a577 100644
+--- a/src/lib/materiSlides.ts
++++ b/src/lib/materiSlides.ts
+@@ -486,7 +486,7 @@ export function normalizeSlide(raw: any): MateriSlide | null {
+   const noSesi = Number(/^Sesi\s+(\d+)/i.exec(str(raw.heading))?.[1]) || undefined;
+   const noSesiAsl = noSesi || 1;
+   const cover = upgradeVectorSessionCover(upgradeAslCover(upgradeEnglishSessionCover(upgradeImagegenA2Cover(str(raw.cover), noSesi), noSesi, str(raw.sublevel)), noSesiAsl, str(raw.sublevel) || 'A1.1'), noSesi, str(raw.sublevel), raw.type === 'title');
+-  if (/^\/slide-cover\/(?:(?:a1-cute-2026-11|french-themes|spanish-themes|spanish-v2|portuguese-br|mandarin-themes|dutch-(?:a[12]-[1-4]|b1-[1-4]|b2-[1-7]))\/)?[\w.-]+$/.test(cover)) {
++  if (/^\/slide-cover\/(?:(?:mongolian-a1-german-v1|a1-cute-2026-11|french-themes|spanish-themes|spanish-v2|portuguese-br|mandarin-themes|dutch-(?:a[12]-[1-4]|b1-[1-4]|b2-[1-7]))\/)?[\w.-]+$/.test(cover)) {
+     // Decks saved before the illustrated artwork was ready contain the old
+     // deterministic SVG path. Resolve that specific built-in asset to the
+     // current session artwork, preserving uploaded/custom cover choices.

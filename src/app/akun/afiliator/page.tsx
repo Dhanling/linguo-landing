@@ -21,6 +21,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom"; // linguo-patch:afiliator-payout-modal-portal-v1
 import { supabase } from "@/lib/supabase-client";
+import { signInWithGoogle } from "@/lib/googleSignIn";
 import RekeningForm from "./RekeningForm";
 import KomisiKalkulator from "@/components/afiliator/KomisiKalkulator";
 import { tierKeyFromDb } from "@/lib/affiliate-komisi";
@@ -730,10 +731,7 @@ function AfiliatorLogin() {
   async function loginGoogle() {
     setErr(null);
     setGoogleBusy(true);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/akun/afiliator` },
-    });
+    const { error } = await signInWithGoogle(`${window.location.origin}/akun/afiliator`); // [google-login-domain-linguo-v1]
     if (error) {
       setErr(error.message);
       setGoogleBusy(false);

@@ -7,6 +7,7 @@
 //   visitor_name/visitor_wa disimpan di ling_chat_sessions (kolom sudah ada, tanpa migrasi)
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { programForLead } from "@/lib/lingLeadTag";
 import { resolveEtpBatches, todayWIBISO } from "@/lib/etpBatches";
 import { fetchJadwalKelas, jadwalGelombang, jadwalPdfFileName } from "@/lib/jadwalKelasPdf";
 import { PRICE_CATEGORIES, getSemiPrivatePrice } from "@/lib/trial-pricing";
@@ -243,7 +244,7 @@ Jadwal & ketentuan:
 - JUMLAH PENDAFTAR & SISA KUOTA batch Reguler/ETP juga TIDAK ADA di daftar fakta ini. Angkanya cuma ada di penanda [KUOTA] pada blok "JADWAL BATCH ..." (ditarik realtime dari database pendaftaran, sama dengan yang dipakai halaman linguo.id/jadwal-kelas-reguler). Jangan mengarang jumlah peserta.
 - BATAS PENDAFTARAN (deadline) batch Reguler/ETP juga cuma ada di penanda [PENDAFTARAN] pada blok "JADWAL BATCH ...". Jangan menghitung atau mengarang tanggal penutupan sendiri.
 - Private 16x pertemuan: maksimal selesai 5 bulan, sisa sesi hangus setelahnya.
-- RESCHEDULE / GANTI JADWAL SESI: BOLEH untuk kelas PRIVATE, SEMI-PRIVATE & KIDS (jadwalnya fleksibel), syaratnya siswa mengabari pengajar di grup WA kelas paling lambat H-1 (sehari sebelum jadwal) → sesinya dipindah ke waktu pengganti yang disepakati. Kalau kabarnya baru masuk MENDADAK di hari-H atau siswa tidak hadir tanpa kabar, sesinya TETAP DIHITUNG MASUK (hangus) & tidak diganti di lain waktu. Semi-Private: waktu penggantinya harus disepakati semua anggota grup. REGULER & ETP/Test Prep TIDAK bisa reschedule — jadwalnya fix per batch, sesi tetap berjalan walaupun siswa berhalangan. Pertanyaan "kalau ada halangan bisa reschedule nggak?" dijawab "bisa" LALU sebutkan syarat H-1 dan konsekuensi kalau mendadak — DILARANG menjawab cuma "jadwalnya fleksibel, tinggal koordinasi dengan pengajar".
+- RESCHEDULE / GANTI JADWAL SESI: BOLEH untuk kelas PRIVATE, SEMI-PRIVATE & KIDS (jadwalnya fleksibel), syaratnya siswa mengabari pengajar di grup WA kelas paling lambat H-1 (sehari sebelum jadwal) → sesinya dipindah ke waktu pengganti yang disepakati. Kalau kabarnya baru masuk MENDADAK di hari-H atau siswa tidak hadir tanpa kabar, sesinya TETAP DIHITUNG MASUK (hangus) & tidak diganti di lain waktu. Semi-Private: waktu penggantinya harus disepakati semua anggota grup. REGULER & ETP/Test Prep TIDAK ADA reschedule sama sekali — jadwalnya fix per batch, kelasnya tetap berjalan untuk semua peserta walaupun ada siswa yang berhalangan, dan izin yang dikabari H-1 (atau lebih awal) pun TIDAK membuat sesinya dipindah/diganti; aturan 'kabari H-1 supaya sesinya dipindah' HANYA berlaku untuk Private, Semi-Private, Kids & kelas non-Reguler lain. Siswa Reguler/ETP yang izin tidak hadir (kapan pun kabarnya masuk): ucapkan terima kasih sudah mengabari, sampaikan kelasnya tetap berjalan sesuai jadwal batch dan pertemuan itu tetap terhitung, lalu arahkan mengejar materinya lewat materi & rekaman sesi di dashboard siswa linguo.id/akun (menu "Kelas & Materi") — DILARANG menulis 'kalau ada halangan lagi kabari pengajar H-1 supaya sesinya bisa dipindah' ke siswa Reguler/ETP. Tanda siswa Reguler/ETP: kelasnya tercatat Kelas Reguler/English Test Preparation, ada konteks batch/gelombang, atau link kelasnya dari ruang batch berlabel 'Pertemuan N'. Kalau jenis kelasnya belum jelas, JANGAN menjanjikan sesinya bisa dipindah. Pertanyaan "kalau ada halangan bisa reschedule nggak?" dijawab "bisa" LALU sebutkan syarat H-1 dan konsekuensi kalau mendadak — DILARANG menjawab cuma "jadwalnya fleksibel, tinggal koordinasi dengan pengajar".
 - Kelas Reguler dibuka minimal 8 siswa. Kalau kuota tidak terpenuhi: menunggu/deposit batch berikutnya, pindah program, pindah Private/Semi-Private, tukar produk digital, atau refund PENUH tanpa potongan.
 - Siswa Private tetap dibuatkan grup WA (1 pengajar + 1 siswa + 1 admin).
 
@@ -487,19 +488,6 @@ function normWa(v: string): string | null {
   else if (d.startsWith("8")) d = "62" + d;
   return d.length >= 10 && d.length <= 16 ? d : null;
 }
-
-const PRODUCT_LABEL: Record<string, string> = {
-  private: "Kelas Private",
-  semi_private: "Kelas Semi-Private",
-  reguler: "Kelas Reguler",
-  kids: "Kelas Anak",
-  test_prep: "Test Prep",
-  trial: "Trial Class",
-  simulasi: "Simulasi Tes",
-  corporate: "Corporate",
-  elearning: "E-Learning",
-  ebook: "E-Book",
-};
 
 function sb() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -1199,7 +1187,9 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 // /api/deck-generate & /api/word-deep.
 const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest"];
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY || "";
-const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || "deepseek-chat";
+// [ling-chat-deepseek-utama-v1] `deepseek-flash` dulu, alias lama `deepseek-chat`
+// cadangan — samakan dengan lib/ownerBriefNews.ts.
+const DEEPSEEK_MODELS = [process.env.DEEPSEEK_MODEL || "deepseek-flash", "deepseek-chat"];
 
 async function callAnthropicChat(system: string, msgs: ChatMsg[]): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -1279,32 +1269,36 @@ async function callGeminiChat(system: string, msgs: ChatMsg[]): Promise<string> 
 // DeepSeek: API ala OpenAI, kantong tagihannya terpisah dari Anthropic & Gemini.
 async function callDeepSeekChat(system: string, msgs: ChatMsg[]): Promise<string> {
   if (!DEEPSEEK_API_KEY) return "";
-  try {
-    const r = await fetch("https://api.deepseek.com/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: DEEPSEEK_MODEL,
-        temperature: 0.6,
-        max_tokens: 1024,
-        messages: [{ role: "system", content: system }, ...msgs],
-        response_format: { type: "json_object" },
-      }),
-    });
-    if (!r.ok) {
-      console.error("[ling-chat] deepseek", r.status, (await r.text()).slice(0, 300));
-      return "";
+  for (const model of [...new Set(DEEPSEEK_MODELS)]) {
+    try {
+      const r = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.6,
+          max_tokens: 1024,
+          messages: [{ role: "system", content: system }, ...msgs],
+          response_format: { type: "json_object" },
+          // deepseek-flash berpikir secara bawaan — nalarnya memakan max_tokens.
+          ...(model === "deepseek-chat" ? {} : { thinking: { type: "disabled" } }),
+        }),
+      });
+      if (!r.ok) {
+        console.error("[ling-chat] deepseek", model, r.status, (await r.text()).slice(0, 300));
+        continue;
+      }
+      const data = (await r.json()) as { choices?: Array<{ message?: { content?: string } }> };
+      const text = data.choices?.[0]?.message?.content;
+      if (typeof text === "string" && text.trim()) return text.trim();
+    } catch (e) {
+      console.error("[ling-chat] deepseek error", model, e);
     }
-    const data = (await r.json()) as { choices?: Array<{ message?: { content?: string } }> };
-    const text = data.choices?.[0]?.message?.content;
-    return typeof text === "string" ? text.trim() : "";
-  } catch (e) {
-    console.error("[ling-chat] deepseek error", e);
-    return "";
   }
+  return "";
 }
 
 /* ── [ling-chat-jadwal-pdf-v1] Tanya jadwal Reguler/ETP → kirim PDF ──────────
@@ -1361,9 +1355,11 @@ function jadwalCaption(text: string, gelombang: string, adaReg: boolean, adaEtp:
 /** Balasan mentah model (JSON kontrak Ling). "" = semua penyedia gagal. */
 async function callChatLLM(system: string, msgs: ChatMsg[]): Promise<string> {
   return (
-    (await callAnthropicChat(system, msgs)) ||
+    // [ling-chat-deepseek-utama-v1] 5 Okt 2026: DeepSeek paling depan (termurah,
+    // sama dengan jalur Inbox), Claude Haiku tinggal jaring terakhir.
+    (await callDeepSeekChat(system, msgs)) ||
     (await callGeminiChat(system, msgs)) ||
-    (await callDeepSeekChat(system, msgs))
+    (await callAnthropicChat(system, msgs))
   );
 }
 
@@ -1399,6 +1395,9 @@ export async function POST(req: Request) {
     // --- Logging + ambil status/tiket (best-effort, ga boleh ngerusak chat) ---
     let ticket_no: string | null = null;
     let status = "bot";
+    let visitorName: string | null = null;
+    let hasContact = false;
+    let visitorWa: string | null = null;
     const db = sb();
     if (db && sessionId) {
       try {
@@ -1407,11 +1406,14 @@ export async function POST(req: Request) {
           .upsert({ id: sessionId, page }, { onConflict: "id", ignoreDuplicates: true });
         const { data: s } = await db
           .from("ling_chat_sessions")
-          .select("ticket_no,status")
+          .select("ticket_no,status,visitor_name,visitor_wa")
           .eq("id", sessionId)
           .maybeSingle();
         if (s) {
           ticket_no = (s as { ticket_no: string | null }).ticket_no;
+          visitorName = (s as { visitor_name: string | null }).visitor_name;
+          visitorWa = (s as { visitor_wa: string | null }).visitor_wa;
+          hasContact = !!visitorWa;
           status = (s as { status: string }).status || "bot";
         }
         const last = msgs[msgs.length - 1];
@@ -1493,7 +1495,12 @@ export async function POST(req: Request) {
         getTeacherBlock(),
         getFxBlock(),
       ]);
-      return [SYSTEM, sched, offline, teacher, fxBlock].filter(Boolean).join("\n\n");
+      // [ling-prechat-kontak-v1] kontak sudah diisi lewat form sebelum chat →
+      // jangan minta nama/WA lagi.
+      const contact = hasContact
+        ? `DATA PENGUNJUNG: nama, nomor WhatsApp & email user SUDAH tercatat lewat form sebelum chat${visitorName ? ` (nama: ${visitorName}, sapa "kak ${visitorName.split(/\s+/)[0]}")` : ""}. JANGAN minta nama/nomor WA/email lagi.`
+        : "";
+      return [SYSTEM, contact, sched, offline, teacher, fxBlock].filter(Boolean).join("\n\n");
     })();
 
     const rawText = await callChatLLM(systemPrompt, msgs);
@@ -1546,13 +1553,36 @@ export async function POST(req: Request) {
             name: out.lead_name || "Visitor Chat Web",
             wa_number: wa,
             language: out.language,
-            program: (out.product && PRODUCT_LABEL[out.product]) || null,
+            program: programForLead(out.product, out.language),
             source: "ling-chat" + (ticket_no ? ` · ${ticket_no}` : ""),
           });
           lead_captured = true;
         }
       } catch {
         /* gagal simpan lead: jangan ganggu chat */
+      }
+    }
+
+    // [ling-lead-tag-v1] Lead dari form kontak pra-chat dibuat sebelum ada
+    // obrolan (Bahasa/Program kosong). Tiap balasan, klasifikasi AI terbaru
+    // mengisi lead sesi ini — hanya lead ling-chat yang belum bayar & masih baru.
+    if (db && visitorWa && !lead_captured && (out.language || out.product)) {
+      try {
+        const patch: Record<string, string> = {};
+        if (out.language) patch.language = out.language;
+        const program = programForLead(out.product, out.language);
+        if (program) patch.program = program;
+        if (Object.keys(patch).length) {
+          await db
+            .from("leads")
+            .update(patch)
+            .eq("wa_number", visitorWa)
+            .ilike("source", "ling-chat%")
+            .or("payment_status.is.null,payment_status.eq.NONE")
+            .gte("created_at", new Date(Date.now() - 3 * 86400000).toISOString());
+        }
+      } catch {
+        /* abaikan */
       }
     }
 

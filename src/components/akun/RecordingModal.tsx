@@ -16,6 +16,7 @@ import { ExternalLink, Loader2, Video, X } from "lucide-react";
 import { resolveSessionForGate } from "@/lib/supabase-client";
 import { recordingRoomId, isDirectVideoUrl } from "@/lib/classRoom";
 import { ClassVideoPlayer } from "./ClassVideoPlayer";
+import { freshRecordingUrl } from "@/lib/classRecordingsClient";
 
 interface RecordingItem {
   key: string;
@@ -42,6 +43,9 @@ export default function RecordingModal({
   onClose: () => void;
 }) {
   const [st, setSt] = useState<State>({ s: "loading" });
+  // Dihitung di sini, bukan cuma di dalam efek: pemutar butuh roomId-nya untuk
+  // minta tautan baru saat signed URL-nya kedaluwarsa di tengah tontonan.
+  const roomId = isDirectVideoUrl(recordingUrl) ? null : recordingRoomId(recordingUrl);
 
   useEffect(() => {
     let alive = true;
@@ -51,7 +55,6 @@ export default function RecordingModal({
       setSt({ s: "ok", items: [{ key: recordingUrl, url: recordingUrl, recordedAt: "", sizeBytes: 0 }] });
       return;
     }
-    const roomId = recordingRoomId(recordingUrl);
     if (!roomId) { setSt({ s: "external", url: recordingUrl }); return; }
     (async () => {
       // [rekaman-pov-pratinjau-v1] Tanpa sesi Supabase pun tetap dicoba: mode
@@ -85,7 +88,7 @@ export default function RecordingModal({
       }
     })();
     return () => { alive = false; };
-  }, [recordingUrl]);
+  }, [recordingUrl, roomId]);
 
   // Escape menutup — kecuali saat video sedang layar penuh (Escape milik dia dulu).
   useEffect(() => {
@@ -123,7 +126,7 @@ export default function RecordingModal({
           <div className="min-w-0 flex-1">
             <div className="truncate text-[14.5px] font-extrabold">{title || "Rekaman Kelas"}</div>
             <div className="truncate text-[11.5px] font-semibold text-[#8FB8B4]">
-              Tautan pemutaran berlaku 1 jam — tutup lalu buka lagi kalau kedaluwarsa.
+              Tautan pemutaran diperbarui sendiri kalau kedaluwarsa saat ditonton.
             </div>
           </div>
           <button
@@ -147,7 +150,14 @@ export default function RecordingModal({
           <div className="flex flex-col gap-3">
             {st.items.map((r, i) => (
               <div key={r.key}>
-                <ClassVideoPlayer src={r.url} autoPlay={i === 0} keyboard={i === 0} />
+                <ClassVideoPlayer
+                  src={r.url}
+                  autoPlay={i === 0}
+                  keyboard={i === 0}
+                  // Berkas langsung (mp4 di Drive/Storage publik) tak punya
+                  // tautan untuk diperbarui — cuma rekaman bucket privat.
+                  onStaleSrc={roomId ? () => freshRecordingUrl(roomId, r.key) : undefined}
+                />
                 {st.items.length > 1 && r.recordedAt && (
                   <p className="m-0 px-4 py-1.5 text-[12px] font-bold text-[#8FB8B4]">{fmtDate(r.recordedAt)}</p>
                 )}

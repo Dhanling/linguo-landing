@@ -58,6 +58,7 @@ const EXCLUDED = [
   "/micro-teaching",
   "/simulasi",
   "/watch",
+  "/link", // [link-bio-v1] halaman link bio — pengunjung datang untuk memilih tombol
 ];
 
 export default function PosterPopup() {

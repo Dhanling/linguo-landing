@@ -19,6 +19,8 @@
 // mencuri kredit dari iklan yang sebenarnya membawa orang itu.
 // ============================================================================
 
+import { bioSourceFromPath } from "./bioSource";
+
 export type AdAttribution = {
   fbclid?: string;
   gclid?: string;
@@ -171,6 +173,13 @@ export function captureAdAttribution(): AdAttribution | null {
   for (const k of UTM_KEYS) {
     const v = clean(sp.get(k));
     if (v) (urlUtms as Record<string, string>)[k] = v;
+  }
+  // [link-bio-v1] /link/<kanal> = link bio tanpa query string; perlakukan
+  // seperti ?utm_source=<kanal>&utm_medium=bio supaya lead-nya ikut beratribusi.
+  const bio = bioSourceFromPath(window.location.pathname);
+  if (bio && !urlUtms.utm_source) {
+    urlUtms.utm_source = bio;
+    urlUtms.utm_medium = "bio";
   }
 
   let next: AdAttribution;

@@ -5,12 +5,18 @@
 // na'at, mudhaf ilaih — butuh penalaran sintaksis, jadi dikerjakan AI. Morfologi
 // dioper ke prompt sebagai PEGANGAN supaya model tak mengarang kasus/akar sendiri.
 //
-// Biaya: GET per kunci ayat + CDN s-maxage setahun → tiap ayat (maks 6.236)
-// digenerate SEKALI per region, pembaca berikutnya dilayani cache.
+// Biaya: hasil per ayat disimpan di cache memori instance. Dulu juga di CDN
+// (s-maxage setahun), tapi sejak berbayar [quran-irab-gate-v1] responsnya
+// private/no-store — CDN publik akan membagikan konten berbayar ke siapa saja.
+//
+// Akses: lihat lib/quran/aksesIrab.ts. Tanpa akses → CICIP_IRAB ayat gratis
+// (cookie bertanda tangan), sesudahnya 401 (belum masuk) / 402 (belum beli).
 // Rantai penyedia: DeepSeek → Claude (pola sama dengan /api/word-deep).
 import { NextRequest, NextResponse } from "next/server";
 import { ambilAyat, type HasilIrab } from "@/lib/quran/sumber";
 import { ringkasKata, uraiSegmen, type SegmenMentah } from "@/lib/quran/morfologi";
+import { CICIP_IRAB, cekAksesIrab } from "@/lib/quran/aksesIrab";
+import { COOKIE_CICIP, bacaCicip, tulisCicip } from "@/lib/quran/cicipIrab";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -117,6 +123,37 @@ export async function GET(req: NextRequest) {
   if (!m || Number(m[1]) < 1 || Number(m[1]) > 114) {
     return NextResponse.json({ error: "ayat tidak valid" }, { status: 400 });
   }
+
+  const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || null;
+  const akses = await cekAksesIrab(token).catch(() => ({ login: !!token, akses: false }) as const);
+  let cicip: string[] | null = null; // null = akses penuh, tak menghitung cicip
+  if (!akses.akses) {
+    cicip = bacaCicip(req.cookies.get(COOKIE_CICIP)?.value);
+    if (!cicip.includes(key)) {
+      if (cicip.length >= CICIP_IRAB) {
+        return NextResponse.json(
+          { kunci: akses.login ? "bayar" : "login", cicip: CICIP_IRAB },
+          { status: akses.login ? 402 : 401, headers: { "Cache-Control": "private, no-store" } },
+        );
+      }
+      cicip = [...cicip, key];
+    }
+  }
+  const jawab = (h: HasilIrab) => {
+    const res = NextResponse.json(h, { headers: { "Cache-Control": "private, no-store" } });
+    if (cicip) {
+      res.headers.set("X-Irab-Sisa", String(Math.max(0, CICIP_IRAB - cicip.length)));
+      res.cookies.set(COOKIE_CICIP, tulisCicip(cicip), {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: true,
+        path: "/api/quran",
+        maxAge: 60 * 60 * 24 * 365,
+      });
+    } else res.headers.set("X-Irab-Sisa", "penuh");
+    return res;
+  };
+
   const hit = cache.get(key);
   if (hit) return jawab(hit);
 
@@ -163,8 +200,3 @@ Aturan: satu entri per kata bernomor (jumlahnya ${kata.length}), urutan sama. Is
   cache.set(key, hasil);
   return jawab(hasil);
 }
-
-const jawab = (h: HasilIrab) =>
-  NextResponse.json(h, {
-    headers: { "Cache-Control": "public, s-maxage=31536000, stale-while-revalidate=86400" },
-  });

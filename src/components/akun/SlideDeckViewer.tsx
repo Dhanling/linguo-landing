@@ -1,4 +1,12 @@
 'use client';
+import { isMongolianA2Objectives } from "@/data/mongolianA2Artwork";
+
+import { isMongolianA1Body, isMongolianA1Objectives } from '@/data/mongolianA1Artwork';
+import { a1CuteCover } from '@/lib/a1CuteCover';
+import FrenchThematicSlide, { FrenchThematicTitle } from "./FrenchThematicSlide";
+import { frenchThematicTheme } from "@/data/frenchThematicThemes";
+import PersonalPronounSlide from "./PersonalPronounSlide";
+import { personalPronounTheme } from "@/lib/personalPronouns";
 
 // [materi-slide-v1] Penonton slide materi kelas — sisi SISWA.
 //
@@ -24,6 +32,12 @@ import {
 // [slide-arti-v1] Arti kata yang SAMA dengan kartu ketuk-kata reader e-book
 // (cache memori → localStorage → cache bersama di server).
 import { artiKataEbook, artiTersimpan, type HasilArti } from "@/lib/ebookKata";
+
+import ArabicPronounSlide from "./ArabicPronounSlide";
+import { ARABIC_PRONOUN_BACKGROUND, isMsaPronounSlide } from "@/lib/arabicPronouns";
+import NumberSlide from "./NumberSlide";
+import { numberSlideTheme } from "@/lib/numberSlideTheme";
+import DutchNumberSlide, { isDutchNumberSlide } from "./DutchNumberSlide";
 
 const TEAL = "#1A9E9E";
 /** Ada di /public kedua repo (dashboard & landing). */
@@ -217,7 +231,25 @@ function KuisPilihan({ s, kunci, aksen }: { s: MateriSlide; kunci?: boolean; aks
 /* ── Isi satu slide ──────────────────────────────────────────────────────── */
 
 export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean; lang?: string | null }) {
+  if (isMsaPronounSlide(s, lang)) {
+    return <ArabicPronounSlide key={s.heading} slide={s} renderSpeech={text => <Ucap teks={text} lang="ar" />} />;
+  }
+  const frenchTheme = frenchThematicTheme(s);
+  if (frenchTheme && s.type === 'title') return <FrenchThematicTitle theme={frenchTheme} />;
+  if (frenchTheme && s.type === 'vocab') return <FrenchThematicSlide key={s.heading} slide={s} theme={frenchTheme} renderSpeech={text => <Ucap teks={text} lang="fr" />} />;
+  const pronounTheme = personalPronounTheme(s, lang);
+  if (pronounTheme && !('visual' in s && s.visual)) {
+    return <PersonalPronounSlide key={`${pronounTheme.slug}:${s.heading}`} slide={s} theme={pronounTheme} lang={lang} renderSpeech={text => <Ucap teks={text} lang={lang || pronounTheme.code} />} />;
+  }
+  const numberTheme = numberSlideTheme(s, lang);
+  if (numberTheme && !('visual' in s && s.visual)) {
+    return <NumberSlide key={`${numberTheme.slug}:${s.heading}`} slide={s} theme={numberTheme} lang={lang} renderSpeech={text => <Ucap teks={text} lang={lang || numberTheme.code} />} />;
+  }
   const tema = TEMA[s.type] || TEMA.points;
+
+  if (isDutchNumberSlide(s, lang)) {
+    return <DutchNumberSlide key={s.heading} slide={s} renderSpeech={text => <Ucap teks={text} lang={lang} />} />;
+  }
 
   if (s.type === "title") {
     /* [slide-sampul-v1] Dengan gambar sampul, judul naik ke separuh atas (langit
@@ -249,6 +281,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
      putih di dalamnya (putih di atas putih kehilangan bentuk). */
   const panel = !!s.cover;
   const kiriSaja = s.ruang === "kiri";
+  const panelMongolia = isMongolianA1Body(s.cover);
   /* Slide yang isinya banyak dikecilkan sedikit supaya tetap muat tanpa gulir. */
   const n = s.items?.length || s.lines?.length || s.quiz?.length || s.examples?.length || s.points?.length || s.questions?.length || 0;
   /* [dialog-gulir-v1] Dialog tidak dikecilkan dan tidak dibagi dua kolom:
@@ -259,13 +292,13 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
     : n > 6 ? 0.88 : 1;
 
   return (
-    <div className={panel ? `h-full pb-[2.6cqh] pl-[4cqw] pt-[4.8cqh] ${kiriSaja ? "pr-[45cqw]" : "pr-[4cqw]"}` : "contents"}>
+    <div className={panel ? `h-full pb-[2.6cqh] pl-[4cqw] pt-[4.8cqh] ${panelMongolia ? "pr-[25.8cqw]" : kiriSaja ? ((isMongolianA1Objectives(s.cover) || isMongolianA2Objectives(s.cover)) ? "pr-[55cqw]" : "pr-[45cqw]") : "pr-[4cqw]"}` : "contents"}>
     <div className={panel
       ? "flex h-full flex-col rounded-[2.2cqw] px-[2.8cqw] pb-[1.4cqh] pt-[2.6cqh]"
       : `flex h-full flex-col pb-[1.5cqh] pl-[6cqw] pt-[5cqh] ${kiriSaja ? "pr-[46cqw]" : "pr-[6cqw]"}`}
       style={panel ? {
-        background: "rgba(255,255,255,0.9)", border: "1px solid rgba(255,255,255,0.95)",
-        boxShadow: "0 0.5cqw 2.2cqw rgba(15,80,90,0.16)", ["--tepi" as string]: tema.lembut,
+        background: panelMongolia ? "transparent" : "rgba(255,255,255,0.9)", border: panelMongolia ? "none" : "1px solid rgba(255,255,255,0.95)",
+        boxShadow: panelMongolia ? "none" : "0 0.5cqw 2.2cqw rgba(15,80,90,0.16)", ["--tepi" as string]: tema.lembut,
       } : undefined}>
       <div className={`shrink-0 ${kiriSaja ? "" : "pr-[9%]"}`}>
         <span className="inline-block rounded-full px-[0.9em] py-[0.2em] text-[clamp(0.5rem,1cqw,0.7rem)] font-extrabold uppercase tracking-[0.12em] text-white"
@@ -443,7 +476,7 @@ export function SlideCard({ s, showAnswers, lang, className = "" }: {
 }) {
   const tema = TEMA[s.type] || TEMA.points;
   const judul = s.type === "title";
-  const sampul = s.cover || null;
+  const sampul = isMongolianA1Body(s.cover) ? s.cover : isMsaPronounSlide(s, lang) ? ARABIC_PRONOUN_BACKGROUND : personalPronounTheme(s, lang)?.image || (isDutchNumberSlide(s, lang) ? "/slide-cover/dutch-numbers/background-reference-v3.jpg" : numberSlideTheme(s, lang)?.image || a1CuteCover(s.cover, judul) || null);
   return (
     // `container-type: size` bikin clamp(...cqw) menskala ikut LEBAR KARTU, bukan
     // lebar layar — itu yang bikin teks slide ikut membesar saat fullscreen.

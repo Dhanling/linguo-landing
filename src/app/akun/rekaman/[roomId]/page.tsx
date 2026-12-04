@@ -16,6 +16,7 @@ import { Loader2, RefreshCw, Video, ArrowLeft } from "lucide-react";
 import { resolveSessionForGate } from "@/lib/supabase-client"; // [auth-gate-resilient-v1]
 import StudentShell, { type AkunTab } from "@/components/akun/StudentShell";
 import { ClassVideoPlayer } from "@/components/akun/ClassVideoPlayer";
+import { freshRecordingUrl } from "@/lib/classRecordingsClient";
 
 interface RecordingItem {
   key: string;
@@ -95,7 +96,7 @@ export default function RekamanKelasPage() {
 
         <h1 className="text-[19px] font-extrabold text-[#12172B]">Rekaman Kelas</h1>
         <p className="mt-1 text-[13px] font-medium text-gray-500">
-          Rekaman hanya bisa diputar oleh kamu — tautannya berlaku 1 jam, muat ulang halaman kalau kedaluwarsa.
+          Rekaman hanya bisa diputar oleh kamu — tautannya diperbarui sendiri kalau kedaluwarsa saat ditonton.
         </p>
 
         {recordings === null ? (
@@ -107,7 +108,12 @@ export default function RekamanKelasPage() {
             {recordings.map((r, i) => (
               <div key={r.key} className="overflow-hidden rounded-2xl border border-slate-100 bg-white">
                 {/* [vc-player-v1] Pemutar sendiri: ← → maju/mundur, spasi putar/jeda. */}
-                <ClassVideoPlayer src={r.url} autoPlay={false} keyboard={i === 0} />
+                <ClassVideoPlayer
+                  src={r.url}
+                  autoPlay={false}
+                  keyboard={i === 0}
+                  onStaleSrc={() => freshRecordingUrl(params.roomId, r.key)}
+                />
                 <div className="flex items-center justify-between gap-3 px-4 py-3">
                   <span className="text-[13px] font-bold text-[#12172B]">{fmtDate(r.recordedAt)}</span>
                   <span className="text-[12px] font-medium text-gray-400">{fmtSize(r.sizeBytes)}</span>

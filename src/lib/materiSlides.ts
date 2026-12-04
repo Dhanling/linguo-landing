@@ -1,3 +1,4 @@
+import { a1CuteCover } from './a1CuteCover';
 import { pteB11Cover } from './pteB11Cover';
 // [materi-slide-v1] Format slide untuk materi kelas (`class_materials`).
 //
@@ -230,8 +231,8 @@ export function normalizeSlide(raw: any): MateriSlide | null {
   // [slide-sampul-v1] Hanya berkas di /slide-cover — dek buatan AI atau baris
   // lama tak bisa menyelipkan gambar dari alamat lain.
   const cover = str(raw.cover);
-  if (/^\/slide-cover\/(?:(?:pte-b1-1-minimal-v1|spanish-themes|dutch-(?:a[12]-[1-4]|b1-[12]))\/)?[\w.-]+$/.test(cover)) {
-    s.cover = pteB11Cover(cover, type === "title");
+  if (/^\/slide-cover\/(?:(?:pte-b1-1-minimal-v1|mongolian-a2-german-v1|mongolian-a1-german-v1|a1-minimal-spanish-v2|a1-cute-2026-11|priority-goals-v1|spanish-themes|spanish-v2|portuguese-br|mandarin-a1-1|dutch-(?:a[12]-[1-4]|b1-[1-4]|b2-[1-7]))\/)?[\w.-]+$/.test(cover)) {
+    s.cover = pteB11Cover(a1CuteCover(cover, type === "title") ?? cover, type === "title");
     if (raw.ruang === "kiri" && type !== "title") s.ruang = "kiri";
   }
 

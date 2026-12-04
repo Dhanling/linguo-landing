@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { supabase } from "@/lib/supabase-client";
+import { signInWithGoogle } from "@/lib/googleSignIn";
 import Link from "next/link";
 
 export default function StudentLoginPage() {
@@ -11,12 +11,7 @@ export default function StudentLoginPage() {
     setLoading(true);
     setError("");
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin + "/student/dashboard",
-        },
-      });
+      const { error } = await signInWithGoogle(window.location.origin + "/student/dashboard"); // [google-login-domain-linguo-v1]
       if (error) setError(error.message);
     } catch (e: any) {
       setError(e.message);

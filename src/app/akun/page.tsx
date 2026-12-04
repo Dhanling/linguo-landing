@@ -19,6 +19,7 @@ import { tanpaSesiSintetis } from "@/lib/sesiSintetis"; // [jadwal-hantu-hidden-
 import { LangSlugFlag } from "@/components/RectFlag"; // [materi-flag-pie-v1] bendera rounded-rect (data bendera-nya lazy)
 import { sapaan, initial as callInitial } from "@/lib/teacherName"; // [teacher-sapaan-v1] "Kak Dhani", bukan nama lengkap
 import { supabase, initialAuthError, peekSessionUser, adoptImplicitSessionFromUrl, resolveSessionForGate } from "@/lib/supabase-client"; // [akun-oauth-error-surface-v2] [perf:session-cookie-peek-v1] [auth-implicit-hash-adopt-v1] [auth-gate-resilient-v1]
+import { signInWithGoogle as signInWithGoogleDirect } from "@/lib/googleSignIn"; // [google-login-domain-linguo-v1]
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
@@ -3356,10 +3357,7 @@ export default function AkunPage() {
     // [gate-watch-learn-v1] pertahankan ?next lewat OAuth round-trip → balik ke /akun?next=…
     const nextRaw = new URLSearchParams(window.location.search).get("next");
     const nextQs = nextRaw && nextRaw.startsWith("/") && !nextRaw.startsWith("//") ? `?next=${encodeURIComponent(nextRaw)}` : "";
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/akun${nextQs}` },
-    });
+    const { error } = await signInWithGoogleDirect(`${window.location.origin}/akun${nextQs}`); // [google-login-domain-linguo-v1]
     if (error) setIsSigningIn(false);
   };
 
@@ -3446,7 +3444,15 @@ export default function AkunPage() {
     );
     if (ids.length === 0) return;
     (async () => {
-      const { data } = await supabase.from("teachers").select("id, name, title, avatar_url").in("id", ids);
+      let { data } = await supabase.from("teachers").select("id, name, title, avatar_url").in("id", ids);
+      // [sertifikat-nama-pengajar-v1] RLS `teachers` hanya membuka SELECT untuk anon —
+      // siswa login (authenticated) dapat kosong. Ambil dari route publik (anon key).
+      if (!data || data.length === 0) {
+        try {
+          const res = await fetch(`/api/pengajar-publik?ids=${encodeURIComponent(ids.join(","))}`);
+          if (res.ok) data = (await res.json())?.teachers || null;
+        } catch { /* noop */ }
+      }
       if (!data || data.length === 0) return;
       setTeacherDir((prev) => {
         const next = { ...prev };
@@ -4073,7 +4079,9 @@ export default function AkunPage() {
         language: r.language,
         level: lvl,
         title: CEFR_TITLE[base] || "Program",
-        teacher: r?.teachers?.name || "Pengajar Linguo",
+        // [sertifikat-nama-pengajar-v1] embed `teachers` kosong untuk siswa (RLS) → pakai
+        // direktori pengajar (route publik / RPC batch) sebelum jatuh ke label generik.
+        teacher: r?.teachers?.name || (tidOf(r) ? teacherDir[tidOf(r)!]?.name : undefined) || "Pengajar Linguo",
         product: r.product || undefined, // [pustaka/sertifikat-filter-v1] dipakai filter Kelas Live vs Belajar Mandiri
         status: issued ? "issued" : "progress",
         pct, used, total,
@@ -4085,7 +4093,8 @@ export default function AkunPage() {
         idNo: issued ? `LING-${String(r.language || "XX").slice(0, 2).toUpperCase()}-${base}-${String(r.id).replace(/\D/g, "").slice(0, 6).padStart(6, "0")}` : undefined,
       };
     });
-  }, [activeRegs, jadwalNyata]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeRegs, jadwalNyata, teacherDir, batchTeacherOf]);
   // [akun-split-pending-active-v1] pendingRegs = belum bayar & masih dalam window
   // 24 jam sejak enroll. INI yang dirender di "Perlu Perhatian" (badge Belum Bayar
   // + tombol Bayar + Batalkan). Lewat 24 jam → di-expire effect/cron, hilang dari

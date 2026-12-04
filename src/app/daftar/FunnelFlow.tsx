@@ -23,7 +23,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { RectFlag } from "@/components/RectFlag";
-import { supabase } from "@/lib/supabase-client";
+import { signInWithGoogle } from "@/lib/googleSignIn";
 import {
   getPrivateBase60,
   getSemiPrivatePrice,
@@ -383,10 +383,7 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
       "linguo_funnel=" +
       encodeURIComponent(JSON.stringify({ program, language: lang, level, wa: form.wa, name: form.name })) +
       ";path=/;max-age=600;SameSite=Lax";
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + "/akun" },
-    });
+    await signInWithGoogle(window.location.origin + "/akun"); // [google-login-domain-linguo-v1]
   };
 
   const levels = programSlug ? levelsForProgram(programSlug) : [];

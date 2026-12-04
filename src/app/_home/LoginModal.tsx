@@ -2,6 +2,7 @@
 // [home-rsc-v1] Modal login beranda — dipisah dari bundel awal karena membawa
 // supabase-js (auth). Dimuat lazy oleh HomeLoginModal di _home/islands.tsx.
 import { supabase } from "@/lib/supabase-client";
+import { signInWithGoogle } from "@/lib/googleSignIn";
 import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -97,10 +98,7 @@ export default function LoginModal({ open, onClose }: { open: boolean; onClose: 
   const handleGoogle = async () => {
     setLoading(true); setError("");
     try {
-      await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: window.location.origin + "/akun" },
-      });
+      await signInWithGoogle(window.location.origin + "/akun"); // [google-login-domain-linguo-v1]
     } catch { setError("Gagal login dengan Google."); setLoading(false); }
   };
 

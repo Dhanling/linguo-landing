@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/lib/supabase-client";
+import { signInWithGoogle } from "@/lib/googleSignIn";
 import { useOverlayLock } from "@/lib/overlayStore";
 
 interface Props {
@@ -38,10 +39,7 @@ export default function AuthModal({ open, onClose, onSuccess, intent }: Props) {
     setLoading(true); setError("");
     try {
       document.cookie = "linguo_auth_intent=placement;path=/;max-age=300";
-      const { error: e } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: window.location.origin + "/auth/callback" },
-      });
+      const { error: e } = await signInWithGoogle(window.location.origin + "/auth/callback"); // [google-login-domain-linguo-v1]
       if (e) throw e;
     } catch (e: any) {
       setError(e?.message || "Gagal login dengan Google. Coba lagi.");

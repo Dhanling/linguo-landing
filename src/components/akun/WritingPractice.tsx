@@ -38,6 +38,25 @@ export type MintaNilaiAi = (a: {
   uiLang: "id" | "en";
 }) => Promise<HasilNilaiAi>;
 
+/** [vc-menulis-share-v1] Apa yang sedang tampil di papan — dikirim lewat `onTampil`
+ *  supaya Linguo Meet bisa melukis keterangannya ke kanvas siaran. */
+export type TampilMenulis = {
+  /** Huruf/kata/kalimat yang dilatih (sudah berbentuk frasa untuk set kata/kalimat). */
+  teks: string;
+  baca: string;
+  arti: string;
+  bahasa: string;
+  kode: string;
+  rtl: boolean;
+  set: string;
+  tahap: number;
+  /** Bagian yang sedang ditulis (= teks kalau cuma satu bagian). */
+  bagian: string;
+  iBagian: number;
+  nBagian: number;
+  mode: "goresan" | "bebas";
+};
+
 type Props = {
   /** Kelas warna mengikuti dashboard tempatnya dipasang. */
   skin?: "siswa" | "pengajar";
@@ -45,6 +64,8 @@ type Props = {
   preferLangs?: (string | null | undefined)[];
   speak?: (teks: string, kode: string) => void;
   aiGrade?: MintaNilaiAi;
+  /** [vc-menulis-share-v1] Dipanggil tiap huruf/bagian/mode yang tampil berganti (null = belum ada huruf). */
+  onTampil?: (info: TampilMenulis | null) => void;
 };
 
 /* ── teks antarmuka ───────────────────────────────────────────────────────────
@@ -480,6 +501,7 @@ function PapanGoresan({ jalur, s, tl, onSelesai }: {
         style={{ background: KERTAS, boxShadow: `inset 0 0 0 2px ${gagal ? MERAH : "#cbd5e1"}`, transition: "box-shadow .15s" }}
       >
         <svg
+          data-papan="goresan"
           viewBox={`0 0 ${KOTAK_GORESAN} ${KOTAK_GORESAN}`}
           className="h-full w-full select-none"
           style={{ touchAction: "none", cursor: tuntas ? "default" : "crosshair" }}
@@ -653,6 +675,7 @@ function PapanJiplak({ teks, rtl, lebar = false, s, tl, uiLang, onSkor, mintaAi 
       <div ref={refBungkus} className={`mx-auto w-full ${lebar ? "max-w-[460px]" : "max-w-[360px]"}`}>
         <canvas
           ref={refKanvas}
+          data-papan="jiplak"
           className="mx-auto block select-none rounded-2xl"
           style={{ width: sisi, height: tinggi, touchAction: "none", cursor: "crosshair", boxShadow: "0 0 0 2px #cbd5e1", background: KERTAS }}
           onPointerDown={turun} onPointerMove={gerak} onPointerUp={angkat} onPointerCancel={angkat}
@@ -721,7 +744,7 @@ const SET_SENDIRI = "sendiri";
 const NAMA_TAHAP = ["Huruf", "Kata", "Kalimat"] as const;
 const jumlahAksara = (t: string) => Array.from(t).length;
 
-export default function WritingPractice({ skin = "siswa", preferLangs, speak, aiGrade }: Props) {
+export default function WritingPractice({ skin = "siswa", preferLangs, speak, aiGrade, onTampil }: Props) {
   const uiLang = useUiLang();
   const tl = useCallback((k: string) => (uiLang === "en" ? EN[k] ?? k : k), [uiLang]);
   const s: Skin = SKIN[skin];
@@ -839,6 +862,18 @@ export default function WritingPractice({ skin = "siswa", preferLangs, speak, ai
   const hurufTahap1 = bahasa.sets.filter((x) => (x.stage ?? 1) === 1);
   const dasarKurang = tahapSet > 1 &&
     hurufTahap1.reduce((n, x) => n + lulusDi(x), 0) < hurufTahap1.reduce((n, x) => n + x.glyphs.length, 0) / 2;
+
+  // [vc-menulis-share-v1] Kabari pemasang (Linguo Meet) apa yang sedang tampil.
+  const labelSet = set ? tl(set.label) : tl("Tulis sendiri");
+  const labelBahasa = tl(bahasa.label);
+  useEffect(() => {
+    if (!onTampil) return;
+    onTampil(huruf ? {
+      teks: teksTampil, baca: huruf.r, arti, bahasa: labelBahasa, kode: bahasa.code, rtl: !!bahasa.rtl,
+      set: labelSet, tahap: tahapSet, bagian: teksPapan, iBagian, nBagian: bagian.length,
+      mode: pakaiGoresan ? "goresan" : "bebas",
+    } : null);
+  }, [onTampil, huruf, teksTampil, arti, labelBahasa, bahasa.code, bahasa.rtl, labelSet, tahapSet, teksPapan, iBagian, bagian.length, pakaiGoresan]);
 
   return (
     <div className="space-y-4">

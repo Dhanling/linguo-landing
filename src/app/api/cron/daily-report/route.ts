@@ -39,6 +39,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
+import { bungkusEmailLinguo } from "@/lib/emailChrome";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -1554,7 +1555,9 @@ export async function GET(req: NextRequest) {
       subject:
         `Laporan Harian Linguo - ${dateLabel} — ${rupiah(revYesterday)}` +
         (aksi.length ? `, ${aksi.length} hal perlu ditindak` : ""),
-      html,
+      html: bungkusEmailLinguo(html, {
+        alasanKirim: "Laporan otomatis internal Linguo.",
+      }),
     });
     if (sendErr) {
       console.error("resend send error:", sendErr);

@@ -14,8 +14,30 @@ function clampStr(v: unknown, max: number): string {
   return typeof v === "string" ? v.slice(0, max) : "";
 }
 
+// landing-sumber-utm-v1 — crawler yang menjalankan JS (Googlebot, GPTBot,
+// Lighthouse/PageSpeed harian kita sendiri) dulu ikut tercatat sebagai sesi.
+// (?<!cu) — "CUBOT" itu merek HP Android, bukan bot.
+const BOT_UA_RE =
+  /(?<!cu)bot\b|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|python|curl|wget|axios|node-fetch|go-http/i;
+const CLICK_IDS = ["gclid", "ttclid", "msclkid"];
+
+function insert(table: string, row: Record<string, unknown>) {
+  return fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify(row),
+  });
+}
+
 export async function POST(req: NextRequest) {
   try {
+    if (BOT_UA_RE.test(req.headers.get("user-agent") ?? "")) return ok();
+
     const body = await req.json().catch(() => ({}));
 
     const path = clampStr(body.path, 300);
@@ -33,16 +55,7 @@ export async function POST(req: NextRequest) {
         kind: KINDS.includes(body.kind) ? body.kind : "button",
         device: body.device === "mobile" ? "mobile" : "desktop",
       };
-      await fetch(`${SUPABASE_URL}/rest/v1/landing_click_events`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(click),
-      });
+      await insert("landing_click_events", click);
       return ok();
     }
 
@@ -62,16 +75,18 @@ export async function POST(req: NextRequest) {
       device,
     };
 
-    await fetch(`${SUPABASE_URL}/rest/v1/landing_page_events`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify(row),
-    });
+    // landing-sumber-utm-v1 — kolom sumber hanya dikirim kalau ada isinya, dan
+    // kalau insert-nya ditolak (kolom belum ada: SQL 20261001 belum dijalankan)
+    // barisnya tetap dicatat tanpa kolom itu — view tak boleh hilang.
+    const sumber: Record<string, string> = {};
+    for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+      const v = clampStr(body[k], 80).trim().toLowerCase();
+      if (v) sumber[k] = v;
+    }
+    if (CLICK_IDS.includes(body.click_id)) sumber.click_id = body.click_id;
+
+    const res = await insert("landing_page_events", { ...row, ...sumber });
+    if (!res.ok && Object.keys(sumber).length) await insert("landing_page_events", row);
 
     return ok();
   } catch {

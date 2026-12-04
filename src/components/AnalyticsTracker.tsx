@@ -8,6 +8,7 @@
 // EXCLUDED_PREFIXES). Jalur ini terpisah dari GA4/FB Pixel yang sudah ada.
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { bioSourceFromPath } from "@/lib/bioSource";
 
 // Path yang TIDAK dilacak (area login/akun & alur auth).
 const EXCLUDED_PREFIXES = ["/akun", "/student", "/onboarding", "/auth"];
@@ -32,6 +33,57 @@ function getSessionId(): string {
   }
 }
 
+// landing-sumber-utm-v1 — asal kunjungan yang TIDAK terbaca dari referrer:
+// UTM, click ID iklan, dan kanal halaman /link/<kanal>. Ditangkap sekali di
+// pendaratan lalu disimpan per sesi, karena saat view dikirim (pindah halaman)
+// URL-nya sudah bukan URL pendaratan lagi.
+const SRC_KEY = "linguo-analytics-src";
+const AD_CLICK_PARAMS: [string, string][] = [
+  ["gclid", "gclid"], ["gbraid", "gclid"], ["wbraid", "gclid"],
+  ["ttclid", "ttclid"], ["msclkid", "msclkid"],
+];
+type Source = { utm_source?: string; utm_medium?: string; utm_campaign?: string; click_id?: string };
+
+function captureSource(): void {
+  try {
+    if (sessionStorage.getItem(SRC_KEY)) return; // sentuhan pertama sesi yang dipakai
+    const sp = new URLSearchParams(location.search);
+    const src: Source = {};
+    for (const k of ["utm_source", "utm_medium", "utm_campaign"] as const) {
+      const v = (sp.get(k) || "").trim().toLowerCase().slice(0, 80);
+      if (v) src[k] = v;
+    }
+    const bio = bioSourceFromPath(location.pathname);
+    if (bio && !src.utm_source) {
+      src.utm_source = bio;
+      src.utm_medium = "bio";
+    }
+    const ad = AD_CLICK_PARAMS.find(([p]) => sp.get(p));
+    if (ad) src.click_id = ad[1];
+    if (Object.keys(src).length) sessionStorage.setItem(SRC_KEY, JSON.stringify(src));
+  } catch {
+    // sessionStorage diblokir — sumber jatuh ke referrer saja
+  }
+}
+
+function getSource(): Source {
+  try {
+    return JSON.parse(sessionStorage.getItem(SRC_KEY) || "{}") as Source;
+  } catch {
+    return {};
+  }
+}
+
+// Browser yang dikendalikan skrip (Puppeteer/Playwright/Lighthouse) bukan
+// pengunjung — dulu ikut terhitung sebagai sesi "Langsung" dari desktop.
+function isAutomated(): boolean {
+  try {
+    return navigator.webdriver === true;
+  } catch {
+    return false;
+  }
+}
+
 function getDevice(): "mobile" | "desktop" {
   try {
     return window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop";
@@ -45,6 +97,10 @@ const CTA_RE = /daftar|bayar|beli|checkout|trial|coba|pesan|gabung|mulai|registe
 
 function classifyClick(el: HTMLElement, href: string, label: string): string {
   if (/wa\.me|whatsapp\.com/i.test(href)) return "whatsapp";
+  // data-track-kind memaksa jenisnya — dipakai /link, yang tombolnya penunjuk
+  // jalan (nav), bukan konversi walau labelnya memuat "Coba"/"Daftar".
+  const forced = el.closest<HTMLElement>("[data-track-kind]")?.dataset.trackKind;
+  if (forced) return forced;
   if (el.closest("[data-track]") || CTA_RE.test(label)) return "cta";
   if (href) {
     try {
@@ -61,7 +117,7 @@ function sendClick(target: EventTarget | null) {
   const el = (target as HTMLElement | null)?.closest?.("a, button, [role='button']") as HTMLElement | null;
   if (!el) return;
   const path = location.pathname;
-  if (!isTracked(path)) return;
+  if (!isTracked(path) || isAutomated()) return;
   const href = el instanceof HTMLAnchorElement ? el.getAttribute("href") || "" : "";
   const label = (
     el.getAttribute("data-track") ||
@@ -109,6 +165,7 @@ export default function AnalyticsTracker() {
         referrer: document.referrer,
         duration_ms,
         device: getDevice(),
+        ...getSource(),
       });
       try {
         const blob = new Blob([payload], { type: "application/json" });
@@ -120,15 +177,17 @@ export default function AnalyticsTracker() {
       }
     };
 
+    captureSource();
+
     // Mulai lacak halaman saat ini (kalau termasuk halaman publik).
-    if (isTracked(pathname)) {
+    if (isTracked(pathname) && !isAutomated()) {
       current.current = { path: pathname, enteredAt: Date.now() };
     }
 
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
         flush();
-      } else if (isTracked(pathname) && !current.current) {
+      } else if (isTracked(pathname) && !isAutomated() && !current.current) {
         // kembali ke tab — mulai hitung ulang dari sekarang
         current.current = { path: pathname, enteredAt: Date.now() };
       }

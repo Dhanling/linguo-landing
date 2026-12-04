@@ -26,6 +26,7 @@ import { usePromoMerdeka } from "@/components/PromoMerdeka";
 const EXCLUDED = [
   "/akun", "/student", "/laporan-b2b", "/pendataan", "/payment", "/kuis",
   "/alquran", // [quran-reader-v1] layar baca penuh
+  "/link", // [link-bio-v1] sticker menutupi tombol di halaman link bio
 ];
 
 const POS_KEY = "linguo_promo_merdeka_pos";

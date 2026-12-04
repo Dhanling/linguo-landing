@@ -2,7 +2,8 @@
 // [quran-reader-v1] Panel analisa kata: arti, audio per kata, bedah sharaf per
 // segmen (awalan/batang/akhiran), lalu i'rab satu ayat penuh lewat AI.
 import { useEffect, useState } from "react";
-import { Volume2, X, Sparkles, Loader2, Play, Pause, RotateCcw } from "lucide-react";
+import { Volume2, X, Sparkles, Loader2, Play, Pause, RotateCcw, Lock, LogIn, GraduationCap } from "lucide-react";
+import { supabase } from "@/lib/supabase-client";
 import type { Ayat, HasilIrab, Kata } from "@/lib/quran/sumber";
 import { AUDIO_AYAT, AUDIO_KATA } from "@/lib/quran/sumber";
 import { eja, ringkasKata, romawi, uraiSegmen, type Segmen } from "@/lib/quran/morfologi";
@@ -17,6 +18,8 @@ const WARNA_JENIS: Record<Segmen["jenis"], string> = {
 };
 
 const irabCache = new Map<string, HasilIrab>();
+// [quran-irab-gate-v1] Sisa cicip gratis dari header server ("penuh" = punya akses).
+let sisaCicip: string | null = null;
 
 export default function PanelKata({
   kata,
@@ -40,7 +43,11 @@ export default function PanelKata({
   };
 }) {
   const [segmen, setSegmen] = useState<Segmen[] | null>(null);
-  const [irab, setIrab] = useState<{ status: "idle" | "muat" | "gagal" | "ok"; data?: HasilIrab }>({
+  const [irab, setIrab] = useState<{
+    status: "idle" | "muat" | "gagal" | "ok" | "kunci";
+    data?: HasilIrab;
+    kunci?: "login" | "bayar";
+  }>({
     status: "idle",
   });
 
@@ -64,8 +71,17 @@ export default function PanelKata({
   const muatIrab = async () => {
     setIrab({ status: "muat" });
     try {
-      const r = await fetch(`/api/quran/irab?ayat=${ayat.key}`);
+      const token = (await supabase.auth.getSession()).data.session?.access_token;
+      const r = await fetch(`/api/quran/irab?ayat=${ayat.key}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+      if (r.status === 401 || r.status === 402) {
+        sisaCicip = "0";
+        setIrab({ status: "kunci", kunci: r.status === 401 ? "login" : "bayar" });
+        return;
+      }
       if (!r.ok) throw new Error();
+      sisaCicip = r.headers.get("X-Irab-Sisa");
       const data: HasilIrab = await r.json();
       irabCache.set(ayat.key, data);
       setIrab({ status: "ok", data });
@@ -214,6 +230,16 @@ export default function PanelKata({
               <Sparkles size={16} /> Analisa i&apos;rab ayat ini
             </button>
           )}
+          {irab.status === "idle" && sisaCicip !== "penuh" && (
+            <p className="mt-1.5 text-center text-[11px] text-stone-400">
+              {sisaCicip === null
+                ? `${CICIP} ayat pertama gratis`
+                : sisaCicip === "0"
+                  ? "Cicip gratis sudah habis"
+                  : `Sisa cicip gratis: ${sisaCicip} ayat`}
+            </p>
+          )}
+          {irab.status === "kunci" && <KunciIrab jenis={irab.kunci ?? "login"} />}
           {irab.status === "muat" && (
             <div className="mt-2 flex items-center gap-2 rounded-xl bg-stone-50 px-4 py-3 text-sm text-stone-500">
               <Loader2 size={16} className="animate-spin" /> Menguraikan kedudukan tiap kata…
@@ -274,6 +300,58 @@ export default function PanelKata({
           Teks, terjemah & audio: Quran.com. Morfologi: Quranic Arabic Corpus (corpus.quran.com, GNU GPL).
         </p>
       </div>
+    </div>
+  );
+}
+
+const CICIP = 3; // sama dengan CICIP_IRAB di server
+
+/** Tembok i'rab: belum masuk → ajak masuk; sudah masuk tanpa akses → beli / ikut kelas. */
+function KunciIrab({ jenis }: { jenis: "login" | "bayar" }) {
+  const kembali = typeof window === "undefined" ? "/alquran" : window.location.pathname + window.location.search;
+  return (
+    <div className="mt-2 rounded-2xl border border-teal-100 bg-gradient-to-b from-teal-50 to-white p-4">
+      <div className="flex items-center gap-2 text-sm font-bold text-stone-800">
+        <span className="grid h-7 w-7 place-items-center rounded-full text-white" style={{ background: TEAL }}>
+          <Lock size={14} />
+        </span>
+        Buka i&apos;rab semua 6.236 ayat
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-stone-600">
+        {jenis === "login"
+          ? `Kamu sudah memakai ${CICIP} ayat gratis. Masuk dulu — siswa kelas Bahasa Arab Linguo langsung terbuka tanpa bayar lagi.`
+          : `${CICIP} ayat gratis sudah terpakai. Aktifkan akses I'rab, atau ikut kelas Bahasa Arab Al-Qur'an (siswa aktif gratis).`}
+      </p>
+      <div className="mt-3 flex flex-col gap-2">
+        {jenis === "login" ? (
+          <a
+            href={`/akun?next=${encodeURIComponent(kembali)}`}
+            className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white"
+            style={{ background: TEAL }}
+          >
+            <LogIn size={16} /> Masuk untuk lanjut
+          </a>
+        ) : (
+          <a
+            href="/toko/alquran-irab"
+            className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white"
+            style={{ background: TEAL }}
+          >
+            <Sparkles size={16} /> Aktifkan akses — mulai Rp79rb
+          </a>
+        )}
+        <a
+          href="/bahasa-arab-quran"
+          className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50"
+        >
+          <GraduationCap size={16} /> Ikut kelas Bahasa Arab Al-Qur&apos;an
+        </a>
+      </div>
+      {jenis === "bayar" && (
+        <p className="mt-2 text-[11px] leading-relaxed text-stone-400">
+          Saat membeli, pakai email yang sama dengan akun ini supaya aksesnya langsung terbuka.
+        </p>
+      )}
     </div>
   );
 }
