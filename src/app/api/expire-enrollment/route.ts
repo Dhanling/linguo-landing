@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
     // 1. Ambil registration + data siswa (buat isi lead).
     const selectCols =
-      "id,status,created_at,registration_date,product,language,level,total_amount,students(name,email,whatsapp)";
+      "id,status,payment_status,student_id,created_at,registration_date,product,language,level,total_amount,students(name,email,whatsapp)";
     const getRes = await fetch(
       `${SUPABASE_URL}/rest/v1/registrations?id=eq.${registration_id}&select=${encodeURIComponent(selectCols)}&limit=1`,
       { headers: sbHeaders }
@@ -57,6 +57,11 @@ export async function POST(req: NextRequest) {
     if (reg.status !== "Menunggu Pembayaran") {
       return NextResponse.json({ expired: false, reason: "status-changed" });
     }
+    // [expire-skip-lunas-v1] Registrasi yang SUDAH dibayar (payment_status Lunas/
+    // Cicilan) jangan pernah dihapus walau kolom status-nya belum ikut naik.
+    if (reg.payment_status && reg.payment_status !== "Belum Bayar") {
+      return NextResponse.json({ expired: false, reason: "already-paid" });
+    }
     const createdMs = new Date(reg.created_at || reg.registration_date || Date.now()).getTime();
     if (Date.now() - createdMs < TWENTY_FOUR_H) {
       return NextResponse.json({ expired: false, reason: "not-old-enough" });
@@ -64,7 +69,22 @@ export async function POST(req: NextRequest) {
 
     // 3. Insert lead follow-up (non-fatal kalau gagal — tetap lanjut delete).
     const student = reg.students || {};
-    try {
+    // [expire-skip-lunas-v1] Checkout dobel dari siswa yang SUDAH lunas untuk
+    // bahasa yang sama (kasus Aiko: lunas 29 Nov, lalu 3 checkout German A1.1
+    // lagi) bukan calon siswa baru — jangan dijadikan lead "Baru".
+    let sudahLunasBahasaSama = false;
+    if (reg.student_id && reg.language) {
+      try {
+        const r = await fetch(
+          `${SUPABASE_URL}/rest/v1/registrations?student_id=eq.${reg.student_id}&id=neq.${reg.id}` +
+            `&language=eq.${encodeURIComponent(reg.language)}&payment_status=in.(Lunas,Cicilan)&select=id&limit=1`,
+          { headers: sbHeaders }
+        );
+        const ada = r.ok ? await r.json() : [];
+        sudahLunasBahasaSama = Array.isArray(ada) && ada.length > 0;
+      } catch { /* gagal cek → tetap buat lead seperti dulu */ }
+    }
+    if (!sudahLunasBahasaSama) try {
       await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
         method: "POST",
         headers: sbHeaders,

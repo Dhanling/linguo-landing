@@ -9,6 +9,7 @@ import { isKnownApplicant, isRecruitPage, recruitContextBlock } from "./recruit"
 import { NextResponse } from "next/server";
 import { batasLaju, ipPemanggil } from "@/lib/rateLimit"; // [audit9-ai-pagar-v1]
 import { createClient } from "@supabase/supabase-js";
+import { programForLead } from "@/lib/lingLeadTag";
 import { resolveEtpBatches, todayWIBISO } from "@/lib/etpBatches";
 import { fetchJadwalKelas, jadwalGelombang, jadwalPdfFileName } from "@/lib/jadwalKelasPdf";
 import { PRICE_CATEGORIES, getSemiPrivatePrice } from "@/lib/trial-pricing";
@@ -527,19 +528,6 @@ function normWa(v: string): string | null {
   else if (d.startsWith("8")) d = "62" + d;
   return d.length >= 10 && d.length <= 16 ? d : null;
 }
-
-const PRODUCT_LABEL: Record<string, string> = {
-  private: "Kelas Private",
-  semi_private: "Kelas Semi-Private",
-  reguler: "Kelas Reguler",
-  kids: "Kelas Anak",
-  test_prep: "Test Prep",
-  trial: "Trial Class",
-  simulasi: "Simulasi Tes",
-  corporate: "Corporate",
-  elearning: "E-Learning",
-  ebook: "E-Book",
-};
 
 function sb() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -1474,6 +1462,7 @@ export async function POST(req: Request) {
     let status = "bot";
     let visitorName: string | null = null;
     let hasContact = false;
+    let visitorWa: string | null = null;
     const db = sb();
     if (db && sessionId) {
       try {
@@ -1488,7 +1477,8 @@ export async function POST(req: Request) {
         if (s) {
           ticket_no = (s as { ticket_no: string | null }).ticket_no;
           visitorName = (s as { visitor_name: string | null }).visitor_name;
-          hasContact = !!(s as { visitor_wa: string | null }).visitor_wa;
+          visitorWa = (s as { visitor_wa: string | null }).visitor_wa;
+          hasContact = !!visitorWa;
           status = (s as { status: string }).status || "bot";
         }
         const last = msgs[msgs.length - 1];
@@ -1634,13 +1624,36 @@ export async function POST(req: Request) {
             name: out.lead_name || "Visitor Chat Web",
             wa_number: wa,
             language: out.language,
-            program: (out.product && PRODUCT_LABEL[out.product]) || null,
+            program: programForLead(out.product, out.language),
             source: "ling-chat" + (ticket_no ? ` · ${ticket_no}` : ""),
           });
           lead_captured = !pelamar;
         }
       } catch {
         /* gagal simpan lead: jangan ganggu chat */
+      }
+    }
+
+    // [ling-lead-tag-v1] Lead dari form kontak pra-chat dibuat sebelum ada
+    // obrolan (Bahasa/Program kosong). Tiap balasan, klasifikasi AI terbaru
+    // mengisi lead sesi ini — hanya lead ling-chat yang belum bayar & masih baru.
+    if (db && visitorWa && !lead_captured && (out.language || out.product)) {
+      try {
+        const patch: Record<string, string> = {};
+        if (out.language) patch.language = out.language;
+        const program = programForLead(out.product, out.language);
+        if (program) patch.program = program;
+        if (Object.keys(patch).length) {
+          await db
+            .from("leads")
+            .update(patch)
+            .eq("wa_number", visitorWa)
+            .ilike("source", "ling-chat%")
+            .or("payment_status.is.null,payment_status.eq.NONE")
+            .gte("created_at", new Date(Date.now() - 3 * 86400000).toISOString());
+        }
+      } catch {
+        /* abaikan */
       }
     }
 

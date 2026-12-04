@@ -4,6 +4,7 @@
 // cuma tanya-tanya lalu pergi tetap tercatat sebagai calon pelanggan.
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { langFromPage, programForLead } from "@/lib/lingLeadTag";
 import { isKnownApplicant, isRecruitPage } from "../recruit";
 
 export const runtime = "nodejs";
@@ -64,10 +65,15 @@ export async function POST(req: Request) {
     // di teacher_applications/teachers) tidak dicatat sebagai lead calon siswa.
     const pelamar = isRecruitPage(page) || (await isKnownApplicant(db, wa, email));
     if (!prev?.visitor_wa && !pelamar) {
+      // [ling-lead-tag-v1] bahasa ditebak dari halaman yang dibuka (/daftar/bosnian);
+      // balasan Minling berikutnya menimpa dengan klasifikasi AI.
+      const language = langFromPage(page);
       await db.from("leads").insert({
         name,
         wa_number: wa,
         email,
+        language,
+        program: language ? programForLead(null, language) : null,
         source: "ling-chat" + (prev?.ticket_no ? ` · ${prev.ticket_no}` : ""),
       });
     }
