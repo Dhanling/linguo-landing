@@ -282,9 +282,9 @@ async function autoConvertPaidLeadToRegistration(externalId: string): Promise<vo
 
     // 4. Insert registration (Lunas). payment_date WAJIB diisi biar masuk grafik
     //    Pendapatan (di-bucket by payment_date, lihat omzet-payment-date-invariant).
-    const paidDate = lead.paid_at
-      ? new Date(lead.paid_at).toISOString().split("T")[0]
-      : new Date().toISOString().split("T")[0];
+    // [registrasi-tanggal-wib-v1] tanggal WIB — dulu potong ISO UTC, bayar 00.00–06.59 WIB tercatat kemarin.
+    const paidMs = lead.paid_at ? new Date(lead.paid_at).getTime() : Date.now();
+    const paidDate = new Date((Number.isFinite(paidMs) ? paidMs : Date.now()) + 7 * 3600 * 1000).toISOString().slice(0, 10);
     const isDigital = product === "E-Learning" || product === "E-Book";
     const regPayload: Record<string, unknown> = {
       student_id: studentId,
