@@ -12,11 +12,13 @@
 // dipakai. Setelah 7 hari sesinya gugur sendiri dari daftar.
 // Tanpa sesi login (mis. mode pratinjau POV staf) komponen ini diam.
 //
-// [rating-sesi-nps-v1] Skalanya 0–10 (gaya NPS), bukan lagi bintang 1–5. Nilai
-// yang belum dipilih = null, karena 0 adalah jawaban yang sah.
+// [rating-sesi-nps-v1] Skalanya 10 (gaya NPS), bukan lagi bintang 1–5. Nilai
+// yang belum dipilih = null.
+// [rating-sesi-bintang-v1] Nilainya dipilih lewat sepuluh bintang (1–10), bukan
+// tombol angka 0–10 — disamakan dengan halaman angket Zoom.
 
 import { useEffect, useState } from "react";
-import { X, Loader2, CheckCheck } from "lucide-react";
+import { X, Loader2, CheckCheck, Star } from "lucide-react";
 import { supabase } from "@/lib/supabase-client";
 
 interface Sesi {
@@ -33,7 +35,7 @@ type Aspek = "keseluruhan" | "pengajar" | "materi" | "koneksi";
 const TEAL = "#1A9E9E";
 const KUNCI_TUNDA = "rating-sesi-tunda-v1";
 const TUNDA_MS = 12 * 3600_000;
-const SKALA = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const SKALA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const labelNilai = (n: number) => (n <= 2 ? "Buruk" : n <= 4 ? "Kurang" : n <= 6 ? "Cukup" : n <= 8 ? "Bagus" : "Sangat bagus");
 type Nilai = Record<Aspek, number | null>;
 const KOSONG: Nilai = { keseluruhan: null, pengajar: null, materi: null, koneksi: null };
@@ -60,34 +62,48 @@ async function token(): Promise<string | null> {
   return session?.access_token ?? null;
 }
 
+/* [rating-sesi-bintang-v1] Sepuluh bintang yang terisi dari kiri — sama dengan
+   halaman angket Zoom dan layar "Kelas selesai" Kelas Video (dashboard,
+   BintangNilai.tsx). Isi & sorot diatur dari state (bukan :hover) supaya bintang
+   sebelum yang disorot ikut terisi; sorot hanya untuk kursor, jadi di layar sentuh
+   tidak ada isi yang tertinggal. */
+const CSS_BINTANG = `
+.rs-bintang { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; padding:4px 2px; background:transparent; border:none; cursor:pointer; color:#D1D5DB; transition: transform .14s ease-out, color .14s ease-out; }
+.rs-bintang svg { width:100%; max-width:30px; height:auto; fill:transparent; transition: fill .14s ease-out; }
+.rs-bintang.rs-isi { color:#F59E0B; }
+.rs-bintang.rs-isi svg { fill:#FBBF24; }
+.rs-bintang.rs-sorot { transform: scale(1.3); position:relative; z-index:1; }
+.rs-bintang:active { transform: scale(.9); }
+.rs-bintang[aria-checked="true"] { animation: rs-pilih .22s ease-out; }
+.rs-bintang:focus-visible { outline: 2px solid ${TEAL}; outline-offset: 2px; border-radius: 8px; }
+@keyframes rs-pilih { 0% { transform: scale(1.4); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .rs-bintang { transition: color .14s; animation: none !important; } .rs-bintang.rs-sorot, .rs-bintang:active { transform: none; } }
+`;
+
 function Baris({ label, value, onChange }: { label: string; value: number | null; onChange: (n: number) => void }) {
+  const [sorot, setSorot] = useState<number | null>(null);
+  const batas = sorot ?? value;
   return (
     <div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
         <span style={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: 13, color: "#1f2937", lineHeight: 1.25 }}>{label}</span>
-        <span style={{ flexShrink: 0, fontWeight: 600, fontSize: 11, color: "#9ca3af" }}>{value === null ? "" : `${value} · ${labelNilai(value)}`}</span>
+        <span style={{ flexShrink: 0, fontWeight: 600, fontSize: 11, color: "#9ca3af" }}>{batas === null ? "" : `${batas}/10 · ${labelNilai(batas)}`}</span>
       </div>
-      <div role="radiogroup" aria-label={label} style={{ display: "flex", gap: 3, marginTop: 5 }}>
-        {SKALA.map((n) => {
-          const aktif = value === n;
-          return (
-            <button
-              key={n}
-              type="button"
-              role="radio"
-              aria-checked={aktif}
-              aria-label={`${n} dari 10 — ${labelNilai(n)}`}
-              onClick={() => onChange(n)}
-              style={{
-                flex: 1, minWidth: 0, height: 34, padding: 0, borderRadius: 9, cursor: "pointer",
-                border: `1px solid ${aktif ? TEAL : "#e5e7eb"}`, background: aktif ? TEAL : "#fff", color: aktif ? "#fff" : "#4b5563",
-                fontWeight: 800, fontSize: 12.5, fontFamily: "inherit", fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {n}
-            </button>
-          );
-        })}
+      <div role="radiogroup" aria-label={label} onPointerLeave={() => setSorot(null)} style={{ display: "flex", marginTop: 4 }}>
+        {SKALA.map((n) => (
+          <button
+            key={n}
+            type="button"
+            role="radio"
+            aria-checked={value === n}
+            aria-label={`${n} dari 10 bintang — ${labelNilai(n)}`}
+            onClick={() => onChange(n)}
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") setSorot(n); }}
+            className={`rs-bintang${batas !== null && n <= batas ? " rs-isi" : ""}${sorot === n ? " rs-sorot" : ""}`}
+          >
+            <Star strokeWidth={1.8} aria-hidden />
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -169,6 +185,7 @@ export default function RatingSesiPengingat() {
       aria-label="Nilai sesi kelas"
       style={{ position: "fixed", inset: 0, zIndex: 2147482000, background: "rgba(15,23,42,.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
     >
+      <style>{CSS_BINTANG}</style>
       <div style={{ background: "#fff", borderRadius: 22, width: "100%", maxWidth: 440, maxHeight: "calc(100vh - 32px)", overflowY: "auto", padding: 20, boxShadow: "0 20px 50px rgba(0,0,0,.25)" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -188,7 +205,7 @@ export default function RatingSesiPengingat() {
         ) : (
           <>
             <p style={{ margin: "12px 0 8px", fontWeight: 600, fontSize: 12.5, color: "#4b5563", lineHeight: 1.45 }}>
-              Beri nilai 0–10. Penilaianmu dibaca langsung oleh pengajar untuk memperbaiki pertemuan berikutnya.
+              Beri 1–10 bintang. Penilaianmu dibaca langsung oleh pengajar untuk memperbaiki pertemuan berikutnya.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <Baris label="Kelas secara keseluruhan" value={nilai.keseluruhan} onChange={set("keseluruhan")} />
@@ -197,7 +214,7 @@ export default function RatingSesiPengingat() {
               <Baris label="Koneksi, suara & video" value={nilai.koneksi} onChange={set("koneksi")} />
             </div>
             <p style={{ margin: "6px 0 0", display: "flex", justifyContent: "space-between", fontWeight: 600, fontSize: 11, color: "#9ca3af" }}>
-              <span>0 = sangat buruk</span><span>10 = sangat bagus</span>
+              <span>1 bintang = sangat buruk</span><span>10 bintang = sangat bagus</span>
             </p>
             <textarea
               value={saran}

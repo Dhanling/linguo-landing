@@ -18,6 +18,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { fetchProductLangs, materialReady } from "@/lib/digitalAccess";
+import { bungkusEmailLinguo } from "@/lib/emailChrome";
 import { KODE_WA_WAJIB, PESAN_WA_WAJIB, pastikanWaPembeli } from "@/lib/waPembeli";
 import { amanIlike } from "@/lib/amanIlike"; // [audit9-ilike-escape-v1]
 
@@ -107,7 +108,9 @@ async function kirimEmailUcapan(opts: {
         from: EMAIL_FROM,
         to: [opts.to],
         subject: `Akses ${opts.judul} sudah aktif — selamat belajar!`,
-        html,
+        html: bungkusEmailLinguo(html, {
+          alasanKirim: "Kamu menerima email ini karena mengklaim kode promo di Linguo.id.",
+        }),
       }),
     });
     if (!res.ok) console.error("[promo-digital] email gagal:", res.status, await res.text());

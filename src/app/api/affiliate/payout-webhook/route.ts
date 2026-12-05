@@ -181,7 +181,8 @@ async function completeStudentRefund(admin: any, refundId: string, xenditId: str
   const phone = normalizePhone(r.student_whatsapp);
   if (!phone) return;
 
-  const nama = String(r.student_name || '').split(' ')[0] || 'Kak';
+  const nama = String(r.student_name || '').trim().split(/\s+/)[0] || '';
+  const sapaan = nama ? `Hi kak ${nama}` : 'Hi kaa';
   const kelas = r.batch_label || [r.product, r.language, r.level].filter(Boolean).join(' ') || 'kelas Linguo';
   const bank = r.bank_name || String(r.bank_code || '').replace(/^ID_/, '') || 'rekening terdaftar';
   const last4 = String(r.account_number || '').slice(-4);
@@ -190,18 +191,34 @@ async function completeStudentRefund(admin: any, refundId: string, xenditId: str
     hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta',
   }).replace(/\./g, ':') + ' WIB';
 
+  // [refund-wa-kak-maaf-v1] Permintaan maaf "kelas tidak bisa dibuka" cuma untuk
+  // refund karena kelas batal. Refund salah bayar / siswa mundur tidak boleh ikut
+  // dimintai maaf soal kelas — kalimatnya jadi bohong. Baris lama (reason null)
+  // yang lahir dari cancel-batch dikenali lewat cancel_reason / batch_id.
+  const kelasBatal =
+    r.reason === 'kelas_tidak_dibuka' ||
+    r.reason === 'pengajar_tidak_tersedia' ||
+    (!r.reason && (r.cancel_reason || r.batch_id));
+  const pengganti = Number(r.replacement_amount) > 0
+    ? [``, `Sesuai kesepakatan, ${r.replacement_label || 'produk pengganti'} senilai ${rupiah(r.replacement_amount)} tetap jadi milik kakak ya kak 🙏`]
+    : [];
+  const penutup = kelasBatal
+    ? `Sekali lagi mohon maaf ya kak, kelasnya belum bisa dibuka kali ini 🙏 Terima kasih banyak atas pengertian dan kesabarannya. Semoga di kesempatan berikutnya kakak bisa belajar lagi bareng Linguo ya kak 🌟`
+    : `Terima kasih banyak atas pengertiannya ya kak 🙏 Semoga di kesempatan berikutnya kakak bisa belajar lagi bareng Linguo ya kak 🌟`;
+
   const body = [
-    `Halo Kak ${nama} 👋`,
-    ``,
-    `Refund untuk *${kelas}* sudah kami transfer ya.`,
+    `${sapaan}, pengembalian dana untuk *${kelas}* sudah Minling transfer ya kak 😊`,
     ``,
     `*Nominal: ${rupiah(r.refund_amount)}*`,
     `Ke ${bank}${last4 ? ` ···${last4}` : ''} a.n. ${r.account_holder || '-'}`,
     `Status: Berhasil ✅`,
     `Waktu: ${paidAtLabel}`,
     ...(xenditId ? [`No. referensi: ${xenditId}`] : []),
+    ...pengganti,
     ``,
-    `Dana biasanya masuk dalam beberapa menit, tergantung bank tujuan. Kalau belum masuk dalam 1×24 jam, balas pesan ini ya. Terima kasih 🙏`,
+    penutup,
+    ``,
+    `Dananya biasanya masuk dalam beberapa menit, tergantung bank tujuan. Kalau dalam 1×24 jam belum masuk, balas pesan ini aja ya kak.`,
   ].join('\n');
 
   // sender null = bot CS (nomor yang memang dipakai siswa). Gagal antre WA tidak

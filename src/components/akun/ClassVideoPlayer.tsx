@@ -50,10 +50,15 @@ interface Props {
   autoPlay?: boolean;
   /** Pintasan papan ketik dipasang di window — matikan kalau ada pemutar lain. */
   keyboard?: boolean;
+  /** Mintakan tautan pemutaran BARU. Dipakai saat `<video>` menolak sumbernya
+   *  — hampir selalu karena signed URL-nya kedaluwarsa di tengah tontonan atau
+   *  koneksinya putus sekejap. Pemutar memasang sumber baru itu sendiri lalu
+   *  melanjutkan dari detik terakhir. */
+  onStaleSrc?: () => Promise<string | null>;
   className?: string;
 }
 
-export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = true, className = "" }: Props) {
+export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = true, onStaleSrc, className = "" }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const vidRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -67,6 +72,14 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
   const [full, setFull] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [err, setErr] = useState(false);
+  // Sumber yang BENAR-BENAR dipasang: bisa berbeda dari prop `src` setelah
+  // tautan diperbarui sendiri karena yang lama ditolak.
+  const [srcNow, setSrcNow] = useState(src);
+  const staleRef = useRef(onStaleSrc);
+  staleRef.current = onStaleSrc;
+  const retryRef = useRef(0);      // berapa kali sudah minta tautan baru
+  const resumeRef = useRef(0);     // detik terakhir sebelum sumber diganti
+  const wasPlaying = useRef(false);
   // Sapaan singkat tiap pintasan dipakai — tanpa ini tombol panah terasa mati.
   const [flash, setFlash] = useState<{ text: string; at: number } | null>(null);
   const flashTimer = useRef<number | null>(null);
@@ -123,6 +136,14 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
     } catch { /* browser menolak (belum ada metadata / tab tidak aktif) */ }
   }, []);
 
+  // Sumber dari luar berganti (rekaman lain dibuka) → mulai bersih.
+  useEffect(() => {
+    setSrcNow(src);
+    retryRef.current = 0;
+    resumeRef.current = 0;
+    wasPlaying.current = false;
+  }, [src]);
+
   // ── Sinkron dengan elemen video ───────────────────────────────────────────
   useEffect(() => {
     const v = vidRef.current;
@@ -135,13 +156,48 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
         setBuffered(b.length ? b.end(b.length - 1) : 0);
       } catch { /* buffered belum tersedia */ }
     };
-    const onMeta = () => setDur(Number.isFinite(v.duration) ? v.duration : 0);
+    const onMeta = () => {
+      setDur(Number.isFinite(v.duration) ? v.duration : 0);
+      // Sumber baru setelah tautan basi: kembalikan ke detik terakhir supaya
+      // penonton tidak terlempar ke awal rekaman sejam.
+      if (resumeRef.current > 0) {
+        const t = resumeRef.current;
+        resumeRef.current = 0;
+        try { v.currentTime = t; } catch { /* belum bisa seek */ }
+        // Yang tadinya dijeda tetap dijeda: atribut autoplay ikut menyala lagi
+        // tiap sumber diganti, dan rekaman yang tiba-tiba jalan sendiri saat
+        // pengajar sedang mencatat itu kejutan yang tidak diminta.
+        if (wasPlaying.current) void v.play().catch(() => {});
+        else v.pause();
+      }
+    };
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
     const onVol = () => { setVol(v.volume); setMuted(v.muted); };
     const onWait = () => setWaiting(true);
     const onGo = () => setWaiting(false);
-    const onErr = () => { setErr(true); setWaiting(false); };
+    const onErr = () => {
+      const code = v.error?.code;
+      console.warn("[rekaman] pemutar ditolak", { code, msg: v.error?.message });
+      // Tautan pemutaran berumur pendek: yang mati di tengah tontonan (atau
+      // koneksi yang putus sekejap) dulu berakhir jadi layar "Rekaman gagal
+      // dimuat" permanen. Sekarang tautannya diperbarui diam-diam dulu.
+      if (staleRef.current && retryRef.current < 2) {
+        retryRef.current += 1;
+        resumeRef.current = v.currentTime || resumeRef.current;
+        wasPlaying.current = !v.paused;
+        setWaiting(true);
+        void staleRef.current()
+          .then((fresh) => {
+            if (!fresh) { setErr(true); setWaiting(false); return; }
+            setSrcNow(fresh); // efek ini dipasang ulang untuk sumber baru
+          })
+          .catch(() => { setErr(true); setWaiting(false); });
+        return;
+      }
+      setErr(true);
+      setWaiting(false);
+    };
     v.addEventListener("timeupdate", onTime);
     v.addEventListener("progress", onTime);
     v.addEventListener("loadedmetadata", onMeta);
@@ -166,7 +222,7 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
       v.removeEventListener("canplay", onGo);
       v.removeEventListener("error", onErr);
     };
-  }, [src]);
+  }, [srcNow]);
 
   useEffect(() => {
     const onFs = () => setFull(document.fullscreenElement === wrapRef.current);
@@ -240,6 +296,25 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
   const onBarMove = (e: React.PointerEvent) => { if (scrubRef.current) seekTo(timeAtX(e.clientX)); };
   const onBarUp = () => { scrubRef.current = false; };
 
+  /** Tombol "Coba lagi": mintakan tautan baru sekali lagi (jatah retry
+   *  otomatis di-nolkan), atau muat ulang sumber yang sama kalau pemanggil
+   *  tidak menyediakan cara memperbaruinya. */
+  const retryNow = useCallback(() => {
+    const v = vidRef.current;
+    resumeRef.current = v?.currentTime || resumeRef.current;
+    retryRef.current = 0;
+    setErr(false);
+    if (!staleRef.current) { v?.load(); return; }
+    setWaiting(true);
+    void staleRef.current()
+      .then((fresh) => {
+        if (!fresh) { setErr(true); setWaiting(false); return; }
+        if (fresh === srcNow) { setWaiting(false); v?.load(); return; }
+        setSrcNow(fresh);
+      })
+      .catch(() => { setErr(true); setWaiting(false); });
+  }, [srcNow]);
+
   const pct = dur ? (cur / dur) * 100 : 0;
   const bufPct = dur ? Math.min(100, (buffered / dur) * 100) : 0;
 
@@ -254,7 +329,7 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
     >
       <video
         ref={vidRef}
-        src={src}
+        src={srcNow}
         autoPlay={autoPlay}
         playsInline
         preload="metadata"
@@ -291,7 +366,7 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
         </button>
       )}
 
-      {waiting && playing && (
+      {waiting && !err && (
         <div className="absolute inset-0 grid place-items-center pointer-events-none z-[2]">
           <span className="block w-9 h-9 rounded-full animate-spin" style={{ border: "3px solid rgba(255,255,255,.25)", borderTopColor: "#fff" }} />
         </div>
@@ -299,10 +374,21 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
 
       {err && (
         <div className="absolute inset-0 grid place-items-center px-6 text-center z-[5]" style={{ background: "rgba(5,15,19,.9)" }}>
-          <p className="text-white font-bold text-[13.5px] m-0">
-            Rekaman gagal dimuat.<br />
-            <span className="font-semibold text-[12.5px]" style={{ color: "#8FB8B4" }}>Tautan pemutaran berlaku 1 jam — tutup lalu buka lagi.</span>
-          </p>
+          <div>
+            <p className="text-white font-bold text-[13.5px] m-0">
+              Rekaman gagal dimuat.<br />
+              <span className="font-semibold text-[12.5px]" style={{ color: "#8FB8B4" }}>
+                Tautan pemutarannya kedaluwarsa atau koneksinya terputus — berkas rekamannya sendiri aman.
+              </span>
+            </p>
+            <button
+              onClick={retryNow}
+              className="mt-3.5 inline-flex items-center gap-1.5 rounded-full px-4 py-2 border-none cursor-pointer text-white font-extrabold text-[12.5px]"
+              style={{ background: teal }}
+            >
+              <RotateCw size={13} /> Coba lagi
+            </button>
+          </div>
         </div>
       )}
 
