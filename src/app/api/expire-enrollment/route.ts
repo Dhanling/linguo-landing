@@ -84,7 +84,25 @@ export async function POST(req: NextRequest) {
         sudahLunasBahasaSama = Array.isArray(ada) && ada.length > 0;
       } catch { /* gagal cek → tetap buat lead seperti dulu */ }
     }
-    if (!sudahLunasBahasaSama) try {
+    // [leads-gabung-dobel-v1] Checkout berulang yang sama-sama tak dibayar (kasus
+    // M Rahman Saputra: 5 checkout Mandarin dalam semalam → 5 lead) cukup SATU
+    // lead aktif per orang + bahasa + program. Kalau sudah ada, jangan tambah baris.
+    let sudahAdaLead = false;
+    if (!sudahLunasBahasaSama && reg.language && (student.email || student.whatsapp)) {
+      try {
+        const siapa = student.email
+          ? `email=ilike.${encodeURIComponent(String(student.email).trim())}`
+          : `wa_number=eq.${encodeURIComponent(String(student.whatsapp))}`;
+        const r = await fetch(
+          `${SUPABASE_URL}/rest/v1/leads?${siapa}&language=eq.${encodeURIComponent(reg.language)}` +
+            `&program=eq.${encodeURIComponent(reg.product || "Private")}&archived_at=is.null&select=id&limit=1`,
+          { headers: sbHeaders }
+        );
+        const ada = r.ok ? await r.json() : [];
+        sudahAdaLead = Array.isArray(ada) && ada.length > 0;
+      } catch { /* gagal cek → tetap buat lead seperti dulu */ }
+    }
+    if (!sudahLunasBahasaSama && !sudahAdaLead) try {
       await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
         method: "POST",
         headers: sbHeaders,
