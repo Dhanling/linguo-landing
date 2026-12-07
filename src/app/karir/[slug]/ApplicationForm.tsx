@@ -79,6 +79,13 @@ const EMPTY = {
   portfolio_url: "",
 };
 
+// Loker TALENT (host live, talent konten): CV opsional — yang dinilai akun
+// TikTok/IG/contoh video di kolom portofolio. [karir-talent-cv-opsional-v1]
+function cvOptional(title: string): boolean {
+  const t = title.toLowerCase();
+  return t.includes("talent") || t.includes("host");
+}
+
 // Loker yang butuh portofolio / link contoh karya (videografer & talent).
 function needsPortfolio(title: string): boolean {
   const t = title.toLowerCase();
@@ -93,6 +100,7 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
   const router = useRouter();
 
   const wantPortfolio = needsPortfolio(openingTitle);
+  const cvOpt = cvOptional(openingTitle);
 
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(1);
@@ -134,8 +142,9 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
       if (!form.phone.trim()) return "Nomor WhatsApp wajib diisi.";
     }
     if (s === 2) {
-      if (!form.cv_url.trim()) return "Link CV (Google Drive) wajib diisi.";
-      if (!isGoogleDriveUrl(form.cv_url))
+      if (!form.cv_url.trim()) {
+        if (!cvOpt) return "Link CV (Google Drive) wajib diisi.";
+      } else if (!isGoogleDriveUrl(form.cv_url))
         return "Link CV harus dari Google Drive atau Google Docs.";
       if (form.linkedin_url.trim() && !validateLinkedIn(form.linkedin_url))
         return "Format LinkedIn salah. Contoh: linkedin.com/in/nama-lo";
@@ -189,7 +198,7 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        cv_url: normalizeUrl(form.cv_url),
+        cv_url: form.cv_url.trim() ? normalizeUrl(form.cv_url) : null,
         linkedin_url: form.linkedin_url.trim()
           ? normalizeUrl(form.linkedin_url)
           : null,
@@ -364,7 +373,7 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
                         <div>
                           <label className={labelCls}>
                             <FileUp className="h-3.5 w-3.5 text-[#1A9E9E]" />
-                            Lampirkan CV (Google Drive) {reqStar}
+                            Lampirkan CV (Google Drive) {cvOpt ? optTag : reqStar}
                           </label>
                           <input
                             className={inputCls}
