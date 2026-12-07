@@ -1206,12 +1206,37 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
   // Dua baris atau lebih dari 6 kolom: ubin terlalu sempit untuk huruf + kata berdampingan → huruf & ikon di atas,
   // kata di bawah; teks dibiarkan turun baris, tidak dipotong "…".
   const rapat = dua || kolomV > 6;
+  /* [slide-bunyi-muat-v1] Laporan owner 7 Des 2026 (Rumania A1.1 di Linguo Meet): 8 vokal + 6 kartu bunyi khas
+     saling tumpuk — baris vokal dipatok 36% & kartu khas 1fr, isinya (seperti “…”, kata, baca, arti) meluap dan
+     contoh kata di kartu khas tergencet jadi garis. Kini tinggi ikut isi; kalau tak muat, seluruh visual
+     dikecilkan bertahap (seperti VisualUrutan), jadi semua bahasa aman tanpa angka persen per bahasa. */
+  const kotak = useRef<HTMLDivElement>(null);
+  const isi = useRef<HTMLDivElement>(null);
+  const [skala, setSkala] = useState(1);
+  useLayoutEffect(() => {
+    const el = kotak.current, x = isi.current;
+    if (!el || !x) return;
+    if (x.scrollHeight > el.clientHeight + 1 && skala > 0.5) setSkala((k) => Math.max(0.5, +(k - 0.05).toFixed(2)));
+  }, [skala, v]);
+  useEffect(() => {
+    const el = kotak.current;
+    if (!el) return;
+    let lebar = el.clientWidth, tinggi = el.clientHeight;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === lebar && el.clientHeight === tinggi) return;
+      lebar = el.clientWidth; tinggi = el.clientHeight;
+      setSkala(1);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <div className="flex h-full flex-col gap-[1.1cqh]">
+    <div ref={kotak} className="h-full min-h-0 overflow-hidden">
+     <div ref={isi} className="flex min-h-full flex-col gap-[1.1cqh]" style={{ fontSize: `${skala}em` }}>
       <style>{MUNCUL}</style>
       {nV > 0 && (
         <div className="grid shrink-0 gap-[0.8cqw]"
-          style={{ height: v.khas.length ? (dua ? "52%" : rapat ? "36%" : "30%") : dua ? "70%" : rapat ? "55%" : "45%", gridTemplateColumns: `7.5em repeat(${kolomV}, minmax(0,1fr))`, gridTemplateRows: dua ? "1fr 1fr" : "1fr" }}>
+          style={{ minHeight: v.khas.length ? undefined : dua ? "42cqh" : rapat ? "34cqh" : "26cqh", gridTemplateColumns: `7.5em repeat(${kolomV}, minmax(0,1fr))`, gridAutoRows: "minmax(0,1fr)" }}>
           <div className="flex flex-col justify-center rounded-[0.8em] px-[0.8em] leading-tight" style={{ background: `${aksen}14`, color: aksen, gridRow: dua ? "span 2" : undefined }}>
             <span className="text-[0.66em] font-extrabold uppercase tracking-wider">{v.vokalJudul || L.vokal}</span>
             <span className="mt-[0.2em] text-[0.78em] font-semibold" style={{ color: "#374151" }}>{v.vokalKet || L.vokalKet}</span>
@@ -1221,7 +1246,7 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
             const gayaUbin: React.CSSProperties = { background: "#fff", border: "1px solid #E5E7EB", borderBottom: `0.3em solid ${w}`, animation: `slideVisMuncul .35s ease-out ${i * 60}ms both` };
             if (rapat) return (
               <Bunyi key={i} teks={x.kata} ucap={ucap} siapkan={siapkan}
-                className="flex min-w-0 flex-col items-center justify-center gap-[0.1em] overflow-hidden rounded-[0.8em] px-[0.3em] py-[0.3em] text-center leading-tight"
+                className="flex min-w-0 flex-col items-center justify-center gap-[0.1em] rounded-[0.8em] px-[0.3em] py-[0.4em] text-center leading-tight"
                 style={gayaUbin}>
                 <span className="flex items-center justify-center gap-[0.3em]">
                   <span dir="auto" className={`${Array.from(x.huruf).length > 2 ? "text-[1.3em]" : dua ? "text-[1.5em]" : "text-[1.9em]"} shrink-0 whitespace-nowrap font-extrabold leading-none`} style={{ color: w }}>{x.huruf}</span>
@@ -1237,7 +1262,7 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
             );
             return (
               <Bunyi key={i} teks={x.kata} ucap={ucap} siapkan={siapkan}
-                className="flex min-w-0 items-center gap-[0.7em] rounded-[0.8em] px-[0.8em] leading-tight"
+                className="flex min-w-0 items-center gap-[0.7em] rounded-[0.8em] px-[0.8em] py-[0.4em] leading-tight"
                 style={gayaUbin}>
                 {/* Pasangan "ö · ő" tetap satu baris dan mengecil supaya kata contohnya tak terpotong. */}
                 <span dir="auto" className={`${Array.from(x.huruf).length > 2 ? "text-[1.5em]" : "text-[2.6em]"} shrink-0 whitespace-nowrap font-extrabold leading-none`} style={{ color: w }}>{x.huruf}</span>
@@ -1255,11 +1280,11 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
           })}
         </div>
       )}
-      <div className="grid min-h-0 flex-1 gap-[0.8cqw]" style={{ gridTemplateColumns: `repeat(${kolom}, minmax(0,1fr))`, gridAutoRows: "1fr" }}>
+      <div className="grid gap-[0.8cqw]" style={{ flex: "1 0 auto", gridTemplateColumns: `repeat(${kolom}, minmax(0,1fr))`, gridAutoRows: "1fr" }}>
         {v.khas.map((x, i) => {
           const w = WARNA_PADANAN[i % WARNA_PADANAN.length];
           return (
-            <div key={i} className="flex min-h-0 flex-col gap-[0.5em] p-[0.7em]"
+            <div key={i} className="flex flex-col gap-[0.5em] p-[0.7em]"
               style={{ ...KARTU, borderTop: `0.3em solid ${w}`, animation: `slideVisMuncul .35s ease-out ${200 + i * 60}ms both` }}>
               <div className="flex items-center gap-[0.6em]">
                 <span dir="auto" className="grid h-[2.1em] min-w-[2.1em] shrink-0 place-items-center rounded-[0.6em] px-[0.4em] text-[1.25em] font-extrabold leading-none"
@@ -1271,16 +1296,16 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
                   {x.info && <span className="text-[0.72em] leading-snug" style={{ color: "#6B7280" }}>{x.info}</span>}
                 </span>
               </div>
-              <div className="flex min-h-0 flex-1 gap-[0.4em]">
+              <div className="flex flex-1 gap-[0.4em]">
                 {x.contoh.map((c, ci) => (
                   <Bunyi key={ci} teks={c.kata} ucap={ucap} siapkan={siapkan}
-                    className="flex min-w-0 flex-1 flex-col items-center justify-center rounded-[0.6em] px-[0.3em] text-center leading-tight"
+                    className="flex min-w-0 flex-1 flex-col items-center justify-center gap-[0.1em] rounded-[0.6em] px-[0.3em] py-[0.35em] text-center leading-tight"
                     style={{ background: "#F9FAFB", border: "1px solid #E5E7EB" }}>
-                    <span dir="auto" className={`max-w-full truncate ${lapang ? "text-[1.6em]" : "text-[1.05em]"} font-extrabold`} style={{ color: "#111827", ...longgar(c.kata) }}>
+                    <span dir="auto" className={`max-w-full [overflow-wrap:anywhere] ${lapang ? "text-[1.6em]" : "text-[1.05em]"} font-extrabold leading-tight`} style={{ color: "#111827", ...longgar(c.kata) }}>
                       <Sorot kata={c.kata} sorot={x.sorot || [x.tulisan]} tetap={tetap} warna={w} coret={x.bisu} />
                     </span>
-                    {c.baca && <span className={`max-w-full truncate ${lapang ? "text-[1em]" : "text-[0.78em]"} font-bold`} style={{ color: w }}>“{c.baca}”</span>}
-                    {c.arti && <span className={`max-w-full truncate ${lapang ? "text-[0.85em]" : "text-[0.66em]"}`} style={{ color: "#6B7280" }}>{c.arti}</span>}
+                    {c.baca && <span className={`max-w-full [overflow-wrap:anywhere] ${lapang ? "text-[1em]" : "text-[0.78em]"} font-bold leading-tight`} style={{ color: w }}>“{c.baca}”</span>}
+                    {c.arti && <span className={`max-w-full ${lapang ? "text-[0.85em]" : "text-[0.66em]"} leading-tight`} style={{ color: "#6B7280" }}>{c.arti}</span>}
                   </Bunyi>
                 ))}
               </div>
@@ -1288,6 +1313,7 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
           );
         })}
       </div>
+     </div>
     </div>
   );
 }
