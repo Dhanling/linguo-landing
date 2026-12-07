@@ -4214,6 +4214,10 @@ export default function AkunPage() {
     const ids = new Set<string>();
     for (const r of regs) {
       if (r.status !== "Transferred") continue;
+      /* [akun-transferred-kosong-v1] Jessica French A1.3 (7 Des 2026): ganti Kak Elfrida → Kak Olivia
+         sebelum sesi pertama — reg lama Transferred 0/8 tetap tampil sebagai kelas "Aktif" kedua.
+         Tanpa satu pun sesi terajar, kelas lama tak punya riwayat untuk ditampilkan. */
+      if (!(Number(r.sessions_used) > 0)) continue;
       const penerus = regs.find((x) =>
         x.transferred_from_id === r.id &&
         String(x.language || "").toLowerCase() === String(r.language || "").toLowerCase() &&
@@ -4973,6 +4977,8 @@ export default function AkunPage() {
                 const regPunyaSesiMendatang = new Set(upcomingSchedules.map((s) => s.registration_id));
                 const isKelasSelesai = (r: any) => {
                   if (r.archived_at) return true;
+                  // [akun-transferred-kosong-v1] kelas lama hasil ganti pengajar = riwayat, bukan kelas aktif
+                  if (r.status === "Transferred") return true;
                   if (regPunyaSesiMendatang.has(r.id)) return false;
                   const total = r.sessions_total || 0;
                   return total > 0 && (r.sessions_used || 0) >= total;
@@ -6078,7 +6084,7 @@ export default function AkunPage() {
                   /* "Dorman" = kelas dijeda, BUKAN tamat — dia masih berjalan (kasus nyata:
                      Cantonese A1.1 baru 1/16 sesi). Hanya paket yang benar-benar ditutup
                      yang dihitung selesai. */
-                  return pctOf(r) >= 100 || st === "non aktif" || st === "selesai";
+                  return pctOf(r) >= 100 || st === "non aktif" || st === "selesai" || st === "transferred"; // [akun-transferred-kosong-v1]
                 };
                 const liveClasses = liveClassesRaw
                   .slice()
