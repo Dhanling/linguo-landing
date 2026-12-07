@@ -3,6 +3,7 @@
 "use client";
 
 import { Fragment, useState, useMemo, useEffect } from "react";
+import { ETP_NORMAL_PRICE, ETP_NEW_PRICING_FROM, ETP_MIN_PESERTA } from "@/lib/etpPricing"; // [etp-jan27-harga-v1]
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, Calendar, Clock, Users, MessageCircle,
@@ -1139,7 +1140,7 @@ export default function JadwalKelasRegulerClient({
                     </span>
                     <h2 className="text-2xl md:text-3xl font-bold mb-1">Persiapan TOEFL & IELTS</h2>
                     <p className="text-blue-100 text-sm max-w-md">
-                      {nearestEtp ? `${nearestEtp.subtitle} — ` : ""}Kelas intensif 2× seminggu dengan tutor berpengalaman.
+                      {nearestEtp ? `${nearestEtp.subtitle} — ` : ""}Kelas intensif 2× seminggu dengan tutor berpengalaman. Batch dibuka minimal {ETP_MIN_PESERTA} peserta.
                     </p>
                   </div>
                   {/* ETP Countdown */}
@@ -1281,8 +1282,11 @@ export default function JadwalKelasRegulerClient({
                                     {program.sessions} × {program.sessionMin} mnt
                                   </td>
                                   <td className="py-4 px-4 text-right">
+                                    {program.price < ETP_NORMAL_PRICE && program.startDateISO >= ETP_NEW_PRICING_FROM && (
+                                      <div className="text-[11px] text-slate-400 line-through tabular-nums">{formatIDR(ETP_NORMAL_PRICE)}</div>
+                                    )}
                                     <div className="font-bold text-slate-900 tabular-nums">{formatIDR(program.price)}</div>
-                                    <div className="text-[10px] text-slate-500">/siswa/batch</div>
+                                    <div className="text-[10px] text-slate-500">{program.price < ETP_NORMAL_PRICE && program.startDateISO >= ETP_NEW_PRICING_FROM ? "Early bird s.d. 20 Des" : "/siswa/batch"}</div>
                                   </td>
                                   <td className="py-4 px-4 text-center">
                                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${slotBgClass}`}>
@@ -1459,8 +1463,11 @@ export default function JadwalKelasRegulerClient({
 
                           <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100">
                             <div>
+                              {program.price < ETP_NORMAL_PRICE && program.startDateISO >= ETP_NEW_PRICING_FROM && (
+                                <div className="text-[11px] text-slate-400 line-through tabular-nums">{formatIDR(ETP_NORMAL_PRICE)}</div>
+                              )}
                               <div className="text-lg font-bold text-slate-900 tabular-nums">{formatIDR(program.price)}</div>
-                              <div className="text-[10px] text-slate-500">/siswa/batch</div>
+                              <div className="text-[10px] text-slate-500">{program.price < ETP_NORMAL_PRICE && program.startDateISO >= ETP_NEW_PRICING_FROM ? "Early bird s.d. 20 Des" : "/siswa/batch"}</div>
                             </div>
                             {full ? (
                               <span className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 text-slate-400 text-sm font-semibold cursor-not-allowed">

@@ -5,6 +5,7 @@ import { recordAdAttribution } from "@/lib/adAttributionServer";
 import { promoAmountFor } from "@/lib/promoMerdeka";
 import { regulerClosedRejection } from "@/lib/regulerOpen";
 import { getRegulerPrice } from "@/lib/regulerPricing";
+import { getEtpPrice, etpBatchPrice } from "@/lib/etpPricing";
 import { createClient } from "@supabase/supabase-js";
 import { KODE_WA_WAJIB, PESAN_WA_WAJIB, normalisasiWa, pastikanWaPembeli } from "@/lib/waPembeli";
 import {
@@ -32,7 +33,8 @@ const PRODUCT_PRICES: Record<string, { amount: number; description: string }> = 
   // [reguler-jan27-harga-v1] amount di sini hanya placeholder — nominal yang
   // ditagih dihitung saat request lewat getRegulerPrice() (EB 250rb s.d. 20 Des, lalu 300rb).
   "reguler-a1": { amount: 250000, description: "Kelas Reguler - Level A1 (8 sesi, ±2 bulan)" },
-  "ielts-toefl": { amount: 300000, description: "IELTS/TOEFL Prep (16 sesi @90min)" },
+  // [etp-jan27-harga-v1] placeholder — ditagih lewat getEtpPrice()/etpBatchPrice() (EB 500rb s.d. 20 Des, lalu 600rb).
+  "ielts-toefl": { amount: 500000, description: "IELTS/TOEFL Prep (16 sesi @90min)" },
   "kids-little-learner": { amount: 900000, description: "Kelas Kids Little Learner (12 sesi @30min, usia 5-8 thn)" },
   "kids-young-explorer": { amount: 1020000, description: "Kelas Kids Young Explorer (12 sesi @45min, usia 9-12 thn)" },
   "e-learning": { amount: 29000, description: "E-Learning 1 Bulan" },
@@ -218,7 +220,9 @@ export async function POST(req: NextRequest) {
     // [reguler-jan27-harga-v1] harga Reguler ikut tanggal (early bird → normal).
     const product = productKey === "reguler-a1" && baseProduct
       ? { ...baseProduct, amount: getRegulerPrice() }
-      : baseProduct;
+      : productKey === "ielts-toefl" && baseProduct
+        ? { ...baseProduct, amount: getEtpPrice() }
+        : baseProduct;
     if (!product) {
       return NextResponse.json({ error: "Produk tidak ditemukan" }, { status: 400 });
     }
@@ -316,7 +320,8 @@ export async function POST(req: NextRequest) {
           const rows = await etpRes.json();
           const row = Array.isArray(rows) ? rows[0] : null;
           if (row && row.is_active !== false && Number(row.price) > 0) {
-            etpAmount = Number(row.price);
+            // [etp-jan27-harga-v1] batch Jan 2027+ ikut EB/normal berdasar tanggal.
+            etpAmount = etpBatchPrice(row);
             if (Number(row.total_sessions) > 0) etpSessions = Number(row.total_sessions);
             if (Number(row.duration_min) > 0) etpDuration = Number(row.duration_min);
             const bulan = new Date(String(row.start_date)).toLocaleDateString("id-ID", {

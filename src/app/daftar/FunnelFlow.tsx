@@ -57,6 +57,7 @@ import {
 import PadananUjianBadge from "@/components/PadananUjianBadge"; // [padanan-ujian-v1]
 import { trackConversion } from "@/components/AnalyticsTracker";
 import { getRegulerPrice, isRegulerEarlyBird, REGULER_MIN_PESERTA, REGULER_NORMAL_PRICE } from "@/lib/regulerPricing";
+import { getEtpPrice, isEtpEarlyBird, ETP_MIN_PESERTA, ETP_NORMAL_PRICE } from "@/lib/etpPricing";
 import {
   BackLink,
   Card,
@@ -72,7 +73,9 @@ import {
 
 const SESSION_OPTS = [4, 8, 12, 16, 24];
 const SESI_SUBLEVEL = 16;
-const IELTS_PRICE = 300000;
+// [etp-jan27-harga-v1] harga grup TOEFL/IELTS dari lib/etpPricing (EB → normal otomatis).
+const IELTS_PRICE = getEtpPrice();
+const IELTS_EB = isEtpEarlyBird();
 // [reguler-jan27-harga-v1] harga Reguler dari lib/regulerPricing (EB → normal otomatis).
 const REGULER_PRICE = getRegulerPrice();
 const REGULER_EB = isRegulerEarlyBird();
@@ -960,9 +963,12 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
             <div className="mt-6 rounded-2xl border-2 border-[#1A9E9E]/20 bg-[#1A9E9E]/5 p-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Biaya program</span>
-                <span className="text-lg font-extrabold text-[#1A9E9E]">{fmtRp(IELTS_PRICE)}</span>
+                <span className="text-lg font-extrabold text-[#1A9E9E]">
+                  {IELTS_EB && <span className="mr-1.5 text-xs font-semibold text-slate-400 line-through">{fmtRp(ETP_NORMAL_PRICE)}</span>}
+                  {fmtRp(IELTS_PRICE)}
+                </span>
               </div>
-              <p className="mt-1.5 text-[11px] text-slate-400">16 sesi @ 90 menit • persiapan intensif</p>
+              <p className="mt-1.5 text-[11px] text-slate-400">{IELTS_EB ? "Early bird s.d. 20 Des 2026 • " : ""}16 sesi @ 90 menit • 2x/minggu • dibuka minimal {ETP_MIN_PESERTA} peserta</p>
             </div>
           )}
 

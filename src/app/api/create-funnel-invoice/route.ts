@@ -9,7 +9,7 @@
 //   - Kelas Private : harga/sesi (kategori bahasa × durasi × pengajar) × jumlah sesi
 //   - Kelas Kids    : harga/sesi (tier × durasi) × jumlah sesi
 //   - Kelas Reguler : flat getRegulerPrice() — EB Rp250.000 s.d. 20 Des 2026, lalu Rp300.000 (8 sesi)
-//   - IELTS/TOEFL   : flat Rp 300.000 (16 sesi @90 menit)
+//   - IELTS/TOEFL   : flat getEtpPrice() — EB Rp500.000 s.d. 20 Des 2026, lalu Rp600.000 (16 sesi @90 menit)
 //   - Test Prep     : HSK/JLPT/TOPIK/Goethe — semi-private (paket 12 sesi,
 //                     harga/orang) atau private (harga/sesi × sesi), lihat testPrep.ts
 // Formula per-sesi WAJIB identik dengan FunnelModal biar total yang tampil =
@@ -17,6 +17,7 @@
 // =============================================================================
 
 import { getRegulerPrice } from "@/lib/regulerPricing";
+import { getEtpPrice } from "@/lib/etpPricing";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getPrivateBase60,
@@ -61,7 +62,6 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://linguo.id";
 
 // Konstanta harus sinkron dengan FunnelModal.tsx. Markup native (2×) hidup di
 // @/lib/trial-pricing → applyNativeMultiplier, dipakai Private & Kids.
-const IELTS_PRICE = 300000;
 const SESSION_OPTS = [4, 8, 12, 16, 24];
 const PRIVATE_DURATIONS = [30, 45, 60, 75, 90];
 const KIDS_DURATIONS = [30, 45, 60];
@@ -184,7 +184,7 @@ function computeFunnelAmount(input: {
 
   if (program === "IELTS/TOEFL Prep") {
     return {
-      amount: IELTS_PRICE,
+      amount: getEtpPrice(), // [etp-jan27-harga-v1]
       perSession: 0,
       description: `IELTS/TOEFL Prep ${language} (16 sesi @90 menit)`,
     };

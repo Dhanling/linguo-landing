@@ -1,4 +1,5 @@
 "use client";
+import { getEtpPrice } from "@/lib/etpPricing"; // [etp-jan27-harga-v1]
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { getRegulerPrice } from "@/lib/regulerPricing";
@@ -40,7 +41,7 @@ export function calculateDefaultAmount(
     return perSesi * PAKET_SESI_DEFAULT;
   }
   if (product === "Kelas Reguler") return getRegulerPrice(); // [reguler-jan27-harga-v1]
-  if (product === "IELTS/TOEFL Prep") return 300000;
+  if (product === "IELTS/TOEFL Prep") return getEtpPrice();
   if (product === "Kelas Kids") {
     const lvl = (level || "").toLowerCase();
     if (lvl.includes("young")) return 680000;

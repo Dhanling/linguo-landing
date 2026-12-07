@@ -12,6 +12,8 @@
 //   3. Kalau tabelnya kosong/tidak terbaca, keduanya jatuh ke ETP_FALLBACK_BATCHES
 //      di bawah — jadi landing & AI tetap menyebut batch yang sama.
 
+import { etpBatchPrice } from "./etpPricing";
+
 // Bentuk baris tabel etp_batches di Supabase.
 export interface EtpBatchRow {
   id: string;
@@ -69,8 +71,12 @@ export function isEtpBatchLive(row: EtpBatchRow, todayISO: string): boolean {
 // cadangan statik. Hasilnya identik di kedua tempat.
 export function resolveEtpBatches(rows: EtpBatchRow[] | null | undefined, todayISO: string): EtpBatchRow[] {
   const live = (rows || []).filter((r) => isEtpBatchLive(r, todayISO));
-  if (live.length) return gelombangTerbaru(live, todayISO);
-  return gelombangTerbaru(ETP_FALLBACK_BATCHES.filter((r) => isEtpBatchLive(r, todayISO)), todayISO);
+  const pilih = live.length
+    ? gelombangTerbaru(live, todayISO)
+    : gelombangTerbaru(ETP_FALLBACK_BATCHES.filter((r) => isEtpBatchLive(r, todayISO)), todayISO);
+  // [etp-jan27-harga-v1] batch Jan 2027+ ikut harga EB/normal berdasar tanggal
+  // (lib/etpPricing) — landing, chat Ling, PDF jadwal & modal bayar sama angkanya.
+  return pilih.map((r) => ({ ...r, price: etpBatchPrice(r) }));
 }
 
 // [etp-gelombang-terbaru-v1] Batch yang SUDAH mulai tapi belum kelar ikut lolos

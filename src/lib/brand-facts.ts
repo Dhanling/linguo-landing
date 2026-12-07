@@ -23,6 +23,7 @@
 
 import { KIDS_PRICE, PRICE_A1_60MIN, SEMI_PRIVATE_PRICE_BASIC } from "./trial-pricing";
 import { getRegulerPrice, getRegulerPriceLabel, REGULER_MIN_PESERTA, REGULER_MAX_PESERTA } from "./regulerPricing";
+import { getEtpPrice, getEtpPriceLabel } from "./etpPricing";
 
 /** Angka "mulai dari" diturunkan dari pricelist supaya tidak bisa basi. */
 // [harga-private-asing-v1] Kategori D (bahasa daerah Nusantara, Rp90rb) DIKECUALIKAN dari
@@ -90,9 +91,10 @@ export const BRAND_FACTS = {
     /** Kelas Kids 5–12 tahun, per anak per sesi. */
     kidsFrom: KIDS_FROM,
     kidsFromLabel: `${rupiah(KIDS_FROM)}/sesi`,
-    /** IELTS/TOEFL Preparation — mirror ETP_FALLBACK_BATCHES di etpBatches.ts. */
-    testPrep: 300000,
-    testPrepLabel: `${rupiah(300000)}/2 bulan`,
+    /** IELTS/TOEFL Preparation grup — lib/etpPricing (EB Rp500.000 s.d. 20 Des 2026,
+     *  lalu Rp600.000 / 16 sesi; getter = ikut tanggal). [etp-jan27-harga-v1] */
+    get testPrep() { return getEtpPrice(); },
+    get testPrepLabel() { return `${getEtpPriceLabel()}/16 sesi`; },
     /** E-Learning per bahasa, akses 6 bulan (1 tahun: Rp 150.000). */
     elearning: 79000,
     elearningLabel: `${rupiah(79000)}/6 bulan`,
