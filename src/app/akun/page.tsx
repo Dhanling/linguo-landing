@@ -5145,8 +5145,9 @@ export default function AkunPage() {
                               <p className="mt-0.5 text-[12px] text-gray-500">
                                 {ebook ? "E-Book" : "E-Learning"}{d.language ? ` · ${d.language}` : ""}
                               </p>
-                              <span className="mt-1.5 inline-flex items-center gap-1 text-[12.5px] font-bold text-[#16796E]">
-                                <Ikon className="h-3.5 w-3.5" strokeWidth={2.4} />
+                              {/* [produk-digital-cta-satu-baris-v1] "Baca sekarang" dulu patah jadi 2 baris di kartu sempit (Jessica, 7 Des) */}
+                              <span className="mt-1.5 inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] font-bold text-[#16796E]">
+                                <Ikon className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} />
                                 {ebook ? tt("Baca sekarang") : d.link ? tt("Tonton videonya") : tt("Buka")}
                                 {!ebook && d.link && <ExternalLink className="h-3 w-3 text-gray-400" />}
                               </span>
