@@ -49,6 +49,9 @@ type IntakeForm = {
   // [teacher-gender-stock-v1] true kalau pengajar aktif bahasa ini ada yang
   // pria DAN wanita — kalau tidak, pertanyaannya tidak ditampilkan.
   teacher_gender_choice?: boolean;
+  // [pendataan-reguler-v1] Kelas batch (Reguler / Test Prep): jadwal sudah pasti
+  // per batch → langkah Jadwal tidak ditampilkan.
+  is_batch?: boolean;
   prior_experience: string | null;
   // [pendataan-domisili-referral-v1]
   // [pendataan-negara-v1] `country` kosong = baris lama, waktu itu formulirnya
@@ -907,8 +910,10 @@ export default function PendataanPage() {
   const peerCount = Math.min(form?.peer_count || 0, MAX_PEERS);
   const peerFixed = form?.peer_fixed !== false;
   const steps = useMemo(
-    () => (peerCount > 0 ? [STEPS[0], STEPS[1], PEER_STEP, STEPS[2], STEPS[3]] : STEPS),
-    [peerCount],
+    () => (form?.is_batch
+      ? [STEPS[0], STEPS[1], STEPS[2]]
+      : peerCount > 0 ? [STEPS[0], STEPS[1], PEER_STEP, STEPS[2], STEPS[3]] : STEPS),
+    [peerCount, form?.is_batch],
   );
   const kind = steps[step]?.kind ?? 0;
   const setPeer = (i: number, patch: Partial<Peer>) =>
@@ -1132,7 +1137,9 @@ export default function PendataanPage() {
           <HasilJadwal match={match} nama={fullName || form?.contact_name || ""} bahasa={form?.language || ""} jadwal={scheduleText} />
         ) : (
           <p className="mb-6 text-base text-slate-700">
-            Tim Linguo akan menghubungi kamu via WhatsApp untuk konfirmasi jadwal dan pembuatan grup kelas.
+            {form?.is_batch
+              ? "Terima kasih! Menjelang kelas dimulai, kamu akan kami masukkan ke grup WhatsApp kelas — link kelas & info lainnya dibagikan di sana."
+              : "Tim Linguo akan menghubungi kamu via WhatsApp untuk konfirmasi jadwal dan pembuatan grup kelas."}
           </p>
         )}
         <div className="flex flex-col items-center gap-3">
@@ -1198,7 +1205,9 @@ export default function PendataanPage() {
               Hai{greetName ? ` ${greetName}` : ""}, {siswaLama ? "selamat datang kembali!" : "selamat bergabung!"}
             </h1>
             <p className="mt-2 text-base leading-relaxed text-slate-700">
-              Isi {steps.length} langkah singkat ini supaya kami bisa menyiapkan pengajar, jadwal, dan grup kelasmu.
+              {form?.is_batch
+                ? `Isi ${steps.length} langkah singkat ini supaya pengajarmu bisa mengenalmu sebelum kelas dimulai.`
+                : `Isi ${steps.length} langkah singkat ini supaya kami bisa menyiapkan pengajar, jadwal, dan grup kelasmu.`}
             </p>
             {siswaLama && (
               <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">

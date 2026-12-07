@@ -118,6 +118,12 @@ async function sessionMinutesOf(token: string): Promise<number | null> {
   }
 }
 
+// [pendataan-reguler-v1] Kelas batch (Reguler / English Test Prep): jadwal &
+// pengajar sudah pasti per batch, jadi formnya versi ringan — tanpa langkah
+// Jadwal dan tanpa preferensi pengajar. "Private TOEFL"/Semi/Kids tetap penuh.
+const kelasBatch = (program: unknown) =>
+  programBerbatch(program) && !/private|kids/i.test(String(program || ""));
+
 function classModeOf(row: ModeRow): "online" | "offline" {
   const mode = row?.registrations?.class_mode || row?.manual_invoices?.class_mode || "";
   // Baris lama tanpa class_mode dianggap ONLINE — dulu semua kelas memang online.
@@ -356,7 +362,8 @@ export async function GET(req: NextRequest) {
     peer_count: peers.count,
     peer_fixed: peers.fixed,
     session_minutes: sessionMinutes,
-    teacher_gender_choice: await teacherGenderChoice(form.language),
+    is_batch: kelasBatch(form.program),
+    teacher_gender_choice: kelasBatch(form.program) ? false : await teacherGenderChoice(form.language),
   });
 }
 
@@ -407,7 +414,6 @@ export async function POST(req: NextRequest) {
     if (!/^\S+@\S+\.\S+$/.test(email)) return NextResponse.json({ error: "Format email belum benar" }, { status: 400 });
     if (!priorExperience) return NextResponse.json({ error: "Pengalaman belajar wajib diisi" }, { status: 400 });
     if (!learningGoal) return NextResponse.json({ error: "Tujuan belajar wajib diisi" }, { status: 400 });
-    if (!schedule) return NextResponse.json({ error: "Pilih minimal 1 blok waktu yang kamu bisa" }, { status: 400 });
 
     // [pendataan-alamat-offline-v1] Kelas offline butuh alamat yang bisa
     // didatangi. Modenya ditanyakan ke database, bukan dipercaya dari body:
@@ -427,11 +433,13 @@ export async function POST(req: NextRequest) {
     // Kelas offline di luar negeri tidak dilayani — pengajarnya tidak bisa
     // datang — jadi alamat detailnya tidak dipaksakan ke siswa luar Indonesia.
     const isOffline = classModeOf(modeRows[0]) === "offline" && !luarNegeri;
+    const batch = kelasBatch(modeRows[0].program);
+    if (!batch && !schedule) return NextResponse.json({ error: "Pilih minimal 1 blok waktu yang kamu bisa" }, { status: 400 });
 
     // [teacher-gender-stock-v1] Pertanyaannya tidak tampil kalau stok pengajar
     // bahasa ini tidak punya dua gender — jawabannya dikosongkan, bukan "bebas",
     // supaya di dashboard terbaca "tidak ditanya", bukan "siswa memilih bebas".
-    const genderChoice = await teacherGenderChoice(modeRows[0].language);
+    const genderChoice = batch ? false : await teacherGenderChoice(modeRows[0].language);
     if (genderChoice && (!teacherPref || !["pria", "wanita", "bebas"].includes(teacherPref))) {
       return NextResponse.json({ error: "Pilih preferensi pengajarmu" }, { status: 400 });
     }
@@ -506,7 +514,7 @@ export async function POST(req: NextRequest) {
 
     // [jadwal-sesudah-bayar-v1] Cocokkan jam pilihan siswa dengan jam kosong pengajar.
     // Form sudah tersimpan di atas — gagal/lambatnya pencocokan tidak boleh menggagalkannya.
-    const match = await cocokkanForm(token, modeRows[0], schedule);
+    const match = batch || !schedule ? null : await cocokkanForm(token, modeRows[0], schedule);
     return NextResponse.json({ success: true, match });
   } catch (err) {
     console.error("Pendataan error:", err);
