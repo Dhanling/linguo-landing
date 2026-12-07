@@ -1580,6 +1580,119 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
   );
 }
 
+/* ── [slide-sifat-gender-v1] Kata sifat × gender ──────────────────────────
+   Permintaan owner 7 Des 2026 (Meet Polish A1.3 "Warna ikut gender kata benda"): contoh
+   frasa dulu berderet acak; kini satu kolom per gender (maskulin · feminin · netral · jamak)
+   dan satu baris per kata sifat, jadi perubahan akhirannya terbaca menyamping. */
+const SIFAT_WARNA: Record<string, string> = {
+  m: "#2563EB", f: "#DB2777", n: "#059669", c: "#0891B2", pl: "#7C3AED", mpl: "#4F46E5", fpl: "#C026D3", def: "#D97706",
+};
+const SIFAT_CADANGAN = ["#2563EB", "#DB2777", "#059669", "#7C3AED", "#D97706"];
+/** "czarn[a] kawa" → potongan; bagian dalam kurung = yang menyesuaikan gender. */
+const pecahSifat = (t: string) => {
+  const p = t.split(/(\[[^\]]*\])/).filter(Boolean).map((b) => (b.startsWith("[") ? { t: b.slice(1, -1), s: true } : { t: b, s: false }));
+  // Abugida (Devanagari dll.): "अच्छ[ा]" — tanda vokal menempel di konsonannya dan warnanya tak
+  // terlihat kalau dipisah, jadi sorot diperluas ke satu aksara utuh (konsonan + nukta/virama + matra).
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 1], b = p[i];
+    if (!b.s || a.s) continue;
+    while (a.t && (/^\p{M}/u.test(b.t) || /[\u094D\u09CD\u0A4D\u0ACD]$/.test(a.t) || /\p{M}$/u.test(a.t) && /^\p{M}/u.test(b.t))) {
+      const c = Array.from(a.t);
+      b.t = c.pop()! + b.t;
+      a.t = c.join("");
+    }
+  }
+  return p.filter((x) => x.t);
+};
+export const polosSifat = (t: string) => t.replace(/[[\]]/g, "");
+
+function VisualSifat({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "sifat" }>; ucap?: Ucap; siapkan?: (t: string) => void }) {
+  const kotak = useRef<HTMLDivElement>(null);
+  const isi = useRef<HTMLDivElement>(null);
+  const [skala, setSkala] = useState(1);
+  const en = useSlideEn();
+  useLayoutEffect(() => {
+    const el = kotak.current, x = isi.current;
+    if (!el || !x) return;
+    if (x.offsetHeight > el.clientHeight + 1 && skala > 0.6) setSkala((k) => Math.max(0.6, +(k - 0.06).toFixed(2)));
+  }, [skala, v]);
+  useEffect(() => {
+    const el = kotak.current;
+    if (!el) return;
+    let lebar = el.clientWidth, tinggi = el.clientHeight;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === lebar && el.clientHeight === tinggi) return;
+      lebar = el.clientWidth; tinggi = el.clientHeight;
+      setSkala(1);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const warna = v.kolom.map((k, i) => (k.g && SIFAT_WARNA[k.g]) || SIFAT_CADANGAN[i % SIFAT_CADANGAN.length]);
+  const n = v.kolom.length;
+  const kolomGrid = `minmax(0,0.78fr) repeat(${n}, minmax(0,1fr))`;
+  return (
+    <div className="flex h-full flex-col gap-[0.9cqh]">
+      <style>{MUNCUL}</style>
+      {v.aturan && (
+        <div className="shrink-0 self-center rounded-full px-[1.1em] py-[0.3em] text-center text-[0.9em] font-bold" style={{ background: "#F3F4F6", color: "#374151" }}>
+          {v.aturan}
+        </div>
+      )}
+      <div ref={kotak} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin]">
+        <div ref={isi} className="grid min-h-full gap-[0.45em]" style={{ fontSize: `${skala}em`, gridTemplateColumns: kolomGrid, gridTemplateRows: `auto repeat(${v.baris.length}, minmax(0,1fr))` }}>
+          {/* Kepala: kotak sudut + satu kartu per gender berisi akhirannya. */}
+          <div className="flex items-end px-[0.3em] pb-[0.2em] text-[0.72em] font-extrabold uppercase tracking-wider" style={{ color: "#9CA3AF" }}>{en ? "Adjective" : "Kata sifat"}</div>
+          {v.kolom.map((k, i) => (
+            <div key={i} className="sv-anim flex min-w-0 flex-col items-center justify-center gap-[0.15em] rounded-[0.7em] px-[0.4em] py-[0.35em] text-center"
+              style={{ background: warna[i], animation: `slideVisMuncul .35s ease-out ${i * 0.06}s both` }}>
+              <span className="text-[0.74em] font-extrabold uppercase leading-tight tracking-wider text-white">{k.label}</span>
+              {k.akhiran && (
+                <span dir="auto" className="rounded-full bg-white px-[0.6em] py-[0.02em] text-[1.05em] font-extrabold leading-snug" style={{ color: warna[i] }}>{k.akhiran}</span>
+              )}
+            </div>
+          ))}
+          {v.baris.map((b, r) => (
+            <Fragment key={r}>
+              <div className="sv-anim flex min-w-0 flex-col justify-center rounded-[0.7em] px-[0.6em] py-[0.3em] leading-tight"
+                style={{ background: "#F9FAFB", border: "1px solid #E5E7EB", animation: `slideVisMuncul .3s ease-out ${0.12 + r * 0.08}s both` }}>
+                <span dir="auto" className="text-[1.02em] font-extrabold [overflow-wrap:anywhere]" style={{ color: "#111827" }}>{b.dasar}</span>
+                {b.dasarTr && <span className="text-[0.74em] font-bold" style={{ color: "#6B7280" }}>{b.dasarTr}</span>}
+                {b.arti && <span className="text-[0.76em]" style={{ color: "#6B7280" }}>{b.arti}</span>}
+              </div>
+              {b.sel.map((c, i) => {
+                const w = warna[i];
+                const gaya: React.CSSProperties = {
+                  background: `color-mix(in srgb, ${w} 7%, #FFFFFF)`, border: `1px solid color-mix(in srgb, ${w} 28%, #FFFFFF)`,
+                  animation: `slideVisMuncul .3s ease-out ${0.12 + r * 0.08 + i * 0.03}s both`,
+                };
+                const kelas = "sv-anim flex min-w-0 flex-col justify-center gap-[0.1em] rounded-[0.7em] px-[0.6em] py-[0.3em] leading-tight";
+                if (!c) return <div key={i} className={`${kelas} items-center`} style={{ ...gaya, color: "#D1D5DB" }}>—</div>;
+                const polos = polosSifat(c.t);
+                const isiSel = (
+                  <>
+                    <span dir="auto" className="text-[1.12em] font-extrabold [overflow-wrap:anywhere]" style={{ color: "#111827" }}>
+                      {pecahSifat(c.t).map((p, k) => p.s
+                        ? <span key={k} className="rounded-[0.15em]" style={{ color: w, background: `color-mix(in srgb, ${w} 14%, transparent)` }}>{p.t}</span>
+                        : <span key={k}>{p.t}</span>)}
+                    </span>
+                    {c.tr && <span className="text-[0.78em] font-bold" style={{ color: w }}>{c.tr}</span>}
+                    {c.arti && <span className="text-[0.76em]" style={{ color: "#4B5563" }}>{c.arti}</span>}
+                  </>
+                );
+                return ucap
+                  ? <Bunyi key={i} teks={polos} tr={c.tr} ucap={ucap} siapkan={siapkan} className={kelas} style={gaya}>{isiSel}</Bunyi>
+                  : <div key={i} className={kelas} style={gaya}>{isiSel}</div>;
+              })}
+            </Fragment>
+          ))}
+        </div>
+      </div>
+      {v.ket && <p className="shrink-0 text-[0.78em] font-medium" style={{ color: "#4B5563" }}>{v.ket}</p>}
+    </div>
+  );
+}
+
 export function SlideVisual({ visual, aksen, ucap, siapkan, lang }: {
   visual: Visual; aksen: string;
   /** Kode bahasa slide — klip rekaman hanya dipakai untuk Mandarin ("zh"). */
@@ -1597,6 +1710,7 @@ export function SlideVisual({ visual, aksen, ucap, siapkan, lang }: {
       : visual.kind === "sejarah" ? visual.peristiwa.map((p) => p.asli || "")
       : visual.kind === "banding" ? visual.rows.flatMap((r) => r.target.map((t) => t.t))
       : visual.kind === "tabel" ? visual.baris.flatMap((b) => b.filter((_, i) => visual.kolom[i]?.target).map((c) => c.t))
+      : visual.kind === "sifat" ? visual.baris.flatMap((b) => b.sel.map((c) => (c ? polosSifat(c.t) : "")))
       : visual.kind === "urutan" ? visual.baris.filter((b) => b.target && !b.salah).map((b) => b.kata.filter(Boolean).join(" "))
       : visual.kind === "alfabet" || visual.kind === "bunyi" || visual.kind === "harmoni" || visual.kind === "isyarat" || visual.kind === "menulis" ? []
       : visual.rows.map((r) => r.hanzi || "");
@@ -1620,6 +1734,7 @@ function Isi({ visual, aksen, ucap, siapkan }: { visual: Visual; aksen: string; 
   if (visual.kind === "harmoni") return <VisualHarmoni v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "bunyi") return <VisualBunyi v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "tabel") return <VisualTabel v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
+  if (visual.kind === "sifat") return <VisualSifat v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "urutan") return <VisualUrutan v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "alfabet") return <VisualAlfabet v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "menulis") return <VisualMenulis v={visual} ucap={ucap} aksen={aksen} />;

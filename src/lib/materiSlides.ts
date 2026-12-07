@@ -187,6 +187,14 @@ export type HarmoniLajur = { vokal: string[]; akhiran: string };
 export type HarmoniSisi = { nama: string; ket?: string; vokal: string[]; akhiran?: string; lajur?: HarmoniLajur[]; contoh: HarmoniContoh[] };
 export type HarmoniNetral = { nama: string; vokal: string[]; ket?: string; contoh?: HarmoniContoh[] };
 
+/* [slide-sifat-gender-v1] Kata sifat × gender: kolom = maskulin/feminin/netral/jamak (sesuai bahasa),
+   baris = satu kata sifat, sel = frasa sifat+benda. `[ ]` di `t` = bagian yang menyesuaikan gender
+   (diwarnai warna kolom; kurung dibuang saat tampil & TTS). `g` = kunci warna kolom. */
+export type SifatGender = "m" | "f" | "n" | "c" | "pl" | "mpl" | "fpl" | "def";
+export interface SifatKolom { label: string; akhiran?: string; g?: SifatGender }
+export interface SifatSel { t: string; tr?: string; arti?: string }
+export interface SifatBaris { dasar: string; dasarTr?: string; arti?: string; sel: (SifatSel | null)[] }
+
 export type SlideVisual =
   | { kind: "isyarat"; bahasa: string; tanda?: IsyaratTanda[]; baris?: IsyaratBaris[]; nama?: [string, string]; eja?: boolean; tokoh?: "A" | "B"; avatar?: "vrm" }
   | { kind: "nada"; rows: VisualNadaRow[] }
@@ -216,6 +224,8 @@ export type SlideVisual =
   /** `sorot` = potongan teks yang diwarnai di sel target; `ket` = catatan kecil di bawah tabel. */
   | { kind: "tabel"; kolom: TabelKolom[]; baris: TabelSel[][]; sorot?: string[]; ket?: string }
   | { kind: "urutan"; slot: string[]; kunci?: number; baris: UrutanBaris[]; ket?: string }
+  /** [slide-sifat-gender-v1] Tabel kata sifat per gender. */
+  | { kind: "sifat"; aturan?: string; kolom: SifatKolom[]; baris: SifatBaris[]; ket?: string }
   /** [slide-menulis-v1] `aksara` = ScriptLang.key, `set` = ScriptSet.id asal hurufnya. */
   | { kind: "menulis"; aksara: string; set: string; label: string; part: number; huruf: MenulisHuruf[]; ui?: "en" };
 
@@ -468,6 +478,23 @@ function normVisual(v: any): SlideVisual | undefined {
       ...(Number.isFinite(kunci) && kunci >= 0 && kunci < slot.length ? { kunci } : null),
       ...(opt(v.ket) ? { ket: opt(v.ket) } : null),
     } : undefined;
+  }
+  if (v.kind === "sifat") {
+    const G = ["m", "f", "n", "c", "pl", "mpl", "fpl", "def"];
+    const kolom: SifatKolom[] = arr(v.kolom).map((k) => ({
+      label: str(k?.label), ...(opt(k?.akhiran) ? { akhiran: opt(k?.akhiran) } : null),
+      ...(G.includes(k?.g) ? { g: k.g as SifatGender } : null),
+    })).filter((k) => k.label).slice(0, 5);
+    if (kolom.length < 2) return undefined;
+    const baris: SifatBaris[] = arr(v.baris).map((b) => ({
+      dasar: str(b?.dasar), ...(opt(b?.dasarTr) ? { dasarTr: opt(b?.dasarTr) } : null), ...(opt(b?.arti) ? { arti: opt(b?.arti) } : null),
+      sel: kolom.map((_, i) => {
+        const x = arr(b?.sel)[i];
+        const t = typeof x === "string" ? str(x) : str(x?.t);
+        return t ? { t, ...(opt(x?.tr) ? { tr: opt(x?.tr) } : null), ...(opt(x?.arti) ? { arti: opt(x?.arti) } : null) } : null;
+      }),
+    })).filter((b) => b.sel.some(Boolean)).slice(0, 6);
+    return baris.length ? { kind: "sifat", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
   }
   if (v.kind === "harmoni") {
     const contoh = (x: any): HarmoniContoh[] => arr(x).map((c) => ({ kata: str(c?.kata), hasil: opt(c?.hasil), baca: opt(c?.baca), arti: opt(c?.arti) }))
