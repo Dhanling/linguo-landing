@@ -1079,39 +1079,58 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
   // Tanpa ubin vokal / kartu cuma satu baris → kartu tinggi; contoh kata dibesarkan supaya tak kosong melompong.
   const lapang = v.vokal.length === 0 || v.khas.length <= kolom;
   const tetap = hurufTetap([...v.vokal.flatMap((x) => [x.huruf, ...(x.sorot || [])]), ...v.khas.flatMap((x) => x.sorot || [x.tulisan])]);
-  // Vokal lebih dari 6 (Finlandia 8, Hindi 11) dipecah dua baris.
+  // [vokal-satu-baris-v1] Sampai 10 vokal (Finlandia/Jerman 8, Hindi 9, Bengali 10) tetap SATU baris;
+  // baru lebih dari itu (Burma 12, Khmer 14, Lao 16) dipecah dua baris.
   const nV = v.vokal.length;
-  const dua = nV > 6;
+  const dua = nV > 10;
   const kolomV = dua ? Math.ceil(nV / 2) : nV;
-  // Lebih dari 7 kolom (Lao 16 vokal): ubin terlalu sempit untuk huruf + kata berdampingan → huruf di atas, kata di bawah.
-  const rapat = kolomV > 7;
+  // Dua baris atau lebih dari 6 kolom: ubin terlalu sempit untuk huruf + kata berdampingan → huruf & ikon di atas,
+  // kata di bawah; teks dibiarkan turun baris, tidak dipotong "…".
+  const rapat = dua || kolomV > 6;
   return (
     <div className="flex h-full flex-col gap-[1.1cqh]">
       <style>{MUNCUL}</style>
       {nV > 0 && (
         <div className="grid shrink-0 gap-[0.8cqw]"
-          style={{ height: v.khas.length ? (dua ? "46%" : "30%") : dua ? "70%" : "45%", gridTemplateColumns: `7.5em repeat(${kolomV}, minmax(0,1fr))`, gridTemplateRows: dua ? "1fr 1fr" : "1fr" }}>
+          style={{ height: v.khas.length ? (dua ? "52%" : rapat ? "36%" : "30%") : dua ? "70%" : rapat ? "55%" : "45%", gridTemplateColumns: `7.5em repeat(${kolomV}, minmax(0,1fr))`, gridTemplateRows: dua ? "1fr 1fr" : "1fr" }}>
           <div className="flex flex-col justify-center rounded-[0.8em] px-[0.8em] leading-tight" style={{ background: `${aksen}14`, color: aksen, gridRow: dua ? "span 2" : undefined }}>
             <span className="text-[0.66em] font-extrabold uppercase tracking-wider">{v.vokalJudul || L.vokal}</span>
             <span className="mt-[0.2em] text-[0.78em] font-semibold" style={{ color: "#374151" }}>{v.vokalKet || L.vokalKet}</span>
           </div>
           {v.vokal.map((x, i) => {
             const w = WARNA_VOKAL[i % WARNA_VOKAL.length];
+            const gayaUbin: React.CSSProperties = { background: "#fff", border: "1px solid #E5E7EB", borderBottom: `0.3em solid ${w}`, animation: `slideVisMuncul .35s ease-out ${i * 60}ms both` };
+            if (rapat) return (
+              <Bunyi key={i} teks={x.kata} ucap={ucap} siapkan={siapkan}
+                className="flex min-w-0 flex-col items-center justify-center gap-[0.1em] overflow-hidden rounded-[0.8em] px-[0.3em] py-[0.3em] text-center leading-tight"
+                style={gayaUbin}>
+                <span className="flex items-center justify-center gap-[0.3em]">
+                  <span dir="auto" className={`${Array.from(x.huruf).length > 2 ? "text-[1.3em]" : dua ? "text-[1.5em]" : "text-[1.9em]"} shrink-0 whitespace-nowrap font-extrabold leading-none`} style={{ color: w }}>{x.huruf}</span>
+                  {x.ikon && <span className={`shrink-0 ${dua ? "text-[1.1em]" : "text-[1.35em]"} leading-none`}>{x.ikon}</span>}
+                </span>
+                {x.seperti && <span className="max-w-full text-[0.6em] font-semibold leading-tight" style={{ color: "#9CA3AF" }}>{L.seperti} “{x.seperti}”</span>}
+                <span dir="auto" className={`max-w-full ${dua ? "text-[1em]" : "text-[1.15em]"} font-extrabold leading-tight [overflow-wrap:anywhere]`} style={{ color: "#111827", ...longgar(x.kata) }}>
+                  <Sorot kata={x.kata} sorot={x.sorot || [x.huruf]} tetap={tetap} warna={w} />
+                </span>
+                {x.baca && <span className="max-w-full text-[0.7em] font-bold leading-snug" style={{ color: w }}>“{x.baca}”</span>}
+                <span className="max-w-full text-[0.7em] leading-snug" style={{ color: "#6B7280" }}>{x.arti}</span>
+              </Bunyi>
+            );
             return (
               <Bunyi key={i} teks={x.kata} ucap={ucap} siapkan={siapkan}
-                className={`flex min-w-0 items-center rounded-[0.8em] leading-tight ${rapat ? "flex-col justify-center gap-[0.15em] px-[0.3em] text-center" : dua ? "gap-[0.5em] px-[0.6em]" : "gap-[0.7em] px-[0.8em]"}`}
-                style={{ background: "#fff", border: "1px solid #E5E7EB", borderBottom: `0.3em solid ${w}`, animation: `slideVisMuncul .35s ease-out ${i * 60}ms both` }}>
+                className="flex min-w-0 items-center gap-[0.7em] rounded-[0.8em] px-[0.8em] leading-tight"
+                style={gayaUbin}>
                 {/* Pasangan "ö · ő" tetap satu baris dan mengecil supaya kata contohnya tak terpotong. */}
-                <span dir="auto" className={`${Array.from(x.huruf).length > 2 ? "text-[1.5em]" : dua ? "text-[2.1em]" : "text-[2.6em]"} shrink-0 whitespace-nowrap font-extrabold leading-none`} style={{ color: w }}>{x.huruf}</span>
-                <span className={`flex min-w-0 flex-col ${rapat ? "max-w-full items-center" : ""}`}>
-                  {x.seperti && <span className="max-w-full truncate text-[0.68em] font-semibold" style={{ color: "#9CA3AF" }}>{L.seperti} “{x.seperti}”</span>}
-                  <span dir="auto" className={`max-w-full truncate ${rapat ? "text-[1.05em]" : "text-[1.3em]"} font-extrabold`} style={{ color: "#111827", ...longgar(x.kata) }}>
+                <span dir="auto" className={`${Array.from(x.huruf).length > 2 ? "text-[1.5em]" : "text-[2.6em]"} shrink-0 whitespace-nowrap font-extrabold leading-none`} style={{ color: w }}>{x.huruf}</span>
+                <span className="flex min-w-0 flex-col">
+                  {x.seperti && <span className="max-w-full text-[0.68em] font-semibold leading-snug" style={{ color: "#9CA3AF" }}>{L.seperti} “{x.seperti}”</span>}
+                  <span dir="auto" className="max-w-full truncate text-[1.3em] font-extrabold" style={{ color: "#111827", ...longgar(x.kata) }}>
                     <Sorot kata={x.kata} sorot={x.sorot || [x.huruf]} tetap={tetap} warna={w} />
                   </span>
                   {x.baca && <span className="truncate text-[0.74em] font-bold" style={{ color: w }}>“{x.baca}”</span>}
                   <span className="truncate text-[0.74em]" style={{ color: "#6B7280" }}>{x.arti}</span>
                 </span>
-                {x.ikon && !rapat && <span className="ml-auto shrink-0 text-[1.9em] leading-none">{x.ikon}</span>}
+                {x.ikon && <span className="ml-auto shrink-0 text-[1.9em] leading-none">{x.ikon}</span>}
               </Bunyi>
             );
           })}
