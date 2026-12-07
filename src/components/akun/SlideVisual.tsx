@@ -15,7 +15,7 @@ import { audioEbookAktif } from "@/lib/ebookTts"; // [slide-banding-karaoke-v1]
 import { useSlideEn } from "@/lib/slideUiEn";
 import { createContext, Fragment, lazy, Suspense, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Volume2, Wind, X, Check, Play, Square, RotateCcw, Equal, Shuffle, ChevronLeft, ChevronRight } from "lucide-react";
-import type { BandingStatus, BandingToken, Nada, SlideVisual as Visual } from "@/lib/materiSlides";
+import type { BandingStatus, BandingToken, HarmoniContoh, HarmoniSisi, Nada, SlideVisual as Visual } from "@/lib/materiSlides";
 // [slide-menulis-v1] Papan aksara + latihan mandiri untuk slide "Latihan Menulis · Part N".
 import { LatihanAksaraModal, PapanAksara, muatFontAksara } from "./PapanAksara";
 import { bahasaAksara, paketDariSlide, sumberGoresanPaket, teksUcap } from "@/lib/paketMenulis";
@@ -1073,6 +1073,125 @@ function Sorot({ kata, sorot, tetap, warna, garis, coret }: { kata: string; soro
   return <>{potongSorot(kata, sorot, tetap).map((b, k) => b.s ? <span key={k} style={gaya}>{b.t}</span> : <span key={k}>{b.t}</span>)}</>;
 }
 
+/* [slide-harmoni-v1] Permintaan owner 7 Des 2026 (Meet Finnish A1.1): harmoni vokal sebagai diagram Venn —
+   lingkaran vokal BELAKANG (kiri) dan DEPAN (kanan); irisannya vokal NETRAL (Finlandia e i, Hungaria i í é,
+   Mongol и). Tanpa netral (Turki, Kazakh) dua lingkaran dipisah tanda ≠. Tiap lingkaran memuat vokalnya,
+   akhiran yang dipakai (atau lajur 3/4 arah: a ı → -lı · o u → -lu), dan contoh kata → kata+akhiran;
+   vokal di contoh diwarnai menurut kelompoknya, akhirannya diberi latar. */
+const HARMONI_WARNA = { belakang: "#2563EB", depan: "#EA580C", netral: "#0D9488" } as const;
+
+function VisualHarmoni({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "harmoni" }>; ucap?: Ucap; siapkan?: (t: string) => void }) {
+  type Sisi = "belakang" | "depan" | "netral";
+  // Huruf kecil per kelompok; Turki: İ → i, I → ı (toLowerCase biasa salah untuk keduanya).
+  const kecil = (c: string) => (c === "İ" ? "i" : c === "I" && v.belakang.vokal.includes("ı") ? "ı" : c.toLowerCase()).normalize("NFC");
+  const peta = new Map<string, Sisi>();
+  for (const [k, sisi] of [["belakang", v.belakang], ["depan", v.depan]] as const) {
+    for (const x of [...sisi.vokal, ...(sisi.lajur?.flatMap((l) => l.vokal) || [])]) peta.set(kecil(x), k);
+  }
+  for (const x of v.netral?.vokal || []) peta.set(kecil(x), "netral");
+  const warnai = (kata: string, dasar?: string) => {
+    const huruf = Array.from(kata.normalize("NFC"));
+    // Akhiran = bagian sesudah awalan bersama dengan kata dasarnya (talo → talo|ssa, Jakarta → Jakart|ában).
+    let n = 0;
+    if (dasar) { const d = Array.from(dasar.normalize("NFC")); while (n < d.length && n < huruf.length && kecil(d[n]) === kecil(huruf[n])) n++; }
+    const potong = dasar && n > 0 && n < huruf.length ? n : huruf.length;
+    const isi = (hs: string[], off: number) => hs.map((c, i) => {
+      const k = peta.get(kecil(c));
+      return k ? <span key={off + i} style={{ color: HARMONI_WARNA[k] }}>{c}</span> : <span key={off + i}>{c}</span>;
+    });
+    return <>{isi(huruf.slice(0, potong), 0)}{potong < huruf.length && (
+      <span className="rounded-[0.25em] px-[0.08em]" style={{ background: "#FEF3C7", boxShadow: "inset 0 -0.12em 0 #F59E0B" }}>{isi(huruf.slice(potong), potong)}</span>
+    )}</>;
+  };
+  const Contoh = ({ c, warna }: { c: HarmoniContoh; warna: string }) => (
+    <Bunyi teks={c.hasil || c.kata} ucap={ucap} siapkan={siapkan}
+      className="flex min-w-0 flex-col items-start rounded-[0.6em] px-[0.55em] py-[0.25em] leading-tight"
+      style={{ background: "rgba(255,255,255,0.9)", border: `1px solid ${warna}33` }}>
+      <span dir="auto" className="max-w-full text-[1.08em] font-extrabold [overflow-wrap:anywhere]" style={{ color: "#111827" }}>
+        {c.hasil ? <>{warnai(c.kata)} <span style={{ color: "#9CA3AF" }}>→</span> {warnai(c.hasil, c.kata)}</> : warnai(c.kata)}
+      </span>
+      {(c.baca || c.arti) && (
+        <span className="max-w-full text-[0.72em] leading-snug" style={{ color: "#6B7280" }}>
+          {c.baca && <b style={{ color: warna }}>“{c.baca}” </b>}{c.arti}
+        </span>
+      )}
+    </Bunyi>
+  );
+  const Chip = ({ x, warna, besar }: { x: string; warna: string; besar?: boolean }) => (
+    <span dir="auto" className={`grid place-items-center rounded-full font-extrabold leading-none ${besar ? "h-[1.9em] min-w-[1.9em] px-[0.3em] text-[1.25em]" : "h-[1.6em] min-w-[1.6em] px-[0.25em] text-[0.95em]"}`}
+      style={{ background: "#fff", color: warna, border: `0.12em solid ${warna}` }}>{x}</span>
+  );
+  const Isi = ({ s, k }: { s: HarmoniSisi; k: "belakang" | "depan" }) => {
+    const w = HARMONI_WARNA[k];
+    return (
+      <div className="sv-anim flex min-h-0 min-w-0 flex-col justify-center gap-[0.5em]"
+        style={{ animation: `slideVisMuncul .4s ease-out ${k === "belakang" ? 80 : 200}ms both` }}>
+        <div className="leading-tight">
+          <div className="text-[0.78em] font-extrabold uppercase tracking-wider" style={{ color: w }}>{s.nama}</div>
+          {s.ket && <div className="text-[0.7em]" style={{ color: "#6B7280" }}>{s.ket}</div>}
+        </div>
+        {/* Lajur 3/4 arah sudah memuat semua vokalnya → deret vokal besar tak diulang. */}
+        {!s.lajur?.length && <div className="flex flex-wrap gap-[0.3em]">{s.vokal.map((x, i) => <Chip key={i} x={x} warna={w} besar />)}</div>}
+        {s.lajur?.length ? (
+          <div className="flex flex-col gap-[0.25em]">
+            {s.lajur.map((l, i) => (
+              <div key={i} className="flex flex-wrap items-center gap-[0.3em]">
+                {l.vokal.map((x, j) => <Chip key={j} x={x} warna={w} besar />)}
+                <span className="font-extrabold" style={{ color: "#9CA3AF" }}>→</span>
+                <span dir="auto" className="rounded-[0.5em] px-[0.5em] py-[0.1em] text-[1.05em] font-extrabold text-white" style={{ background: w }}>{l.akhiran}</span>
+              </div>
+            ))}
+          </div>
+        ) : s.akhiran ? (
+          <div className="flex items-center gap-[0.4em]">
+            <span className="text-[0.75em] font-bold" style={{ color: "#6B7280" }}>akhiran</span>
+            <span dir="auto" className="rounded-[0.5em] px-[0.6em] py-[0.12em] text-[1.25em] font-extrabold text-white" style={{ background: w }}>{s.akhiran}</span>
+          </div>
+        ) : null}
+        {s.contoh.length > 0 && (
+          <div className="grid gap-[0.3em]" style={{ gridTemplateColumns: s.contoh.length > 3 ? "repeat(2, minmax(0,1fr))" : "minmax(0,1fr)" }}>
+            {s.contoh.map((c, i) => <Contoh key={i} c={c} warna={w} />)}
+          </div>
+        )}
+      </div>
+    );
+  };
+  const n = v.netral;
+  // Dengan netral: lingkaran 57% lebar, irisan 14% di tengah. Tanpa netral: dua lingkaran terpisah celah 4%.
+  const lebar = n ? 57 : 48;
+  return (
+    <div className="flex h-full flex-col gap-[1cqh]">
+      <style>{MUNCUL}</style>
+      {v.aturan && (
+        <div className="shrink-0 self-center rounded-full px-[1.1em] py-[0.3em] text-center text-[0.9em] font-bold" style={{ background: "#F3F4F6", color: "#374151" }}>
+          {v.aturan}
+        </div>
+      )}
+      <div className="relative min-h-0 flex-1">
+        <div className="absolute inset-y-0 left-0 rounded-[50%]" style={{ width: `${lebar}%`, background: `${HARMONI_WARNA.belakang}12`, border: `0.16em solid ${HARMONI_WARNA.belakang}88` }} />
+        <div className="absolute inset-y-0 right-0 rounded-[50%]" style={{ width: `${lebar}%`, background: `${HARMONI_WARNA.depan}12`, border: `0.16em solid ${HARMONI_WARNA.depan}88` }} />
+        <div className="absolute inset-0 grid" style={{ gridTemplateColumns: n ? `${100 - lebar}% ${2 * lebar - 100}% ${100 - lebar}%` : `${lebar}% ${100 - 2 * lebar}% ${lebar}%` }}>
+          <div className={`flex min-h-0 min-w-0 py-[6%] pl-[17%] ${n ? "pr-[4%]" : "pr-[11%]"}`}><Isi s={v.belakang} k="belakang" /></div>
+          {n ? (
+            <div className="sv-anim flex min-h-0 min-w-0 flex-col items-center justify-center gap-[0.35em] px-[0.2em] text-center leading-tight"
+              style={{ animation: "slideVisMuncul .4s ease-out 320ms both" }}>
+              <span className="text-[0.7em] font-extrabold uppercase tracking-wider" style={{ color: HARMONI_WARNA.netral }}>{n.nama}</span>
+              <div className="flex flex-wrap justify-center gap-[0.25em]">{n.vokal.map((x, i) => <Chip key={i} x={x} warna={HARMONI_WARNA.netral} besar />)}</div>
+              {n.ket && <span className="text-[0.66em] leading-snug" style={{ color: "#374151" }}>{n.ket}</span>}
+              {n.contoh?.map((c, i) => <Contoh key={i} c={c} warna={HARMONI_WARNA.netral} />)}
+            </div>
+          ) : (
+            <div className="flex items-center justify-center">
+              <span className="grid h-[1.8em] w-[1.8em] place-items-center rounded-full bg-white text-[1.3em] font-extrabold shadow" style={{ color: "#DC2626" }}>≠</span>
+            </div>
+          )}
+          <div className={`flex min-h-0 min-w-0 py-[6%] ${n ? "pl-[4%]" : "pl-[11%]"} pr-[17%]`}><Isi s={v.depan} k="depan" /></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "bunyi" }>; ucap?: Ucap; siapkan?: (t: string) => void; aksen: string }) {
   const L = pilihLabel(v.ui, useSlideEn());
   const kolom = v.khas.length > 4 ? 3 : 2;
@@ -1479,7 +1598,7 @@ export function SlideVisual({ visual, aksen, ucap, siapkan, lang }: {
       : visual.kind === "banding" ? visual.rows.flatMap((r) => r.target.map((t) => t.t))
       : visual.kind === "tabel" ? visual.baris.flatMap((b) => b.filter((_, i) => visual.kolom[i]?.target).map((c) => c.t))
       : visual.kind === "urutan" ? visual.baris.filter((b) => b.target && !b.salah).map((b) => b.kata.filter(Boolean).join(" "))
-      : visual.kind === "alfabet" || visual.kind === "bunyi" || visual.kind === "isyarat" || visual.kind === "menulis" ? []
+      : visual.kind === "alfabet" || visual.kind === "bunyi" || visual.kind === "harmoni" || visual.kind === "isyarat" || visual.kind === "menulis" ? []
       : visual.rows.map((r) => r.hanzi || "");
     teks.forEach((t) => { const u = urlKlip(t); if (u) void fetch(u, { cache: "force-cache" }).catch(() => {}); });
   }, [visual, klip]);
@@ -1498,6 +1617,7 @@ function Isi({ visual, aksen, ucap, siapkan }: { visual: Visual; aksen: string; 
   if (visual.kind === "jebakan") return <VisualJebakan rows={visual.rows} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "sejarah") return <VisualSejarah v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "banding") return <VisualBanding v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
+  if (visual.kind === "harmoni") return <VisualHarmoni v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "bunyi") return <VisualBunyi v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "tabel") return <VisualTabel v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "urutan") return <VisualUrutan v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;

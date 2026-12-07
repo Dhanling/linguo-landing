@@ -180,6 +180,13 @@ export interface UrutanBaris { bahasa: string; kata: string[]; verba?: number[];
 export type JenisSeg = "akar" | "persona" | "waktu" | "bantu" | "lain";
 export interface TabelSel { t: string; tr?: string; arti?: string; seg?: [string, JenisSeg][] }
 
+/** [slide-harmoni-v1] Contoh kata; `hasil` = kata + akhiran (bagian akhirannya disorot). */
+export type HarmoniContoh = { kata: string; hasil?: string; baca?: string; arti?: string };
+/** Harmoni 3/4 arah: satu lingkaran dibagi lajur (mis. a ı → -lı · o u → -lu). */
+export type HarmoniLajur = { vokal: string[]; akhiran: string };
+export type HarmoniSisi = { nama: string; ket?: string; vokal: string[]; akhiran?: string; lajur?: HarmoniLajur[]; contoh: HarmoniContoh[] };
+export type HarmoniNetral = { nama: string; vokal: string[]; ket?: string; contoh?: HarmoniContoh[] };
+
 export type SlideVisual =
   | { kind: "isyarat"; bahasa: string; tanda?: IsyaratTanda[]; baris?: IsyaratBaris[]; nama?: [string, string]; eja?: boolean; tokoh?: "A" | "B"; avatar?: "vrm" }
   | { kind: "nada"; rows: VisualNadaRow[] }
@@ -204,6 +211,8 @@ export type SlideVisual =
   | { kind: "alfabet"; huruf: AlfabetHuruf[]; ui?: "en"; ket?: string }
   /** `vokalJudul`/`vokalKet` = ganti label kotak vokal (default "Vokal murni"). */
   | { kind: "bunyi"; vokal: BunyiVokal[]; khas: BunyiKhas[]; vokalJudul?: string; vokalKet?: string; ui?: "en" }
+  /** [slide-harmoni-v1] Diagram Venn harmoni vokal: lingkaran belakang & depan, irisan = vokal netral. */
+  | { kind: "harmoni"; aturan?: string; belakang: HarmoniSisi; depan: HarmoniSisi; netral?: HarmoniNetral }
   /** `sorot` = potongan teks yang diwarnai di sel target; `ket` = catatan kecil di bawah tabel. */
   | { kind: "tabel"; kolom: TabelKolom[]; baris: TabelSel[][]; sorot?: string[]; ket?: string }
   | { kind: "urutan"; slot: string[]; kunci?: number; baris: UrutanBaris[]; ket?: string }
@@ -459,6 +468,20 @@ function normVisual(v: any): SlideVisual | undefined {
       ...(Number.isFinite(kunci) && kunci >= 0 && kunci < slot.length ? { kunci } : null),
       ...(opt(v.ket) ? { ket: opt(v.ket) } : null),
     } : undefined;
+  }
+  if (v.kind === "harmoni") {
+    const contoh = (x: any): HarmoniContoh[] => arr(x).map((c) => ({ kata: str(c?.kata), hasil: opt(c?.hasil), baca: opt(c?.baca), arti: opt(c?.arti) }))
+      .filter((c) => c.kata).slice(0, 4);
+    const sisi = (x: any): HarmoniSisi | null => {
+      const vokal = strList(x?.vokal);
+      if (!vokal.length) return null;
+      const lajur = arr(x?.lajur).map((l) => ({ vokal: strList(l?.vokal), akhiran: str(l?.akhiran) })).filter((l) => l.vokal.length && l.akhiran).slice(0, 3);
+      return { nama: str(x?.nama), ket: opt(x?.ket), vokal, akhiran: opt(x?.akhiran), ...(lajur.length ? { lajur } : null), contoh: contoh(x?.contoh) };
+    };
+    const belakang = sisi(v.belakang), depan = sisi(v.depan);
+    const nv = strList(v.netral?.vokal);
+    const netral = nv.length ? { nama: str(v.netral?.nama) || "Netral", vokal: nv, ket: opt(v.netral?.ket), contoh: contoh(v.netral?.contoh).slice(0, 2) } : undefined;
+    return belakang && depan ? { kind: "harmoni", aturan: opt(v.aturan), belakang, depan, ...(netral ? { netral } : null) } : undefined;
   }
   if (v.kind === "bunyi") {
     const vokal = arr(v.vokal).map((x) => ({
