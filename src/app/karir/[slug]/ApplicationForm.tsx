@@ -86,6 +86,31 @@ function cvOptional(title: string): boolean {
   return t.includes("talent") || t.includes("host");
 }
 
+// [karir-talent-bahasa-v1] Loker talent/host: tanya kemampuan bahasa (live
+// sekalian belajar bareng). Tak ada kolom khusus di job_applications — blok
+// ringkasannya ditaruh di awal cover_letter supaya terbaca di dashboard Loker.
+const EN_LEVELS = [
+  "Pemula (A1–A2)",
+  "Menengah (B1–B2)",
+  "Mahir (C1–C2)",
+  "Native / bilingual",
+];
+const EN_SPEAKING = [
+  "Lancar ngobrol spontan",
+  "Bisa, tapi masih kaku",
+  "Belum bisa speaking",
+];
+const OTHER_LEVELS = ["Pemula", "Menengah", "Mahir", "Native"];
+type OtherLang = { lang: string; level: string };
+
+function languageBlock(enLevel: string, enSpeaking: string, others: OtherLang[]): string {
+  const lines = [`• Inggris: ${enLevel} · Speaking: ${enSpeaking}`];
+  for (const o of others) {
+    if (o.lang.trim()) lines.push(`• ${o.lang.trim()}: ${o.level || "-"}`);
+  }
+  return `KEMAMPUAN BAHASA\n${lines.join("\n")}`;
+}
+
 // Loker yang butuh portofolio / link contoh karya (videografer & talent).
 function needsPortfolio(title: string): boolean {
   const t = title.toLowerCase();
@@ -108,6 +133,9 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({ ...EMPTY });
+  const [enLevel, setEnLevel] = useState("");
+  const [enSpeaking, setEnSpeaking] = useState("");
+  const [others, setOthers] = useState<OtherLang[]>([]);
 
   // Kunci scroll body saat modal terbuka
   useEffect(() => {
@@ -127,6 +155,9 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
     setDone(false);
     setError(null);
     setForm({ ...EMPTY });
+    setEnLevel("");
+    setEnSpeaking("");
+    setOthers([]);
   };
 
   const closeModal = () => {
@@ -144,10 +175,18 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
     if (s === 2) {
       if (!form.cv_url.trim()) {
         if (!cvOpt) return "Link CV (Google Drive) wajib diisi.";
+        if (!form.linkedin_url.trim())
+          return "Isi salah satu: link CV (Google Drive) atau LinkedIn.";
       } else if (!isGoogleDriveUrl(form.cv_url))
         return "Link CV harus dari Google Drive atau Google Docs.";
       if (form.linkedin_url.trim() && !validateLinkedIn(form.linkedin_url))
         return "Format LinkedIn salah. Contoh: linkedin.com/in/nama-lo";
+      if (cvOpt) {
+        if (!enLevel) return "Pilih level bahasa Inggris kamu.";
+        if (!enSpeaking) return "Pilih kemampuan speaking bahasa Inggris kamu.";
+        if (others.some((o) => o.lang.trim() && !o.level))
+          return "Pilih level untuk setiap bahasa lain yang kamu isi.";
+      }
     }
     if (s === 3) {
       if (form.experience_summary.trim().length < 20)
@@ -204,7 +243,11 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
           : null,
         education: form.education.trim() || null,
         experience_summary: form.experience_summary.trim(),
-        cover_letter: form.cover_letter.trim() || null,
+        cover_letter: cvOpt
+          ? [languageBlock(enLevel, enSpeaking, others), form.cover_letter.trim()]
+              .filter(Boolean)
+              .join("\n\n")
+          : form.cover_letter.trim() || null,
         portfolio_url: form.portfolio_url.trim()
           ? normalizeUrl(form.portfolio_url)
           : null,
@@ -373,7 +416,7 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
                         <div>
                           <label className={labelCls}>
                             <FileUp className="h-3.5 w-3.5 text-[#1A9E9E]" />
-                            Lampirkan CV (Google Drive) {cvOpt ? optTag : reqStar}
+                            Lampirkan CV (Google Drive) {cvOpt ? null : reqStar}
                           </label>
                           <input
                             className={inputCls}
@@ -384,6 +427,11 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
                             onChange={(e) => set("cv_url", e.target.value)}
                           />
                           <p className="text-[10px] text-gray-500 mt-1 leading-relaxed">
+                            {cvOpt && (
+                              <strong className="text-[#1A9E9E]">
+                                Isi salah satu: CV atau LinkedIn.{" "}
+                              </strong>
+                            )}
                             Upload CV kamu ke Google Drive, terus tempel
                             link-nya di sini. Set akses ke{" "}
                             <strong>Siapa saja yang punya link</strong> — jangan
@@ -422,6 +470,110 @@ export default function ApplicationForm({ openingId, openingTitle }: Props) {
                             onChange={(e) => set("education", e.target.value)}
                           />
                         </div>
+
+                        {cvOpt && (
+                          <div className="rounded-2xl border border-teal-100 bg-teal-50/40 p-4 space-y-3">
+                            <div>
+                              <p className="text-sm font-semibold text-gray-900">
+                                Kemampuan Bahasa
+                              </p>
+                              <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">
+                                Live Linguo nanti sekalian belajar bareng penonton,
+                                jadi kami perlu tahu bahasa yang kamu kuasai.
+                              </p>
+                            </div>
+                            <div>
+                              <label className={labelCls}>
+                                Level Bahasa Inggris {reqStar}
+                              </label>
+                              <select
+                                className={inputCls}
+                                value={enLevel}
+                                onChange={(e) => setEnLevel(e.target.value)}
+                              >
+                                <option value="">Pilih level…</option>
+                                {EN_LEVELS.map((l) => (
+                                  <option key={l} value={l}>{l}</option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label className={labelCls}>
+                                Bisa speaking bahasa Inggris saat live? {reqStar}
+                              </label>
+                              <div className="grid gap-2">
+                                {EN_SPEAKING.map((o) => (
+                                  <button
+                                    key={o}
+                                    type="button"
+                                    onClick={() => setEnSpeaking(o)}
+                                    className={
+                                      "text-left text-sm rounded-xl border px-3.5 py-2.5 transition-colors " +
+                                      (enSpeaking === o
+                                        ? "border-[#1A9E9E] bg-white text-[#1A9E9E] font-semibold"
+                                        : "border-gray-200 bg-white text-gray-700 hover:border-gray-300")
+                                    }
+                                  >
+                                    {o}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                            <div>
+                              <label className={labelCls}>
+                                Bahasa Lain {optTag}
+                              </label>
+                              <div className="space-y-2">
+                                {others.map((o, i) => (
+                                  <div key={i} className="flex gap-2">
+                                    <input
+                                      className={inputCls + " flex-1 min-w-0"}
+                                      type="text"
+                                      placeholder="Contoh: Korea"
+                                      value={o.lang}
+                                      onChange={(e) =>
+                                        setOthers((arr) =>
+                                          arr.map((x, j) => (j === i ? { ...x, lang: e.target.value } : x))
+                                        )
+                                      }
+                                    />
+                                    <select
+                                      className={inputCls + " w-32 shrink-0"}
+                                      value={o.level}
+                                      onChange={(e) =>
+                                        setOthers((arr) =>
+                                          arr.map((x, j) => (j === i ? { ...x, level: e.target.value } : x))
+                                        )
+                                      }
+                                    >
+                                      <option value="">Level…</option>
+                                      {OTHER_LEVELS.map((l) => (
+                                        <option key={l} value={l}>{l}</option>
+                                      ))}
+                                    </select>
+                                    <button
+                                      type="button"
+                                      aria-label="Hapus bahasa"
+                                      onClick={() => setOthers((arr) => arr.filter((_, j) => j !== i))}
+                                      className="shrink-0 rounded-xl border border-gray-200 bg-white px-2.5 text-gray-400 hover:text-red-500"
+                                    >
+                                      <X className="h-4 w-4" />
+                                    </button>
+                                  </div>
+                                ))}
+                                {others.length < 4 && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setOthers((arr) => [...arr, { lang: "", level: "" }])}
+                                    className="text-sm font-semibold text-[#1A9E9E] hover:underline"
+                                  >
+                                    + Tambah bahasa
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
 
