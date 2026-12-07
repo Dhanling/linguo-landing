@@ -1309,6 +1309,10 @@ function VisualUrutan({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: 
   );
 }
 
+/* [slide-konjugasi-warna-v1] Warna per jenis potongan bentuk kata kerja — KEMBAR dengan dashboard SlideVisual. */
+const WARNA_SEG: Record<string, string> = { akar: "#111827", persona: "#E8590C", waktu: "#2563EB", bantu: "#7C3AED", lain: "#0F9D74" };
+const NAMA_SEG: Record<string, string> = { akar: "Akar", persona: "Akhiran persona", waktu: "Penanda waktu", bantu: "Kata bantu", lain: "Penanda lain" };
+
 function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "tabel" }>; ucap?: Ucap; siapkan?: (t: string) => void; aksen: string }) {
   const kotak = useRef<HTMLDivElement>(null);
   const isi = useRef<HTMLDivElement>(null);
@@ -1332,6 +1336,10 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
   }, []);
   const sorot = v.sorot || [];
   const kembar = useMemo(() => kembarTabel(v), [v]);
+  const jenisSeg = useMemo(() => {
+    const ada = new Set<string>(v.baris.flatMap((b) => b.flatMap((c) => (c.seg || []).map((p) => p[1]))));
+    return ["akar", "bantu", "waktu", "persona", "lain"].filter((j) => ada.has(j));
+  }, [v]);
   // Kolom Indonesia (label persona) sempit; kolom target dan kolom contoh panjang mendapat ruang lebih.
   const lebarKolom = v.kolom.map((k, i) => {
     const panjang = Math.max(k.label.length, ...v.baris.map((b) => (b[i]?.t || "").length));
@@ -1372,7 +1380,8 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
               const isiSel = (
                 <>
                   <span dir="auto" className={`${target ? "text-[1.22em] font-extrabold" : "text-[1.08em] font-bold"} leading-tight`} style={{ color: kepala && i === kembar.subjek ? wk : target ? "#111827" : "#374151", ...longgar(c.t) }}>
-                    {target && sorot.length ? potongKata(c.t, sorot).map((b, k) => <span key={k} style={b.s ? { color: warnaSorot } : undefined}>{b.t}</span>)
+                    {target && c.seg?.length ? c.seg.map((p, k) => <span key={k} style={{ color: WARNA_SEG[p[1]] }}>{p[0]}</span>)
+                      : target && sorot.length ? potongKata(c.t, sorot).map((b, k) => <span key={k} style={b.s ? { color: warnaSorot } : undefined}>{b.t}</span>)
                       : sama ? <span style={{ color: wk }}>{c.t}</span> : c.t}
                   </span>
                   {contoh && c.tr && c.arti ? (
@@ -1396,6 +1405,16 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
           </div>
         </div>
       </div>
+      {jenisSeg.length > 1 && (
+        <div className="flex shrink-0 flex-wrap items-center gap-x-[0.9em] gap-y-[0.3em] text-[0.74em] font-bold" style={{ color: "#4B5563" }}>
+          {jenisSeg.map((j) => (
+            <span key={j} className="inline-flex items-center gap-[0.35em]">
+              <span className="inline-block h-[0.6em] w-[0.6em] rounded-full" style={{ background: WARNA_SEG[j] }} />
+              <span style={{ color: WARNA_SEG[j] }}>{NAMA_SEG[j]}</span>
+            </span>
+          ))}
+        </div>
+      )}
       {kembar.namaTetap.length > 0 && (
         <div className="flex shrink-0 flex-wrap items-center gap-x-[0.9em] gap-y-[0.3em] text-[0.74em] font-bold" style={{ color: "#4B5563" }}>
           <span>Bentuknya tetap di semua kolom:</span>

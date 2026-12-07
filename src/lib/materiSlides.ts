@@ -174,7 +174,11 @@ export interface TabelKolom { label: string; target?: boolean }
    bahasa target (bisa diklik untuk didengar), `salah` = contoh keliru (dicoret, ✗),
    `pisah` = jarak sebelum baris ini (awal kelompok contoh baru). */
 export interface UrutanBaris { bahasa: string; kata: string[]; verba?: number[]; target?: boolean; salah?: boolean; pisah?: boolean }
-export interface TabelSel { t: string; tr?: string; arti?: string }
+/* [slide-konjugasi-warna-v1] `seg` = bentuk dipotong per bagian, tiap jenis berwarna sendiri:
+   akar (stem) · persona (akhiran orang/jumlah) · waktu (penanda tense) · bantu (kata kerja bantu) · lain.
+   KEMBAR dengan dashboard src/lib/materiSlides.ts. */
+export type JenisSeg = "akar" | "persona" | "waktu" | "bantu" | "lain";
+export interface TabelSel { t: string; tr?: string; arti?: string; seg?: [string, JenisSeg][] }
 
 export type SlideVisual =
   | { kind: "isyarat"; bahasa: string; tanda?: IsyaratTanda[]; baris?: IsyaratBaris[]; nama?: [string, string]; eja?: boolean; tokoh?: "A" | "B"; avatar?: "vrm" }
@@ -423,8 +427,17 @@ function normVisual(v: any): SlideVisual | undefined {
   if (v.kind === "tabel") {
     const kolom = arr(v.kolom).map((k) => ({ label: str(k?.label), ...(k?.target === true ? { target: true } : null) })).slice(0, 6);
     if (kolom.length < 2) return undefined;
-    const sel = (x: any): TabelSel => (typeof x === "string" ? { t: str(x) } : { t: str(x?.t), tr: opt(x?.tr), arti: opt(x?.arti) });
-    const baris = arr(v.baris).map((b) => kolom.map((_, i) => sel(arr(b)[i]))).filter((b) => b.some((x) => x.t)).slice(0, 12);
+    const JENIS = ["akar", "persona", "waktu", "bantu", "lain"];
+    const seg = (x: any): [string, JenisSeg][] | undefined => {
+      const r = arr(x).filter((p: any) => Array.isArray(p) && typeof p[0] === "string" && JENIS.includes(p[1])).map((p: any) => [String(p[0]), p[1]] as [string, JenisSeg]);
+      return r.length ? r : undefined;
+    };
+    const sel = (x: any): TabelSel => {
+      if (typeof x === "string") return { t: str(x) };
+      const sg = seg(x?.seg);
+      return { t: str(x?.t) || (sg ? sg.map((p) => p[0]).join("") : ""), tr: opt(x?.tr), arti: opt(x?.arti), ...(sg ? { seg: sg } : null) };
+    };
+    const baris = arr(v.baris).map((b) => kolom.map((_, i) => sel(arr(b)[i]))).filter((b) => b.some((x) => x.t)).slice(0, 14);
     const sorot = strList(v.sorot);
     return baris.length ? { kind: "tabel", kolom, baris, ...(sorot.length ? { sorot } : null), ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
   }
