@@ -513,7 +513,7 @@ export default function QuizTakePage() {
     >
       {/* [kuis-split-desktop-v1] Di layar soal versi PC (lg ke atas) wadahnya
           dilebarkan: soal di kiri, jawaban di kanan. HP tetap satu kolom. */}
-      <div className={`mx-auto max-w-2xl ${cur ? "lg:max-w-6xl" : ""}`}>
+      <div className={`mx-auto max-w-2xl ${cur ? "lg:max-w-[1500px]" : ""}`}>
         {/* ── Kartu nama (sebelum mulai) ─────────────────────────────────── */}
         {step === -1 && (
           <div className="space-y-3">
@@ -629,7 +629,7 @@ export default function QuizTakePage() {
                 {/* [kuis-tidak-tahu-v1] Diberitahukan di depan, bukan ditemukan
                     sendiri di soal ke-7: siswa yang tidak tahu tombol ini ada akan
                     menebak dari soal pertama. */}
-                <li className="flex gap-2">
+                <li className="flex gap-2 lg:hidden">
                   <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: BRAND }} />
                   <span>
                     Belum tahu jawabannya? Tekan <b>Tidak tahu</b> — lebih baik daripada menebak,
@@ -697,7 +697,7 @@ export default function QuizTakePage() {
                 layar, huruf besar & tebal. Kuis ini dikerjakan dari HP sambil kelas
                 berjalan — teks 15px yang muat rapi di monitor pengajar justru yang
                 paling sering bikin siswa salah baca soalnya sendiri. */}
-            <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-lg sm:p-7 lg:grid lg:grid-cols-2 lg:gap-8">
+            <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-lg sm:p-7 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
               {/* [kuis-split-desktop-v1] Kolom kiri: nomor, bacaan/tabel/grafik, pertanyaan. */}
               <div className="min-w-0">
               <div className="mb-3 flex items-center gap-2">
@@ -753,7 +753,10 @@ export default function QuizTakePage() {
                     dan cuma kalau pengajar mengizinkan unggahan. Ditaruh DI ATAS
                     kotak jawaban supaya siswa yang memang menulis di kertas tidak
                     terlanjur mengetik dulu. */}
+                {/* [kuis-split-desktop-v2] Di PC panel ini disembunyikan (permintaan owner) —
+                    foto tetap bisa lewat tab "Foto tulisan tangan" per soal. */}
                 {partOf(cur) === 2 && quiz?.part2_allow_upload !== false && (
+                  <div className="lg:hidden">
                   <LembarBersama
                     token={token}
                     urls={sheetUrls}
@@ -762,6 +765,7 @@ export default function QuizTakePage() {
                       partOf(q) === 2 && !(responses[i] as EssayResponse)?.sheet && isAnswered(responses[i]))}
                     onChange={pasangLembar}
                   />
+                  </div>
                 )}
                 {isMC(cur) ? (
                   <div className="grid gap-3">
@@ -893,8 +897,9 @@ export default function QuizTakePage() {
                 {/* [kuis-tidak-tahu-v1] Sengaja dipisah garis dari pilihan/kotak
                     jawaban di atasnya: ini bukan "opsi E", tapi jalan keluar yang
                     jujur. Gayanya pun beda — abu/amber, bukan teal seperti jawaban. */}
+                {/* [kuis-split-desktop-v2] Tombol "Tidak tahu" disembunyikan di PC. */}
                 <button type="button" onClick={() => toggleTidakTahu(step)}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-3.5 text-base font-bold transition"
+                  className="mt-4 flex w-full lg:hidden items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-3.5 text-base font-bold transition"
                   style={
                     isTidakTahu(responses[step])
                       ? { borderColor: "#f59e0b", background: "#fffbeb", color: "#b45309", borderStyle: "solid" }
@@ -1701,7 +1706,7 @@ function Shell({ title, subtitle, children, lebar }: { title?: string; subtitle?
   return (
     <div className="min-h-screen bg-slate-100" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
       <div className="px-4 py-3 text-white" style={{ background: BRAND }}>
-        <div className={`mx-auto flex max-w-2xl items-center gap-2 ${lebar ? "lg:max-w-6xl" : ""}`}>
+        <div className={`mx-auto flex max-w-2xl items-center gap-2 ${lebar ? "lg:max-w-[1500px]" : ""}`}>
           <ClipboardList className="h-5 w-5" />
           <span className="font-bold">Linguo · Kuis</span>
         </div>
