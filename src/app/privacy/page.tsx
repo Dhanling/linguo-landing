@@ -19,7 +19,7 @@ export default function PrivacyPage() {
 
       <main className="max-w-3xl mx-auto px-6 py-12">
         <h1 className="text-3xl font-bold text-slate-900 mb-2">Privacy Policy</h1>
-        <p className="text-sm text-slate-400 mb-8">Terakhir diperbarui: 18 Juli 2026</p>
+        <p className="text-sm text-slate-400 mb-8">Terakhir diperbarui: 8 Desember 2026</p>
 
         <div className="prose prose-slate prose-sm max-w-none space-y-6 text-slate-600 leading-relaxed">
           <section>
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             <p>Kami tidak menjual atau menyewakan data pribadi Anda kepada pihak ketiga. Data hanya dibagikan kepada:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Pengajar Linguo.id yang relevan dengan kelas Anda</li>
-              <li>Penyedia layanan pihak ketiga yang membantu operasional kami (Supabase, Vercel, Xendit, serta Meta Platforms untuk komunikasi Instagram) dengan perjanjian kerahasiaan</li>
+              <li>Penyedia layanan pihak ketiga yang membantu operasional kami (Supabase, Vercel, Xendit, Meta Platforms untuk komunikasi Instagram, serta Google/YouTube untuk publikasi video) dengan perjanjian kerahasiaan</li>
               <li>Pihak berwenang jika diwajibkan oleh hukum yang berlaku</li>
             </ul>
           </section>
@@ -68,13 +68,27 @@ export default function PrivacyPage() {
             <p>Penggunaan data yang diperoleh dari Instagram tunduk pada <a href="https://www.facebook.com/legal/terms/plainlanguage" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">Ketentuan Platform Meta</a> dan <a href="https://developers.facebook.com/policy/" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">Kebijakan Developer Meta</a>. Untuk memahami bagaimana Meta mengelola data Anda, lihat <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">Kebijakan Privasi Instagram</a>.</p>
           </section>
 
+          {/* [yt-api-audit-v1] syarat YouTube API Services Developer Policies (audit kunci video privat) */}
+          <section id="youtube">
+            <h2 className="text-lg font-bold text-slate-900">5. Penggunaan YouTube API Services</h2>
+            <p>Sistem internal Linguo menggunakan <strong>YouTube API Services</strong> untuk mengunggah dan menjadwalkan video, membaca statistik video, serta membaca dan membalas komentar pada channel YouTube milik Linguo dan afiliasinya. Dengan menonton atau berinteraksi dengan konten kami di YouTube, Anda juga terikat pada <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">Persyaratan Layanan YouTube</a>, dan data Anda di YouTube dikelola sesuai <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">Kebijakan Privasi Google</a>.</p>
+            <ul className="list-disc pl-5 space-y-1">
+              <li><strong>Data yang diakses:</strong> token akses OAuth channel kami, ID dan nama channel, ID video, statistik video (jumlah tayangan, suka, komentar), serta isi komentar publik beserta nama tampilan pemberi komentar pada video kami.</li>
+              <li><strong>Tujuan penggunaan:</strong> memublikasikan konten kami sendiri, memantau kinerja video, dan membalas komentar penonton. Kami tidak menggunakan data YouTube untuk iklan, profil pengguna, atau dijual ke pihak lain.</li>
+              <li><strong>Pembagian:</strong> data YouTube tidak dibagikan kepada pihak ketiga, kecuali penyedia infrastruktur pada bagian 3 dan penyedia AI yang membantu menyusun draf balasan komentar.</li>
+              <li><strong>Penyimpanan:</strong> token disimpan terenkripsi di server kami sampai akses dicabut. Statistik video disimpan sebagai riwayat kinerja channel kami. Isi komentar hanya diproses untuk menyusun balasan dan tidak disimpan lebih dari 30 hari; yang kami simpan hanyalah ID komentar untuk menandai komentar yang sudah dibalas.</li>
+              <li><strong>Mencabut akses:</strong> pemilik channel dapat mencabut akses aplikasi kami kapan saja melalui <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">halaman izin keamanan Google</a>. Untuk meminta penghapusan data terkait YouTube, ikuti bagian Penghapusan Data.</li>
+            </ul>
+            <p lang="en" className="rounded-lg bg-slate-50 p-3 text-xs"><strong>English summary.</strong> Linguo uses YouTube API Services to upload and schedule videos, read video statistics, and read and reply to comments on YouTube channels owned by Linguo and its affiliates. By interacting with our content on YouTube you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">YouTube Terms of Service</a>; see also the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">Google Privacy Policy</a>. We access OAuth tokens for our channels, channel IDs and names, video IDs and statistics, and public comments (text and display name) on our videos, only to publish our content, measure performance and reply to viewers. YouTube data is never sold, used for advertising or shared with third parties other than our infrastructure providers and the AI provider that drafts comment replies. Tokens are stored encrypted until access is revoked; comment text is not kept longer than 30 days (only comment IDs are kept to avoid duplicate replies). Channel owners can revoke access at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-[#1A9E9E] hover:underline">Google security settings</a>, and may request deletion of stored data by emailing <a href="mailto:hello@linguo.id" className="text-[#1A9E9E] hover:underline">hello@linguo.id</a>.</p>
+          </section>
+
           <section>
-            <h2 className="text-lg font-bold text-slate-900">5. Keamanan Data</h2>
+            <h2 className="text-lg font-bold text-slate-900">6. Keamanan Data</h2>
             <p>Kami menggunakan langkah-langkah keamanan yang wajar untuk melindungi data Anda, termasuk enkripsi data, akses terbatas, dan penyimpanan pada server yang aman.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-900">6. Hak Anda</h2>
+            <h2 className="text-lg font-bold text-slate-900">7. Hak Anda</h2>
             <p>Anda memiliki hak untuk:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Mengakses data pribadi yang kami simpan tentang Anda</li>
@@ -86,22 +100,22 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-900">7. Cookie & Penyimpanan Lokal</h2>
+            <h2 className="text-lg font-bold text-slate-900">8. Cookie & Penyimpanan Lokal</h2>
             <p>Kami menggunakan cookie dan penyimpanan lokal browser untuk menyimpan preferensi pengguna dan data sesi login. Anda dapat mengatur penggunaan cookie melalui pengaturan browser.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-900">8. Penghapusan Data</h2>
+            <h2 className="text-lg font-bold text-slate-900">9. Penghapusan Data</h2>
             <p>Jika Anda ingin menghapus seluruh data Anda dari sistem kami, silakan kirim email ke <a href="mailto:hello@linguo.id" className="text-[#1A9E9E] hover:underline">hello@linguo.id</a> dengan subjek "Permintaan Penghapusan Data". Kami akan memproses dalam 14 hari kerja.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-900">9. Perubahan Kebijakan</h2>
+            <h2 className="text-lg font-bold text-slate-900">10. Perubahan Kebijakan</h2>
             <p>Kami dapat memperbarui kebijakan privasi ini dari waktu ke waktu. Perubahan akan dipublikasikan di halaman ini dengan tanggal pembaruan terbaru.</p>
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-900">10. Kontak</h2>
+            <h2 className="text-lg font-bold text-slate-900">11. Kontak</h2>
             <p>Jika ada pertanyaan mengenai kebijakan privasi ini, hubungi kami:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Email: <a href="mailto:hello@linguo.id" className="text-[#1A9E9E] hover:underline">hello@linguo.id</a></li>

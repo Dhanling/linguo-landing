@@ -186,6 +186,24 @@ export default function SyaratKetentuanPage() {
             sejenisnya) semata-mata untuk keperluan operasional layanan dan
             tidak menjualnya kepada pihak ketiga.
           </p>
+          {/* [yt-api-audit-v1] */}
+          <p className="mt-3">
+            Sebagian konten Linguo dipublikasikan di YouTube melalui YouTube
+            API Services. Dengan menonton atau berinteraksi dengan konten
+            tersebut, kamu juga tunduk pada{" "}
+            <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className="font-medium hover:underline" style={{ color: TEAL }}>
+              Persyaratan Layanan YouTube
+            </a>{" "}
+            dan{" "}
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="font-medium hover:underline" style={{ color: TEAL }}>
+              Kebijakan Privasi Google
+            </a>
+            . Rincian penggunaan data YouTube ada di{" "}
+            <Link href="/privacy#youtube" className="font-medium hover:underline" style={{ color: TEAL }}>
+              Kebijakan Privasi bagian 5
+            </Link>
+            .
+          </p>
         </Section>
 
         <Section n="11" title="Perubahan Ketentuan">
