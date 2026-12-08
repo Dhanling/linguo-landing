@@ -509,8 +509,11 @@ export default function QuizTakePage() {
     <Shell
       title={step === -1 || step === total ? quiz?.title : undefined}
       subtitle={step === -1 ? subtitle : undefined}
+      lebar={!!cur}
     >
-      <div className="mx-auto max-w-2xl">
+      {/* [kuis-split-desktop-v1] Di layar soal versi PC (lg ke atas) wadahnya
+          dilebarkan: soal di kiri, jawaban di kanan. HP tetap satu kolom. */}
+      <div className={`mx-auto max-w-2xl ${cur ? "lg:max-w-6xl" : ""}`}>
         {/* ── Kartu nama (sebelum mulai) ─────────────────────────────────── */}
         {step === -1 && (
           <div className="space-y-3">
@@ -694,7 +697,9 @@ export default function QuizTakePage() {
                 layar, huruf besar & tebal. Kuis ini dikerjakan dari HP sambil kelas
                 berjalan — teks 15px yang muat rapi di monitor pengajar justru yang
                 paling sering bikin siswa salah baca soalnya sendiri. */}
-            <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-lg sm:p-7">
+            <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-lg sm:p-7 lg:grid lg:grid-cols-2 lg:gap-8">
+              {/* [kuis-split-desktop-v1] Kolom kiri: nomor, bacaan/tabel/grafik, pertanyaan. */}
+              <div className="min-w-0">
               <div className="mb-3 flex items-center gap-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl text-base font-extrabold text-white"
                   style={{ background: BRAND }}>
@@ -718,12 +723,12 @@ export default function QuizTakePage() {
                   <IeltsVisual visual={curVisual.visual} judul={curVisual.judul} />
                 </div>
               ) : curStim.stimulus && (
-                <div className="mb-4 max-h-[48vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+                <div className="mb-4 max-h-[48vh] overflow-y-auto rounded-2xl lg:max-h-[62vh] border border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
                   <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-800">{curStim.stimulus}</p>
                 </div>
               )}
               <div className="flex items-start gap-2">
-                <p className="min-w-0 flex-1 whitespace-pre-line text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">{curStim.soal}</p>
+                <p className="min-w-0 flex-1 whitespace-pre-line text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl lg:text-xl">{curStim.soal}</p>
                 {/* Reading & listening menguji membaca/menyimak — tombol dengar di
                     soalnya akan mengubah keterampilan yang diuji. */}
                 {cur.type !== "reading" && cur.type !== "listening" && (
@@ -733,8 +738,10 @@ export default function QuizTakePage() {
               {showTranslit && cur.prompt_translit && (
                 <p className="mt-1.5 text-base font-medium italic text-slate-500">{cur.prompt_translit}</p>
               )}
+              </div>
 
-              <div className="mt-5">
+              {/* [kuis-split-desktop-v1] Kolom kanan: jawaban. */}
+              <div className="mt-5 min-w-0 lg:mt-0 lg:border-l lg:border-slate-100 lg:pl-8">
                 {cur.type === "listening" && (
                   /* [kuis-ielts-real-v1] `key` = naskahnya, bukan nomor soal: 10 soal
                      IELTS yang berbagi satu rekaman memakai SATU pemutar yang tidak
@@ -1690,11 +1697,11 @@ function Part2Answer({
   );
 }
 
-function Shell({ title, subtitle, children }: { title?: string; subtitle?: string; children: React.ReactNode }) {
+function Shell({ title, subtitle, children, lebar }: { title?: string; subtitle?: string; children: React.ReactNode; lebar?: boolean }) {
   return (
     <div className="min-h-screen bg-slate-100" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
       <div className="px-4 py-3 text-white" style={{ background: BRAND }}>
-        <div className="mx-auto flex max-w-2xl items-center gap-2">
+        <div className={`mx-auto flex max-w-2xl items-center gap-2 ${lebar ? "lg:max-w-6xl" : ""}`}>
           <ClipboardList className="h-5 w-5" />
           <span className="font-bold">Linguo · Kuis</span>
         </div>
