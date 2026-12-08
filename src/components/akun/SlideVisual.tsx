@@ -15,7 +15,7 @@ import { audioEbookAktif } from "@/lib/ebookTts"; // [slide-banding-karaoke-v1]
 import { useSlideEn } from "@/lib/slideUiEn";
 import { createContext, Fragment, lazy, Suspense, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Volume2, Wind, X, Check, Play, Square, RotateCcw, Equal, Shuffle, ChevronLeft, ChevronRight } from "lucide-react";
-import type { BandingStatus, BandingToken, HarmoniContoh, HarmoniSisi, Nada, SlideVisual as Visual } from "@/lib/materiSlides";
+import type { BandingBentuk, BandingStatus, BandingToken, HarmoniContoh, HarmoniSisi, Nada, SlideVisual as Visual } from "@/lib/materiSlides";
 // [slide-menulis-v1] Papan aksara + latihan mandiri untuk slide "Latihan Menulis · Part N".
 import { LatihanAksaraModal, PapanAksara, muatFontAksara } from "./PapanAksara";
 import { bahasaAksara, paketDariSlide, sumberGoresanPaket, teksUcap } from "@/lib/paketMenulis";
@@ -703,6 +703,118 @@ function useGarisPadanan(kotak: React.RefObject<HTMLDivElement | null>, kunci: u
   return garis;
 }
 
+/* [slide-banding-bentuk-v1] Owner 8 Des 2026 (Italia A1.1 di Meet): aspek seperti konjugasi & jamak butuh
+   PERBANDINGAN BENTUK, bukan satu kalimat — "saya/kamu/dia berbicara → parlo/parli/parla", "satu/dua kucing →
+   un gatto/due gatti". Baris `bentuk` per aspek; bagian yang berubah di tiap sisi diwarnai otomatis (kata yang
+   sama di semua bentuk dibiarkan abu-abu, akhiran/awalan yang berbeda menyala). `k` = kelompok yang dibandingkan
+   (mis. kucing vs rumah), tiap kelompok satu kolom. Berlaku semua bahasa (data di dek, renderer satu). */
+type Potong = Array<{ t: string; s: boolean }>;
+function bedaBentuk(teks: string[]): Potong[] {
+  const kata = teks.map((x) => x.split(/(\s+)/).filter((w) => w !== ""));
+  const MARK = /\p{M}/u;
+  return kata.map((ws, i) => {
+    const lain = kata.filter((_, j) => j !== i).map((w) => w.filter((x) => x.trim()));
+    if (!lain.length) return ws.map((w) => ({ t: w, s: false }));
+    const out: Potong = [];
+    for (const w of ws) {
+      if (!w.trim() || lain.every((l) => l.includes(w))) { out.push({ t: w, s: false }); continue; }
+      const c = Array.from(w);
+      let pre = 0, suf = 0;
+      for (const l of lain) for (const x of l) {
+        const d = Array.from(x);
+        let p = 0; while (p < c.length && p < d.length && c[p] === d[p]) p++;
+        let q = 0; while (q < c.length && q < d.length && c[c.length - 1 - q] === d[d.length - 1 - q]) q++;
+        // Bagian sama baru dihitung kalau berarti: kata lain utuh jadi awalan/akhiran (朋友 → 朋友们, كِتَاب → اَلْكِتَاب),
+        // atau ≥3 huruf dan ≥ separuh kata (parl-o, kaw-ę). Kata ganti أَنَا/أَنْتَ & "every day"/"yesterday" tetap utuh.
+        const layak = (n: number, ujung: string[]) => ((n === d.length || n === c.length) && n >= 1) || (ujung.filter((h) => !MARK.test(h)).length >= 3 && n * 2 >= c.length);
+        if (layak(p, c.slice(0, p))) pre = Math.max(pre, p);
+        if (layak(q, c.slice(c.length - q))) suf = Math.max(suf, q);
+      }
+      if (!pre && !suf) { out.push({ t: w, s: true }); continue; }
+      if (pre >= suf) {
+        if (pre >= c.length) { out.push({ t: w, s: false }); continue; }
+        let b = pre; while (b < c.length && MARK.test(c[b])) b++;
+        out.push({ t: c.slice(0, b).join(""), s: false }, { t: c.slice(b).join(""), s: true });
+      } else {
+        if (suf >= c.length) { out.push({ t: w, s: false }); continue; }
+        let b = c.length - suf; while (b < c.length && MARK.test(c[b])) b++;
+        out.push({ t: c.slice(0, b).join(""), s: true }, { t: c.slice(b).join(""), s: false });
+      }
+    }
+    return out.filter((x) => x.t);
+  });
+}
+
+function TeksBeda({ p, w, dasar }: { p: Potong; w: string; dasar: string }) {
+  return <>{p.map((x, i) => x.s
+    ? <span key={i} className="rounded-[0.2em]" style={{ color: w, background: `${w}1F`, boxShadow: `0 0 0 0.06em ${w}1F` }}>{x.t}</span>
+    : <span key={i} style={{ color: dasar }}>{x.t}</span>)}</>;
+}
+
+function TabelBentuk({ bentuk, bahasa, ucap, siapkan, en }: { bentuk: BandingBentuk[]; bahasa: string; ucap?: Ucap; siapkan?: (t: string) => void; en: boolean }) {
+  const grup: BandingBentuk[][] = [];
+  const kunci: Array<number | undefined> = [];
+  bentuk.forEach((b) => {
+    const i = kunci.indexOf(b.k);
+    if (i < 0) { kunci.push(b.k); grup.push([b]); } else grup[i].push(b);
+  });
+  return (
+    <div className="grid shrink-0 gap-[1.2em] rounded-[0.7em] px-[0.9em] py-[0.5em]"
+      style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", gridTemplateColumns: `repeat(${grup.length}, minmax(0,1fr))` }}>
+      {grup.map((g, gi) => {
+        const pid = bedaBentuk(g.map((x) => x.id));
+        const pt = bedaBentuk(g.map((x) => x.t));
+        const ptr = g.every((x) => x.tr) ? bedaBentuk(g.map((x) => x.tr!)) : null;
+        return (
+          <div key={gi} className="grid min-w-0 items-center gap-x-[0.7em] gap-y-[0.2em]" style={{ gridTemplateColumns: "auto auto minmax(0,1fr)" }}>
+            <span className="text-[0.6em] font-bold uppercase tracking-wider" style={{ color: "#9CA3AF" }}>{en ? "Indonesian" : "Indonesia"}</span>
+            <span />
+            <span className="truncate text-[0.6em] font-bold uppercase tracking-wider" style={{ color: "#9CA3AF" }}>{bahasa}</span>
+            {g.map((x, i) => {
+              const w = WARNA_PADANAN[i % WARNA_PADANAN.length];
+              return (
+                <Fragment key={i}>
+                  <span className="whitespace-nowrap text-[0.92em] font-semibold"><TeksBeda p={pid[i]} w={w} dasar="#6B7280" /></span>
+                  <span className="text-[0.8em]" style={{ color: "#CBD5E1" }}>→</span>
+                  <Bunyi teks={x.t} tr={x.tr} ucap={ucap} siapkan={siapkan} className="flex min-w-0 items-baseline gap-[0.5em] rounded-[0.4em] px-[0.25em]">
+                    <span dir="auto" className="whitespace-nowrap text-[1.15em] font-extrabold leading-snug"><TeksBeda p={pt[i]} w={w} dasar="#111827" /></span>
+                    {x.tr && <span className="whitespace-nowrap text-[0.74em] font-semibold">{ptr ? <TeksBeda p={ptr[i]} w={w} dasar="#9CA3AF" /> : <span style={{ color: "#9CA3AF" }}>{x.tr}</span>}</span>}
+                  </Bunyi>
+                </Fragment>
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** [slide-satu-baris-v1] Teks contoh satu baris; kalau tak muat lebar kotaknya hurufnya mengecil
+ *  (min 45%) — tak lagi dipecah di tengah kata ("cucin|a", "spag|hetti"). */
+function SatuBaris({ children, className = "", style, dir }: { children: React.ReactNode; className?: string; style?: React.CSSProperties; dir?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [k, setK] = useState(1);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (el.scrollWidth > el.clientWidth + 1 && k > 0.45) setK((x) => Math.max(0.45, +(x - 0.07).toFixed(2)));
+  });
+  useEffect(() => {
+    const p = ref.current?.parentElement;
+    if (!p) return;
+    let lebar = p.clientWidth;
+    const ro = new ResizeObserver(() => { if (p.clientWidth !== lebar) { lebar = p.clientWidth; setK(1); } });
+    ro.observe(p);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <span ref={ref} dir={dir} className={`block max-w-full whitespace-nowrap text-center [overflow-x:clip] ${className}`} style={style}>
+      <span style={{ fontSize: `${k}em` }}>{children}</span>
+    </span>
+  );
+}
+
 function VisualBanding({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "banding" }>; ucap?: Ucap; siapkan?: (t: string) => void; aksen: string }) {
   const en = useSlideEn();
   const lbl = (k: keyof typeof WARNA_STATUS) => (en ? STATUS_EN[k] : WARNA_STATUS[k].label);
@@ -833,6 +945,7 @@ function VisualBanding({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind:
           </div>
           </div>
         </div>
+        {r.bentuk && r.bentuk.length > 0 && <TabelBentuk bentuk={r.bentuk} bahasa={v.bahasa} ucap={ucap} siapkan={siapkan} en={en} />}
         {r.catatan && (
           <p className="shrink-0 rounded-[0.7em] px-[0.9em] py-[0.45em] text-[0.8em] leading-snug" style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", color: "#475569" }}>
             {r.catatan}
@@ -1253,9 +1366,9 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
                   {x.ikon && <span className={`shrink-0 ${dua ? "text-[1.1em]" : "text-[1.35em]"} leading-none`}>{x.ikon}</span>}
                 </span>
                 {x.seperti && <span className="max-w-full text-[0.6em] font-semibold leading-tight" style={{ color: "#9CA3AF" }}>{L.seperti} “{x.seperti}”</span>}
-                <span dir="auto" className={`max-w-full ${dua ? "text-[1em]" : "text-[1.15em]"} font-extrabold leading-tight [overflow-wrap:anywhere]`} style={{ color: "#111827", ...longgar(x.kata) }}>
+                <SatuBaris dir="auto" className={`${dua ? "text-[1em]" : "text-[1.15em]"} font-extrabold leading-tight`} style={{ color: "#111827", ...longgar(x.kata) }}>
                   <Sorot kata={x.kata} sorot={x.sorot || [x.huruf]} tetap={tetap} warna={w} />
-                </span>
+                </SatuBaris>
                 {x.baca && <span className="max-w-full text-[0.7em] font-bold leading-snug" style={{ color: w }}>“{x.baca}”</span>}
                 <span className="max-w-full text-[0.7em] leading-snug" style={{ color: "#6B7280" }}>{x.arti}</span>
               </Bunyi>
@@ -1301,10 +1414,11 @@ function VisualBunyi({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
                   <Bunyi key={ci} teks={c.kata} ucap={ucap} siapkan={siapkan}
                     className="flex min-w-0 flex-1 flex-col items-center justify-center gap-[0.1em] rounded-[0.6em] px-[0.3em] py-[0.35em] text-center leading-tight"
                     style={{ background: "#F9FAFB", border: "1px solid #E5E7EB" }}>
-                    <span dir="auto" className={`max-w-full [overflow-wrap:anywhere] ${lapang ? "text-[1.6em]" : "text-[1.05em]"} font-extrabold leading-tight`} style={{ color: "#111827", ...longgar(c.kata) }}>
+                    {/* [slide-satu-baris-v1] Owner 8 Des 2026: contoh kata satu baris (mengecil kalau perlu), tak dipecah. */}
+                    <SatuBaris dir="auto" className={`${lapang ? "text-[1.6em]" : "text-[1.05em]"} font-extrabold leading-tight`} style={{ color: "#111827", ...longgar(c.kata) }}>
                       <Sorot kata={c.kata} sorot={x.sorot || [x.tulisan]} tetap={tetap} warna={w} coret={x.bisu} />
-                    </span>
-                    {c.baca && <span className={`max-w-full [overflow-wrap:anywhere] ${lapang ? "text-[1em]" : "text-[0.78em]"} font-bold leading-tight`} style={{ color: w }}>“{c.baca}”</span>}
+                    </SatuBaris>
+                    {c.baca && <SatuBaris className={`${lapang ? "text-[1em]" : "text-[0.78em]"} font-bold leading-tight`} style={{ color: w }}>“{c.baca}”</SatuBaris>}
                     {c.arti && <span className={`max-w-full ${lapang ? "text-[0.85em]" : "text-[0.66em]"} leading-tight`} style={{ color: "#6B7280" }}>{c.arti}</span>}
                   </Bunyi>
                 ))}

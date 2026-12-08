@@ -121,9 +121,14 @@ export interface SejarahStat { angka: string; label: string }
    dengan `g` sama = padanan kata (diberi warna sama) supaya urutan kata terlihat. */
 export interface BandingToken { t: string; tr?: string; arti?: string; g?: number }
 export type BandingStatus = "sama" | "mirip" | "beda";
+/** [slide-banding-bentuk-v1] Satu pasangan bentuk: frasa Indonesia ↔ bentuk bahasa target.
+ *  `k` = kelompok pembanding (mis. 1 = kucing, 2 = rumah); tiap kelompok satu kolom. */
+export interface BandingBentuk { id: string; t: string; tr?: string; k?: number }
 export interface BandingRow {
   aspek: string; status: BandingStatus; ringkas: string;
   id: BandingToken[]; target: BandingToken[];
+  /** [slide-banding-bentuk-v1] Daftar bentuk (konjugasi, tunggal/jamak, gender…) yang dibandingkan. */
+  bentuk?: BandingBentuk[];
   /** Kalimat utuh yang dibunyikan TTS (kalau kosong: token digabung). */
   teks?: string; catatan?: string;
 }
@@ -420,6 +425,13 @@ function normVisual(v: any): SlideVisual | undefined {
       aspek: str(r?.aspek), status: (["sama", "mirip", "beda"].includes(r?.status) ? r.status : "mirip") as BandingStatus,
       ringkas: str(r?.ringkas), id: arr(r?.id).map(tok).filter(Boolean) as BandingToken[],
       target: arr(r?.target).map(tok).filter(Boolean) as BandingToken[], teks: opt(r?.teks), catatan: opt(r?.catatan),
+      ...(() => {
+        const bentuk = arr(r?.bentuk).map((x: any) => {
+          const k = Number(x?.k);
+          return { id: str(x?.id), t: str(x?.t), tr: opt(x?.tr), k: Number.isInteger(k) && k > 0 ? k : undefined };
+        }).filter((x) => x.id && x.t);
+        return bentuk.length ? { bentuk } : null;
+      })(),
     })).filter((r) => r.aspek && r.target.length);
     return rows.length ? { kind: "banding", bahasa: str(v.bahasa) || "Bahasa target", rows } : undefined;
   }
