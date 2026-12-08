@@ -1102,6 +1102,35 @@ export default function PendataanPage() {
     }
   };
 
+  // [pendataan-kirim-ios-v1] Bilah tombol `position: fixed` di Safari iOS bisa
+  // tak menerima ketukan sesudah papan ketik ditutup (area sentuhnya bergeser
+  // dari posisi gambarnya) — siswa Reguler mengetik tujuan di textarea lalu
+  // "Kirim Data" tak bereaksi sama sekali (Desi, 8 Des). Langkah terakhir form
+  // Reguler pendek, jadi tombolnya ditaruh di alur halaman: tak bisa bergeser.
+  const navInline = last && !!form?.is_batch;
+  const navButtons = (
+    <>
+      {step > 0 && (
+        <button type="button" onClick={() => go(step - 1)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-5 py-3.5 text-base font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95">
+          <ArrowLeft className="h-4 w-4" /> Kembali
+        </button>
+      )}
+      {last ? (
+        <button type="button" onClick={handleSubmit} disabled={saving}
+          className="flex-1 rounded-full bg-[#fbbf24] py-3.5 text-base font-bold text-slate-900 shadow-lg shadow-amber-200/60 transition-all hover:bg-[#f59e0b] active:scale-95 disabled:opacity-50">
+          {saving ? (form?.is_batch ? "Mengirim..." : "Mengirim & mencocokkan jadwal...") : "Kirim Data"}
+        </button>
+      ) : (
+        <button type="button" onClick={() => go(step + 1)}
+          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-3.5 text-base font-bold text-white shadow-lg shadow-teal-200/60 transition-all hover:brightness-110 active:scale-95"
+          style={{ background: TEAL }}>
+          Lanjut <ArrowRight className="h-4 w-4" />
+        </button>
+      )}
+    </>
+  );
+
   if (loading) {
     return (
       <Shell>
@@ -1198,7 +1227,7 @@ export default function PendataanPage() {
         </div>
       </div>
 
-      <div className={`mx-auto ${shellWidth} px-5 pb-40 pt-6 transition-[max-width] duration-300`}>
+      <div className={`mx-auto ${shellWidth} px-5 ${navInline ? "pb-10" : "pb-40"} pt-6 transition-[max-width] duration-300`}>
         {step === 0 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
             <h1 className="text-[26px] font-bold leading-tight tracking-tight text-slate-900">
@@ -1654,6 +1683,12 @@ export default function PendataanPage() {
           )}
         </AnimatePresence>
 
+        {navInline && (
+          <div className="mt-5 flex items-center gap-3">
+            {navButtons}
+          </div>
+        )}
+
         <p className="mt-5 text-center text-sm text-slate-600">
           Data kamu hanya dipakai untuk keperluan kelas di Linguo.
         </p>
@@ -1668,28 +1703,13 @@ export default function PendataanPage() {
 
       {/* Navigasi menempel di bawah — jempol tidak perlu mencari tombol di ujung
           halaman yang panjang (kisi jadwal bisa 26 baris). */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-100 bg-white/90 backdrop-blur-md">
-        <div className={`mx-auto flex ${shellWidth} items-center gap-3 px-5 py-3.5 transition-[max-width] duration-300`}>
-          {step > 0 && (
-            <button type="button" onClick={() => go(step - 1)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-5 py-3.5 text-base font-bold text-slate-800 transition hover:bg-slate-50 active:scale-95">
-              <ArrowLeft className="h-4 w-4" /> Kembali
-            </button>
-          )}
-          {last ? (
-            <button type="button" onClick={handleSubmit} disabled={saving}
-              className="flex-1 rounded-full bg-[#fbbf24] py-3.5 text-base font-bold text-slate-900 shadow-lg shadow-amber-200/60 transition-all hover:bg-[#f59e0b] active:scale-95 disabled:opacity-50">
-              {saving ? "Mengirim & mencocokkan jadwal..." : "Kirim Data"}
-            </button>
-          ) : (
-            <button type="button" onClick={() => go(step + 1)}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-3.5 text-base font-bold text-white shadow-lg shadow-teal-200/60 transition-all hover:brightness-110 active:scale-95"
-              style={{ background: TEAL }}>
-              Lanjut <ArrowRight className="h-4 w-4" />
-            </button>
-          )}
+      {!navInline && (
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-100 bg-white/90 backdrop-blur-md">
+          <div className={`mx-auto flex ${shellWidth} items-center gap-3 px-5 py-3.5 transition-[max-width] duration-300`}>
+            {navButtons}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
