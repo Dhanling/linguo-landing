@@ -501,6 +501,15 @@ export default function QuizTakePage() {
     : [];
   const skillPunyaSuara = questions.some((q) => q.type === "listening" || q.type === "speaking" || q.type === "speaking_open");
   const missing = questions.map((_, i) => i).filter((i) => !isAnswered(responses[i]));
+  /* [kuis-ielts-tanpa-kertas-v1] Kuis IELTS (penanda section dari generate-quiz,
+     judul "IELTS", atau soal bergrafik/tabel): panel "Kerjakan di kertas" &
+     tombol "Tidak tahu" disembunyikan di SEMUA layar (permintaan owner 8 Des 2026).
+     Kuis biasa: cuma disembunyikan di PC (lg). */
+  const isIelts = /ielts/i.test(quiz?.title || "") || questions.some((q) =>
+    /^\s*(READING PASSAGE \d|WRITING TASK \d|Listening Part \d|Speaking Part \d)/i.test(q.prompt || "")
+    || /Summari[sz]e the information by selecting and reporting|Write at least (150|250) words/i.test(q.prompt || "")
+    || !!ambilVisual(pisahStimulus(q.prompt).stimulus).visual);
+  const sembunyiKelas = isIelts ? "hidden" : "lg:hidden";
 
   // Judul kuis cuma dipasang di kartu pembuka & halaman periksa. Di layar soal,
   // ruang paling atas milik nomor soal — judul di sana hanya menggeser soalnya
@@ -629,7 +638,7 @@ export default function QuizTakePage() {
                 {/* [kuis-tidak-tahu-v1] Diberitahukan di depan, bukan ditemukan
                     sendiri di soal ke-7: siswa yang tidak tahu tombol ini ada akan
                     menebak dari soal pertama. */}
-                <li className="flex gap-2 lg:hidden">
+                <li className={`flex gap-2 ${sembunyiKelas}`}>
                   <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: BRAND }} />
                   <span>
                     Belum tahu jawabannya? Tekan <b>Tidak tahu</b> — lebih baik daripada menebak,
@@ -756,7 +765,7 @@ export default function QuizTakePage() {
                 {/* [kuis-split-desktop-v2] Di PC panel ini disembunyikan (permintaan owner) —
                     foto tetap bisa lewat tab "Foto tulisan tangan" per soal. */}
                 {partOf(cur) === 2 && quiz?.part2_allow_upload !== false && (
-                  <div className="lg:hidden">
+                  <div className={sembunyiKelas}>
                   <LembarBersama
                     token={token}
                     urls={sheetUrls}
@@ -899,7 +908,7 @@ export default function QuizTakePage() {
                     jujur. Gayanya pun beda — abu/amber, bukan teal seperti jawaban. */}
                 {/* [kuis-split-desktop-v2] Tombol "Tidak tahu" disembunyikan di PC. */}
                 <button type="button" onClick={() => toggleTidakTahu(step)}
-                  className="mt-4 flex w-full lg:hidden items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-3.5 text-base font-bold transition"
+                  className={`mt-4 flex w-full ${sembunyiKelas} items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-3.5 text-base font-bold transition`}
                   style={
                     isTidakTahu(responses[step])
                       ? { borderColor: "#f59e0b", background: "#fffbeb", color: "#b45309", borderStyle: "solid" }
