@@ -37,6 +37,11 @@ export const CHIRP_LOCALES: Record<string, string> = {
   et: "et-EE", sw: "sw-KE", ur: "ur-IN", bn: "bn-IN", ta: "ta-IN",
   te: "te-IN", gu: "gu-IN", kn: "kn-IN", ml: "ml-IN", mr: "mr-IN",
   pa: "pa-IN", yue: "yue-HK",
+  /* [tts-portugis-portugal-v1] Bug Tracker 230a2fb7 (Yez, 8 Des 2026): dek Portugis
+     (Portugal) dibacakan suara Brasil karena kedua varian berkode "pt". Varian Eropa
+     kini berkode sendiri "pt-pt" (lihat KODE_VARIAN & toLangCode di ebookLang.ts);
+     "pt" polos tetap Brasil. Chirp 3 HD belum punya pt-PT → VOICE_OVERRIDE Wavenet. */
+  "pt-pt": "pt-PT",
   fil: "fil-PH", tl: "fil-PH",
   ms: "ms-MY",
   /* ── cadangan Google untuk bahasa yang utamanya Azure (lihat AZURE_VOICES) ──
@@ -77,6 +82,8 @@ export const VOICE_OVERRIDE: Record<string, string> = {
      vokal akhir: Wavenet-A mematuhi niqqud 15/15 dan hasilnya tetap. Pasangannya
      src/lib/ibraniTts.ts (niqqud dari translit yang tampil). */
   "he-IL": "he-IL-Wavenet-A",
+  /* [tts-portugis-portugal-v1] Chirp 3 HD hanya pt-BR; Portugal pakai Wavenet pt-PT. */
+  "pt-PT": "pt-PT-Wavenet-A",
 };
 
 /** [tts-ibrani-wavenet-v1] Persona (lihat PERSONA_SUARA) untuk locale yang tak
@@ -86,6 +93,12 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
     wanita: "he-IL-Wavenet-A", pria: "he-IL-Wavenet-B",
     "remaja-pi": "he-IL-Wavenet-C", "remaja-pa": "he-IL-Wavenet-D",
     "wanita-tua": "he-IL-Wavenet-C", "pria-tua": "he-IL-Wavenet-D",
+  },
+  /* [tts-portugis-portugal-v1] pt-PT Wavenet: A & D wanita, B & C pria. */
+  "pt-PT": {
+    wanita: "pt-PT-Wavenet-A", pria: "pt-PT-Wavenet-B",
+    "remaja-pi": "pt-PT-Wavenet-D", "remaja-pa": "pt-PT-Wavenet-C",
+    "wanita-tua": "pt-PT-Wavenet-D", "pria-tua": "pt-PT-Wavenet-C",
   },
 };
 
@@ -146,8 +159,17 @@ export const KODE_TTS: ReadonlySet<string> = new Set([
 
 export const BUCKET_TTS = "tts-cache";
 
-const kodeDasar = (kode?: string | null) =>
-  String(kode || "").trim().toLowerCase().split("-")[0];
+/** [tts-portugis-portugal-v1] Kode varian yang punya suara SENDIRI dan tak boleh
+ *  dipotong ke kode dasarnya ("pt-pt" ≠ "pt" Brasil). */
+const KODE_VARIAN: ReadonlySet<string> = new Set(["pt-pt"]);
+
+/** Kode bahasa → kunci peta suara: "es-MX" → "es", tapi varian di KODE_VARIAN utuh.
+ *  Dipakai juga oleh rute /api/tts (dulu `split("-")[0]`). */
+export function kodeDasarTts(kode?: string | null): string {
+  const k = String(kode || "").trim().toLowerCase();
+  return KODE_VARIAN.has(k) ? k : k.split("-")[0];
+}
+const kodeDasar = kodeDasarTts;
 
 /** Penyedia untuk sebuah kode bahasa; null = tak ada suaranya sama sekali. */
 export function penyediaTts(kode?: string | null): "azure" | "google" | "espeak" | null {

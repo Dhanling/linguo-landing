@@ -24,7 +24,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, bersihkanTeksTts,
-  jalurCacheTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, voiceKunciTts,
+  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, voiceKunciTts,
 } from "@/lib/ttsVoice";
 
 export const runtime = "nodejs";
@@ -265,7 +265,8 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   // [watch-tts-chirp-v1] Kalau client kirim `lang` (mis. "es"), pakai voice Chirp
   // 3 HD sesuai bahasa itu. Tanpa `lang` → perilaku lama (kuis vi-VN) tetap utuh.
   const langRaw = typeof langMentah === "string" ? langMentah.trim().toLowerCase() : "";
-  const langBase = langRaw.split("-")[0];
+  // [tts-portugis-portugal-v1] "pt-pt" (Portugis Portugal) tetap utuh, bukan "pt" Brasil.
+  const langBase = kodeDasarTts(langRaw);
   let penyedia = langBase ? penyediaTts(langBase) : null;
 
   // [watch-tts-chirp-v2] Bahasa dikirim tapi tak ada di peta (mis. am):
