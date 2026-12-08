@@ -26,6 +26,7 @@ import {
 } from "@/lib/kelasCart";
 import { KeranjangBar, CheckoutKelasModal } from "@/components/harga/KeranjangKelas";
 import TautanLegal from "@/components/TautanLegal"; // [xendit-legal-links-v1]
+import PromoPaketLevel from "@/components/PromoPaketLevel"; // [promo-paket-level-v1]
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -400,6 +401,9 @@ export default function HargaPage() {
             </span>
           </div>
         )}
+
+        {/* [promo-paket-level-v1] hilang sendiri sesudah 31 Jan 2027 */}
+        <PromoPaketLevel program={isSemi ? "Semi Private" : "Private"} className="mb-6" />
 
         {/* Language Grid */}
         {filtered.length === 0 ? (

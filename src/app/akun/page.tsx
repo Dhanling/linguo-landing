@@ -54,6 +54,7 @@ import PaymentInstructionSheet from '@/components/akun/PaymentInstructionSheet';
 import CompactHeroBanner from '@/components/akun/CompactHeroBanner';
 // [lanjutkan-belajar-v1] pintasan lintas-menu di paling atas Beranda
 import LanjutkanBelajar from '@/components/akun/LanjutkanBelajar';
+import PromoPaketLevel from "@/components/PromoPaketLevel"; // [promo-paket-level-v1]
 // [shell-mobile-drawer-v1] TopBarMinimal & MobileBottomNav sekarang dirender StudentShell.
 import StudentShell from '@/components/akun/StudentShell';
 import BootLoader from '@/components/akun/BootLoader'; // [boot-splash-v1] pemuat layar penuh yang menahan tirai muat-ulang
@@ -2457,6 +2458,10 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
             {/* Step 2: Durasi */}
             {enrollStep === 2 && !isRegulerEnroll && (
               <motion.div key="s2" initial={{ opacity:0,x:20 }} animate={{ opacity:1,x:0 }} exit={{ opacity:0,x:-20 }} className="space-y-3">
+                {/* [promo-paket-level-v1] */}
+                {(enrollProgram === "Kelas Private" || enrollProgram === "Kelas Kids" || enrollProgram === "Kelas Semi Private") && (
+                  <PromoPaketLevel compact program={enrollProgram.replace("Kelas ", "")} />
+                )}
                 <p className="text-sm font-semibold text-gray-700">Pilih durasi per sesi:</p>
                 {DURATION_OPTIONS.map(d => (
                   <button key={d.val} onClick={() => { setEnrollDuration(d.val); setEnrollStep(3); }}
@@ -5285,6 +5290,9 @@ export default function AkunPage() {
                            menitipkan modul mana yang readernya harus terbuka. */
                         onOpenEbook={(purchaseId) => { setBukaEbook(purchaseId); setActiveTab("pustaka"); }}
                       />
+
+                      {/* [promo-paket-level-v1] hilang sendiri sesudah 31 Jan 2027 */}
+                      <PromoPaketLevel program="Private" />
 
                       {/* [beranda-layout-v3] Baris pertama beranda: "Kelas Kamu" (kiri)
                           + "Sesi Mendatang" (kanan). Sebelumnya kartu kelas berdiri

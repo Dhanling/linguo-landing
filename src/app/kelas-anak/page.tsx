@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import TautanLegal from "@/components/TautanLegal"; // [xendit-legal-links-v1]
+import PromoPaketLevel from "@/components/PromoPaketLevel"; // [promo-paket-level-v1]
 
 const WA = "https://wa.me/6282116859493";
 const waMsg = (msg: string) => `${WA}?text=${encodeURIComponent(msg)}`;
@@ -188,6 +189,8 @@ export default function KelasAnakPage() {
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">Dua program, disesuaikan usia anak</h2>
             <p className="text-slate-500 max-w-xl mx-auto">Setiap tier dirancang khusus sesuai kemampuan kognitif dan attention span anak.</p>
           </motion.div>
+          {/* [promo-paket-level-v1] */}
+          <PromoPaketLevel program="Kids" className="mb-10 max-w-3xl mx-auto" />
           <div className="grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
             {TIERS.map((t, i) => (
               <motion.div key={t.name} initial="hidden" whileInView="visible" viewport={{ once: true }}
