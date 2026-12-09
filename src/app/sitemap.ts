@@ -73,6 +73,7 @@ const STATIC_ROUTES: Array<{
   { path: "/bahasa-arab-quran", priority: 0.85, changeFrequency: "monthly" },
   { path: "/alquran", priority: 0.8, changeFrequency: "monthly" },
   { path: "/kelas-anak", priority: 0.85, changeFrequency: "monthly" },
+  { path: "/holiday-program", priority: 0.8, changeFrequency: "weekly" }, // [holiday-program-v1]
   { path: "/jadwal-kelas-reguler", priority: 0.85, changeFrequency: "weekly" },
   { path: "/toko", priority: 0.8, changeFrequency: "weekly" },
   { path: "/toko/paket-elearning", priority: 0.8, changeFrequency: "weekly" },
