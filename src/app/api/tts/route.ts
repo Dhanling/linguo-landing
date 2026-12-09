@@ -23,7 +23,7 @@ import { readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, bersihkanTeksTts,
+  AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, GEMINI_VOICES, bersihkanTeksTts,
   jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, voiceKunciTts,
 } from "@/lib/ttsVoice";
 
@@ -291,6 +291,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   // Jalur lawas (tanpa `lang`) tetap butuh token karena voice-nya ditanyakan.
   const espeak = penyedia === "espeak" ? ESPEAK_VOICES[langBase] : null;
   const azure = penyedia === "azure" ? AZURE_VOICES[langBase] : null;
+  const gemini = penyedia === "gemini" ? GEMINI_VOICES[langBase] : null; // [tts-kazakh-gemini-v1]
   // [tts-persona-v1] voice=<persona> (pria/wanita/remaja-pa/…; "2" = Charon lama)
   // + aksen=<us|gb|au|…> → speaker & locale Chirp lain. Tak dikenal → suara biasa.
   const aksen = typeof aksenMentah === "string" ? aksenMentah.slice(0, 8) : null;
@@ -302,6 +303,8 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   const languageCode = azure?.locale ?? chirpLocale ?? LANG_CODE;
   const voice = espeak
     ? espeak.voice
+    : gemini
+      ? gemini.voice
     : azure
       ? azure.voice
       : chirpLocale
@@ -338,6 +341,19 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
     try {
       const { sintesisEspeak } = await import("@/lib/ttsEspeak");
       audioContent = await sintesisEspeak(espeak.espeak, text);
+    } catch (e: any) {
+      return { status: 502, body: { error: "tts failed", detail: String(e?.message || e).slice(0, 300) } };
+    }
+    after(() => keCache(jalur, audioContent));
+    return { status: 200, body: { audioContent }, abadi: true };
+  }
+
+  // [tts-kazakh-gemini-v1] Bahasa tanpa suara Google/Azure (Kazakh) → Gemini TTS.
+  if (gemini) {
+    let audioContent: string;
+    try {
+      const { sintesisGemini } = await import("@/lib/ttsGemini");
+      audioContent = await sintesisGemini(gemini.model, gemini.speaker, text);
     } catch (e: any) {
       return { status: 502, body: { error: "tts failed", detail: String(e?.message || e).slice(0, 300) } };
     }

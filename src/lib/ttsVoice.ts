@@ -152,9 +152,18 @@ export const ESPEAK_VOICES: Record<string, { voice: string; espeak: string }> = 
   la: { voice: "la-espeak-ng-v1", espeak: "la" },
 };
 
-/** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak). */
+/* [tts-kazakh-gemini-v1] 9 Des 2026 (owner, dek Kazakh A1.1 di Meet): bahasa yang
+   TAK punya suara Google (katalog Cloud TTS nihil kk-*, dicek 9 Des) dan Azure-nya
+   mati (kunci prod 401) → disintesis Gemini TTS. Dicek lewat whisper: "Ол мұғалім.
+   Сәлеметсіз бе!" terbaca dengan ұ ғ ә yang benar. `voice` = nama buatan kita dan
+   jadi folder cache di `tts-cache` — ganti model/suara = NAIKKAN versinya. */
+export const GEMINI_VOICES: Record<string, { voice: string; model: string; speaker: string }> = {
+  kk: { voice: "kk-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore" },
+};
+
+/** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak ∪ Gemini). */
 export const KODE_TTS: ReadonlySet<string> = new Set([
-  ...Object.keys(CHIRP_LOCALES), ...Object.keys(AZURE_VOICES), ...Object.keys(ESPEAK_VOICES),
+  ...Object.keys(CHIRP_LOCALES), ...Object.keys(AZURE_VOICES), ...Object.keys(ESPEAK_VOICES), ...Object.keys(GEMINI_VOICES),
 ]);
 
 export const BUCKET_TTS = "tts-cache";
@@ -172,10 +181,11 @@ export function kodeDasarTts(kode?: string | null): string {
 const kodeDasar = kodeDasarTts;
 
 /** Penyedia untuk sebuah kode bahasa; null = tak ada suaranya sama sekali. */
-export function penyediaTts(kode?: string | null): "azure" | "google" | "espeak" | null {
+export function penyediaTts(kode?: string | null): "azure" | "google" | "espeak" | "gemini" | null {
   const k = kodeDasar(kode);
   if (!k) return null;
   if (ESPEAK_VOICES[k]) return "espeak";
+  if (GEMINI_VOICES[k]) return "gemini";
   if (AZURE_VOICES[k]) return "azure";
   return CHIRP_LOCALES[k] ? "google" : null;
 }
@@ -198,6 +208,8 @@ export function namaVoiceGoogle(kode?: string | null): string | null {
 export function namaVoice(kode?: string | null): string | null {
   const es = ESPEAK_VOICES[kodeDasar(kode)];
   if (es) return es.voice;
+  const gm = GEMINI_VOICES[kodeDasar(kode)];
+  if (gm) return gm.voice;
   const az = AZURE_VOICES[kodeDasar(kode)];
   return az ? az.voice : namaVoiceGoogle(kode);
 }

@@ -89,6 +89,8 @@ const NAME_TO_CODE: Record<string, string> = {
   bengali: "bn", bangla: "bn",
   estonian: "et", estonia: "et",
   mongolian: "mn", mongolia: "mn",
+  /* [tts-kazakh-gemini-v1] Kazakh: tanpa alias ini dek Kazakh di Meet bisu (toLangCode null). */
+  kazakh: "kk", kazak: "kk", kazakhstan: "kk", kazakstan: "kk", qazaq: "kk",
   pashto: "ps", pashtu: "ps",
   serbian: "sr", serbia: "sr",
   slovak: "sk", slovakia: "sk", slowakia: "sk",
@@ -114,7 +116,7 @@ const CODE_TO_LABEL: Record<string, string> = {
   my: "Myanmar", ur: "Urdu", sw: "Swahili", ms: "Melayu", id: "Indonesia",
   jv: "Jawa", su: "Sunda", ban: "Bali", bbc: "Batak", bug: "Bugis", mad: "Madura",
   eu: "Basque",
-  bn: "Bengali", et: "Estonia", mn: "Mongolia", ps: "Pashto", sr: "Serbia",
+  bn: "Bengali", et: "Estonia", mn: "Mongolia", kk: "Kazakh", ps: "Pashto", sr: "Serbia",
   sk: "Slovakia", sl: "Slovenia", uz: "Uzbek", la: "Latin",
 };
 
@@ -168,7 +170,7 @@ const CODE_TO_EN: Record<string, string> = {
   km: "Khmer", lo: "Lao", my: "Burmese", ur: "Urdu", sw: "Swahili",
   ms: "Malay", id: "Indonesian", jv: "Javanese", su: "Sundanese",
   ban: "Balinese", bbc: "Batak Toba", bug: "Buginese", mad: "Madurese",
-  bn: "Bengali", et: "Estonian", mn: "Mongolian", ps: "Pashto", sr: "Serbian",
+  bn: "Bengali", et: "Estonian", mn: "Mongolian", kk: "Kazakh", ps: "Pashto", sr: "Serbian",
   sk: "Slovak", sl: "Slovenian", uz: "Uzbek", la: "Latin",
 };
 
