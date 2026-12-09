@@ -105,7 +105,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
 /** [tts-ibrani-wavenet-v1] Suara sebuah bahasa diganti → naikkan versinya di sini.
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1" };
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini1" }; // sv: [tts-swedish-gemini-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -159,6 +159,9 @@ export const ESPEAK_VOICES: Record<string, { voice: string; espeak: string }> = 
    jadi folder cache di `tts-cache` — ganti model/suara = NAIKKAN versinya. */
 export const GEMINI_VOICES: Record<string, { voice: string; model: string; speaker: string }> = {
   kk: { voice: "kk-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore" },
+  /* [tts-swedish-gemini-v1] 9 Des 2026: owner menilai Chirp sv-SE jelek di Bahas Kuis Meet
+     → Swedish pindah ke Gemini flash-lite 3.8 (folder cache baru, Chirp lama tak terpakai). */
+  sv: { voice: "sv-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore" },
 };
 
 /** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak ∪ Gemini). */
