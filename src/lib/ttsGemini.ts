@@ -26,7 +26,11 @@ function keluarkanPcm(buf: Buffer, mime: string): { pcm: Int16Array; rate: numbe
 }
 
 /** base64 mp3 untuk sepotong teks, atau lempar Error. */
+/** Waktu (ms) panggilan Gemini terakhir — dibaca rute untuk header Server-Timing. */
+export let waktuGeminiTerakhir = 0;
+
 export async function sintesisGemini(model: string, speaker: string, teks: string): Promise<string> {
+  const t0 = Date.now();
   const kunci = process.env.GEMINI_API_KEY || "";
   if (!kunci) throw new Error("gemini: GEMINI_API_KEY belum dipasang");
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -45,6 +49,7 @@ export async function sintesisGemini(model: string, speaker: string, teks: strin
     throw new Error(`gemini ${res.status}: ${detail.slice(0, 300)}`);
   }
   const j = await res.json();
+  waktuGeminiTerakhir = Date.now() - t0;
   const inline = j?.candidates?.[0]?.content?.parts?.find((p: any) => p?.inlineData?.data)?.inlineData;
   if (!inline?.data) throw new Error("gemini: balasan tanpa audio");
   const { pcm, rate } = keluarkanPcm(Buffer.from(inline.data, "base64"), String(inline.mimeType || ""));

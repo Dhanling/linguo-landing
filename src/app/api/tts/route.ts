@@ -256,9 +256,11 @@ const BATAS_SENYAP = 1800;
 const senyap = (b64: string) => Buffer.from(b64, "base64").length < BATAS_SENYAP;
 
 /** Balasan rute ini: `abadi` menandai isi yang boleh disimpan CDN/browser. */
-type Hasil = { status: number; body: Record<string, unknown>; abadi?: boolean };
+type Hasil = { status: number; body: Record<string, unknown>; abadi?: boolean; waktu?: string };
 
 async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: unknown, aksenMentah?: unknown, ip?: string, paksaGoogle = false): Promise<Hasil> {
+  const tMulai = Date.now();
+  let waktu = "";
   const text = bersihkanTeksTts(String(teksMentah || "")).slice(0, BATAS_TEKS_TTS);
   if (!text) return { status: 400, body: { error: "text kosong" } };
 
@@ -352,13 +354,17 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   if (gemini) {
     let audioContent: string;
     try {
-      const { sintesisGemini } = await import("@/lib/ttsGemini");
-      audioContent = await sintesisGemini(gemini.model, gemini.speaker, text);
+      const t0 = Date.now();
+      const mod = await import("@/lib/ttsGemini");
+      const tImpor = Date.now() - t0;
+      audioContent = await mod.sintesisGemini(gemini.model, gemini.speaker, text);
+      // [tts-kazakh-gemini-v1] Ukur di mana waktunya habis (prod 10 dtk vs lokal 2–3 dtk).
+      waktu = `impor;dur=${tImpor}, gemini;dur=${mod.waktuGeminiTerakhir}, total;dur=${Date.now() - tMulai}`;
     } catch (e: any) {
       return { status: 502, body: { error: "tts failed", detail: String(e?.message || e).slice(0, 300) } };
     }
     after(() => keCache(jalur, audioContent));
-    return { status: 200, body: { audioContent }, abadi: true };
+    return { status: 200, body: { audioContent }, abadi: true, waktu };
   }
 
   if (azure) {
@@ -445,6 +451,7 @@ function balas(h: Hasil, boleh_cdn: boolean, cors: Record<string, string> = {}) 
     status: h.status,
     headers: {
       ...(h.abadi && boleh_cdn ? HEADER_ABADI : { "Cache-Control": "no-store" }),
+      ...(h.waktu ? { "Server-Timing": h.waktu } : {}),
       ...cors,
     },
   });
