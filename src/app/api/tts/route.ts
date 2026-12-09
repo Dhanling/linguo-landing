@@ -24,7 +24,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, GEMINI_VOICES, bersihkanTeksTts,
-  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, voiceKunciTts,
+  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, voiceKunciTts,
 } from "@/lib/ttsVoice";
 
 export const runtime = "nodejs";
@@ -297,6 +297,9 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   const aksen = typeof aksenMentah === "string" ? aksenMentah.slice(0, 8) : null;
   const persona = typeof suaraMentah === "string" ? suaraMentah.slice(0, 16) : null;
   const voicePersona = penyedia === "google" ? namaVoicePersona(langBase, persona, aksen) : null;
+  // [tts-gemini-persona-v1] Gemini: persona pria/remaja → speaker & folder cache sendiri.
+  const geminiPersona = gemini ? namaVoicePersona(langBase, persona) : null;
+  const geminiSpeaker = geminiPersona ? (personaSuara(persona)?.speaker ?? gemini!.speaker) : gemini?.speaker;
   const chirpLocale = penyedia === "google"
     ? (voicePersona ? localeAksen(langBase, aksen) : localeChirp(langBase))
     : null;
@@ -304,7 +307,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   const voice = espeak
     ? espeak.voice
     : gemini
-      ? gemini.voice
+      ? (geminiPersona ?? gemini.voice)
     : azure
       ? azure.voice
       : chirpLocale
@@ -353,7 +356,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
     let audioContent: string;
     try {
       const { sintesisGemini } = await import("@/lib/ttsGemini");
-      audioContent = await sintesisGemini(gemini.model, gemini.speaker, text);
+      audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.bahasa, gemini.locale);
     } catch (e: any) {
       return { status: 502, body: { error: "tts failed", detail: String(e?.message || e).slice(0, 300) } };
     }

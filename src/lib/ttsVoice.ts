@@ -105,7 +105,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
 /** [tts-ibrani-wavenet-v1] Suara sebuah bahasa diganti → naikkan versinya di sini.
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini1" }; // sv: [tts-swedish-gemini-v1]
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini2" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -157,11 +157,13 @@ export const ESPEAK_VOICES: Record<string, { voice: string; espeak: string }> = 
    mati (kunci prod 401) → disintesis Gemini TTS. Dicek lewat whisper: "Ол мұғалім.
    Сәлеметсіз бе!" terbaca dengan ұ ғ ә yang benar. `voice` = nama buatan kita dan
    jadi folder cache di `tts-cache` — ganti model/suara = NAIKKAN versinya. */
-export const GEMINI_VOICES: Record<string, { voice: string; model: string; speaker: string }> = {
-  kk: { voice: "kk-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore" },
+/* [tts-gemini-bahasa-v1] `bahasa` + `locale` dikirim ke Gemini (languageCode + "Read aloud in X:").
+   Tanpanya Gemini menebak bahasa sendiri: kata lepas Swedia "hon" dibaca bahasa Inggris (diuji 9 Des 2026). */
+export const GEMINI_VOICES: Record<string, { voice: string; model: string; speaker: string; bahasa: string; locale: string }> = {
+  kk: { voice: "kk-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Kazakh", locale: "kk-KZ" },
   /* [tts-swedish-gemini-v1] 9 Des 2026: owner menilai Chirp sv-SE jelek di Bahas Kuis Meet
      → Swedish pindah ke Gemini flash-lite 3.8 (folder cache baru, Chirp lama tak terpakai). */
-  sv: { voice: "sv-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore" },
+  sv: { voice: "sv-gemini-flashlite38-kore-v2", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Swedish", locale: "sv-SE" },
 };
 
 /** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak ∪ Gemini). */
@@ -287,6 +289,12 @@ export function localeAksen(kode?: string | null, aksen?: string | null): string
  */
 export function namaVoicePersona(kode?: string | null, persona?: string | null, aksen?: string | null): string | null {
   const p = personaSuara(persona);
+  /* [tts-gemini-persona-v1] Bahasa Gemini (sv, kk): speaker prebuilt Gemini bernama sama
+     dengan Chirp (Kore/Charon/Puck/…) → dialog tetap pria/wanita. Persona bawaan
+     (wanita = Kore) → null = voice Gemini biasa, kunci cache lama tak bergeser.
+     🔴 KEMBAR landing & dashboard — klien menghitung folder cache CDN dari sini. */
+  const gm = GEMINI_VOICES[String(kode || "").trim().toLowerCase().split("-")[0]];
+  if (gm) return p && p.speaker !== gm.speaker ? `${gm.voice}-${p.speaker}` : null;
   const locale = localeAksen(kode, aksen);
   if (locale && PERSONA_OVERRIDE[locale]) return p ? PERSONA_OVERRIDE[locale][p.id] ?? null : null;
   if (!locale || VOICE_OVERRIDE[localeChirp(kode) as string] || VOICE_OVERRIDE[locale]) return null;

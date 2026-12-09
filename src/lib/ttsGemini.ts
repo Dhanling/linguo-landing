@@ -26,17 +26,19 @@ function keluarkanPcm(buf: Buffer, mime: string): { pcm: Int16Array; rate: numbe
 }
 
 /** base64 mp3 untuk sepotong teks, atau lempar Error. */
-export async function sintesisGemini(model: string, speaker: string, teks: string): Promise<string> {
+/** @param bahasa nama bahasa Inggris ("Swedish"); @param locale BCP-47 ("sv-SE"). [tts-gemini-bahasa-v1] */
+export async function sintesisGemini(model: string, speaker: string, teks: string, bahasa?: string, locale?: string): Promise<string> {
   const kunci = process.env.GEMINI_API_KEY || "";
   if (!kunci) throw new Error("gemini: GEMINI_API_KEY belum dipasang");
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "x-goog-api-key": kunci, "Content-Type": "application/json" },
     body: JSON.stringify({
-      contents: [{ parts: [{ text: teks }] }],
+      // Instruksi gaya ala dok Gemini TTS — tidak ikut dibacakan (diuji 9 Des 2026).
+      contents: [{ parts: [{ text: bahasa ? `Read aloud in ${bahasa}: ${teks}` : teks }] }],
       generationConfig: {
         responseModalities: ["AUDIO"],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: speaker } } },
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: speaker } }, ...(locale ? { languageCode: locale } : {}) },
       },
     }),
   });
