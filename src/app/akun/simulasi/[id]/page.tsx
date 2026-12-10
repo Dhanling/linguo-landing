@@ -37,6 +37,8 @@ const YELLOW = "#FFC93C";
 // Writing → Speaking. Subtes dikerjakan BERURUTAN — subtes berikutnya baru
 // terbuka setelah subtes sebelumnya diselesaikan.
 const SKILL_SEQUENCE: Skill[] = ["listening", "structure", "reading", "writing", "speaking"];
+// [pte-sim-v1] PTE Academic: Speaking & Writing → Reading → Listening (urutan resmi Pearson).
+const PTE_SKILL_SEQUENCE: Skill[] = ["speaking", "writing", "reading", "listening", "structure"];
 
 // Maksimal soal yang tampil per halaman — supaya siswa tak perlu menggulir jauh
 // ke bawah; sisanya dibagi ke halaman berikutnya (tombol "Lanjut" di atas).
@@ -897,8 +899,9 @@ export default function SimulasiRunnerPage() {
     // [sim-subtes-urut-v1] Urutkan subtes seperti ujian aslinya — TOEFL ITP:
     // Listening → Structure → Reading; IELTS: Listening → Reading → Writing →
     // Speaking. Satu daftar SKILL_SEQUENCE memenuhi keduanya.
-    return arr.sort((a, b) => SKILL_SEQUENCE.indexOf(a.skill) - SKILL_SEQUENCE.indexOf(b.skill));
-  }, [sections, questions]);
+    const seq = sim?.test_type === "pte" ? PTE_SKILL_SEQUENCE : SKILL_SEQUENCE;
+    return arr.sort((a, b) => seq.indexOf(a.skill) - seq.indexOf(b.skill));
+  }, [sections, questions, sim?.test_type]);
 
   // Durasi subtes: jumlah durasi bagian-bagiannya; kalau admin tak mengisi,
   // bagi durasi total efektif proporsional jumlah soalnya (min 5 menit).
