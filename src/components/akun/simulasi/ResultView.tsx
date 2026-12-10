@@ -85,7 +85,7 @@ function SkorRadar({ skills }: { skills: { label: string; display: string; pct: 
   const n = skills.length;
   const sudut = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
   // Tinggi menyesuaikan sumbu terbawah (segitiga TOEFL ITP tak menyisakan ruang kosong).
-  const R = 92, W = 380, cx = W / 2, cy = 132;
+  const R = 92, W = 380, cx = W / 2, cy = 146; // +14: label atas (mis. "Band 6.5") tak rapat dengan judul blok di HP
   const bawah = Math.max(...Array.from({ length: n }, (_, i) => Math.sin(sudut(i))));
   const H = Math.round(cy + R * bawah + (bawah > 0.3 ? 46 : 30));
   const titik = (i: number, v: number) => {
