@@ -6,6 +6,7 @@
 //   output model jadi JSON {reply, lead_*, intent, language, product, escalate} ala WA bot,
 //   visitor_name/visitor_wa disimpan di ling_chat_sessions (kolom sudah ada, tanpa migrasi)
 import { isKnownApplicant, isRecruitPage, recruitContextBlock } from "./recruit";
+import { antreSapaanWa } from "./autoWa"; // [ling-auto-wa-v1]
 import { NextResponse } from "next/server";
 import { batasLaju, ipPemanggil } from "@/lib/rateLimit"; // [audit9-ai-pagar-v1]
 import { createClient } from "@supabase/supabase-js";
@@ -1499,6 +1500,18 @@ export async function POST(req: Request) {
     // Mode human: admin yang pegang, AI berhenti jawab otomatis
     if (status === "human") {
       return NextResponse.json({ reply: "", ticket_no, status });
+    }
+
+    // [ling-auto-wa-v1] Pengunjung bertanya → sapaan WhatsApp diantrekan dari
+    // nomor yang sesuai (CS / Partnership / Kurikulum), sekali per nomor.
+    if (db && visitorWa && msgs.length && msgs[msgs.length - 1].role === "user") {
+      await antreSapaanWa(db, {
+        ticketNo: ticket_no,
+        visitorWa,
+        visitorName,
+        page,
+        userTexts: msgs.filter((m) => m.role === "user").map((m) => m.content),
+      });
     }
 
     // [ling-chat-jadwal-pdf-v1] Tanya jadwal Reguler/ETP → PDF, tanpa AI.

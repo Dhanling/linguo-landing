@@ -8,6 +8,7 @@
 // linguo-patch:ling-prechat-kontak-v1  — isian wajib nama + WA + email sebelum chat (menu & composer dikunci sampai terisi)
 // linguo-patch:ling-intercom-v1  — fitur ala Intercom: riwayat chat persisten (muat ulang dari server), handoff WA pakai ringkasan AI, proactive teaser per halaman, nudge tombol admin saat bot eskalasi
 import { useState, useRef, useEffect, useSyncExternalStore } from "react";
+import { lingAudience } from "@/lib/lingRoute"; // [ling-auto-wa-v1]
 import { usePathname } from "next/navigation";
 import { subscribeOverlay, getOverlayCount } from "@/lib/overlayStore";
 import { taggedWaUrlAndTrack } from "@/lib/waLeadRef"; // [wa-lead-ref-v1]
@@ -19,12 +20,6 @@ const WA_KURIKULUM = "6281320113243";
 // [ling-handoff-partnership-v1] Pertanyaan afiliator / Lingfluencer / kerja sama
 // = urusan Linguo for Partnership (Intan), bukan CS: handoff ke nomor itu.
 const WA_PARTNERSHIP = "6281221822973";
-const PARTNER_PATHS = ["/afiliator", "/lingfluencer", "/akun/afiliator"];
-const PARTNER_RE =
-  /\b(afiliat\w*|affiliat\w*|lingfluencer|influencer|kreator konten|content creator|endorse\w*|brand ambassador|komisi referral|kode referral|kode afiliator|link afiliasi)\b|\b(kerja ?sama|kolaborasi|collab\w*|partnership|partner)\b/i;
-const RECRUIT_PATHS = ["/jadi-", "/karir", "/micro-teaching"];
-const RECRUIT_RE =
-  /\b(jadi|menjadi|melamar|lamaran|lowongan|loker)\s+(sebagai\s+)?(pengajar|tutor|guru|penerjemah|interpreter|translator)\b|\b(loker|lowongan|karir|rekrutmen|magang|internship|melamar\s+kerja|lamaran\s+kerja|kirim\s+cv|job\s+vacanc\w*|career)\b|\bteaching\s+(opportunit|position|job|vacanc)|\bbecome\s+an?\s+(teacher|tutor)\b/i;
 const GREETING =
   "Halo kak! 👋 Aku Ling, asisten Linguo.id 😊\nAda yang bisa dibantu? Bales angka atau ketik pertanyaan langsung ya:\n\n1️⃣ Info program & bahasa\n2️⃣ Info biaya\n3️⃣ Trial class\n4️⃣ Jadwal kelas reguler\n5️⃣ Cara daftar\n6️⃣ Chat langsung dengan admin";
 // Chip menu bernomor — disamakan dgn menu WA bot. Nomor 6 langsung handoff WA admin.
@@ -507,11 +502,9 @@ export default function ChatWidget() {
       if (label && !poin.includes(label)) poin.push(label);
     }
     const transcript = poin.slice(-3).join(" · ");
-    const recruit =
-      RECRUIT_PATHS.some((x) => pathname?.startsWith(x)) || poin.some((x) => RECRUIT_RE.test(x));
-    const partner =
-      !recruit &&
-      (PARTNER_PATHS.some((x) => pathname?.startsWith(x)) || poin.some((x) => PARTNER_RE.test(x)));
+    const aud = lingAudience(pathname, poin);
+    const recruit = aud === "recruit";
+    const partner = aud === "partner";
     const salam = recruit
       ? "Halo Tim Kurikulum Linguo, saya dari chat website."
       : partner
