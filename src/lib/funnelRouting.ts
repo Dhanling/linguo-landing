@@ -24,18 +24,19 @@
 import { languageDetails } from "@/data/languages-detail";
 import { languages as CURRICULUM_LANGUAGES } from "@/data/curriculum/languages";
 import { isRegulerLang } from "@/lib/programLanguages";
+import { PRIVATE_LANG_FEATURED, PRIVATE_LANG_GROUPS } from "@/lib/privateLanguages";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // BAHASA
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Daftar bahasa funnel per kategori (dipakai step 1 & picker lain). */
+/** Daftar bahasa funnel per kategori (dipakai step 1 & picker lain).
+ *  [bahasa-private-satu-sumber-v1] TIDAK lagi ditulis tangan: diturunkan dari
+ *  PRIVATE_LANGS (pricelist) supaya /daftar, Trial Class, wizard /akun & form
+ *  beranda menawarkan bahasa yang persis sama. Nambah bahasa → lib/privateLanguages. */
 export const LANG_CATEGORIES: Array<{ label: string; langs: string[] }> = [
-  { label: "Populer", langs: ["English","Japanese","Korean","Mandarin","Arabic","French","German","Spanish"] },
-  { label: "Asia", langs: ["Japanese","Korean","Mandarin","Arabic","Thai","Vietnamese","Hindi","Turkish","Hebrew","Persian","Tagalog","Malay","Georgian","Urdu","Bengali"] },
-  { label: "Eropa", langs: ["English","French","German","Spanish","Italian","Dutch","Portuguese","Russian","Polish","Swedish","Norwegian","Danish","Finnish","Greek","Czech","Hungarian","Romanian","Bosnian"] },
-  { label: "Nusantara", langs: ["Javanese","Sundanese","Betawi","BIPA"] },
-  { label: "Afrika", langs: ["Swahili"] },
+  { label: "Populer", langs: PRIVATE_LANG_FEATURED },
+  ...PRIVATE_LANG_GROUPS.map((g) => ({ label: g.region, langs: g.langs })),
 ];
 
 /** Bahasa yang muncul di picker langkah 1, unik, urutan mengikuti LANG_CATEGORIES. */
@@ -57,6 +58,33 @@ const STANDALONE_SLUG: Record<string, string> = {
   Malay: "melayu",
   Swahili: "swahili",
   Bengali: "bengali",
+  // [bahasa-private-satu-sumber-v1] bahasa yang baru ikut tampil di /daftar.
+  Irish: "irlandia",
+  Croatian: "kroasia",
+  Serbian: "serbia",
+  Estonian: "estonia",
+  Acehnese: "aceh",
+  "Traditional Chinese": "mandarin-tradisional",
+  "Ancient Egyptian": "mesir-kuno",
+  "Egyptian Arabic Dialect": "arab-mesir",
+  "English - British": "inggris-british",
+  "Sign Language - BISINDO": "isyarat-bisindo",
+  "Sign Language - ASL": "isyarat-asl",
+};
+
+// Nama Indonesia untuk bahasa yang tidak ada di master kurikulum (tanpa ini
+// judulnya jatuh ke slug ber-kapital: "Mandarin-tradisional").
+const NAME_ID_OVERRIDE: Record<string, string> = {
+  Croatian: "Kroasia",
+  Serbian: "Serbia",
+  Estonian: "Estonia",
+  "Traditional Chinese": "Mandarin Tradisional",
+  "Ancient Egyptian": "Mesir Kuno",
+  "Egyptian Arabic Dialect": "Arab Dialek Mesir",
+  "English - British": "Inggris British",
+  "Batak Mandailing": "Batak Mandailing",
+  "Sign Language - BISINDO": "Isyarat BISINDO",
+  "Sign Language - ASL": "Isyarat ASL (American)",
 };
 
 // languageSlug ("korean") → urlSlug ("korea"), dari master languages-detail.
@@ -70,7 +98,9 @@ export function langSlugOf(langEn: string): string {
   const standalone = STANDALONE_SLUG[langEn];
   if (standalone) return standalone;
   const detailSlug = DETAIL_SLUG_OVERRIDE[langEn] || langEn.toLowerCase();
-  return URL_SLUG_BY_DETAIL_SLUG[detailSlug] || detailSlug;
+  // Nama berspasi/bertanda hubung ("Traditional Chinese", "Sign Language - ASL")
+  // dirapikan jadi slug URL yang sah: "traditional-chinese", "sign-language-asl".
+  return URL_SLUG_BY_DETAIL_SLUG[detailSlug] || detailSlug.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 // languageSlug di languages-detail → nama yang dipakai funnel & pricelist
@@ -115,6 +145,7 @@ export function langNameId(langEn: string): string {
   const detailSlug = DETAIL_SLUG_OVERRIDE[langEn] || langEn.toLowerCase();
   const meta = CURRICULUM_LANGUAGES.find((l) => l.slug === detailSlug);
   if (meta) return meta.name;
+  if (NAME_ID_OVERRIDE[langEn]) return NAME_ID_OVERRIDE[langEn];
   const slug = langSlugOf(langEn);
   return slug.charAt(0).toUpperCase() + slug.slice(1);
 }

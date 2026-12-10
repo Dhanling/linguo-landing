@@ -10,8 +10,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Baby, Check as CheckIcon, GraduationCap, Hand, Rocket, Smile, X } from "lucide-react";
 import {
-  TRIAL_LANGUAGES,
-  wajibCekPengajar,
   TRIAL_DURATIONS,
   TRIAL_LEVEL_IDS,
   TRIAL_LEVELS,
@@ -24,6 +22,7 @@ import {
   type TeacherType,
 } from "@/lib/trial-pricing";
 import { matchesLangQuery } from "@/lib/langAlias";
+import { LANG_FEATURED, PRIVATE_LANGS, langFlag, langRegion } from "@/lib/privateLanguages";
 import {
   COUNTRIES,
   DEFAULT_COUNTRY,
@@ -84,125 +83,10 @@ const PROGRAMS = [
 // Tiap bahasa di TRIAL_LANGUAGES wajib punya entri di LANG_META; yg tak terpetakan
 // jatuh ke fallback (bendera "un", region "lainnya") supaya tetap muncul & bisa dipilih.
 // =============================================================================
-type LangRegion =
-  | "eropa"
-  | "asia"
-  | "timur-tengah"
-  | "nusantara"
-  | "afrika"
-  | "amerika"
-  | "lainnya";
+// [bahasa-private-satu-sumber-v1] LANG_META, wilayah & daftar bahasanya pindah ke
+// @/lib/privateLanguages — dipakai bareng /daftar, wizard /akun & form beranda.
+const TRIAL_LANG_OPTIONS = PRIVATE_LANGS;
 
-const LANG_FEATURED = new Set<string>([
-  "English",
-  "Japanese",
-  "Korean",
-  "Mandarin",
-  "Arabic",
-  "French",
-  "German",
-  "Spanish",
-]);
-
-// flag = kode ISO buat flagcdn (w80 png, datar), atau path lokal "/flags/…" utk yg tak
-// punya negara (Esperanto, Kurdi), atau "sign" (ikon tangan). region = grup chip.
-// "lainnya" HANYA utk bahasa tanpa negara/benua (Sign Language, Esperanto).
-const LANG_META: Record<string, { flag: string; region: LangRegion }> = {
-  // Kategori C (populer inti)
-  Arabic: { flag: "sa", region: "timur-tengah" },
-  English: { flag: "gb", region: "eropa" },
-  Japanese: { flag: "jp", region: "asia" },
-  German: { flag: "de", region: "eropa" },
-  Korean: { flag: "kr", region: "asia" },
-  Mandarin: { flag: "cn", region: "asia" },
-  French: { flag: "fr", region: "eropa" },
-  // Kategori B
-  Russian: { flag: "ru", region: "eropa" },
-  Dutch: { flag: "nl", region: "eropa" },
-  Italian: { flag: "it", region: "eropa" },
-  Spanish: { flag: "es", region: "eropa" },
-  Thai: { flag: "th", region: "asia" },
-  "Sign Language": { flag: "sign", region: "lainnya" },
-  "Sign Language - BISINDO": { flag: "sign", region: "lainnya" },
-  "Sign Language - SIBI": { flag: "sign", region: "lainnya" },
-  "Sign Language - ASL": { flag: "sign", region: "lainnya" },
-  // Kategori A
-  Swahili: { flag: "ke", region: "afrika" },
-  Greek: { flag: "gr", region: "eropa" },
-  Hindi: { flag: "in", region: "asia" },
-  Turkish: { flag: "tr", region: "asia" },
-  Norwegian: { flag: "no", region: "eropa" },
-  Tagalog: { flag: "ph", region: "asia" },
-  Vietnamese: { flag: "vn", region: "asia" },
-  Swedish: { flag: "se", region: "eropa" },
-  Urdu: { flag: "pk", region: "asia" },
-  Kurdish: { flag: "/flags/kurdistan.svg", region: "timur-tengah" },
-  Hebrew: { flag: "il", region: "timur-tengah" },
-  Polish: { flag: "pl", region: "eropa" },
-  Portuguese: { flag: "pt", region: "eropa" },
-  Finnish: { flag: "fi", region: "eropa" },
-  Czech: { flag: "cz", region: "eropa" },
-  "Traditional Chinese": { flag: "tw", region: "asia" },
-  Cantonese: { flag: "hk", region: "asia" },
-  Hungarian: { flag: "hu", region: "eropa" },
-  Esperanto: { flag: "/flags/esperanto.svg", region: "lainnya" },
-  Farsi: { flag: "ir", region: "timur-tengah" },
-  "English British": { flag: "gb", region: "eropa" },
-  Romanian: { flag: "ro", region: "eropa" },
-  Khmer: { flag: "kh", region: "asia" },
-  Danish: { flag: "dk", region: "eropa" },
-  Uzbek: { flag: "uz", region: "asia" },
-  Serbian: { flag: "rs", region: "eropa" },
-  Estonian: { flag: "ee", region: "eropa" },
-  Latin: { flag: "va", region: "eropa" },
-  "Ancient Egyptian": { flag: "eg", region: "timur-tengah" },
-  Georgian: { flag: "ge", region: "asia" },
-  Irish: { flag: "ie", region: "eropa" },
-  Bosnian: { flag: "ba", region: "eropa" },
-  Persian: { flag: "ir", region: "timur-tengah" },
-  Bengali: { flag: "bd", region: "asia" },
-  // Kategori D (Nusantara)
-  Javanese: { flag: "id", region: "nusantara" },
-  Sundanese: { flag: "id", region: "nusantara" },
-  Madurese: { flag: "id", region: "nusantara" },
-  Batak: { flag: "id", region: "nusantara" },
-  "Batak Mandailing": { flag: "id", region: "nusantara" },
-  Banjar: { flag: "id", region: "nusantara" },
-  Balinese: { flag: "id", region: "nusantara" },
-  Malay: { flag: "my", region: "asia" },
-  Bugis: { flag: "id", region: "nusantara" },
-  // Kategori E
-  BIPA: { flag: "id", region: "nusantara" },
-  // Sebelumnya tanpa entri (jatuh ke bendera "un" + tab Lainnya)
-  Acehnese: { flag: "id", region: "nusantara" },
-  Betawi: { flag: "id", region: "nusantara" },
-  Minangkabau: { flag: "id", region: "nusantara" },
-  Amharic: { flag: "et", region: "afrika" },
-  Armenian: { flag: "am", region: "asia" },
-  Burmese: { flag: "mm", region: "asia" },
-  Kazakh: { flag: "kz", region: "asia" },
-  Lao: { flag: "la", region: "asia" },
-  Mongolian: { flag: "mn", region: "asia" },
-  Nepali: { flag: "np", region: "asia" },
-  Basque: { flag: "es", region: "eropa" },
-  Bulgarian: { flag: "bg", region: "eropa" },
-  Croatian: { flag: "hr", region: "eropa" },
-  Icelandic: { flag: "is", region: "eropa" },
-  Ukrainian: { flag: "ua", region: "eropa" },
-  "English - British": { flag: "gb", region: "eropa" },
-  "English - Conversation": { flag: "gb", region: "eropa" },
-  "Egyptian Arabic Dialect": { flag: "eg", region: "timur-tengah" },
-  "Portuguese - Brazilian": { flag: "br", region: "amerika" },
-};
-
-// Tidak ditawarkan di Trial Class (tetap ada di pricelist utk alur lain).
-// "Sign Language" polos disembunyikan: siswa memilih BISINDO atau ASL [sign-variant-v1].
-const TRIAL_HIDDEN_LANGS = new Set<string>(["Punjabi", "Tamil", "Yoruba", "Zulu", "Sign Language"]);
-const TRIAL_LANG_OPTIONS = TRIAL_LANGUAGES.filter((l) => !TRIAL_HIDDEN_LANGS.has(l) && !wajibCekPengajar(l)); // [isyarat-sibi-v1]
-
-const langFlag = (name: string): string => LANG_META[name]?.flag || "un";
-const langRegion = (name: string): LangRegion =>
-  LANG_META[name]?.region || "lainnya";
 
 const LANG_CHIPS: { key: string; label: string }[] = [
   { key: "all", label: "Semua" },

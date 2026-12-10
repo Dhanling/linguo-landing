@@ -22,6 +22,8 @@ import { tanpaSesiSintetis } from "@/lib/sesiSintetis"; // [jadwal-hantu-hidden-
 import { LangSlugFlag } from "@/components/RectFlag"; // [materi-flag-pie-v1] bendera rounded-rect (data bendera-nya lazy)
 import { sapaan, initial as callInitial } from "@/lib/teacherName"; // [teacher-sapaan-v1] "Kak Dhani", bukan nama lengkap
 import { flatPrice, isFixedPriceProgram, pricePerSession, privatePerSession } from "@/lib/enrollPrice"; // [edge-auth-gate-v1]
+import { PRIVATE_LANG_GROUPS } from "@/lib/privateLanguages";
+import { matchesLangQuery } from "@/lib/langAlias"; // [bahasa-private-satu-sumber-v1]
 import { muatRekamanBatch, tempelRekamanBatch, regBatch, type PertemuanBatch } from "@/lib/batchRecordingsClient"; // [rekaman-batch-akun-v1]
 import { supabase, initialAuthError, initialAuthCodeInUrl, peekSessionUser, adoptImplicitSessionFromUrl, resolveSessionForGate } from "@/lib/supabase-client"; // [akun-oauth-error-surface-v2] [perf:session-cookie-peek-v1] [auth-implicit-hash-adopt-v1] [auth-gate-resilient-v1]
 import { enrollHeaders } from "@/lib/enrollHeaders"; // [enroll-wajib-sesi-v1]
@@ -466,14 +468,10 @@ const WIZARD_DIGITAL: { key: KategoriBelanja; label: string; icon: LucideIcon; i
   { key: "elearning", label: "E-Learning", icon: Video, iconTint: "bg-sky-50 text-sky-600", desc: "Rekaman kelas per bahasa, belajar kapan saja", price: "Mulai Rp79.000" },
 ];
 
-// [linguo-patch:onboarding-lang-catalog-v1] katalog bahasa Kelas Private — lengkap, dikelompokkan per region
-const PRIVATE_LANG_GROUPS: { region: string; langs: string[] }[] = [
-  { region: "Eropa", langs: ["English","French","German","Spanish","Italian","Portuguese","Dutch","Russian","Polish","Czech","Hungarian","Romanian","Bulgarian","Ukrainian","Greek","Turkish","Danish","Swedish","Norwegian","Finnish","Icelandic","Bosnian"] },
-  { region: "Asia", langs: ["Japanese","Korean","Mandarin","Cantonese","Thai","Vietnamese","Filipino","Khmer","Lao","Burmese","Hindi","Urdu"] },
-  { region: "Timur Tengah", langs: ["Arabic","Hebrew","Persian"] },
-  { region: "Nusantara", langs: ["Javanese","Sundanese","Balinese","Batak","Batak Mandailing","Bugis","Madurese","BIPA"] },
-  { region: "Lainnya", langs: ["Georgian"] },
-];
+// [linguo-patch:onboarding-lang-catalog-v1] katalog bahasa Kelas Private — lengkap, per region.
+// [bahasa-private-satu-sumber-v1] daftarnya kini PRIVATE_LANG_GROUPS dari
+// @/lib/privateLanguages (sumber yang sama dengan Trial Class & /daftar) — salinan
+// lama di sini tertinggal 20-an bahasa (Irish, Latin, Melayu, Swahili, Isyarat, …).
 const LANGS_BY_PROGRAM: Record<string, string[]> = {
   "Kelas Private": PRIVATE_LANG_GROUPS.flatMap(g => g.langs), // [linguo-patch:onboarding-lang-catalog-v1]
   // [reguler-lang-gate-server-v1] JANGAN ditulis ulang di sini — daftarnya ikut
@@ -795,7 +793,7 @@ function OnboardingWizard({ user, studentId, onDone }: {
   // [linguo-patch:onboarding-lang-catalog-v1] tampilan bahasa dikelompokkan per region (khusus Kelas Private)
   const langGroups = program === "Kelas Private"
     ? PRIVATE_LANG_GROUPS
-        .map(g => ({ region: g.region, langs: g.langs.filter(l => !search || l.toLowerCase().includes(search.toLowerCase())) }))
+        .map(g => ({ region: g.region, langs: g.langs.filter(l => !search || matchesLangQuery(l, search)) }))
         .filter(g => g.langs.length > 0)
     : [{ region: "", langs: availLangs }];
   const langNoResults = langGroups.every(g => g.langs.length === 0);
@@ -2268,7 +2266,7 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
   // tidak dibuka tidak ditawarkan, dan ringkasan tanpa batch terbuka tidak bisa dibayar.
   const enrollAvailLangs = (LANGS_BY_PROGRAM[enrollProgram] || POPULAR_LANGUAGES)
     .filter(l => !isRegulerEnroll || !openRegulerLangs || openRegulerLangs.includes(l))
-    .filter(l => l.toLowerCase().includes(langSearch.toLowerCase()));
+    .filter(l => matchesLangQuery(l, langSearch));
   const regulerTutup = isRegulerEnroll && !loadingBatches && availBatches.length === 0;
   // Reguler & Test Prep skip jadwal step (jadwal fix per batch)
   const TOTAL_STEPS = isTestPrep ? 4 : isRegulerEnroll ? 4 : 5;

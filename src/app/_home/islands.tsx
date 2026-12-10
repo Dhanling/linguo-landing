@@ -29,6 +29,7 @@ import { regulerLangName } from "@/lib/classLanguage"; // [reguler-english-conve
 import { REGULER_LANGS, isProgramLangAllowed, langsForProgram, programsForLang } from "@/lib/programLanguages";
 // [daftar-page-funnel-v1] funnel pendaftaran sekarang HALAMAN (/daftar/...), bukan modal.
 import { programSlugOf, langSlugOf, langFromSlug, kursusSlugOf } from "@/lib/funnelRouting";
+import { PRIVATE_LANGS, PRIVATE_LANG_FEATURED } from "@/lib/privateLanguages";
 import { HOLIDAY, holidayIsEarly, holidayPrice, rp } from "@/lib/holidayProgram"; // [holiday-program-v1]
 import { daftarHref, EMAIL_REGEX } from "./data";
 import { taggedWaUrlAndTrack } from "@/lib/waLeadRef"; // [wa-lead-ref-v1]
@@ -64,17 +65,6 @@ async function saveLead(data: {wa_number:string; language?:string; name?:string;
   } catch (e) { console.error("Lead save failed:", e); }
 }
 
-const LANG_CATEGORIES = [
-  { label: "Populer", langs: ["English","Japanese","Korean","Mandarin","Arabic","French","German","Spanish"] },
-  { label: "Asia", langs: ["Japanese","Korean","Mandarin","Arabic","Thai","Vietnamese","Hindi","Turkish","Hebrew","Persian","Tagalog","Malay","Georgian","Urdu","Bengali"] },
-  { label: "Eropa", langs: ["English","French","German","Spanish","Italian","Dutch","Portuguese","Russian","Polish","Swedish","Norwegian","Danish","Finnish","Greek","Czech","Hungarian","Romanian","Bosnian"] },
-  { label: "Nusantara", langs: ["Javanese","Sundanese","Betawi","BIPA"] },
-  { label: "Afrika", langs: ["Swahili"] },
-  // [klaim-diskon-isyarat-v1] BISINDO & ASL dua bahasa berbeda — nilai kanonik
-  // sama dgn TrialWizard/harga (SIGN_LANGUAGE_VARIANTS) biar WA Inbox kebaca.
-  { label: "Bahasa Isyarat", langs: ["Sign Language - BISINDO","Sign Language - SIBI","Sign Language - ASL"] },
-];
-
 // Label tampilan di dropdown; nilai yang dikirim tetap nama kanonik.
 const QUICK_LANG_LABEL: Record<string,string> = {
   "Sign Language - BISINDO": "Bahasa Isyarat - BISINDO",
@@ -88,10 +78,13 @@ const QUICK_LANG_LABEL: Record<string,string> = {
 /* wa-quick-detail-form-v1 — pilihan buat form diskon di hero. Nama bahasa pakai
    ejaan kanonik yang sama dgn funnel/dashboard (biar kolom Bahasa di WA Inbox
    kebaca), program pakai label yang sama dgn FunnelModal. */
+// [bahasa-private-satu-sumber-v1] daftar bahasanya ikut PRIVATE_LANGS (sumber yang
+// sama dgn Trial Class, /daftar & wizard /akun). SIBI ditambahkan khusus di sini:
+// form ini cuma menjaring lead, sedangkan pembelian SIBI masih wajib cek pengajar.
 const QUICK_LANGS = [
-  ...LANG_CATEGORIES[0].langs,
-  ...[...new Set(LANG_CATEGORIES.flatMap(c => c.langs))]
-    .filter(l => !LANG_CATEGORIES[0].langs.includes(l))
+  ...PRIVATE_LANG_FEATURED,
+  ...[...PRIVATE_LANGS, "Sign Language - SIBI"]
+    .filter(l => !PRIVATE_LANG_FEATURED.includes(l))
     .sort(),
 ];
 const QUICK_PROGRAMS = ["Kelas Private", "Semi Private", "Kelas Reguler", "Kelas Kids", "IELTS/TOEFL Prep"];

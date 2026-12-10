@@ -1,4 +1,5 @@
 import { getRegulerPrice } from "./regulerPricing";
+import { getLanguageCategory } from "./trial-pricing";
 // [edge-auth-gate-v1] Harga pendaftaran kelas baru dari /akun — dipakai wizard
 // (tampilan) DAN /api/enroll (nominal yang ditagih), jadi klien tak bisa lagi
 // mengirim nominal sendiri. Dipindah apa adanya dari src/app/akun/page.tsx.
@@ -32,6 +33,11 @@ export const PRIVATE_LANG_CAT: Record<string, "A" | "B" | "C" | "D" | "E"> = {
 export const privateCatOf = (lang: string): "A" | "B" | "C" | "D" | "E" => {
   if (!lang) return "C";
   if (PRIVATE_LANG_CAT[lang]) return PRIVATE_LANG_CAT[lang];
+  // [bahasa-private-satu-sumber-v1] bahasa di luar tabel di atas ikut pricelist
+  // resmi (lib/trial-pricing) — dulu jatuh ke tebakan "C", jadi mis. Islandia
+  // (kategori A, 120rb) ditagih 100rb di wizard /akun, beda dari /daftar.
+  const resmi = getLanguageCategory(lang);
+  if (resmi && resmi in PRIVATE_PRICE_TABLE) return resmi as "A" | "B" | "C" | "D" | "E";
   const hit = Object.keys(PRIVATE_LANG_CAT).find(
     (k) =>
       lang.toLowerCase().includes(k.toLowerCase()) ||

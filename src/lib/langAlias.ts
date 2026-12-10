@@ -48,6 +48,8 @@ export const LANG_SEARCH_ALIAS: Record<string, string[]> = {
   Urdu: ["pakistan"],
   Khmer: ["kamboja"],
   Farsi: ["persia", "iran", "farsi"],
+  // [bahasa-private-satu-sumber-v1] "Persian" = nama yang tampil di pemilih bahasa.
+  Persian: ["persia", "iran", "farsi"],
   Uzbek: ["uzbekistan"],
   Serbian: ["serbia"],
   Estonian: ["estonia"],

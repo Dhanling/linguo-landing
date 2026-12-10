@@ -7,6 +7,7 @@
 // Semua lookup di bawah dinormalkan dulu lewat baseLanguage() — tanpa itu bendera
 // jatuh ke "un" & foto stok hilang untuk siswa reguler.
 import { baseLanguage } from "./classLanguage";
+import { langFlag } from "@/lib/privateLanguages";
 
 export const LANG_FLAGS: Record<string, string> = {
   Arabic:"sa",Arab:"sa",Dutch:"nl",Belanda:"nl",English:"gb",Inggris:"gb",
@@ -37,7 +38,13 @@ export const LANG_FLAGS: Record<string, string> = {
   "Portuguese - Brazilian":"br","Brazilian Portuguese":"br",
   "Portugis Brasil":"br",Brazil:"br",Brasil:"br",
 };
-export const getFlagUrl = (lang: string) => `https://flagcdn.com/w40/${LANG_FLAGS[baseLanguage(lang)] || "un"}.png`;
+// [bahasa-private-satu-sumber-v1] bahasa yang belum ada di LANG_FLAGS ikut bendera
+// LANG_META (pemilih bahasa Private) — hanya kode ISO-2 yang dikenal flagcdn.
+const metaFlag = (lang: string): string | null => {
+  const f = langFlag(lang) !== "un" ? langFlag(lang) : langFlag(baseLanguage(lang));
+  return /^[a-z]{2}$/.test(f) && f !== "un" ? f : null;
+};
+export const getFlagUrl = (lang: string) => `https://flagcdn.com/w40/${LANG_FLAGS[baseLanguage(lang)] || metaFlag(lang) || "un"}.png`;
 
 // Foto stok bahasa (drop file ke public/lang/<slug>.jpg). Alias ID & EN, case-insensitive.
 // Kalau bahasa ga ke-map / file belum ada -> getLangPhoto balikin null -> kartu pakai fallback glyph.
