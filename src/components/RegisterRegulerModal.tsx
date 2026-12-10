@@ -7,6 +7,7 @@
 
 import { regulerBatchPrice } from "@/lib/regulerPricing";
 import { useState, useEffect } from "react";
+import KodeAfiliatorField, { kodeRefKirim } from "@/components/KodeAfiliatorField";
 import { X, Loader2, MessageCircle, Calendar, Clock, Check } from "lucide-react";
 import { trackConversion } from "@/components/AnalyticsTracker";
 
@@ -76,6 +77,7 @@ export default function RegisterRegulerModal({ batch, onClose }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [addEbook, setAddEbook] = useState(false);
   const [addRecording, setAddRecording] = useState(false);
+  const [refCode, setRefCode] = useState(""); // [kode-afiliator-semua-gerbang-v1]
 
   // Reset form tiap kali batch berubah (modal dibuka untuk batch baru).
   useEffect(() => {
@@ -87,6 +89,7 @@ export default function RegisterRegulerModal({ batch, onClose }: Props) {
       setSubmitting(false);
       setAddEbook(false);
       setAddRecording(false);
+      setRefCode("");
     }
   }, [batch]);
 
@@ -130,6 +133,7 @@ export default function RegisterRegulerModal({ batch, onClose }: Props) {
           language: `${batch!.language} ${batch!.level} (${batch!.batch_code})`,
           addon_ebook: addEbook,
           addon_recording: addRecording,
+          ref_code: kodeRefKirim(refCode),
         }),
       });
       const data = await res.json();
@@ -285,6 +289,8 @@ export default function RegisterRegulerModal({ batch, onClose }: Props) {
               Invoice & info kelas dikirim ke email ini.
             </p>
           </div>
+          {/* [kode-afiliator-semua-gerbang-v1] */}
+          <KodeAfiliatorField value={refCode} onChange={setRefCode} disabled={submitting} />
 
           {error && (
             <div className="text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">

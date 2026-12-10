@@ -34,6 +34,7 @@ import { fotoOauthAsli } from "@/lib/oauthAvatar"; // [avatar-google-huruf-v1]
 import { Zap, Target, MessageCircle, Globe, Plus, LogOut, Clock, Calendar, Pencil, Star, Trophy, BookOpen, Newspaper, BookMarked, User, Users, Baby, ClipboardList, GraduationCap, Video, Camera, Mail, Languages, ChevronRight, Search, ArrowRight, Shield, Bell, SlidersHorizontal, Wallet, Upload, BadgeCheck, CreditCard, Check, XCircle, Hand, X, Eye, EyeOff, MessagesSquare, PartyPopper, Rocket, Sprout, HelpCircle, AlertCircle, Sparkles, FileText, Layers, Lightbulb, Loader2, AlertTriangle, Minus, Play, ExternalLink, ClipboardCheck, BarChart2, List, LayoutGrid, Building2, type LucideIcon } from "lucide-react";
 // [no-emoji-lucide-v1] bendera rounded-rect buat prefix nomor WA & pilihan tes (bukan emoji 🇮🇩)
 import { RectFlag } from "@/components/RectFlag";
+import KodeAfiliatorField from "@/components/KodeAfiliatorField"; // [kode-afiliator-semua-gerbang-v1]
 import SambutanSiswaLunas from "@/components/akun/SambutanSiswaLunas"; // [sambut-siswa-lunas-v1]
 import EbookPanduan, { type LangkahPanduan } from "@/components/akun/EbookPanduan"; // [sambut-siswa-lunas-v1] tur dashboard
 import OnboardingBelanja, { type KategoriBelanja } from "@/components/akun/OnboardingBelanja"; // [onboarding-belanja-v1] produk digital ikut ditawarkan di onboarding
@@ -2170,6 +2171,7 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
   const [loadingBatches, setLoadingBatches] = useState(false);
   // [linguo-patch:reguler-terms-v1] persetujuan ketentuan Kelas Reguler (gate tombol bayar)
   const [agreeReguler, setAgreeReguler] = useState(false);
+  const [enrollRef, setEnrollRef] = useState(""); // [kode-afiliator-semua-gerbang-v1] kode afiliator yang diketik
   // [enroll-exit-confirm-v1] konfirmasi sebelum keluar (click backdrop / tombol ✕)
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   // [enroll-jumlah-sesi-v1] Jumlah sesi yang dibeli. Default 16 = satu sub-level
@@ -2299,7 +2301,7 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
     // [enroll-jumlah-sesi-v1] dulu `sessions_total` di /api/enroll dipatok 0 —
     // kelas baru selalu lahir tanpa kuota sesi & harus ditambal manual admin.
     sessions: isFixedPrice ? 0 : enrollSessions,
-    ref_code: getRefCodeFromCookie(), // [linguo-patch:akun-affiliate-capture-v1]
+    ref_code: enrollRef.trim() || getRefCodeFromCookie(), // [linguo-patch:akun-affiliate-capture-v1] + [kode-afiliator-semua-gerbang-v1] ketikan menang
     with_invoice: withInvoice,
   });
 
@@ -2722,6 +2724,8 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
                 {isRegulerEnroll && (
                   <div className="mb-1"><RegulerTermsBox checked={agreeReguler} onChange={setAgreeReguler} /></div>
                 )}
+                {/* [kode-afiliator-semua-gerbang-v1] */}
+                <KodeAfiliatorField value={enrollRef} onChange={setEnrollRef} className="mb-3" />
                 {/* Xendit Checkout Button — primary CTA */}
                 <button
                   onClick={handleXenditCheckout}

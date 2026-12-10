@@ -11,6 +11,7 @@
 // lewat /api/create-testprep-invoice. Modal produk dibuat dua kolom + tab info
 // supaya di desktop tidak perlu scroll; tombol aksi duduk di footer tetap.
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import KodeAfiliatorField, { kodeRefKirim } from "@/components/KodeAfiliatorField";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -494,6 +495,7 @@ function CheckoutModal({ items, onRemove, onAddMore, onClose, onPaid }: {
   const [ident, setIdent] = useState(() => loadIdentity());
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [refCode, setRefCode] = useState(""); // [kode-afiliator-semua-gerbang-v1]
   const total = cartTotal(items);
   const adaSemi = items.some((it) => it.format === "semi");
 
@@ -507,7 +509,7 @@ function CheckoutModal({ items, onRemove, onAddMore, onClose, onPaid }: {
     setLoading(true); setError("");
     try {
       saveIdentity(ident);
-      const ref = typeof window !== "undefined" ? localStorage.getItem("linguo_ref") || undefined : undefined;
+      const ref = kodeRefKirim(refCode); // [kode-afiliator-semua-gerbang-v1] ketikan > tautan ?ref=
       const res = await fetch("/api/create-testprep-invoice", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -587,6 +589,7 @@ function CheckoutModal({ items, onRemove, onAddMore, onClose, onPaid }: {
           <input value={ident.name} onChange={set("name")} placeholder="Nama lengkap" disabled={loading} className={inputCls} />
           <input type="email" value={ident.email} onChange={set("email")} placeholder="email@contoh.com" disabled={loading} className={inputCls} />
           <input type="tel" value={ident.wa} onChange={set("wa")} placeholder="Nomor WhatsApp (08...)" disabled={loading} className={inputCls} />
+          <KodeAfiliatorField value={refCode} onChange={setRefCode} disabled={loading} />
           <div className="rounded-2xl bg-slate-50 p-4">
             <div className="flex items-baseline justify-between">
               <span className="text-xs font-semibold text-slate-500">Total {items.length} paket</span>

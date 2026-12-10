@@ -23,6 +23,7 @@ import {
 import { parseYouTube } from "@/lib/youtube";
 import YouTubePlayerModal, { type PlayerTarget } from "@/components/YouTubePlayerModal";
 /* produk-digital-per-bahasa-v1 — paket multi-bahasa: pilih bahasa dulu, baru playlist-nya dibuka */
+import KodeAfiliatorField from "@/components/KodeAfiliatorField"; // [kode-afiliator-semua-gerbang-v1]
 import LangMateriPicker, { type LangPickerTarget } from "@/components/LangMateriPicker";
 // [lms-content-readiness-v1] progres e-learning cuma dihitung dari sesi yang sudah ada materinya
 import { fetchLessonStats, keepReady } from "@/lib/lmsContent";
@@ -2032,6 +2033,7 @@ function RenewModal({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [buyer, setBuyer] = useState<{ email: string; name: string; phone: string | null }>({ email: "", name: "", phone: null });
+  const [refCode, setRefCode] = useState(""); // [kode-afiliator-semua-gerbang-v1]
   const wa = useWaPembeli(supabase, pratinjau); // [wa-wajib-digital-v1]
 
   useEffect(() => {
@@ -2101,7 +2103,7 @@ function RenewModal({
           },
           body: JSON.stringify({
             pricing_id: selected.id,
-            referral_code: refCookie,
+            referral_code: refCode.trim() || refCookie,
             buyer_email: buyer.email,
             buyer_name: buyer.name,
             buyer_phone: wa.nomor ?? buyer.phone,
@@ -2201,6 +2203,7 @@ function RenewModal({
         {!loading && tiers.length > 0 && (
           <div className="border-t border-slate-100 px-5 py-4">
             {pratinjau && <NotaPratinjau buyer={previewBuyer!} />}
+            {!pratinjau && <KodeAfiliatorField value={refCode} onChange={setRefCode} disabled={submitting} className="mb-3" catatanSah="Kode dikenali. Potongan (kalau ada) terlihat di halaman pembayaran." />}
             <KolomWaPembeli wa={wa} disabled={submitting} />
             <button
               onClick={handlePay}
@@ -2511,6 +2514,7 @@ function CartModal({
 }) {
   const [submitting, setSubmitting] = useState(false);
   const wa = useWaPembeli(supabase); // [wa-wajib-digital-v1]
+  const [refCode, setRefCode] = useState(""); // [kode-afiliator-semua-gerbang-v1]
   const paket = useMemo(() => hitungPaketLengkap(items, dimiliki), [items, dimiliki]);
   const total = paket.total;
 
@@ -2539,7 +2543,7 @@ function CartModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           accessToken: token,
-          referral_code: refCookie,
+          referral_code: refCode.trim() || refCookie,
           buyer_phone: wa.perluIsi ? wa.nomor : null, // [wa-wajib-digital-v1] server menyimpannya ke profil
           items: items.map((x) => ({ productId: x.productId, pricingId: x.pricingId })),
         }),
@@ -2651,6 +2655,7 @@ function CartModal({
 
         {/* footer */}
         <div className="border-t border-slate-100 px-5 py-4">
+          <KodeAfiliatorField value={refCode} onChange={setRefCode} disabled={submitting} className="mb-3" catatanSah="Kode dikenali. Potongan (kalau ada) terlihat di halaman pembayaran." />
           <KolomWaPembeli wa={wa} disabled={submitting} />
           {paket.bahasa.length > 0 && (
             <div className="mb-2.5 flex items-center gap-2 rounded-xl bg-[#12A37E]/10 px-3 py-2 text-[12.5px] font-bold text-[#0C8163]">
@@ -2713,6 +2718,7 @@ function BuyModal({
   const [promo, setPromo] = useState<{ code: string; label: string; hari: number } | null>(null);
   const [cekBusy, setCekBusy] = useState(false);
   const [promoErr, setPromoErr] = useState<string | null>(null);
+  const [refCode, setRefCode] = useState(""); // [kode-afiliator-semua-gerbang-v1]
   const pratinjau = !!previewBuyer;
   const wa = useWaPembeli(supabase, pratinjau); // [wa-wajib-digital-v1]
 
@@ -2796,7 +2802,23 @@ function BuyModal({
       const refCookie = typeof document !== "undefined"
         ? (("; " + document.cookie).split("; linguo_ref=")[1]?.split(";")[0] ?? null)
         : null;
-      const res = await fetch(
+      // [kode-afiliator-semua-gerbang-v1] Kode yang DIKETIK pembeli lewat route
+      // keranjang: hanya route itu yang tahu potongan afiliator (e-learning
+      // Rp29rb, e-book −Rp10rb) — edge function di bawah menagih harga normal.
+      const kodeKetik = refCode.trim();
+      const lewatKeranjang = !!kodeKetik && !pratinjau && !!token;
+      const res = lewatKeranjang
+        ? await fetch("/api/create-cart-invoice", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              accessToken: token,
+              referral_code: kodeKetik,
+              buyer_phone: wa.nomor ?? buyer.phone,
+              items: [{ productId: item.id, pricingId: selected.id }],
+            }),
+          })
+        : await fetch(
         `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/xendit-create-digital-invoice`,
         {
           method: "POST",
@@ -2806,7 +2828,7 @@ function BuyModal({
           },
           body: JSON.stringify({
             pricing_id: selected.id,
-            referral_code: refCookie,
+            referral_code: kodeKetik || refCookie,
             buyer_email: buyer.email,
             buyer_name: buyer.name,
             buyer_phone: wa.nomor ?? buyer.phone,
@@ -2819,6 +2841,7 @@ function BuyModal({
       );
       const data = await res.json();
       if (!res.ok || !data.invoice_url) throw new Error(data.error ?? "Gagal membuat invoice");
+      if (Array.isArray(data.ditolak) && data.ditolak.length > 0) throw new Error(`Tidak bisa ditagih: ${data.ditolak.join("; ")}`);
       const tabBaru = tabBayar.arahkan(data.invoice_url);
       // Kalau tab penampungnya terhalang, halaman ini yang pindah ke Xendit —
       // toast "halaman pembayaran dibuka" jadi mubazir (dan menyesatkan).
@@ -2944,6 +2967,7 @@ function BuyModal({
         {tiers.length > 0 && (
           <div className="border-t border-slate-100 px-5 py-4">
             {pratinjau && <NotaPratinjau buyer={previewBuyer!} />}
+            {!pratinjau && <KodeAfiliatorField value={refCode} onChange={setRefCode} disabled={submitting} className="mb-3" catatanSah="Kode dikenali. Potongan (kalau ada) terlihat di halaman pembayaran." />}
             <KolomWaPembeli wa={wa} disabled={submitting} />
             {promo ? (
               <button

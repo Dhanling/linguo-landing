@@ -31,6 +31,7 @@ import { toast } from "sonner";
 import { supabase } from "@/lib/supabase-client";
 import { enrollHeaders } from "@/lib/enrollHeaders"; // [enroll-wajib-sesi-v1]
 import { FLAG_CODE_BY_SLUG, RectFlag } from "@/components/RectFlag";
+import KodeAfiliatorField, { kodeRefKirim } from "@/components/KodeAfiliatorField"; // [kode-afiliator-semua-gerbang-v1]
 import {
   loadKatalogDigital, judulRingkas, labelBahasa, hargaMulai, tierDefault,
   fmtRupiah, type ProdukKatalog, type TierKatalog,
@@ -107,6 +108,7 @@ export default function OnboardingBelanja({
   const [wa, setWa] = useState("");
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState("");
+  const [refCode, setRefCode] = useState(""); // [kode-afiliator-semua-gerbang-v1]
   /** Produk yang tier-nya sedang dipilih (e-book/e-learning punya 2–3 durasi). */
   const [pilihTier, setPilihTier] = useState<ProdukKatalog | null>(null);
 
@@ -201,6 +203,7 @@ export default function OnboardingBelanja({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           accessToken: session?.access_token ?? "",
+          referral_code: kodeRefKirim(refCode) ?? null, // [kode-afiliator-semua-gerbang-v1]
           buyer_phone: waNorm, // [wa-wajib-digital-v1] ikut ke digital_purchases & lead simulasi
           items: keranjang.filter((x): x is Extract<ItemBelanja, { kind: "digital" }> => x.kind === "digital")
             .map((x) => ({ productId: x.productId, pricingId: x.pricingId })),
@@ -295,6 +298,11 @@ export default function OnboardingBelanja({
               <span className="text-lg font-extrabold text-teal-700">{fmtRupiah(total)}</span>
             </div>
           </div>}
+
+          {!keDashboard && (
+            <KodeAfiliatorField value={refCode} onChange={setRefCode} disabled={sibuk} className="mt-3"
+              catatanSah="Kode dikenali. Potongan (kalau ada) terlihat di halaman pembayaran." />
+          )}
 
           {galat && (
             <div className="mt-3 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-[12px] text-red-700">

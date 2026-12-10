@@ -8,6 +8,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import KodeAfiliatorField, { kodeRefKirim } from "@/components/KodeAfiliatorField";
 import { X, Loader2, MessageCircle, Calendar, Clock, CalendarDays } from "lucide-react";
 import { trackConversion } from "@/components/AnalyticsTracker";
 
@@ -67,6 +68,7 @@ export default function RegisterEtpModal({ program, onClose, prefill }: Props) {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [refCode, setRefCode] = useState(""); // [kode-afiliator-semua-gerbang-v1]
 
   // Reset form tiap kali program berubah (modal dibuka untuk batch baru).
   useEffect(() => {
@@ -74,6 +76,7 @@ export default function RegisterEtpModal({ program, onClose, prefill }: Props) {
       setName(prefill?.name ?? "");
       setWa(prefill?.whatsapp ?? "");
       setEmail(prefill?.email ?? "");
+      setRefCode("");
       setError(null);
       setSubmitting(false);
     }
@@ -124,6 +127,7 @@ export default function RegisterEtpModal({ program, onClose, prefill }: Props) {
           wa_number: e164,
           sessions: program!.sessions,
           duration: program!.sessionMin,
+          ref_code: kodeRefKirim(refCode),
         }),
       });
       const data = await res.json();
@@ -239,6 +243,8 @@ export default function RegisterEtpModal({ program, onClose, prefill }: Props) {
               Invoice & info kelas dikirim ke email ini.
             </p>
           </div>
+          {/* [kode-afiliator-semua-gerbang-v1] */}
+          <KodeAfiliatorField value={refCode} onChange={setRefCode} disabled={submitting} />
 
           {error && (
             <div className="text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
