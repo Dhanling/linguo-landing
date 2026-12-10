@@ -75,6 +75,53 @@ const isChoiceType = (t: string) => t === "multiple_choice" || t === "true_false
 
 // Satu baris "Jawabanmu" / "Kunci jawaban" — dipakai berdampingan supaya siswa
 // langsung lihat bedanya tanpa harus mengingat soalnya.
+/* [sim-skor-radar-v1] Radar nilai per subtes (inline SVG, gaya RadarMateri di hasil
+   kuis Linguo Meet). Jari-jari = posisi skor di skala subtesnya (0–100%). */
+function SkorRadar({ skills }: { skills: { label: string; display: string; pct: number; missing: boolean }[] }) {
+  const n = skills.length;
+  const W = 380, H = 290, cx = W / 2, cy = 148, R = 92;
+  const sudut = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  const titik = (i: number, v: number) => {
+    const r = (Math.max(0, Math.min(100, v)) / 100) * R;
+    return [cx + r * Math.cos(sudut(i)), cy + r * Math.sin(sudut(i))] as const;
+  };
+  const warna = (p: number) => (p >= 70 ? TEAL : p >= 40 ? "#d4a017" : "#f43f5e");
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block w-full max-w-[380px] overflow-visible text-slate-500" role="img"
+      aria-label={skills.map((s) => `${s.label} ${s.display}`).join(", ")}>
+      {[25, 50, 75, 100].map((v) => (
+        <polygon key={v} points={skills.map((_, i) => titik(i, v).join(",")).join(" ")}
+          fill="none" stroke="currentColor" strokeOpacity={0.18} strokeWidth={1} />
+      ))}
+      {skills.map((_, i) => {
+        const [x, y] = titik(i, 100);
+        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="currentColor" strokeOpacity={0.18} />;
+      })}
+      <polygon points={skills.map((s, i) => titik(i, s.pct).join(",")).join(" ")}
+        fill={`${TEAL}26`} stroke={TEAL} strokeWidth={2.5} strokeLinejoin="round" />
+      {skills.map((s, i) => {
+        const [x, y] = titik(i, s.pct);
+        return <circle key={s.label} cx={x} cy={y} r={3.5} fill={warna(s.pct)} />;
+      })}
+      {skills.map((s, i) => {
+        const a = sudut(i);
+        const c = Math.cos(a);
+        const lx = cx + (R + 16) * c;
+        const ly = cy + (R + 16) * Math.sin(a) + (Math.sin(a) > 0.3 ? 12 : Math.sin(a) < -0.3 ? -14 : 0);
+        const anchor = Math.abs(c) < 0.2 ? "middle" : c > 0 ? "start" : "end";
+        return (
+          <g key={s.label}>
+            <text x={lx} y={ly - 2} textAnchor={anchor} fontSize={16} fontWeight={800} fill={s.missing ? "#94a3b8" : warna(s.pct)}>
+              {s.missing ? "—" : s.display}
+            </text>
+            <text x={lx} y={ly + 13} textAnchor={anchor} fontSize={11.5} fill="#475569">{s.label}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 function AnswerRow({ label, tone, letter, text, icon: Icon }: {
   label: string; tone: "ok" | "bad" | "empty" | "key" | "plain";
   letter?: string | null; text: string; icon?: any;
@@ -286,6 +333,14 @@ export default function ResultView({
     });
   }, [groups, sim, totals]);
 
+  // [sim-skor-radar-v1] Sumbu radar = subtes resmi yang dihitung (bukan informational).
+  const radarSkills = useMemo(
+    () => (official?.skills ?? []).filter((x) => !x.informational).map((x) => ({
+      label: x.label, display: x.display, pct: Math.round(Math.max(0, Math.min(1, x.fraction)) * 100), missing: x.value == null,
+    })),
+    [official],
+  );
+  const [skorTab, setSkorTab] = useState<"grafik" | "rincian">("grafik");
   const [tab, setTab] = useState<string>("");
   const [onlyWrong, setOnlyWrong] = useState(false);
   const activeTab = tab || groups[0]?.skill || "";
@@ -375,7 +430,25 @@ export default function ResultView({
           {/* Rincian per subtes — pada skala resmi bila konversinya ada */}
           {official ? (
             <div className="border-t border-slate-100 bg-slate-50/60 px-5 py-4">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-wide text-slate-400">{t("Nilai per subtes")} ({official.scaleLabel})</p>
+              {/* [sim-skor-radar-v1] Owner 10 Des 2026: skor ala spider web seperti hasil kuis
+                  Linguo Meet — tab Grafik (bawaan, bila ≥3 subtes) + tab Rincian (batang lama). */}
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{t("Nilai per subtes")} ({official.scaleLabel})</p>
+                {radarSkills.length >= 3 && (
+                  <div className="inline-flex rounded-full bg-white p-0.5 ring-1 ring-slate-200">
+                    {(["grafik", "rincian"] as const).map((k) => (
+                      <button key={k} type="button" onClick={() => setSkorTab(k)}
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${skorTab === k ? "text-white" : "text-slate-500 hover:text-slate-700"}`}
+                        style={skorTab === k ? { background: TEAL } : undefined}>
+                        {k === "grafik" ? t("Grafik") : t("Rincian")}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {radarSkills.length >= 3 && skorTab === "grafik" ? (
+                <SkorRadar skills={radarSkills} />
+              ) : (
               <div className="space-y-3">
                 {official.skills.map((s) => {
                   const Icon = SKILL_ICON[s.skills[0]] ?? BookOpen;
@@ -407,6 +480,7 @@ export default function ResultView({
                   );
                 })}
               </div>
+              )}
               {/* Catatan: konversi resmi tetap estimasi (jumlah soal simulasi lebih
                   sedikit dari ujian asli + Writing/Speaking dinilai AI). */}
               <div className="mt-4 flex items-start gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5">

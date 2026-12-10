@@ -1115,6 +1115,8 @@ const EN: Record<string, string> = {
   "Mulai rekam": "Start recording",
   "Nama lengkap *": "Full name *",
   "Nilai per subtes": "Score per subtest",
+  "Grafik": "Chart",
+  "Rincian": "Details",
   "No. WhatsApp (opsional)": "WhatsApp number (optional)",
   "Nomor saat ini": "Current question",
   "Pelanggaran tercatat": "Violations recorded",
