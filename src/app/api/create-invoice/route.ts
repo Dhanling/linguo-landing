@@ -44,6 +44,7 @@ const PRODUCT_PRICES: Record<string, { amount: number; description: string }> = 
   // ── simulasi-paywall-v1: produk simulasi tes berbayar (akses lifetime, dinilai AI) ──
   "simulasi-toefl": { amount: 79000, description: "Simulasi TOEFL iBT — penilaian AI (akses lifetime)" },
   "simulasi-ielts": { amount: 79000, description: "Simulasi IELTS — penilaian AI (akses lifetime)" },
+  "simulasi-pte": { amount: 79000, description: "Simulasi PTE Academic — penilaian AI (akses lifetime)" }, // [pte-sim-beli-v1]
   // ── ebook-xendit-v3: SKU bundle e-book per-edisi (id=Bahasa Indonesia, en=English) ──
   // [ebook-harga-katalog-sync-v1] angkanya TIDAK lagi ditulis di sini — halaman
   // /produk/ebook dan route ini membaca tabel yang sama (src/lib/ebookPricing),
@@ -281,7 +282,10 @@ export async function POST(req: NextRequest) {
     const SIM_VARIANT_LABEL: Record<string, string> = {
       itp: "TOEFL ITP", ibt: "TOEFL iBT", academic: "IELTS Academic", general: "IELTS General",
     };
-    const variantLabel = typeof variant === "string" ? SIM_VARIANT_LABEL[variant] : undefined;
+    // [pte-sim-beli-v1] varian "academic" dipakai IELTS DAN PTE — bedakan lewat productKey.
+    const variantLabel = productKey === "simulasi-pte"
+      ? "PTE Academic"
+      : typeof variant === "string" ? SIM_VARIANT_LABEL[variant] : undefined;
     const baseDescription = variantLabel
       ? `Simulasi ${variantLabel} — akses lifetime`
       : product.description;
@@ -338,7 +342,7 @@ export async function POST(req: NextRequest) {
 
     // simulasi-paywall-v1: external_id khusus simulasi (LINGUO-SIM-<test_type>-<ts>)
     // supaya xendit-webhook bisa deteksi & grant simulation_entitlements saat PAID.
-    const simMatch = /^simulasi-(toefl|ielts)$/.exec(productKey || "");
+    const simMatch = /^simulasi-(toefl|ielts|pte)$/.exec(productKey || "");
     // ebook-fulfillment-v1: external_id e-book membawa SKU (paket + edisi) supaya
     // xendit-webhook bisa bikin baris digital_purchases-nya tanpa menebak dari
     // nominal. Baris `leads` tidak menyimpan productKey, dan harga bundle bisa

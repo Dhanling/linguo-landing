@@ -23,7 +23,7 @@ const TEAL = "#1A9E9E";
 const TEAL_DEEP = "#0F6E56";
 const PRICE = 79000;
 const formatRp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
-const ALL_TYPES: TestType[] = ["toefl", "ielts"];
+const ALL_TYPES: TestType[] = ["toefl", "ielts", "pte"];
 
 // [perf:simulasi-cache-v1] cache module-level: pindah tab lalu balik → render instan
 // dari cache (tanpa spinner), data tetap di-refresh di belakang layar.
@@ -241,7 +241,7 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
         </span>
         <div>
           <h1 className="text-[20px] font-extrabold leading-tight text-[#12172B]">{tl("Simulasi Tes")}</h1>
-          <p className="text-[13px] text-gray-500">{tl("TOEFL & IELTS — latihan dengan penilaian AI")}</p>
+          <p className="text-[13px] text-gray-500">{tl("TOEFL, IELTS & PTE — latihan dengan penilaian AI")}</p>
         </div>
       </div>
 
@@ -373,7 +373,7 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
               <div className="mb-3 flex items-center gap-2">
                 <span
                   className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white"
-                  style={{ background: s.test_type === "toefl" ? "#2563eb" : "#e11d48" }}
+                  style={{ background: s.test_type === "toefl" ? "#2563eb" : s.test_type === "pte" ? "#0B7FA3" : "#e11d48" }}
                 >
                   <Globe className="h-3 w-3" />{testTypeLabel(s.test_type, s.test_variant)}
                 </span>

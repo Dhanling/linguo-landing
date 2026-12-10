@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/simulasi/paket",
-  title: "Paket Simulasi TOEFL & IELTS Online — Linguo.id",
+  title: "Paket Simulasi TOEFL, IELTS & PTE Online — Linguo.id",
   description:
     "Pilih paket simulasi tes Linguo: TOEFL ITP, TOEFL iBT, dan IELTS Academic. Dikerjakan online dengan skor dan laporan hasil per bagian.",
   keywords: [

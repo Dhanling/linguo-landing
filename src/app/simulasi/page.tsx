@@ -17,9 +17,9 @@ const currentPrice = () =>
 export async function generateMetadata(): Promise<Metadata> {
   const price = formatRp(currentPrice());
   return {
-    title: "Simulasi TOEFL & IELTS | Linguo.id",
+    title: "Simulasi TOEFL, IELTS & PTE | Linguo.id",
     description:
-      `Latihan simulasi tes TOEFL & IELTS lengkap: Reading, Listening, Writing, dan Speaking. Mulai ${price} di Linguo.id.`,
+      `Latihan simulasi tes TOEFL, IELTS & PTE lengkap: Reading, Listening, Writing, dan Speaking. Mulai ${price} di Linguo.id.`,
     alternates: { canonical: "https://linguo.id/simulasi" },
   };
 }
@@ -35,7 +35,7 @@ const SKILLS: { icon: LucideIcon; title: string; desc: string }[] = [
 ];
 
 const steps = (price: string) => [
-  { n: "1", title: "Pilih paket & bayar", desc: `Pilih simulasi TOEFL atau IELTS (${price}), bayar via Xendit.` },
+  { n: "1", title: "Pilih paket & bayar", desc: `Pilih simulasi TOEFL, IELTS, atau PTE (${price}), bayar via Xendit.` },
   { n: "2", title: "Login ke akun", desc: "Masuk dengan email yang sama — akses langsung terbuka." },
   { n: "3", title: "Kerjakan & rekam", desc: "Jawab soal Reading/Listening, tulis Writing, rekam Speaking." },
   { n: "4", title: "Dapat skor & feedback AI", desc: "Lihat skor lengkap plus saran perbaikan dari AI." },

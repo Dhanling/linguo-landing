@@ -3,7 +3,7 @@
 // katalog /akun/simulasi, supaya daftar paket + harga selalu sinkron.
 import { BookOpen, Headphones, PenLine, Mic } from "lucide-react";
 
-export type ProductKey = "simulasi-toefl" | "simulasi-ielts";
+export type ProductKey = "simulasi-toefl" | "simulasi-ielts" | "simulasi-pte";
 export type Variant = "itp" | "ibt" | "academic" | "general";
 export type SkillKey = "reading" | "listening" | "writing" | "speaking" | "structure";
 
@@ -45,6 +45,8 @@ export const PAKET: Paket[] = [
   { productKey: "simulasi-toefl", variant: "ibt", testType: "toefl", title: "Simulasi TOEFL iBT", short: "TOEFL iBT", tag: "Format iBT", tabLabel: "iBT", accent: "#1A9E9E", skills: ["reading", "listening", "writing", "speaking"], covers: "1x bayar TOEFL: akses ITP & iBT", soon: true },
   { productKey: "simulasi-ielts", variant: "academic", testType: "ielts", title: "Simulasi IELTS Academic", short: "IELTS Academic", tag: "Academic", tabLabel: "Academic", accent: "#6D5AE6", skills: ["reading", "listening", "writing", "speaking"], covers: "1x bayar IELTS: akses Academic & General" },
   { productKey: "simulasi-ielts", variant: "general", testType: "ielts", title: "Simulasi IELTS General", short: "IELTS General", tag: "General Training", tabLabel: "General", accent: "#6D5AE6", skills: ["reading", "listening", "writing", "speaking"], covers: "1x bayar IELTS: akses Academic & General", soon: true },
+  // [pte-sim-beli-v1] PTE Academic dijual mulai 10 Des 2026 (Paket 1 terbit).
+  { productKey: "simulasi-pte", variant: "academic", testType: "pte", title: "Simulasi PTE Academic", short: "PTE Academic", tag: "Academic", tabLabel: "Academic", accent: "#0B7FA3", skills: ["speaking", "writing", "reading", "listening"], covers: "1x bayar PTE: akses PTE Academic" },
 ];
 
 // ── simulasi-2-kartu-tab-v1 ─────────────────────────────────────────────────
@@ -54,6 +56,7 @@ export const PAKET: Paket[] = [
 export const TEST_GROUPS: { testType: string; label: string; accent: string }[] = [
   { testType: "toefl", label: "TOEFL", accent: "#1A9E9E" },
   { testType: "ielts", label: "IELTS", accent: "#6D5AE6" },
+  { testType: "pte", label: "PTE", accent: "#0B7FA3" },
 ];
 
 /** Semua varian satu jenis tes, urut sesuai PAKET. */
@@ -83,7 +86,7 @@ export const promoPriceFor = (productKey: string, now: number = Date.now()): num
   promoAmountFor(productKey, now) ?? PRICE;
 
 export const FEATURES = [
-  "Sesuai format tes asli TOEFL & IELTS",
+  "Sesuai format tes asli TOEFL, IELTS & PTE",
   "Skor & pembahasan langsung keluar",
   "Akses selamanya (sekali bayar)",
 ];
@@ -99,7 +102,7 @@ export const PROMO_SOURCE_PREFIX = "PROMO-";
 // `testType` (opsional) = kode cuma berlaku untuk satu jenis tes. Tanpa itu kode
 // bisa dipakai di semua jenis tes yang sudah aktif. Ditegakkan di SERVER
 // (api/simulasi/redeem-promo) — UI cuma menyembunyikan tombol klaim.
-export type FreePromo = { code: string; attemptLimit: number; label: string; testType?: "toefl" | "ielts" };
+export type FreePromo = { code: string; attemptLimit: number; label: string; testType?: "toefl" | "ielts" | "pte" };
 export const FREE_PROMOS: Record<string, FreePromo> = {
   LINGUOHEMAT: { code: "LINGUOHEMAT", attemptLimit: 3, label: "Gratis coba 3x" },
   // [simulasi-ielts-open-v1] Kode gratis khusus IELTS (Academic; General ikut

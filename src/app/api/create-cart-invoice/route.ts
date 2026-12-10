@@ -59,13 +59,14 @@ const MAKS_ITEM = 20;
 // [onboarding-belanja-v1] Simulasi Tes. Harga normalnya sama dengan
 // PRODUCT_PRICES di /api/create-invoice (79.000) dan tetap ditentukan SERVER;
 // promoAmountFor menutup jendela promonya sendiri tanpa deploy.
-const SIM_TEST_TYPES = ["toefl", "ielts"] as const;
+const SIM_TEST_TYPES = ["toefl", "ielts", "pte"] as const;
 type SimTestType = (typeof SIM_TEST_TYPES)[number];
 const SIM_HARGA_NORMAL = 79000;
 const hargaSimulasi = (t: SimTestType) => promoAmountFor(`simulasi-${t}`) ?? SIM_HARGA_NORMAL;
 const SIM_LABEL: Record<SimTestType, string> = {
   toefl: "Simulasi TOEFL — ITP & iBT (akses selamanya)",
   ielts: "Simulasi IELTS — Academic & General (akses selamanya)",
+  pte: "Simulasi PTE Academic (akses selamanya)",
 };
 
 // [ebook-modul-dashboard-v1] Tab Pembayaran WA Inbox (dashboard.linguo.id) memakai

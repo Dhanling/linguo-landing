@@ -463,7 +463,7 @@ const WIZARD_PROGRAMS: { key: string; label: string; icon: LucideIcon; iconTint:
 // negosiasi harga. Memilih salah satunya membuka layar belanja (keranjang +
 // satu invoice Xendit), bukan jalur pendaftaran kelas.
 const WIZARD_DIGITAL: { key: KategoriBelanja; label: string; icon: LucideIcon; iconTint: string; desc: string; price: string; badge?: string }[] = [
-  { key: "simulasi", label: "Simulasi Tes IELTS / TOEFL", icon: ClipboardCheck, iconTint: "bg-violet-50 text-violet-600", desc: "Full test + skor & pembahasan otomatis", price: "Rp79.000 · akses selamanya", badge: "Langsung Bisa" },
+  { key: "simulasi", label: "Simulasi Tes IELTS / TOEFL / PTE", icon: ClipboardCheck, iconTint: "bg-violet-50 text-violet-600", desc: "Full test + skor & pembahasan otomatis", price: "Rp79.000 · akses selamanya", badge: "Langsung Bisa" },
   { key: "ebook", label: "E-Book (Lingbook)", icon: BookMarked, iconTint: "bg-amber-50 text-amber-600", desc: "Modul belajar mandiri per bahasa, 60+ pilihan", price: "Mulai Rp79.000" },
   { key: "elearning", label: "E-Learning", icon: Video, iconTint: "bg-sky-50 text-sky-600", desc: "Rekaman kelas per bahasa, belajar kapan saja", price: "Mulai Rp79.000" },
 ];

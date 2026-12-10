@@ -13,7 +13,7 @@ import { FREE_PROMOS, normalizePromo, PROMO_SOURCE_PREFIX, testTypeHasAvailable 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-const VALID_TEST_TYPES = new Set(["toefl", "ielts"]);
+const VALID_TEST_TYPES = new Set(["toefl", "ielts", "pte"]);
 
 export async function POST(req: NextRequest) {
   try {

@@ -823,7 +823,7 @@ const EN: Record<string, string> = {
   "Simulasi": "Simulation",
   "Sublevel": "Sublevels",
   "Sudah beli? Akses terhubung ke email pembelian — kamu login sebagai": "Already bought it? Access is tied to the purchase email — you are signed in as",
-  "TOEFL & IELTS — latihan dengan penilaian AI": "TOEFL & IELTS — practice with AI grading",
+  "TOEFL, IELTS & PTE — latihan dengan penilaian AI": "TOEFL, IELTS & PTE — practice with AI grading",
   "Tambah ke LinkedIn": "Add to LinkedIn",
   "Tampilkan lebih sedikit": "Show less",
   "Tanggal": "Date",

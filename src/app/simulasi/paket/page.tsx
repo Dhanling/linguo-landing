@@ -139,8 +139,8 @@ export default function SimulasiPaketPage() {
           barang yang tak bisa dibeli.
           `relative z-10` wajib: section Hero di atas pakai position:relative,
           jadi tanpa ini kartu (yang ditarik naik -mt-10) ketutupan hero. */}
-      <section className="relative z-10 mx-auto -mt-10 max-w-4xl px-5 pb-16">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-5 pb-16">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {TEST_GROUPS.map((g) => {
             const varian = paketsFor(g.testType);
             const p = varian.find((v) => v.variant === variantOf(g.testType)) ?? varian[0];
