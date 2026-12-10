@@ -7,8 +7,10 @@
 // rincian slip (pendapatan, potongan, gaji bersih, rekening tujuan) + lampiran
 // PDF. Struk resmi Xendit tetap terkirim terpisah dari edge fn salary-disburse.
 //
-// Hanya EMAIL ke employees.email — sengaja tanpa WA: nomor bot dipantau staf
-// lain di WA Inbox, gaji orang tidak boleh ikut terbaca.
+// Email ke employees.email + (sejak 10 Des 2026, [slip-gaji-wa-owner-v1]) WA
+// dari nomor OWNER 1 (wa_senders 'owner', Inbox Pribadi — hanya role owner
+// yang bisa membaca) ke employees.phone, lampiran PDF yang sama. Sengaja BUKAN
+// nomor bot CS: itu dipantau staf lain di WA Inbox, gaji orang tak boleh bocor.
 //
 // Tidak pernah melempar: gagal kirim slip tidak boleh membuat webhook membalas
 // non-200 (Xendit akan mengulang callback padahal gajinya sudah 'paid').
@@ -178,6 +180,85 @@ async function pdfSlip(s: Slip): Promise<string> {
     x: KIRI, y: 50, size: 8.5, font, color: abu,
   });
   return Buffer.from(await doc.save()).toString("base64");
+}
+
+// ─── WA dari Owner 1 — [slip-gaji-wa-owner-v1] ─────────────────────────────
+
+const WA_SENDER_OWNER = "owner"; // Owner 1 (Belanda) — Inbox Pribadi, owner saja
+const WA_BUCKET = "wa-media";
+/** Panggilan owner ke staf (nama utuh, bukan "Rin"/"Tan"); default = nama depan. */
+const PANGGILAN: Record<string, string> = { faujiah: "Jia" };
+
+function panggilan(nama: string): string {
+  const depan = nama.trim().split(/\s+/)[0] || "";
+  return PANGGILAN[depan.toLowerCase()] || depan;
+}
+
+function nomorWA(raw: unknown): string {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.startsWith("0")) d = "62" + d.slice(1);
+  else if (d.startsWith("8")) d = "62" + d;
+  return d.length >= 10 ? d : "";
+}
+
+/**
+ * Kirim slip gaji (caption + PDF) ke WA karyawan dari nomor Owner 1.
+ * Sama seperti email: dipanggil webhook HANYA saat baris baru berpindah ke
+ * 'paid'. Tidak pernah melempar.
+ */
+export async function kirimSlipGajiWA(
+  admin: any,
+  payrollId: string,
+  xenditId: string | null,
+): Promise<"terkirim" | "tanpa-nomor" | "gagal"> {
+  try {
+    const { data: row } = await admin.from("payroll").select("*").eq("id", payrollId).maybeSingle();
+    if (!row) return "gagal";
+    const { data: emp } = row.employee_id
+      ? await admin.from("employees").select("*").eq("id", row.employee_id).maybeSingle()
+      : { data: null };
+    const phone = nomorWA(emp?.phone);
+    if (!phone) {
+      console.warn("[slip-gaji-wa] nomor karyawan kosong, WA tidak dikirim:", payrollId);
+      return "tanpa-nomor";
+    }
+
+    const slip = susunSlip(row, emp || {}, xenditId);
+    const namaBerkas = `Slip-Gaji-${slip.periode.replace(/\s+/g, "-")}-${panggilan(slip.nama)}.pdf`.replace(/[^\w.\-]/g, "");
+    const path = `outbound/slip-gaji/${payrollId}-${Date.now()}.pdf`;
+    const pdf = Buffer.from(await pdfSlip(slip), "base64");
+    const { error: upErr } = await admin.storage
+      .from(WA_BUCKET)
+      .upload(path, pdf, { contentType: "application/pdf", upsert: false });
+    if (upErr) {
+      console.error("[slip-gaji-wa] PDF gagal diunggah:", upErr.message);
+      return "gagal";
+    }
+
+    const caption =
+      `Gaji ${slip.periode} sudah ditransfer ya ${panggilan(slip.nama)}, ` +
+      `${rupiah(slip.bersih)} ke ${slip.rekening}. Slip gajinya terlampir.\n\n` +
+      `Makasih banyak untuk kerjanya bulan ini 🙏`;
+
+    const { error: outErr } = await admin.from("wa_outbound").insert({
+      phone,
+      body: caption,
+      status: "pending",
+      sender: WA_SENDER_OWNER,
+      media_path: path,
+      media_type: "document",
+      media_mime: "application/pdf",
+      media_name: namaBerkas,
+    });
+    if (outErr) {
+      console.error("[slip-gaji-wa] gagal antre WA:", outErr.message);
+      return "gagal";
+    }
+    return "terkirim";
+  } catch (err) {
+    console.error("[slip-gaji-wa] error (tidak fatal):", err);
+    return "gagal";
+  }
 }
 
 /**

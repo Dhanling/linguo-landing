@@ -17,7 +17,7 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { kirimSlipGaji } from '@/lib/slipGajiEmail';
+import { kirimSlipGaji, kirimSlipGajiWA } from '@/lib/slipGajiEmail';
 
 const TEACHER_PREFIX = 'TCH-';
 const REFUND_PREFIX = 'RFD-';
@@ -105,8 +105,8 @@ export async function POST(req: Request) {
 
     // ── Gaji karyawan (prefix SAL-) — [payroll-xendit-disburse-v1] ───────
     // Sukses → payroll 'paid' + slip gaji ke email karyawan. Gagal → balik
-    // 'pending' + alasan (bisa dikirim ulang dari HR › Payroll). Tanpa WA: nomor
-    // bot dipantau staf lain, jadi slipnya lewat email saja.
+    // 'pending' + alasan (bisa dikirim ulang dari HR › Payroll). Slip juga ke WA
+    // karyawan dari nomor Owner 1 (bukan bot CS) — [slip-gaji-wa-owner-v1].
     if (String(referenceId).startsWith(SALARY_PREFIX)) {
       const payrollId = String(referenceId).slice(SALARY_PREFIX.length);
       if (isSuccess) {
@@ -118,7 +118,12 @@ export async function POST(req: Request) {
         }).eq('id', payrollId).neq('status', 'paid').select('id');
         // [slip-gaji-email-v1] hanya saat baris BARU berpindah ke 'paid' —
         // callback Xendit yang terulang tidak mengirim slip dua kali.
-        if (baruLunas?.length) await kirimSlipGaji(admin, payrollId, xenditId);
+        if (baruLunas?.length) {
+          await Promise.all([
+            kirimSlipGaji(admin, payrollId, xenditId),
+            kirimSlipGajiWA(admin, payrollId, xenditId),
+          ]);
+        }
       } else if (isFailed) {
         const reason = data.failure_code || data.failure_reason || 'Xendit melaporkan pencairan gagal';
         await admin.from('payroll').update({
