@@ -77,10 +77,17 @@ const isChoiceType = (t: string) => t === "multiple_choice" || t === "true_false
 // langsung lihat bedanya tanpa harus mengingat soalnya.
 /* [sim-skor-radar-v1] Radar nilai per subtes (inline SVG, gaya RadarMateri di hasil
    kuis Linguo Meet). Jari-jari = posisi skor di skala subtesnya (0–100%). */
+const RADAR_LABEL: Record<string, string> = {
+  listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", structure: "Structure",
+};
+
 function SkorRadar({ skills }: { skills: { label: string; display: string; pct: number; missing: boolean }[] }) {
   const n = skills.length;
-  const W = 380, H = 290, cx = W / 2, cy = 148, R = 92;
   const sudut = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  // Tinggi menyesuaikan sumbu terbawah (segitiga TOEFL ITP tak menyisakan ruang kosong).
+  const R = 92, W = 380, cx = W / 2, cy = 132;
+  const bawah = Math.max(...Array.from({ length: n }, (_, i) => Math.sin(sudut(i))));
+  const H = Math.round(cy + R * bawah + (bawah > 0.3 ? 46 : 30));
   const titik = (i: number, v: number) => {
     const r = (Math.max(0, Math.min(100, v)) / 100) * R;
     return [cx + r * Math.cos(sudut(i)), cy + r * Math.sin(sudut(i))] as const;
@@ -336,7 +343,8 @@ export default function ResultView({
   // [sim-skor-radar-v1] Sumbu radar = subtes resmi yang dihitung (bukan informational).
   const radarSkills = useMemo(
     () => (official?.skills ?? []).filter((x) => !x.informational).map((x) => ({
-      label: x.label, display: x.display, pct: Math.round(Math.max(0, Math.min(1, x.fraction)) * 100), missing: x.value == null,
+      // Label sumbu = nama skill pendek; judul seksi TOEFL ("Section 2 — Structure & …") terpotong di HP.
+      label: RADAR_LABEL[x.skills[0]] ?? x.label, display: x.display, pct: Math.round(Math.max(0, Math.min(1, x.fraction)) * 100), missing: x.value == null,
     })),
     [official],
   );
