@@ -21,6 +21,7 @@ const OFFICIAL_BODY: Record<ScoreScale, string> = {
   topik: "NIIED",
   goethe: "Goethe-Institut",
   toeic: "ETS",
+  pte: "Pearson",
 };
 
 export const officialBody = (scale: ScoreScale): string => OFFICIAL_BODY[scale] ?? "lembaga tes resmi";

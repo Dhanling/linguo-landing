@@ -8,7 +8,7 @@ import { PROMO_SOURCE_PREFIX, FREE_PROMOS } from "@/lib/simulasiPakets";
 // jadi impor nilai akan jadi lingkaran.
 import type { SkillRaw } from "@/lib/simScore";
 
-export type TestType = "toefl" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic";
+export type TestType = "toefl" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic" | "pte";
 // Varian/level: IELTS Academic/General · TOEFL ITP/iBT · JLPT N5–N1 · HSK 1–6 ·
 // TOPIK I/II · Goethe (CEFR) A1–C2 · TOEIC Listening & Reading / Speaking & Writing.
 export type TestVariant =
@@ -67,6 +67,7 @@ export interface Question {
 export const TEST_TYPE_LABEL: Record<TestType, string> = {
   toefl: "TOEFL", ielts: "IELTS", jlpt: "JLPT", hsk: "HSK", topik: "TOPIK", goethe: "Goethe",
   toeic: "TOEIC", // [toeic-sim-v1]
+  pte: "PTE", // [pte-sim-v1]
 };
 export const TEST_VARIANT_LABEL: Record<TestVariant, string> = {
   academic: "Academic", general: "General", itp: "ITP", ibt: "iBT",
@@ -104,7 +105,7 @@ export const REAL_TEST_DURATION_BY_VARIANT: Partial<Record<TestVariant, number>>
   lr: 120, sw: 80,
 };
 export const REAL_TEST_DURATION_BY_TYPE: Record<TestType, number> = {
-  toefl: 115, ielts: 165, jlpt: 115, hsk: 90, topik: 140, goethe: 120, toeic: 120,
+  toefl: 115, ielts: 165, jlpt: 115, hsk: 90, topik: 140, goethe: 120, toeic: 120, pte: 120,
 };
 export function defaultDurationMinutes(testType: TestType, variant?: TestVariant | null): number {
   if (variant && REAL_TEST_DURATION_BY_VARIANT[variant] != null) return REAL_TEST_DURATION_BY_VARIANT[variant]!;
@@ -137,6 +138,8 @@ export const TEST_OVERVIEW: Record<TestType, string> = {
     "TOPIK (한국어능력시험) mengukur kemampuan bahasa Korea melalui Menyimak (듣기), Membaca (읽기), dan Menulis (쓰기, TOPIK II). Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
   goethe:
     "Goethe-Zertifikat mengukur kemampuan bahasa Jerman melalui empat modul: Lesen (Membaca), Hören (Menyimak), Schreiben (Menulis), dan Sprechen (Berbicara). Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
+  pte:
+    "PTE Academic mengukur kemampuan bahasa Inggris akademik lewat tes berbasis komputer: Speaking & Writing (Read Aloud, Repeat Sentence, Describe Image, Re-tell Lecture, dll.), Reading, dan Listening. Banyak soal hanya memutar audio satu kali, jadi siapkan headset dan mikrofon. Skor tiap skill dan Overall 10–90.",
   toeic:
     "TOEIC mengukur kemampuan bahasa Inggris untuk dunia kerja: Listening (Part 1–4) dan Reading (Part 5–7), semuanya pilihan ganda dengan konteks kantor dan bisnis. Skor tiap seksi 5–495, total 10–990. Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
 };

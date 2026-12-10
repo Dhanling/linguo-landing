@@ -16,7 +16,7 @@
 // selalu berada di rentang skala yang benar.
 import type { Skill, TestType, TestVariant } from "@/lib/simulations";
 
-export type ScoreScale = "toefl_itp" | "toefl_ibt" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic";
+export type ScoreScale = "toefl_itp" | "toefl_ibt" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic" | "pte";
 
 // Rincian mentah satu subtes (skill) dalam satu attempt.
 export interface SkillRaw {
@@ -78,6 +78,7 @@ export function detectScoreScale(
   if (testType === "topik") return "topik";
   if (testType === "goethe") return "goethe";
   if (testType === "toeic") return "toeic";
+  if (testType === "pte") return "pte";
   // TOEFL — varian eksplisit paling andal; fallback ke petunjuk pada judul.
   if (variant === "ibt") return "toefl_ibt";
   if (variant === "itp") return "toefl_itp";
@@ -163,6 +164,7 @@ export const SCALE_LABEL: Record<ScoreScale, string> = {
   topik: "TOPIK",
   goethe: "Goethe-Zertifikat",
   toeic: "TOEIC",
+  pte: "PTE Academic",
 };
 
 // ── Spesifikasi skala ────────────────────────────────────────────────────────
@@ -310,6 +312,26 @@ function scaleSpec(scale: ScoreScale, variant?: TestVariant | null): ScaleSpec {
       note: two
         ? "Tiap bagian 100 poin (total 300). Level 3 ≥120 · Level 4 ≥150 · Level 5 ≥190 · Level 6 ≥230."
         : "Tiap bagian 100 poin (total 200). Level 1 ≥80 · Level 2 ≥140.",
+    };
+  }
+  // [pte-sim-v1] PTE Academic — 4 communicative skills, masing-masing 10–90;
+  // Overall = rata-rata keempatnya (Pearson menghitungnya dari kontribusi tiap
+  // item lintas skill; di simulasi kita disederhanakan per bagian).
+  if (scale === "pte") {
+    const to90 = (f: number) => Math.round(10 + 80 * Math.max(0, Math.min(1, f)));
+    return {
+      unit: "PTE", min: 10, max: 90, totalMax: 90,
+      sections: [
+        { key: "speaking", label: "Speaking", skills: ["speaking"], max: 90, convert: to90 },
+        { key: "writing", label: "Writing", skills: ["writing"], max: 90, convert: to90 },
+        { key: "reading", label: "Reading", skills: ["reading"], max: 90, convert: to90 },
+        { key: "listening", label: "Listening", skills: ["listening"], max: 90, convert: to90 },
+      ],
+      total: (present) => (present.length ? Math.max(10, Math.min(90, Math.round(present.reduce((n, p) => n + p.value, 0) / present.length))) : 10),
+      format: (v) => String(Math.round(v)),
+      // Pemetaan PTE Academic → CEFR (Pearson, 2023).
+      verdict: (v) => (v >= 85 ? "≈ CEFR C2" : v >= 76 ? "≈ CEFR C1" : v >= 59 ? "≈ CEFR B2" : v >= 43 ? "≈ CEFR B1" : v >= 30 ? "≈ CEFR A2" : null),
+      note: "Tiap skill dikonversi ke skala 10–90 dari persentase nilai; Overall = rata-rata Speaking, Writing, Reading, Listening.",
     };
   }
   if (scale === "toeic") {
