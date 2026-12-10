@@ -124,6 +124,19 @@ export default function SilabusHub({ languages }: { languages: LanguageMeta[] })
         </div>
       </section>
 
+      {/* [silabus-kids-v1] pintu ke silabus anak — beda dari silabus dewasa di bawah */}
+      <section className="pt-10 md:pt-12">
+        <div className="max-w-6xl mx-auto px-6">
+          <Link href="/silabus/kids" className="group flex items-center justify-between gap-4 rounded-2xl border border-pink-200 bg-pink-50/60 px-5 py-4 hover:border-pink-400 transition-colors">
+            <div>
+              <p className="font-bold text-gray-900">Silabus Kids · 5–12 tahun</p>
+              <p className="text-sm text-gray-600">Inggris, Mandarin, Korea, Jepang, Jerman, Prancis, Spanyol, Arab: Pre-A1 sampai A2, berbasis tema, lagu, dan permainan.</p>
+            </div>
+            <span className="text-gray-400 group-hover:text-gray-900 shrink-0">→</span>
+          </Link>
+        </div>
+      </section>
+
       {/* FEATURED */}
       {featured.length > 0 && (
         <section className="py-16 md:py-20">

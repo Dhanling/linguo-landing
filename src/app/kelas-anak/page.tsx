@@ -236,6 +236,12 @@ export default function KelasAnakPage() {
             💡 Beli paket hemat: 12 sesi (diskon 10%) atau 24 sesi (diskon 17%).{" "}
             <a href={waMsg("Halo, saya mau tanya paket hemat Kelas Kids Linguo.")} target="_blank" rel="noopener" className="text-[#1A9E9E] hover:underline font-medium">Tanya kami →</a>
           </p>
+          {/* [silabus-kids-v1] */}
+          <div className="text-center mt-8">
+            <Link href="/silabus/kids" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-[#1A9E9E] text-[#1A9E9E] font-semibold hover:bg-[#1A9E9E] hover:text-white transition-colors">
+              Lihat silabus Kids per bahasa →
+            </Link>
+          </div>
         </div>
       </section>
 
