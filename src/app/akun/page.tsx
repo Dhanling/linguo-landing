@@ -4057,7 +4057,7 @@ export default function AkunPage() {
         batchIds.length > 0
           ? supabase
               .from("regular_batches")
-              .select("id, batch_code, language, level, session_day, session_start_time, session_duration_min, start_date, end_date, total_sessions, status, zoom_link")
+              .select("id, batch_code, language, level, session_day, session_start_time, session_duration_min, start_date, end_date, total_sessions, status, archived_at, zoom_link")
               .in("id", batchIds)
               .then((r: any) => r, () => ({ data: null } as any))
           : Promise.resolve({ data: null } as any),

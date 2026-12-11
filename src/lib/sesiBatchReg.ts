@@ -29,6 +29,11 @@ function sumberBatch(reg: any): Sumber | null {
   const b = reg?.batch, tp = reg?.testPrepBatch;
   if (b?.id) {
     if (String(b.status || "") === "Cancelled") return null;
+    /* [batch-arsip-tak-jalan-v1] #9be739a7 (Yessy GER-A11-OCT26, 11 Des 2026): batch lama
+       GER-A1.1-APR26 diarsip dengan status masih "Open" (tak pernah dikonfirmasi = tak
+       pernah jalan), tapi tanggal pertemuannya yang sudah lewat ikut dihitung → /akun
+       menulis 15/16 padahal sesi nyatanya 8/16. Batch seperti itu tak punya pertemuan. */
+    if (b.archived_at && String(b.status || "") === "Open") return null;
     return {
       kind: "reguler",
       id: String(b.id),
