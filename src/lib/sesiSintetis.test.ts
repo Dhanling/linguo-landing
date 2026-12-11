@@ -20,6 +20,15 @@ describe("sesiSintetis", () => {
     expect(tanpaSesiSintetis(rows).map((r) => r.id)).toEqual(["a1", "a2"]);
   });
 
+  it("mengenali penambal yang catatannya sudah ditambah topik/PR [jadwal-hantu-topik-v1]", () => {
+    const rows = [
+      ...asli,
+      { ...hantu[0], notes: `Topik: Netzwerk a1\nPR: Terlampir di grup\n${AUTO_PRESENSI_NOTE}` },
+      { id: "m1", registration_id: "r1", scheduled_at: "2026-09-02T05:00:00+00:00", status: "completed", session_number: null, notes: "Topik: Netzwerk a1" },
+    ];
+    expect([...idSesiSintetis(rows)]).toEqual(["h1"]);
+  });
+
   it("tetap mengenali penambal walau payloadnya tak bawa notes", () => {
     // salinan lama (POV pratinjau kedaluwarsa / cache tab) — detik 1 & 2 jadi bukti,
     // baris detik 0 di menit yang sama ikut terbawa.

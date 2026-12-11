@@ -31,9 +31,12 @@ const waktuSesi = (s: BarisSesi) => s.scheduled_at || s.scheduledAt || "";
 const nomorSesi = (s: BarisSesi) => s.session_number ?? s.sessionNumber ?? null;
 const regSesi = (s: BarisSesi) => String(s.registration_id || s.registrationId || "");
 
-/** Penanda pasti: kolom `notes` bilang baris ini penambal otomatis. */
+/** Penanda pasti: kolom `notes` bilang baris ini penambal otomatis.
+ *  [jadwal-hantu-topik-v1] Pengajar bisa menambah "Topik: …/PR: …" di atas penanda
+ *  (kasus batch Jerman OCT26, 11 Des 2026: 8 blok "Hadir" jam 12.00 di kalender
+ *  Nabil), jadi cukup salah satu BARIS catatan sama persis dengan penanda. */
 export function isSesiSintetis(s?: BarisSesi | null): boolean {
-  return (s?.notes || "") === AUTO_PRESENSI_NOTE;
+  return String(s?.notes || "").split(/\r?\n/).some((l) => l.trim() === AUTO_PRESENSI_NOTE);
 }
 
 /**
