@@ -57,7 +57,7 @@ export default function AuthModal({ open, onClose, onSuccess, intent }: Props) {
       if (e) throw e;
       if (data.user) onSuccess(data.user.id);
     } catch (e: any) {
-      setError(e?.message === "Invalid login credentials" ? "Email atau password salah." : e?.message || "Gagal login.");
+      setError(e?.message === "Invalid login credentials" ? "Email atau password salah. Belum pernah bikin password atau dulu masuk pakai Google? Masuk pakai tombol Google, atau minta link login di linguo.id/akun." : e?.message || "Gagal login.");
       setLoading(false);
     }
   };

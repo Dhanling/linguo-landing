@@ -116,7 +116,7 @@ export default function LoginModal({ open, onClose }: { open: boolean; onClose: 
     setLoading(true); setError("");
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
-    if (error) { setError(error.message === "Invalid login credentials" ? "Email atau password salah." : error.message); }
+    if (error) { setError(error.message === "Invalid login credentials" ? "Email atau password salah. Belum pernah bikin password atau dulu masuk pakai Google? Pakai \"Lupa password?\" atau tombol Google." : error.message); }
     else { onClose(); window.location.href = "/akun"; }
   };
 

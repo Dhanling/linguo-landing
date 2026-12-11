@@ -751,7 +751,7 @@ function AfiliatorLogin() {
     if (error) {
       setErr(
         error.message === "Invalid login credentials"
-          ? "Email atau password salah."
+          ? "Email atau password salah. Belum pernah bikin password atau dulu masuk pakai Google? Masuk pakai tombol Google, atau minta link login di linguo.id/akun."
           : error.message
       );
       setBusy(false);

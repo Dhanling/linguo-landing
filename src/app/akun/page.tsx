@@ -3642,7 +3642,17 @@ export default function AkunPage() {
       password: loginPassword,
     });
     if (error) {
-      alert(error.message === "Invalid login credentials" ? "Email atau password salah." : error.message);
+      // [login-salah-tawar-link-v1] siswa yang daftar lewat WA/admin belum pernah bikin password
+      // (atau dulu masuk pakai Google) → "password salah" terus. Tawarkan link login ke email itu.
+      if (error.message === "Invalid login credentials") {
+        setIsSigningIn(false);
+        const kirim = confirm(
+          `Email atau password salah.\n\nKalau kakak belum pernah membuat password, lupa password, atau dulu masuk pakai Google, kami bisa kirim link login ke ${loginEmail}.\n\nKirim link login sekarang?`
+        );
+        if (kirim) await signInWithMagicLink();
+        return;
+      }
+      alert(error.message);
     }
     setIsSigningIn(false);
   };
