@@ -1066,7 +1066,8 @@ function ProgressDetail({ ct, studentName, onContinue, onSchedule }: { ct: Cert;
       <div className="px-6 py-7 sm:px-8">
         <div className="flex items-center justify-between text-[13px] font-bold text-[#12172B]"><span>{t("Progress menuju sertifikat")}</span><span>{pct}%</span></div>
         <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#E8EAEE]"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: isDark ? "#2DD4BF" : "#16796E" }} /></div>
-        <p className="mt-3 flex items-center gap-1.5 text-[13px] font-medium text-[#6B7280]"><Flag className="h-4 w-4 text-[#16796E]" />{t("Tinggal")} <b className="text-[#12172B]">{remain} {t("sesi")}</b> {t("lagi")} ({used}/{total}) {t("untuk membuka sertifikat ini.")}</p>
+        {/* [siswa-hp-responsif-v1] teks dibungkus satu span: dulu tiap potongan jadi item flex sendiri → di HP pecah jadi kolom-kolom */}
+        <p className="mt-3 flex items-start gap-1.5 text-[13px] font-medium text-[#6B7280]"><Flag className="mt-0.5 h-4 w-4 shrink-0 text-[#16796E]" /><span>{t("Tinggal")} <b className="text-[#12172B]">{remain} {t("sesi")}</b> {t("lagi")} ({used}/{total}) {t("untuk membuka sertifikat ini.")}</span></p>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="cert-tile rounded-2xl bg-slate-50 p-4 text-center"><p className="text-[22px] font-extrabold text-[#12172B]">{used}/{total}</p><p className="mt-1 text-[12px] font-medium text-[#6B7280]">{t("Sesi Selesai")}</p></div>
           <div className="cert-tile rounded-2xl bg-slate-50 p-4 text-center"><p className="text-[22px] font-extrabold text-[#12172B]">{remain}</p><p className="mt-1 text-[12px] font-medium text-[#6B7280]">{t("Sesi Tersisa")}</p></div>
