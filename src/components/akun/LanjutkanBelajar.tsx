@@ -361,7 +361,7 @@ export default function LanjutkanBelajar({
             >
               <span
                 className={`relative isolate flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#EEF1F4] ${
-                  it.wide ? "h-14 w-[6.25rem]" : "h-14 w-14"
+                  it.wide ? "h-14 w-20 sm:w-[6.25rem]" : "h-14 w-14"
                 }`}
               >
                 {it.photo ? (

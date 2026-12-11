@@ -411,7 +411,7 @@ export default function SesiTimeline({
             // di tab Sesi rekaman sudah punya tombol sendiri — chip ini cuma buat lampiran
             const jumlahMateri = Array.isArray(s?.material_links) ? s!.material_links!.length : 0;
             return (
-              <li key={key} className="flex gap-3">
+              <li key={key} className="flex gap-2.5 sm:gap-3">
                 {/* rel bernomor */}
                 <div className="flex w-9 shrink-0 flex-col items-center">
                   <span
@@ -425,7 +425,7 @@ export default function SesiTimeline({
                 </div>
 
                 <div className="min-w-0 flex-1 pb-3">
-                  <div className="materi-panel rounded-2xl bg-white p-4 transition">
+                  <div className="materi-panel rounded-2xl bg-white p-3.5 transition sm:p-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-[14px] font-extrabold text-[#12172B]">{t('Sesi')} {no}</p>
                       <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${chip.cls}`}>{t(chip.label)}</span>

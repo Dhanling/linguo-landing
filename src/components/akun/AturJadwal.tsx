@@ -75,7 +75,7 @@ export function AturJadwalKartu({ kelas, onPilih }: { kelas: KelasAturJadwal[]; 
           key={k.regId}
           type="button"
           onClick={() => onPilih(k)}
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg bg-[#16796E] px-2.5 text-[11.5px] font-bold text-white transition hover:opacity-90"
+          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#16796E] px-2.5 text-[11.5px] sm:h-7 font-bold text-white transition hover:opacity-90"
         >
           <CalendarPlus className="h-3.5 w-3.5" strokeWidth={2.4} />
           {bisa.length > 1 ? k.label : tt("Pilih jadwal")} · {tt("sisa")} {k.sisa}
@@ -178,8 +178,8 @@ export function AturJadwalSheet({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4" onClick={() => !kirim && onTutup()}>
-      <div className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-gray-100 px-5 py-4">
+      <div className="flex max-h-[92dvh] w-full flex-col sm:max-h-[92vh] overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-gray-100 px-4 py-4 sm:px-5">
           <div className="min-w-0">
             <h3 className="text-lg font-bold text-gray-900">{mode === "pesan" ? tt("Pilih jadwal kelas") : tt("Pindah jadwal sesi")}</h3>
             <p className="mt-0.5 text-xs text-gray-500">
@@ -192,12 +192,12 @@ export function AturJadwalSheet({
               </p>
             )}
           </div>
-          <button onClick={() => !kirim && onTutup()} aria-label={tt("Tutup")} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">
+          <button onClick={() => !kirim && onTutup()} aria-label={tt("Tutup")} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 sm:h-8 sm:w-8 text-gray-500 hover:bg-gray-200">
             <X className="h-4 w-4" strokeWidth={2.4} />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
           {memuat ? (
             <div className="flex items-center justify-center gap-2 py-16 text-sm text-gray-500"><Loader2 className="h-4 w-4 animate-spin" /> {tt("Memuat jam kosong pengajar…")}</div>
           ) : tutup || slot.length === 0 ? (
@@ -227,7 +227,7 @@ export function AturJadwalSheet({
                             type="button"
                             disabled={mati}
                             onClick={() => toggle(s)}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                            className={`rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:py-1.5 ${
                               dipilih ? "bg-[#16796E] text-white"
                                 : mati ? "cursor-not-allowed bg-gray-100 text-gray-400"
                                 : "border border-[#16796E]/30 bg-white text-[#16796E] hover:bg-[#16796E]/[0.06]"
@@ -246,13 +246,14 @@ export function AturJadwalSheet({
           {galat && <p className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{galat}</p>}
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-5 py-4">
+        {/* [siswa-hp-responsif-v1] kaki lembar di HP diberi ruang safe-area supaya tombol tak ketutup garis home. */}
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-5 sm:pb-4">
           {mode === "pindah" ? (
             yakinBatal ? (
               <span className="flex items-center gap-2 text-xs font-semibold text-rose-700">
                 {tt("Batalkan sesi ini?")}
-                <button onClick={batalkan} disabled={kirim} className="rounded-lg bg-rose-600 px-2.5 py-1 text-white disabled:opacity-50">{tt("Ya, batalkan")}</button>
-                <button onClick={() => setYakinBatal(false)} disabled={kirim} className="rounded-lg bg-gray-100 px-2.5 py-1 text-gray-700">{tt("Tidak")}</button>
+                <button onClick={batalkan} disabled={kirim} className="rounded-lg bg-rose-600 px-2.5 py-2 text-white sm:py-1 disabled:opacity-50">{tt("Ya, batalkan")}</button>
+                <button onClick={() => setYakinBatal(false)} disabled={kirim} className="rounded-lg bg-gray-100 px-2.5 py-2 text-gray-700 sm:py-1">{tt("Tidak")}</button>
               </span>
             ) : (
               <button onClick={() => setYakinBatal(true)} disabled={kirim} className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 hover:text-rose-700">

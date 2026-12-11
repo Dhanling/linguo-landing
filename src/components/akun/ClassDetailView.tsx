@@ -403,7 +403,7 @@ export default function ClassDetailView({ reg, initialTab, previewStudentId = nu
   return (
     <main className="mx-auto w-full max-w-[1000px] px-4 pb-16 pt-5 sm:px-6">
       {/* Back */}
-      <Link href={previewStudentId ? `/akun?preview=${encodeURIComponent(previewStudentId)}` : "/akun"} prefetch className="inline-flex items-center gap-1.5 text-[13px] font-bold text-gray-500 transition hover:text-[#16796E]">
+      <Link href={previewStudentId ? `/akun?preview=${encodeURIComponent(previewStudentId)}` : "/akun"} prefetch className="inline-flex items-center gap-1.5 py-2 text-[13px] sm:py-0 font-bold text-gray-500 transition hover:text-[#16796E]">
         <ArrowLeft className="h-4 w-4" strokeWidth={2.5} /> {tl('Kembali ke Beranda')}
       </Link>
 
@@ -482,7 +482,7 @@ export default function ClassDetailView({ reg, initialTab, previewStudentId = nu
           )}
 
           {/* Judul */}
-          <div className="relative w-full px-5 pb-5 sm:px-7 sm:pb-6">
+          <div className="relative w-full px-4 pb-4 sm:px-7 sm:pb-6">
             <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">{tl(reg.product || 'Kelas')}</div>
             <div className="mt-1 flex items-center gap-2.5">
               <img src={getFlagUrl(reg.language)} alt="" className="h-5 w-5 shrink-0 rounded-sm object-contain" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
@@ -611,8 +611,11 @@ export default function ClassDetailView({ reg, initialTab, previewStudentId = nu
       )}
 
       {/* ── Tab bar (sticky di dalam panel scroll shell) ── */}
+      {/* [siswa-hp-responsif-v1] Dulu min-w-max di elemen yang sama dgn overflow-x-auto
+          → bilah tab melebar keluar layar HP tanpa bisa digeser. Kini geser horizontal,
+          scrollbar disembunyikan. */}
       <div className="sticky top-0 z-20 -mx-4 mt-6 border-b border-gray-200 bg-white/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
-        <div className="flex min-w-max overflow-x-auto" role="tablist">
+        <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist">
           {TABS.map((t) => {
             const Icon = t.icon;
             const aktif = activeTab === t.id;
@@ -626,7 +629,7 @@ export default function ClassDetailView({ reg, initialTab, previewStudentId = nu
                 role="tab"
                 aria-selected={aktif}
                 onClick={() => setActiveTab(t.id)}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${aktif ? 'border-[#16796E] text-[#16796E]' : 'border-transparent text-gray-500 hover:text-gray-800'}`}
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3.5 py-3 sm:px-4 text-sm font-semibold transition-colors ${aktif ? 'border-[#16796E] text-[#16796E]' : 'border-transparent text-gray-500 hover:text-gray-800'}`}
               >
                 <Icon className="h-4 w-4" strokeWidth={2} />{tl(t.label)}
                 {badge > 0 && (

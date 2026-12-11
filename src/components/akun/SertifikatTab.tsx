@@ -381,7 +381,7 @@ export default function SertifikatTab({
   if (!list.length) {
     return (
       <div className="w-full">
-        <div className="rounded-[26px] bg-white p-12 text-center shadow-[0_24px_60px_-40px_rgba(18,23,43,.45)]">
+        <div className="rounded-[26px] bg-white p-8 text-center sm:p-12 shadow-[0_24px_60px_-40px_rgba(18,23,43,.45)]">
           <Award className="mx-auto mb-3 h-10 w-10 text-slate-300" strokeWidth={1.6} />
           <p className="text-[15px] font-extrabold text-[#12172B]">{t("Belum ada sertifikat")}</p>
           <p className="mt-1 text-[13px] text-[#6B7280]">{t("Sertifikat terbit otomatis setelah kamu menuntaskan satu sublevel (16 sesi).")}</p>
@@ -436,7 +436,7 @@ export default function SertifikatTab({
           </div>
           {/* filter kategori */}
           {/* Satu baris: chip mengisi lebar kolom (flex-auto) & tak boleh turun baris. */}
-          <div className="flex flex-nowrap gap-1 px-4 pb-3">
+          <div className="flex flex-nowrap gap-1 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {FILTERS.map((f) => {
               const on = filter === f.key;
               return (
@@ -530,7 +530,7 @@ export default function SertifikatTab({
                 ? <IssuedDetail ct={selected} studentName={studentName} defaultName={defaultName} onSaveName={onSaveName} lingwordsUserId={lingwordsUserId} lingwordsPreviewId={lingwordsPreviewId} />
                 : <ProgressDetail ct={selected} studentName={studentName} onContinue={onContinue} onSchedule={onSchedule} />
             ) : (
-              <div className="cert-card rounded-2xl bg-white p-12 text-center">
+              <div className="cert-card rounded-2xl bg-white p-8 text-center sm:p-12">
                 <Award className="mx-auto mb-3 h-10 w-10 text-slate-300" strokeWidth={1.6} />
                 <p className="text-[15px] font-extrabold text-[#12172B]">{t("Pilih sertifikat")}</p>
                 <p className="mt-1 text-[13px] text-[#6B7280]">{t("Belum ada sertifikat di kategori ini.")}</p>
@@ -869,19 +869,19 @@ function IssuedDetail({ ct, studentName, defaultName, onSaveName, lingwordsUserI
 
       {verifyOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onClick={() => setVerifyOpen(false)}>
-          <div className="w-full max-w-[400px] overflow-hidden rounded-[24px] bg-white shadow-[0_40px_90px_-30px_rgba(18,23,43,.6)]" onClick={(e) => e.stopPropagation()}>
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-[400px] overflow-y-auto overflow-x-hidden rounded-[24px] bg-white shadow-[0_40px_90px_-30px_rgba(18,23,43,.6)]" onClick={(e) => e.stopPropagation()}>
             <div className="relative flex flex-col items-center px-7 py-8 text-center text-white" style={{ background: col.accent }}>
               <button onClick={() => setVerifyOpen(false)} className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition hover:bg-white/30" aria-label="Tutup"><X className="h-4 w-4" /></button>
               <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20"><ShieldCheck className="h-7 w-7" /></span>
               <p className="mt-3 text-[16px] font-extrabold">{t("Sertifikat Terverifikasi")}</p>
               <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-white/90"><BadgeCheck className="h-4 w-4" />{t("Asli & diterbitkan oleh Linguo")}</p>
             </div>
-            <div className="px-7 py-6">
+            <div className="px-5 py-6 sm:px-7">
               <dl className="space-y-3 text-[13px]">
-                <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Diberikan kepada")}</dt><dd className="text-right font-extrabold text-[#12172B]">{studentName}</dd></div>
-                <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Program")}</dt><dd className="text-right font-extrabold text-[#12172B]">{ct.language}{showCefr ? ` — CEFR ${ct.level}` : ""}</dd></div>
-                <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Pengajar")}</dt><dd className="text-right font-extrabold text-[#12172B]">{ct.teacher}</dd></div>
-                {ct.date && <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Tanggal terbit")}</dt><dd className="text-right font-extrabold text-[#12172B]">{ct.date}</dd></div>}
+                <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Diberikan kepada")}</dt><dd className="min-w-0 break-words text-right font-extrabold text-[#12172B]">{studentName}</dd></div>
+                <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Program")}</dt><dd className="min-w-0 break-words text-right font-extrabold text-[#12172B]">{ct.language}{showCefr ? ` — CEFR ${ct.level}` : ""}</dd></div>
+                <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Pengajar")}</dt><dd className="min-w-0 break-words text-right font-extrabold text-[#12172B]">{ct.teacher}</dd></div>
+                {ct.date && <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("Tanggal terbit")}</dt><dd className="min-w-0 break-words text-right font-extrabold text-[#12172B]">{ct.date}</dd></div>}
                 {ct.idNo && <div className="flex items-start justify-between gap-4"><dt className="font-medium text-[#6B7280]">{t("No. Sertifikat")}</dt><dd className="text-right font-mono text-[12px] font-bold text-[#12172B]">{ct.idNo}</dd></div>}
               </dl>
               <p className="cert-tint mt-5 flex items-start gap-2 rounded-2xl bg-[#16796E0D] p-3 text-[11px] font-medium leading-relaxed text-[#6B7280]">
@@ -923,7 +923,7 @@ function EditNamaModal({ current, defaultName, accent, onSave, onClose }: {
   };
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div className="cert-card w-full max-w-[420px] rounded-[24px] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(18,23,43,.6)]" onClick={(e) => e.stopPropagation()}>
+      <div className="cert-card max-h-[calc(100dvh-2rem)] w-full max-w-[420px] overflow-y-auto rounded-[24px] bg-white p-5 sm:p-6 shadow-[0_40px_90px_-30px_rgba(18,23,43,.6)]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[16px] font-extrabold text-[#12172B]">{t("Ubah nama di sertifikat")}</p>
@@ -942,7 +942,7 @@ function EditNamaModal({ current, defaultName, accent, onSave, onClose }: {
           placeholder={t("Nama lengkap")}
         />
         {err && <p className="mt-2 text-[12px] font-semibold text-red-500">{err}</p>}
-        <div className="mt-5 flex items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           {defaultName && current !== defaultName && (
             <button onClick={() => void simpan("")} disabled={saving} className="text-[12px] font-bold text-[#6B7280] underline-offset-2 hover:underline disabled:opacity-50">{t("Pakai nama akun")}</button>
           )}
@@ -1142,7 +1142,7 @@ function CefrModal({ onClose, currentLevel, isDark }: { onClose: () => void; cur
       aria-label={t("Tentang CEFR")}
     >
       <div
-        className="max-h-[92vh] w-full max-w-[720px] overflow-y-auto rounded-t-[26px] shadow-[0_40px_90px_-30px_rgba(0,0,0,.6)] sm:rounded-[26px]"
+        className="max-h-[92dvh] w-full max-w-[720px] overflow-y-auto sm:max-h-[92vh] rounded-t-[26px] shadow-[0_40px_90px_-30px_rgba(0,0,0,.6)] sm:rounded-[26px]"
         style={{ background: card }}
         onClick={(e) => e.stopPropagation()}
       >

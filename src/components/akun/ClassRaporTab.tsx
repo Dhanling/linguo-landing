@@ -214,7 +214,7 @@ export default function ClassRaporTab({ reg, teacherName, teacherFullName, onOpe
         const rk = ringkasanDari(r.skills);
         const adaNilai = SKILLS.some(({ key }) => Number.isFinite(skills[key]?.nilai));
         return (
-          <div key={r.id} className="rounded-2xl bg-white p-5">
+          <div key={r.id} className="rounded-2xl bg-white p-4 sm:p-5">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <span className={`inline-block rounded-full px-2.5 py-1 text-[11px] font-bold ${r.report_type === 'final' ? 'bg-[#16796E] text-white' : 'bg-[#16796E]/10 text-[#16796E]'}`}>
@@ -314,7 +314,7 @@ export default function ClassRaporTab({ reg, teacherName, teacherFullName, onOpe
 
             {/* Kehadiran */}
             {(att.total || att.attended) && (
-              <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+              <div className="mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
                 {[
                   { v: `${att.attended ?? '-'}/${att.total ?? '-'}`, l: 'Hadir' },
                   { v: `${att.rate ?? '-'}%`, l: 'Kehadiran' },

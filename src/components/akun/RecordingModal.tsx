@@ -109,7 +109,9 @@ export default function RecordingModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[120] grid place-items-center p-4"
+      // [siswa-hp-responsif-v1] Di HP pop-up nyaris selebar layar (p-2) supaya
+      // video & bilah kontrolnya tak sesak; desktop tetap p-4.
+      className="fixed inset-0 z-[120] grid place-items-center p-2 sm:p-4"
       style={{ background: "rgba(10,26,29,.78)", backdropFilter: "blur(3px)" }}
       onClick={onClose}
       role="dialog"
@@ -117,11 +119,11 @@ export default function RecordingModal({
       aria-label={title || "Rekaman kelas"}
     >
       <div
-        className="w-full max-h-[92vh] overflow-y-auto rounded-2xl bg-[#0C2A31]"
+        className="w-full max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-2xl bg-[#0C2A31] sm:max-h-[92vh]"
         style={{ maxWidth: 940, boxShadow: "0 24px 70px rgba(0,0,0,.5)" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 px-4 py-3 text-white">
+        <div className="flex items-center gap-2.5 px-3 py-3 text-white sm:px-4">
           <Video className="h-4 w-4 shrink-0" strokeWidth={2.4} />
           <div className="min-w-0 flex-1">
             <div className="truncate text-[14.5px] font-extrabold">{title || "Rekaman Kelas"}</div>
@@ -133,7 +135,7 @@ export default function RecordingModal({
             onClick={onClose}
             aria-label="Tutup"
             title="Tutup (Esc)"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-white"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white sm:h-8 sm:w-8"
             style={{ background: "rgba(255,255,255,.12)" }}
           >
             <X className="h-4 w-4" />
@@ -167,7 +169,7 @@ export default function RecordingModal({
         )}
 
         {(st.s === "error" || st.s === "external") && (
-          <div className="bg-[#081E24] px-6 py-12 text-center">
+          <div className="bg-[#081E24] px-4 py-12 text-center sm:px-6">
             <p className="m-0 text-[13.5px] font-bold text-white">
               {st.s === "error"
                 ? st.msg
@@ -186,7 +188,7 @@ export default function RecordingModal({
           </div>
         )}
 
-        <p className="m-0 px-4 py-2.5 text-[11.5px] font-semibold text-[#6F9A96]">
+        <p className="m-0 hidden px-4 py-2.5 text-[11.5px] font-semibold text-[#6F9A96] sm:block">
           Pintasan: <b>spasi</b> putar/jeda · <b>← →</b> mundur/maju 5 detik · <b>J / L</b> 10 detik · <b>F</b> layar penuh · <b>M</b> bisu
         </p>
       </div>

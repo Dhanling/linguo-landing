@@ -393,7 +393,7 @@ export default function JadwalCalendar({
     return `${s.getDate()} ${tt(MONTHS_SHORT[s.getMonth()])} ${s.getFullYear()} – ${e.getDate()} ${tt(MONTHS_SHORT[e.getMonth()])} ${e.getFullYear()}`;
   })();
 
-  const navBtn = "w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center hover:bg-slate-50 transition text-[#12172B]";
+  const navBtn = "w-9 h-9 shrink-0 rounded-xl border border-slate-200 bg-white flex items-center justify-center hover:bg-slate-50 transition text-[#12172B]";
   const gridCols = { gridTemplateColumns: `${GUTTER_PX}px repeat(${gridDays.length}, minmax(0,1fr))` };
 
   return (
@@ -446,7 +446,7 @@ export default function JadwalCalendar({
               key={k.id}
               href={k.roomUrl}
               target="_blank" rel="noopener noreferrer"
-              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 text-[11.5px] font-bold text-[#16796E] ring-1 ring-[#16796E]/30 transition hover:bg-[#16796E]/[0.06]"
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 text-[11.5px] sm:h-7 font-bold text-[#16796E] ring-1 ring-[#16796E]/30 transition hover:bg-[#16796E]/[0.06]"
             >
               <Video className="h-3.5 w-3.5" strokeWidth={2.4} />
               {kelasBelumTerjadwal.length > 1 ? `${tt("Ruang kelas")} ${k.label}` : tt("Masuk ruang kelas")}
@@ -455,7 +455,7 @@ export default function JadwalCalendar({
           <a
             href={`https://wa.me/6282116859493?text=${encodeURIComponent(`Halo admin Linguo${studentName ? `, saya ${studentName}` : ""}. Jadwal kelas ${kelasBelumTerjadwal.map((k) => k.label).join(", ")} saya belum muncul, boleh dibantu atur?`)}`}
             target="_blank" rel="noopener noreferrer"
-            className="inline-flex h-7 shrink-0 items-center rounded-lg bg-[#16796E] px-2.5 text-[11.5px] font-bold text-white transition hover:opacity-90"
+            className="inline-flex h-9 shrink-0 items-center rounded-lg bg-[#16796E] px-2.5 sm:h-7 text-[11.5px] font-bold text-white transition hover:opacity-90"
           >
             {tt("Tanya admin")}
           </a>
@@ -483,7 +483,7 @@ export default function JadwalCalendar({
                     )}
                   </div>
                   {b.zoomLink && (
-                    <a href={b.zoomLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[12px] font-bold text-[#16796E] hover:text-[#0F5A52]">
+                    <a href={b.zoomLink} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 shrink-0 items-center gap-1 text-[12px] font-bold text-[#16796E] hover:text-[#0F5A52] sm:h-auto">
                       <Video className="w-3.5 h-3.5" strokeWidth={2.5} /> Zoom
                     </a>
                   )}
@@ -501,24 +501,24 @@ export default function JadwalCalendar({
         ? "fixed inset-0 z-50 overflow-y-auto bg-white p-3 sm:p-4"
         : "rounded-[26px] bg-white ring-1 ring-slate-200 overflow-hidden"}>
         {/* Kepala: judul + hitungan + tombol Hari ini */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 pt-5 pb-4 sm:px-6">
-          <div>
-            <h1 className="text-[20px] font-extrabold leading-tight text-[#12172B]">{tt("Jadwal Kelas")}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4">
+          <div className="min-w-0">
+            <h1 className="text-[18px] font-extrabold leading-tight text-[#12172B] sm:text-[20px]">{tt("Jadwal Kelas")}</h1>
             {/* jadwal-riwayat-v1: `items` termasuk riwayat — hitungannya wajib dari
                 `upcoming`, kalau tidak angkanya bohong. */}
             <p className="mt-0.5 text-[12px] font-medium text-[#6B7280]">
               {upcoming.length} {tt("sesi mendatang")}{pastCount > 0 ? ` · ${pastCount} ${tt("sudah lewat")}` : ""}
             </p>
           </div>
-          <button onClick={goToday} className="h-9 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-bold text-[#12172B] transition hover:bg-slate-50">
+          <button onClick={goToday} className="h-9 shrink-0 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-bold text-[#12172B] transition hover:bg-slate-50">
             {tt("Hari ini")}
           </button>
         </div>
 
         {/* Toolbar: periode + toggle view + navigasi */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-[17px] font-extrabold text-[#12172B]">{periodTitle}</h2>
+          <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+            <h2 className="text-[15px] font-extrabold text-[#12172B] sm:text-[17px]">{periodTitle}</h2>
             {/* jadwal-week-timeline-v1: beban minggu yang lagi dilihat. */}
             {mode === "week" && weekMinutes > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16796E]/10 px-3 py-1 text-[12px] font-bold text-[#16796E]">
@@ -527,14 +527,16 @@ export default function JadwalCalendar({
               </span>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          {/* [siswa-hp-responsif-v1] di HP baris kontrol selebar layar: toggle melebar
+              mengisi sisa, tombol panah & layar penuh tetap di kanan — tak lagi patah dua baris. */}
+          <div className="flex w-full items-center gap-2 sm:w-auto sm:flex-wrap">
             {/* toggle Hari / Minggu / Bulan — susunan sama dengan dashboard pengajar */}
-            <div className="inline-flex rounded-xl bg-[#F5F6F8] p-1">
+            <div className="inline-flex min-w-0 flex-1 rounded-xl bg-[#F5F6F8] p-1 sm:flex-none">
               {([["day", "Hari"], ["week", "Minggu"], ["month", "Bulan"]] as [ViewMode, string][]).map(([m, label]) => (
                 <button
                   key={m}
                   onClick={() => { setSelected(null); setMode(m); }}
-                  className="text-[12px] font-bold px-3 h-8 rounded-lg transition"
+                  className="text-[12px] font-bold px-2 h-8 rounded-lg transition flex-1 sm:flex-none sm:px-3"
                   style={mode === m ? { background: "#16796E", color: "#fff" } : { color: "#6B7280" }}
                 >
                   {/* "Minggu" di kamus = nama hari (Sunday); di sini artinya pekan */}
@@ -599,7 +601,7 @@ export default function JadwalCalendar({
                           <span className={`text-[12px] font-extrabold sm:text-[13px] ${libur ? "libur-teks" : "text-[#12172B]"}`}>{cell.d}</span>
                         )}
                         {/* [kalender-hari-libur-v1] nama libur — dipotong, lengkapnya di tooltip sel */}
-                        {libur && <span className="libur-teks min-w-0 flex-1 truncate text-right text-[9px] font-bold leading-tight">{liburLabel(libur)}</span>}
+                        {libur && <span className="libur-teks hidden min-w-0 flex-1 truncate text-right text-[9px] font-bold leading-tight sm:block">{liburLabel(libur)}</span>}
                       </span>
                       <span className="flex flex-col gap-1 overflow-hidden">
                         {evs.slice(0, 2).map((e) => {
@@ -612,7 +614,7 @@ export default function JadwalCalendar({
                               key={e.id}
                               title={`${e._time} · ${e.language}${e.level ? ` ${e.level}` : ""}${e.teacher ? ` · ${e.teacher}` : ""}${e._live ? " · Sedang berlangsung" : st ? ` · ${st.label}` : ""}`}
                               // [jadwal-selesai-grayscale-v1] sesi yang sudah beres → abu-abu
-                              className={`flex items-center gap-1 truncate rounded-md px-1.5 py-0.5 text-[10px] font-bold leading-tight ${e._past || isDead(e.status) ? "opacity-55 grayscale" : ""}`}
+                              className={`flex items-center justify-center gap-1 truncate rounded-md px-1 py-1 text-[10px] font-bold leading-tight sm:justify-start sm:px-1.5 sm:py-0.5 ${e._past || isDead(e.status) ? "opacity-55 grayscale" : ""}`}
                               style={{ background: c.bg, color: c.text }}
                             >
                               {/* jadwal-flag-avatar-v1: bendera dulu, titik status tetap dipertahankan —
@@ -623,11 +625,13 @@ export default function JadwalCalendar({
                                 className={`h-1.5 w-1.5 shrink-0 rounded-full ${e._live ? "animate-pulse" : ""}`}
                                 style={{ background: e._live ? LIVE_COLOR : st ? st.color : c.dot }}
                               />
-                              <span className={`truncate ${isDead(e.status) ? "line-through" : ""}`}>{e._time} {e.language}</span>
+                              {/* [siswa-hp-responsif-v1] sel bulan di HP cuma ~40px — teks jam+bahasa terpotong jadi
+                                  "0…", jadi di HP cukup pil warna + titik; rinciannya di agenda bawah. */}
+                              <span className={`hidden truncate sm:inline ${isDead(e.status) ? "line-through" : ""}`}>{e._time} {e.language}</span>
                             </span>
                           );
                         })}
-                        {evs.length > 2 && <span className="pl-1 text-[10px] font-bold text-[#6B7280]">+{evs.length - 2} lagi</span>}
+                        {evs.length > 2 && <span className="truncate whitespace-nowrap text-center text-[9px] font-bold text-[#6B7280] sm:pl-1 sm:text-left sm:text-[10px]">+{evs.length - 2}<span className="hidden sm:inline"> lagi</span></span>}
                       </span>
                     </button>
                   );
@@ -667,7 +671,7 @@ export default function JadwalCalendar({
                     className="overflow-auto overscroll-contain"
                     style={{ maxHeight: gridMaxH }}
                   >
-                    <div className={mode === "week" ? "min-w-[680px]" : "min-w-[320px]"}>
+                    <div className={mode === "week" ? "min-w-[680px]" : "min-w-0 sm:min-w-[320px]"}>
                       {/* Kepala hari — mengambang di atas saat digulir; kolomnya harus
                           segaris dengan grid di bawahnya. */}
                       <div className="sticky top-0 z-30 grid border-b border-slate-100 bg-white" style={gridCols}>
@@ -859,10 +863,10 @@ export default function JadwalCalendar({
           {agendaEvents.length > 0 && (
             <div className="mt-4">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <h3 className="text-[14px] font-extrabold text-[#12172B]">{agendaTitle}</h3>
-                <span className="text-[12px] font-semibold text-[#6B7280]">{agendaEvents.length} {tt("sesi")}</span>
+                <h3 className="min-w-0 text-[14px] font-extrabold text-[#12172B]">{agendaTitle}</h3>
+                <span className="shrink-0 text-[12px] font-semibold text-[#6B7280]">{agendaEvents.length} {tt("sesi")}</span>
               </div>
-              <div className="flex flex-col gap-3 rounded-2xl border border-slate-100 p-3 sm:p-4">
+              <div className="flex flex-col gap-3 rounded-2xl border border-slate-100 p-2 sm:p-4">
                 {agendaEvents.map((e) => (
                   <SessionCard key={e.id} e={e} now={now} studentName={studentName} studentPic={studentPic} aksesRekaman={aksesRekaman}
                     onUbah={onUbahSesi && e.registrationId && bisaUbahReg?.has(e.registrationId) ? onUbahSesi : undefined} />
@@ -1081,24 +1085,27 @@ function SessionCard({ e, now, studentName, studentPic, aksesRekaman, onUbah }: 
         ...(e._live ? { boxShadow: `0 0 0 2px ${LIVE_COLOR}` } : null),
       }}
     >
-      <div className="flex items-stretch gap-3">
+      {/* [siswa-hp-responsif-v1] Di HP: jam ramping di kiri, info di kanan, tombol
+          aksi turun ke baris sendiri selebar kartu — dulu tiga kolom berdesakan
+          sampai nama bahasa terpotong habis & teks pecah per kata. */}
+      <div className="flex flex-wrap items-stretch gap-x-3 gap-y-2.5 sm:flex-nowrap">
         <span
           // [jadwal-selesai-grayscale-v1] blok jam sesi yang sudah beres ikut luntur
           // jadi abu-abu, senada dengan kartu di kalender.
-          className={`flex w-20 shrink-0 flex-col items-center justify-center rounded-xl py-2 ${!e._live && (e._past || isDead(e.status)) ? "grayscale" : ""}`}
+          className={`flex w-[60px] shrink-0 flex-col items-center justify-center rounded-xl py-2 sm:w-20 ${!e._live && (e._past || isDead(e.status)) ? "grayscale" : ""}`}
           style={{ background: e._live ? `${LIVE_COLOR}14` : c.bg }}
         >
-          <span className="text-[16px] font-extrabold" style={{ color: c.text }}>{e._time}</span>
+          <span className="text-[15px] font-extrabold sm:text-[16px]" style={{ color: c.text }}>{e._time}</span>
           {e._end && <span className="mt-0.5 text-[11px] font-semibold" style={{ color: c.text }}>{e._end}</span>}
         </span>
         <span className="flex min-w-0 flex-1 flex-col justify-center">
-          <span className="flex items-center gap-2">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {/* jadwal-flag-avatar-v1: bendera menggantikan titik warna kalau bahasanya
                 punya bendera — titik cuma dipakai sebagai cadangan. */}
             {langFlagCode(e.language)
               ? <LangFlag language={e.language} h={14} />
               : <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: c.dot }} />}
-            <span className={`truncate text-[15px] font-extrabold text-[#12172B] ${isDead(e.status) ? "line-through" : ""}`}>
+            <span className={`min-w-0 max-w-full truncate text-[15px] font-extrabold text-[#12172B] ${isDead(e.status) ? "line-through" : ""}`}>
               {e.language}{e.level ? ` — ${e.level}` : ""}
             </span>
             {/* jadwal-recurring-materi-v1: pertemuan ke berapa */}
@@ -1141,13 +1148,13 @@ function SessionCard({ e, now, studentName, studentPic, aksesRekaman, onUbah }: 
             )}
           </span>
         </span>
-        <span className="flex shrink-0 flex-col justify-center gap-1.5">
+        <span className="flex w-full flex-wrap items-center gap-1.5 empty:hidden sm:w-auto sm:shrink-0 sm:flex-col sm:flex-nowrap sm:items-stretch sm:justify-center">
           {e._joinable && (
             <a
               href={e.joinUrl || classRoomUrl(e.id, { title: `Kelas ${e.language}`, name: studentName, pic: studentPic })}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#16796E] px-3.5 py-2 text-[12.5px] font-extrabold text-white hover:bg-[#0F5A52]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#16796E] px-3.5 py-2.5 text-[13px] font-extrabold text-white hover:bg-[#0F5A52] sm:flex-none sm:py-2 sm:text-[12.5px]"
             >
               <Video className="h-3.5 w-3.5" strokeWidth={2.2} /> {tt("Masuk Kelas")}
             </a>
@@ -1155,7 +1162,7 @@ function SessionCard({ e, now, studentName, studentPic, aksesRekaman, onUbah }: 
           {/* [masuk-kelas-dibuka-jam-v1] sesi hari ini yang belum masuk jendela 30 menit */}
           {!e._joinable && !e._past && !isDead(e.status) && (!e.isBatch || !!e.joinUrl) &&
             e._d.toDateString() === new Date(now).toDateString() && (
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200/70 px-3.5 py-2 text-[12.5px] font-bold text-[#6B7280]">
+            <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-200/70 px-3.5 py-2 text-[12.5px] font-bold text-[#6B7280] sm:flex-none">
               <Video className="h-3.5 w-3.5" strokeWidth={2.2} /> {tt("Masuk Kelas dibuka")} {fmtTime(new Date(e._d.getTime() - 30 * 60_000))}
             </span>
           )}
@@ -1164,7 +1171,7 @@ function SessionCard({ e, now, studentName, studentPic, aksesRekaman, onUbah }: 
             <button
               type="button"
               onClick={() => onUbah(e)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-extrabold text-[#16796E] ring-1 ring-[#16796E]/25 hover:bg-[#EAF3F2]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-extrabold text-[#16796E] ring-1 ring-[#16796E]/25 hover:bg-[#EAF3F2] sm:flex-none"
             >
               <CalendarClock className="h-3.5 w-3.5" strokeWidth={2.2} /> {tt("Pindah / batal")}
             </button>
@@ -1173,7 +1180,7 @@ function SessionCard({ e, now, studentName, studentPic, aksesRekaman, onUbah }: 
           {e.recordingUrl && rekamanDikunci && (
             <span
               title={tt(PESAN_REKAMAN_TERKUNCI)}
-              className="inline-flex max-w-[118px] items-center gap-1.5 text-right text-[11.5px] font-semibold leading-snug text-[#9CA3AF]"
+              className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold leading-snug text-[#9CA3AF] sm:max-w-[118px] sm:text-right"
             >
               <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} /> {tt("Rekaman tak termasuk paket")}
             </span>
@@ -1183,7 +1190,7 @@ function SessionCard({ e, now, studentName, studentPic, aksesRekaman, onUbah }: 
             <button
               type="button"
               onClick={() => setRekaman({ url: e.recordingUrl!, title: `${tt("Rekaman")} — ${e.language}` })}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-extrabold text-[#16796E] hover:bg-[#EAF3F2]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-extrabold text-[#16796E] ring-1 ring-slate-200 hover:bg-[#EAF3F2] sm:flex-none sm:ring-0"
             >
               <PlayCircle className="h-3.5 w-3.5" strokeWidth={2.2} /> {tt("Rekaman")}
             </button>
@@ -1192,7 +1199,7 @@ function SessionCard({ e, now, studentName, studentPic, aksesRekaman, onUbah }: 
               href={rec}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-extrabold text-[#16796E] hover:bg-[#EAF3F2]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-extrabold text-[#16796E] ring-1 ring-slate-200 hover:bg-[#EAF3F2] sm:flex-none sm:ring-0"
             >
               <PlayCircle className="h-3.5 w-3.5" strokeWidth={2.2} /> {tt("Rekaman")}
             </a>

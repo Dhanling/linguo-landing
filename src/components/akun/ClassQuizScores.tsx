@@ -290,7 +290,7 @@ export function QuizReviewModal({ row, onClose }: { row: QuizScoreRow; onClose: 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" onClick={onClose}>
       <div
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 sm:rounded-3xl"
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-4 sm:max-h-[85vh] sm:rounded-3xl sm:p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-start justify-between gap-2">
@@ -300,7 +300,7 @@ export function QuizReviewModal({ row, onClose }: { row: QuizScoreRow; onClose: 
               {t("Nilai")} {row.quiz_score}/{row.quiz_max}{pct !== null ? ` · ${pct}%` : ''}
             </div>
           </div>
-          <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 hover:bg-gray-100" aria-label={t('Tutup')}>
+          <button onClick={onClose} className="shrink-0 rounded-full p-2.5 text-gray-400 hover:bg-gray-100 sm:p-1.5" aria-label={t('Tutup')}>
             <X className="h-4 w-4" />
           </button>
         </div>

@@ -1927,12 +1927,14 @@ function ProductRow({
   // di tengah tombol teal.
   const BtnIcon = prod.type === "ebook" && !isExternal ? BookOpen : verb === "Buka" ? ExternalLink : Play;
   return (
+    // [siswa-hp-responsif-v1] di HP: sampul dikecilkan & tombol aksi turun ke baris sendiri
+    // (lebar penuh) — dulu sampul+bookmark+tombol memakan semua lebar, judul tergencet habis.
     <div
       onPointerEnter={onPrefetch}
       onTouchStart={onPrefetch}
-      className={`flex items-center gap-4 rounded-2xl bg-white p-3 transition hover:border-slate-200 ${expired ? "opacity-70" : ""}`}
+      className={`flex flex-wrap items-center gap-3 rounded-2xl bg-white p-3 sm:flex-nowrap sm:gap-4 transition hover:border-slate-200 ${expired ? "opacity-70" : ""}`}
     >
-      <button onClick={onOpen} disabled={expired} className="relative h-16 w-28 shrink-0 overflow-hidden rounded-xl disabled:cursor-not-allowed" style={{ background: gradFor(prod.id) }}>
+      <button onClick={onOpen} disabled={expired} className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl disabled:cursor-not-allowed sm:h-16 sm:w-28" style={{ background: gradFor(prod.id) }}>
         {fotoSampul(prod) ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -1987,9 +1989,9 @@ function ProductRow({
         {bookmarked ? <BookmarkCheck className="h-[18px] w-[18px]" fill="currentColor" /> : <Bookmark className="h-[18px] w-[18px]" />}
       </button>
       {expired && !bolehPerpanjang ? null : expired ? (
-        <button onClick={onRenew} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-[13px] font-bold text-white transition hover:bg-amber-600 active:scale-[0.98]"><Sparkles className="h-4 w-4" strokeWidth={2.4} /> Perpanjang</button>
+        <button onClick={onRenew} className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 sm:w-auto px-3.5 py-2 text-[13px] font-bold text-white transition hover:bg-amber-600 active:scale-[0.98]"><Sparkles className="h-4 w-4" strokeWidth={2.4} /> Perpanjang</button>
       ) : (
-        <button onClick={onOpen} disabled={busy} className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-bold text-white transition disabled:opacity-50 ${ready ? "bg-[#12A37E] hover:bg-[#0C8163]" : "bg-slate-400 hover:bg-slate-500"}`}>
+        <button onClick={onOpen} disabled={busy} className={`inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-bold text-white transition disabled:opacity-50 sm:w-auto ${ready ? "bg-[#12A37E] hover:bg-[#0C8163]" : "bg-slate-400 hover:bg-slate-500"}`}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <BtnIcon className="h-4 w-4" fill={BtnIcon === Play ? "currentColor" : "none"} />}
           {ready ? verb : "Belum siap"}
         </button>
@@ -2138,7 +2140,7 @@ function RenewModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* header */}
@@ -2308,7 +2310,7 @@ function UpgradeModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
@@ -2578,7 +2580,7 @@ function CartModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* header */}
@@ -2860,7 +2862,7 @@ function BuyModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* header */}

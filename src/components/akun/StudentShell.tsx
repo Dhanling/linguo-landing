@@ -975,7 +975,7 @@ export default function StudentShell({
         {/* WHITE PANEL — semua konten tab masuk sini.
             [shell-dark-elevation-v1] pakai `bg-[#FFFFFF]` (bukan `bg-white`) supaya di dark
             mode panel bisa dibedain levelnya dari kartu — dua-duanya dulu `bg-white`. */}
-        <div className={`flex min-h-screen w-full min-w-0 flex-1 flex-col bg-[#FFFFFF] md:min-h-0 md:rounded-[22px] md:pb-0 lg:rounded-[26px] ${immersive ? "" : "pb-20 md:pb-0"} ${active === "materi" ? "md:overflow-y-auto lg:overflow-hidden" : "md:overflow-y-auto"}`}>
+        <div className={`flex min-h-screen w-full min-w-0 flex-1 flex-col bg-[#FFFFFF] md:min-h-0 md:rounded-[22px] md:pb-0 lg:rounded-[26px] ${immersive ? "" : "pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-0"} ${active === "materi" ? "md:overflow-y-auto lg:overflow-hidden" : "md:overflow-y-auto"}`}>
           {children}
         </div>
       </div>

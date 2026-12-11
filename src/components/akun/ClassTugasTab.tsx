@@ -106,7 +106,7 @@ export default function ClassTugasTab({ reg, schedules }: { reg: any; schedules:
         const sub = subs[s.id];
         const isOpen = openId === s.id;
         return (
-          <div key={s.id} className="rounded-2xl bg-white p-4">
+          <div key={s.id} className="min-w-0 rounded-2xl bg-white p-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-gray-500">{fmtDate(s.scheduled_at)}</span>
               {sub ? (
@@ -125,14 +125,14 @@ export default function ClassTugasTab({ reg, schedules }: { reg: any; schedules:
               )}
             </div>
 
-            <p className="mt-2 text-sm font-medium text-gray-900">{s.homework}</p>
+            <p className="mt-2 break-words text-sm font-medium text-gray-900">{s.homework}</p>
 
             {sub && !isOpen && (
               <div className="mt-3 rounded-xl bg-gray-50 p-3">
                 <div className="text-[11px] font-semibold text-gray-500">{t('Setoran kamu')} · {fmtDate(sub.submitted_at)}</div>
                 {sub.content && <p className="mt-1 whitespace-pre-wrap text-sm text-gray-800">{sub.content}</p>}
                 {sub.url && (
-                  <a href={sub.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[#16796E] hover:underline">
+                  <a href={sub.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex max-w-full items-center gap-1 text-sm font-semibold text-[#16796E] hover:underline">
                     <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} /> {t('Buka lampiran')}
                   </a>
                 )}
@@ -162,8 +162,8 @@ export default function ClassTugasTab({ reg, schedules }: { reg: any; schedules:
                   disabled={!!file}
                   className="w-full rounded-xl border border-gray-300 p-3 text-sm outline-none focus:border-slate-300 disabled:bg-gray-50"
                 />
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-gray-300 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50">
-                  <Upload className="h-3.5 w-3.5" strokeWidth={2} /> {file ? file.name : t('Lampirkan file (foto / PDF)')}
+                <label className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-gray-300 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50">
+                  <Upload className="h-3.5 w-3.5 shrink-0" strokeWidth={2} /> <span className="min-w-0 break-all">{file ? file.name : t('Lampirkan file (foto / PDF)')}</span>
                   <input type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0] || null; setFile(f); if (f) setLink(''); e.target.value = ''; }} />
                 </label>
                 {msg && <p className="text-xs font-medium text-red-600">{msg}</p>}

@@ -4954,7 +4954,7 @@ export default function AkunPage() {
           halaman ini yang punya, sisanya nol navigasi di HP. */}
 
       {/* ── Content ─────────────────────────────────────────────── */}
-      <main className={activeTab === "materi" ? "w-full lg:flex lg:min-h-0 lg:flex-1 lg:flex-col" : activeTab === "beranda" ? "w-full" : (activeTab === "sertifikat" || activeTab === "rapor") ? "w-full px-3 pt-4 sm:px-5" : activeTab === "akun" ? "w-full px-3 pt-4 sm:px-5" : (activeTab === "simulasi" || activeTab === "menulis") ? "mx-auto w-full max-w-[1320px] px-4 sm:px-6 pt-5" : activeTab === "grup" ? "w-full pt-5" : activeTab === "catatan" ? "mx-auto w-full max-w-[1320px] pt-5" : (activeTab === "jadwal" || activeTab === "pustaka") ? "mx-auto w-full max-w-[1320px] px-4 sm:px-6 pt-5 space-y-6" : "mx-auto max-w-6xl px-4 sm:px-6 pt-5 space-y-6"}>
+      <main className={activeTab === "materi" ? "w-full lg:flex lg:min-h-0 lg:flex-1 lg:flex-col" : activeTab === "beranda" ? "w-full" : (activeTab === "sertifikat" || activeTab === "rapor") ? "w-full px-3 pt-4 sm:px-5" : activeTab === "akun" ? "w-full px-3 pt-4 sm:px-5" : (activeTab === "simulasi" || activeTab === "menulis") ? "mx-auto w-full max-w-[1320px] px-4 sm:px-6 pt-5" : activeTab === "grup" ? "w-full pt-5" : activeTab === "catatan" ? "mx-auto w-full max-w-[1320px] pt-5" : (activeTab === "jadwal" || activeTab === "pustaka") ? "mx-auto w-full max-w-[1320px] px-3 sm:px-6 pt-4 sm:pt-5 space-y-6" : "mx-auto max-w-6xl px-4 sm:px-6 pt-5 space-y-6"}>
         {/* [akun-tab-swap-nofade-v1] Pindah menu dulu pakai mode="wait": tab lama
             fade-out DULU sampai habis, baru tab baru fade-in dari opacity 0 →
             ada jeda panel kosong ±0.6 detik = kedipan tiap balik ke Beranda.
@@ -5174,7 +5174,7 @@ export default function AkunPage() {
                         p-6/lg:p-8 → p-5/lg:p-6): isi beranda banyak, dan jarak antar
                         blok yang lega bikin kartu di bawah "Ringkasan Belajar" nyaris
                         selalu kelewat di layar pertama. */}
-                    <section className="order-1 flex min-w-0 flex-col gap-5 bg-[#F5F6F8] p-5 lg:order-2 lg:p-6">
+                    <section className="order-1 flex min-w-0 flex-col gap-5 bg-[#F5F6F8] p-4 sm:p-5 lg:order-2 lg:p-6">
 
                       {/* top bar: greeting + search (search = stub, lihat catatan) */}
                       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -5182,9 +5182,10 @@ export default function AkunPage() {
                           <h1 className="flex items-center gap-2 text-[24px] font-extrabold leading-tight text-[#12172B] sm:text-[26px]">Halo, {firstName} <motion.span style={{ display: "inline-block", transformOrigin: "75% 75%" }} animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }} transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 1.4, ease: "easeInOut" }}><Hand className="h-6 w-6 text-[#F2CB05]" strokeWidth={2.2} /></motion.span></h1>
                           <p className="mt-0.5 text-[14px] font-medium text-gray-500">{tt(getGreeting())} — {tt("yuk belajar bahasa hari ini!")}</p>
                         </div>
-                        <div className="flex items-center gap-3">
+                        {/* [siswa-hp-responsif-v1] di HP baris cari + avatar selebar layar, kolom cari mengisi sisa. */}
+                        <div className="flex w-full items-center gap-3 sm:w-auto">
                           {/* [beranda-search-live-v1] cari kelas / pengajar / bahasa / menu */}
-                          <div className="relative w-full max-w-[320px] sm:w-[300px]">
+                          <div className="relative w-full min-w-0 flex-1 sm:w-[300px] sm:max-w-[320px] sm:flex-none">
                             <label className="flex h-12 items-center gap-2.5 rounded-2xl bg-white px-4 transition focus-within:ring-2 focus-within:ring-[#16796E]/40">
                               <Search className="h-[18px] w-[18px] shrink-0 text-gray-500" />
                               <input
@@ -6166,7 +6167,7 @@ export default function AkunPage() {
 
                 /* linguo-patch:materi-frame-design-v1 */
                 const MateriTopBar = (
-                  <div className="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 lg:px-8">
+                  <div className="flex flex-wrap items-center justify-between gap-4 px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
                     <div>
                       <p className="flex items-center gap-1.5 text-[12px] font-bold text-gray-500"><span>{tt("Dashboard")}</span><ChevronRight className="h-3.5 w-3.5" /><span className="text-[#16796E]">{tt("Kelas & Materi")}</span></p>
                       <h1 className="mt-1 text-[24px] font-extrabold leading-tight text-[#12172B]">{tt("Kelas & Materi")}</h1>
@@ -6249,12 +6250,12 @@ export default function AkunPage() {
                           {MateriTopBar}
                           {/* [materi-mobile-ringkas-v1] satu kelas = pilnya cuma mengulang kartu di bawahnya */}
                           {shown.length > 1 ? (
-                            <div className="flex gap-2.5 overflow-x-auto px-5 pt-3 lg:hidden">
+                            <div className="flex gap-2.5 overflow-x-auto px-3 pt-3 sm:px-5 lg:hidden">
                               {shown.map((r: any) => <ClassItem key={r.id} r={r} mobile />)}
                             </div>
                           ) : null}
 
-                          <div className="flex flex-col gap-6 px-5 pb-5 pt-4 lg:px-7 lg:pb-7">
+                          <div className="flex flex-col gap-6 px-3 pb-5 pt-4 sm:px-5 lg:px-7 lg:pb-7">
                             {/* hero */}
                             {(() => {
                               const pal = palOf(selected); const pct = pctOf(selected);
@@ -6403,7 +6404,7 @@ export default function AkunPage() {
                       <div className="flex flex-col lg:min-h-0 lg:flex-1">
                         {MateriTopBar}
                         <div className="flex flex-1 flex-col items-center justify-center px-4 pb-10 pt-8 lg:pt-0">
-                          <div className="materi-flat w-full max-w-md rounded-3xl bg-white p-10 text-center lg:border-0 lg:bg-transparent lg:shadow-none">
+                          <div className="materi-flat w-full max-w-md rounded-3xl bg-white p-6 text-center sm:p-10 lg:border-0 lg:bg-transparent lg:shadow-none">
                             <BookOpen className="mx-auto mb-2 h-12 w-12 text-slate-300" strokeWidth={1.5} />
                             <p className="text-[14px] font-semibold text-gray-600">{tt("Belum ada kelas live aktif")}</p>
                             {/* [beranda-tanpa-tab-mandiri-v1] e-book ikut disebut — sejak kartunya keluar

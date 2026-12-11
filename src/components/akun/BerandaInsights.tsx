@@ -496,7 +496,7 @@ export default function BerandaInsights({
                 <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-extrabold ${i === 0 ? 'bg-[#F2CB05] text-[#0F5A52]' : row.isMe ? 'bg-[#16796E] text-white' : 'bg-white text-gray-500'}`}>
                   {i + 1}
                 </span>
-                <span className={`w-24 shrink-0 truncate text-[13px] font-bold ${row.isMe ? 'text-[#16796E]' : 'text-[#12172B]'}`}>
+                <span className={`w-20 shrink-0 truncate text-[13px] sm:w-24 font-bold ${row.isMe ? 'text-[#16796E]' : 'text-[#12172B]'}`}>
                   {row.isMe ? t('Kamu') : row.label}
                 </span>
                 <span className="h-2 flex-1 overflow-hidden rounded-full bg-white">

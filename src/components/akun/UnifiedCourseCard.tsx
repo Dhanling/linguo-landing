@@ -184,20 +184,20 @@ export default function UnifiedCourseCard({
 
       {/* Header: Flag + Language + Product Badge */}
       <div className="flex items-center gap-3 mb-3">
-        <div className="h-11 w-11 rounded-xl bg-teal-50 flex items-center justify-center shadow-sm">
+        <div className="h-11 w-11 shrink-0 rounded-xl bg-teal-50 flex items-center justify-center shadow-sm">
           <img src={getFlagUrl(reg.language)} alt="" className="h-6 w-6 object-contain" />
         </div>
         <div className="flex-1 min-w-0">
-          <h4 className="font-semibold text-gray-900">{displayLanguage(reg.language)}</h4>
-          <div className="flex items-center gap-1.5 mt-0.5">
-            <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${badge.bg} ${badge.color}`}>
+          <h4 className="font-semibold text-gray-900 truncate">{displayLanguage(reg.language)}</h4>
+          <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap ${badge.bg} ${badge.color}`}>
               <BadgeIcon className="w-3 h-3" strokeWidth={2.5} />
               {t(badge.label)}
             </span>
-            {reg.duration && <span className="text-[10px] text-gray-400">{reg.duration} {t("mnt/sesi")}</span>}
+            {reg.duration && <span className="text-[10px] text-gray-400 whitespace-nowrap">{reg.duration} {t("mnt/sesi")}</span>}
           </div>
         </div>
-        <span className="inline-flex items-center rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700">{reg.level}</span>
+        <span className="inline-flex shrink-0 items-center rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700">{reg.level}</span>
       </div>
 
       {/* Teacher */}
@@ -263,8 +263,8 @@ export default function UnifiedCourseCard({
       {/* Next class countdown (all products) */}
       {nextClassDate && isActive && (
         <div className="mb-3 rounded-xl bg-emerald-50 border border-emerald-100 px-3 py-2.5">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+            <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold whitespace-nowrap">
               <Calendar className="w-3.5 h-3.5" strokeWidth={2.5} />
               {t("Kelas berikutnya")}:
             </span>
@@ -299,7 +299,7 @@ export default function UnifiedCourseCard({
         <div className="flex items-center gap-2 mt-3">
           <button
             onClick={(e) => { e.stopPropagation(); onDetail?.(reg); }}
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+            className="inline-flex h-10 shrink-0 items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors sm:h-auto"
           >
             <FileText className="w-3.5 h-3.5" strokeWidth={2.5} />
             {t("Detail")}

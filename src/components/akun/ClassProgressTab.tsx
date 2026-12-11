@@ -355,8 +355,10 @@ export default function ClassProgressTab({ reg, schedules, aksesRekaman, preview
               return (
                 <div key={blok.key} className="relative rounded-2xl bg-white p-4">
                   <span className="absolute -left-[19px] top-5 h-3 w-3 rounded-full border-2 border-white bg-[#16796E]" />
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
+                  {/* [siswa-hp-responsif-v1] Di HP chip (Kuis/Hadir/Konfirmasi) turun ke bawah
+                      tanggal — dulu kolom chip shrink-0 memeras tanggal jadi satu kata per baris. */}
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-[#16796E]">
                         {label}
                         {blok.items.length > 1 && (
@@ -369,7 +371,7 @@ export default function ClassProgressTab({ reg, schedules, aksesRekaman, preview
                         {new Date(head.scheduled_at).toLocaleDateString(dateLocale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                       </div>
                     </div>
-                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0 sm:justify-end">
                       {/* [nilai-per-pertemuan-v1] nilai kuis sesi ini — angkanya ditulis
                           penuh (bukan warna saja) supaya kebaca tanpa membedakan warna */}
                       {blok.items.map((s) => {

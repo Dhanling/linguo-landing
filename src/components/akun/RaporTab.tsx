@@ -45,7 +45,7 @@ export default function RaporTab({ regs }: { regs: any[] }) {
                 <button
                   key={r.id}
                   onClick={() => setSelId(r.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-bold transition ${r.id === selId ? 'bg-[#16796E] text-white' : 'bg-white text-gray-600 hover:bg-gray-100'}`}
+                  className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-[12px] font-bold transition sm:min-h-0 ${r.id === selId ? 'bg-[#16796E] text-white' : 'bg-white text-gray-600 hover:bg-gray-100'}`}
                 >
                   {r.language}{r.level ? ` ${r.level}` : ''}
                 </button>

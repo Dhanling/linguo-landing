@@ -125,10 +125,10 @@ export function TeksMateriOverlay({ m, onClose }: { m: any; onClose: () => void 
   return (
     <div className="fixed inset-0 z-[110] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm md:items-center md:p-6" onClick={onClose}>
       <div
-        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl md:max-w-2xl md:rounded-3xl"
+        className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] md:max-w-2xl md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-gray-200 px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-gray-200 px-4 py-4 sm:px-5">
           <div className="min-w-0">
             <h3 className="text-base font-extrabold text-[#12172B]">{m.title}</h3>
             <p className="mt-0.5 text-xs font-medium text-gray-500">
@@ -139,7 +139,7 @@ export function TeksMateriOverlay({ m, onClose }: { m: any; onClose: () => void 
             <X className="h-4 w-4" strokeWidth={2.4} />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
           <TeksMateri isi={m.content || ''} />
         </div>
       </div>
@@ -435,10 +435,10 @@ function SesiDetailDrawer({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl md:max-h-none md:w-[27rem] md:rounded-none md:rounded-l-3xl"
+        className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] md:max-h-none md:w-[27rem] md:rounded-none md:rounded-l-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-5 py-4">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-4 py-4 sm:px-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-base font-extrabold text-[#12172B]">{t('Sesi')} {no}</h3>
@@ -475,7 +475,7 @@ function SesiDetailDrawer({
           </button>
         </div>
 
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
+        <div className="flex-1 space-y-5 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
           {/* [kelas-materi-silabus-sesi-v1] Isi silabus sesi ini — kosakata & poin
               yang dipelajari menurut kurikulum levelnya. Ditaruh paling atas karena
               ini satu-satunya bagian yang selalu ada, termasuk untuk sesi yang

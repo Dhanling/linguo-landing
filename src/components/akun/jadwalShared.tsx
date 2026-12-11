@@ -218,7 +218,7 @@ export function LiveBadge({ compact = false }: { compact?: boolean }) {
   const t = useT(); // [ui-lang-switcher-v1]
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full font-extrabold leading-none ${
+      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full font-extrabold leading-none ${
         compact ? "px-1.5 py-0.5 text-[9px]" : "px-2 py-0.5 text-[11px]"
       }`}
       style={{ background: `${LIVE_COLOR}1A`, color: LIVE_COLOR }}

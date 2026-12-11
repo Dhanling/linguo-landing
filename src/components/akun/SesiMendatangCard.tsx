@@ -197,7 +197,7 @@ export default function SesiMendatangCard({
         </div>
         <button
           onClick={goJadwal}
-          className="inline-flex shrink-0 items-center gap-1 text-[12px] font-bold text-[#16796E] transition hover:text-[#0F5A52]"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1 text-[12px] font-bold text-[#16796E] transition hover:text-[#0F5A52] sm:min-h-0"
         >
           {t("Buka Jadwal")} <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.6} />
         </button>

@@ -396,7 +396,7 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
       {/* Bilah SELALU terlihat: rekaman kelas ditonton sambil dicatat, dan
           kontrol yang sembunyi otomatis cuma bikin garis waktu susah dicari. */}
       <div
-        className="absolute left-0 right-0 bottom-0 z-[6] px-3 pb-2 pt-8"
+        className="absolute left-0 right-0 bottom-0 z-[6] px-2 pb-1.5 pt-8 sm:px-3 sm:pb-2"
         style={{ background: "linear-gradient(transparent, rgba(0,0,0,.78))" }}
       >
         <div
@@ -405,7 +405,7 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
           onPointerMove={onBarMove}
           onPointerUp={onBarUp}
           onPointerCancel={onBarUp}
-          className="relative h-3 flex items-center cursor-pointer"
+          className="relative h-5 sm:h-3 flex items-center cursor-pointer"
           style={{ touchAction: "none" }}
           role="slider"
           aria-label="Garis waktu"
@@ -419,14 +419,16 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
           <span className="absolute w-3 h-3 rounded-full" style={{ left: `calc(${pct}% - 6px)`, background: "#fff", boxShadow: "0 1px 4px rgba(0,0,0,.5)" }} />
         </div>
 
-        <div className="flex items-center gap-1.5 mt-1 text-white">
+        {/* [siswa-hp-responsif-v1] Di HP jarak & tombol dirapatkan dan jam boleh
+            terpotong — dulu deretan tombol melebar keluar video selebar ~330px. */}
+        <div className="flex items-center gap-1 sm:gap-1.5 mt-1 text-white">
           <Ctl onClick={toggle} title={playing ? "Jeda (spasi)" : "Putar (spasi)"}>
             {playing ? <Pause size={16} fill="#fff" /> : <Play size={16} fill="#fff" />}
           </Ctl>
           <Ctl onClick={() => seekBy(-JL_STEP)} title="Mundur 10 detik (J / ←)"><RotateCcw size={15} /></Ctl>
           <Ctl onClick={() => seekBy(JL_STEP)} title="Maju 10 detik (L / →)"><RotateCw size={15} /></Ctl>
 
-          <span className="font-extrabold text-[12px] tabular-nums ml-1" style={{ color: "#CFE6E3" }}>
+          <span className="min-w-0 truncate whitespace-nowrap font-extrabold text-[11px] sm:text-[12px] tabular-nums ml-0.5 sm:ml-1" style={{ color: "#CFE6E3" }}>
             {fmtClock(cur)} <span style={{ color: "#6F9A96" }}>/ {fmtClock(dur)}</span>
           </span>
 
@@ -451,7 +453,7 @@ export function ClassVideoPlayer({ src, topRight, autoPlay = true, keyboard = tr
               <span className="inline-flex items-center gap-1 font-extrabold text-[11.5px]"><Gauge size={14} />{rate}×</span>
             </Ctl>
             {rateOpen && (
-              <div className="absolute bottom-9 right-0 rounded-xl overflow-hidden py-1" style={{ background: "rgba(13,39,46,.97)", border: "1px solid rgba(255,255,255,.12)", minWidth: 74 }}>
+              <div className="absolute bottom-10 sm:bottom-9 right-0 rounded-xl overflow-hidden py-1" style={{ background: "rgba(13,39,46,.97)", border: "1px solid rgba(255,255,255,.12)", minWidth: 74 }}>
                 {SPEEDS.map((s) => (
                   <button key={s} onClick={() => setSpeed(s)}
                     className="block w-full text-left border-none cursor-pointer px-3 py-1.5 font-extrabold text-[12px] text-white"
@@ -479,7 +481,7 @@ function Ctl({ children, onClick, title, active }: { children: ReactNode; onClic
       onClick={onClick}
       title={title}
       aria-label={title}
-      className="grid place-items-center h-8 min-w-8 px-2 rounded-lg border-none cursor-pointer text-white shrink-0"
+      className="grid place-items-center h-9 sm:h-8 min-w-8 px-1.5 sm:px-2 rounded-lg border-none cursor-pointer text-white shrink-0"
       style={{ background: active ? teal : "rgba(255,255,255,.1)" }}
     >
       {children}
