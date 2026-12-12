@@ -3173,16 +3173,18 @@ function pompaPramuat() {
   }
 }
 /** Siapkan banyak teks sekaligus (urutan = prioritas). Mengganti antrean sebelumnya. */
-export function pramuatTeks(daftar: Array<{ teks: string; sintesis?: boolean }>, kode: string, batas = 80) {
+export function pramuatTeks(daftar: Array<{ teks: string; sintesis?: boolean; suara?: string }>, kode: string, batas = 80) {
   if (typeof window === "undefined" || !bisaDibunyikan(kode)) { antreanPramuat = []; return; }
   const sudah = new Set<string>();
   const baru: Array<() => Promise<unknown>> = [];
   for (const d of daftar) {
     const teks = rapikan(d.teks, kode);
-    if (!teks || sudah.has(teks) || memori.has(`${kode}|${teks}`)) continue;
-    sudah.add(teks);
+    // [tts-anak-v1] Gelembung dialog disiapkan dengan suara pembicaranya, bukan suara bawaan.
+    const tanda = `${d.suara ?? ""}|${teks}`;
+    if (!teks || sudah.has(tanda) || (!d.suara && memori.has(`${kode}|${teks}`))) continue;
+    sudah.add(tanda);
     const sintesis = d.sintesis !== false;
-    baru.push(() => ambilAudio(kode, teks, sintesis));
+    baru.push(() => ambilAudio(kode, teks, sintesis, d.suara));
     if (baru.length >= batas) break;
   }
   antreanPramuat = baru;
@@ -3191,15 +3193,15 @@ export function pramuatTeks(daftar: Array<{ teks: string; sintesis?: boolean }>,
 
 /** Kumpulkan teks bersuara ([data-ucap]) di dalam sebuah kartu slide — kalimat,
  *  tombol putar & opsi dulu, kata lepas belakangan. */
-export function teksUcapDiElemen(akar: ParentNode | null): Array<{ teks: string; sintesis: boolean }> {
+export function teksUcapDiElemen(akar: ParentNode | null): Array<{ teks: string; sintesis: boolean; suara?: string }> {
   if (!akar) return [];
-  const depan: Array<{ teks: string; sintesis: boolean }> = [];
-  const belakang: Array<{ teks: string; sintesis: boolean }> = [];
+  const depan: Array<{ teks: string; sintesis: boolean; suara?: string }> = [];
+  const belakang: Array<{ teks: string; sintesis: boolean; suara?: string }> = [];
   akar.querySelectorAll<HTMLElement>("[data-ucap],[data-ucap-opsi]").forEach((el) => {
     const t = (el.dataset.lafal || el.dataset.ucap || el.dataset.ucapOpsi || "").trim();
     if (!t) return;
     const kata = el.dataset.ucapKonteks !== undefined && !/\s/.test(t);
-    (kata ? belakang : depan).push({ teks: t, sintesis: true });
+    (kata ? belakang : depan).push({ teks: t, sintesis: true, ...(el.dataset.ucapSuara ? { suara: el.dataset.ucapSuara } : {}) });
   });
   return [...depan, ...belakang];
 }

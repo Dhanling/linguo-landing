@@ -24,8 +24,10 @@ import os from "node:os";
 import path from "node:path";
 import {
   AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, GEMINI_VOICES, bersihkanTeksTts,
-  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, voiceKunciTts,
+  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, pisahGeserAnak, voiceKunciTts,
 } from "@/lib/ttsVoice";
+
+import { audioConfigAnak, mp3Anak } from "@/lib/ttsAnak"; // [tts-anak-v1]
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -385,7 +387,9 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   }
 
   const token = (await tokenAwal) ?? (await getAccessToken());
-  const voiceSintesis = kataLepas ? ((await voiceKata(languageCode, token)) ?? voice) : voice;
+  // [tts-anak-v1] "<voice>~anak130" → voice aslinya + faktor geser nada.
+  const { voice: voiceAsli, geser } = pisahGeserAnak(voice);
+  const voiceSintesis = kataLepas ? ((await voiceKata(languageCode, token)) ?? voice) : voiceAsli;
   // [tts-senyap-v1] Senyap → ulang dengan variasi kecil (kapital, tanda baca):
   // hasil Chirp untuk kata lepas acak — "ja" senyap, "Ja" bersuara, "ja!" bersuara.
   const kapital = text.charAt(0).toLocaleUpperCase() + text.slice(1);
@@ -398,7 +402,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
       body: JSON.stringify({
         input: { text: t },
         voice: { languageCode, name: voiceSintesis },
-        audioConfig: { audioEncoding: ENCODING },
+        audioConfig: geser === 1 ? { audioEncoding: ENCODING } : audioConfigAnak(geser),
       }),
     });
     if (!res.ok) {
@@ -406,6 +410,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
       return { status: 502, body: { error: "tts failed", detail: detail.slice(0, 300) } };
     }
     j = await res.json();
+    if (geser !== 1 && j.audioContent) j = { audioContent: mp3Anak(j.audioContent) };
     if (!chirpLocale || !j.audioContent || !senyap(j.audioContent)) break;
   }
   // Tetap senyap sesudah semua percobaan: kirim apa adanya, tapi jangan disimpan.

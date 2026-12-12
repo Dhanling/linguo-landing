@@ -732,7 +732,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
                     {/* [dialog-3-baris-v1] Tiga baris: pembicara, kalimat bahasa target, arti. */}
                     {l.speaker && <div className="text-[0.76em] font-extrabold leading-tight" style={{ color: kiri ? TEAL : tema.aksen }}>{l.speaker}</div>}
                     <div className="font-semibold text-gray-900">
-                      <Ucap teks={l.text} lang={lang} translit={l.translit} suara={personaDialog((s.lines || []).map((x) => x.speaker)).get(l.speaker?.trim() ?? "")} />
+                      <Ucap teks={l.text} lang={lang} translit={l.translit} suara={personaDialog((s.lines || []).map((x) => x.speaker), s.kids).get(l.speaker?.trim() ?? "")} />
                     </div>
                     {l.translit && <div className="text-[0.88em] text-gray-900">{translitBertanya(l.text, l.translit)}</div>}
                     {l.meaning && <div className="text-[0.88em] text-gray-500">{l.meaning}</div>}

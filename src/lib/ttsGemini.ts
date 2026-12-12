@@ -8,7 +8,7 @@ const KBPS = 64;
 const RATE_BAWAAN = 24000;
 
 /** PCM mono 16-bit dari balasan Gemini; header WAV (kalau ada) dibuang. */
-function keluarkanPcm(buf: Buffer, mime: string): { pcm: Int16Array; rate: number } {
+export function keluarkanPcm(buf: Buffer, mime: string): { pcm: Int16Array; rate: number } {
   let rate = Number(/rate=(\d+)/.exec(mime)?.[1]) || RATE_BAWAAN;
   let data = buf;
   if (buf.length > 44 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WAVE") {
@@ -23,6 +23,18 @@ function keluarkanPcm(buf: Buffer, mime: string): { pcm: Int16Array; rate: numbe
   }
   const salin = Buffer.from(data.subarray(0, data.length - (data.length % 2)));
   return { pcm: new Int16Array(salin.buffer, salin.byteOffset, salin.length / 2), rate };
+}
+
+/** PCM mono 16-bit → base64 mp3 (dipakai juga ttsAnak.ts). */
+export function pcmKeMp3(pcm: Int16Array, rate: number): string {
+  const enc = new Mp3Encoder(1, rate, KBPS);
+  const mp3: Uint8Array[] = [];
+  const dorong = (b: Int8Array | Uint8Array) => {
+    if (b.length) mp3.push(new Uint8Array(b.buffer, b.byteOffset, b.byteLength));
+  };
+  for (let i = 0; i < pcm.length; i += 1152) dorong(enc.encodeBuffer(pcm.subarray(i, i + 1152)));
+  dorong(enc.flush());
+  return Buffer.concat(mp3).toString("base64");
 }
 
 /** base64 mp3 untuk sepotong teks, atau lempar Error. */
@@ -52,13 +64,5 @@ export async function sintesisGemini(model: string, speaker: string, teks: strin
   if (!inline?.data) throw new Error("gemini: balasan tanpa audio");
   const { pcm, rate } = keluarkanPcm(Buffer.from(inline.data, "base64"), String(inline.mimeType || ""));
   if (!pcm.length) throw new Error("gemini: audio kosong");
-
-  const enc = new Mp3Encoder(1, rate, KBPS);
-  const mp3: Uint8Array[] = [];
-  const dorong = (b: Int8Array | Uint8Array) => {
-    if (b.length) mp3.push(new Uint8Array(b.buffer, b.byteOffset, b.byteLength));
-  };
-  for (let i = 0; i < pcm.length; i += 1152) dorong(enc.encodeBuffer(pcm.subarray(i, i + 1152)));
-  dorong(enc.flush());
-  return Buffer.concat(mp3).toString("base64");
+  return pcmKeMp3(pcm, rate);
 }

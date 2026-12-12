@@ -42,8 +42,34 @@ const KOLAM: Record<Gender, string[]> = {
   m: ["pria", "pria-tua", "remaja-pa"],
 };
 
-/** Nama pembicara (urut kemunculan) → id persona suara. */
-export function personaDialog(nama: (string | null | undefined)[]): Map<string, string> {
+/* [tts-anak-v1] Dek Kids: tokoh anak bersuara anak (PERSONA_ANAK di ttsVoice.ts), orang
+   dewasa tetap dewasa. Tokoh tetap punya suara TETAP di semua sesi; maskot (Koko, Buzzy,
+   Galo) memakai suara ketiga supaya tak tertukar dengan Bima/Leo/Ben. */
+const SUARA_TOKOH_ANAK: Record<string, string> = {
+  Sari: "anak-pi", Mia: "anak-pi", Rita: "anak-pi", Lucy: "anak-pi-2", Ana: "anak-pi-2",
+  Bima: "anak-pa", Ben: "anak-pa", "Tomás": "anak-pa", Leo: "anak-pa-2",
+  Koko: "anak-pa-3", Buzzy: "anak-pa-3", Galo: "anak-pa-3",
+};
+const DEWASA = /^(ayah|ibu|bapak|pak|bu|mama|mami|papa|papi|mbak|mas|teh|uni|uda|bang|abang|cak|daeng|om|tante|paman|bibi|kakek|nenek|opa|oma|guru|polisi|petugas|penjual|dokter|perawat|sopir|kasir|pelayan|nona|tuan|nyonya|buaya|raja|ratu|mr|mrs|ms|miss|sir|teacher|mom|mum|mummy|mommy|dad|daddy|grandma|grandpa|granny|uncle|aunt|doctor|nurse|police|waiter|waitress|driver|man|woman|shopkeeper|seller|professora?|senhora?|m[ãa]e|pai|av[óô]|tio|tia|dona|seu)(?![\p{L}])/iu;
+const KOLAM_ANAK: Record<Gender, string[]> = { f: ["anak-pi", "anak-pi-2"], m: ["anak-pa", "anak-pa-2", "anak-pa-3"] };
+
+function personaDialogAnak(urut: string[]): Map<string, string> {
+  const dewasa = urut.filter((n) => !SUARA_TOKOH_ANAK[n] && DEWASA.test(n));
+  const out = dewasa.length ? personaDialog(dewasa) : new Map<string, string>();
+  const anak = urut.filter((n) => !out.has(n));
+  anak.forEach((n) => { if (SUARA_TOKOH_ANAK[n]) out.set(n, SUARA_TOKOH_ANAK[n]); });
+  anak.filter((n) => !out.has(n)).forEach((n) => {
+    const dipakai = new Set(out.values());
+    const banyak = (g: Gender) => KOLAM_ANAK[g].filter((v) => dipakai.has(v)).length;
+    const g = genderPenutur(n) ?? (banyak("f") <= banyak("m") ? "f" : "m");
+    out.set(n, KOLAM_ANAK[g].find((v) => !dipakai.has(v)) ?? KOLAM_ANAK[g][0]);
+  });
+  return out;
+}
+
+/** Nama pembicara (urut kemunculan) → id persona suara. `kids` = dek anak. */
+export function personaDialog(nama: (string | null | undefined)[], kids = false): Map<string, string> {
+  if (kids) return personaDialogAnak([...new Set(nama.map((s) => String(s ?? "").trim()).filter(Boolean))]);
   const out = new Map<string, string>();
   const hitung: Record<Gender, number> = { f: 0, m: 0 };
   const urut = [...new Set(nama.map((s) => String(s ?? "").trim()).filter(Boolean))];
