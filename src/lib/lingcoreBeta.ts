@@ -9,56 +9,70 @@ type Klien = SupabaseClient<any, any, any>;
 
 export const LINGCORE_BETA_URL = "https://meet.linguo.id/lingcore";
 
+export type SiswaPenguji = { id: string; name: string | null; email: string | null; whatsapp: string | null; avatar_url: string | null };
+
 export type PengujiLingcore = {
-  /** Nama & nomor WA dari data intern — dipakai mengisi profil supaya login pertama
-   *  tidak ditahan onboarding / permintaan nomor WA. null kalau barisnya tak terbaca. */
-  nama: string | null;
-  whatsapp: string | null;
+  /** Baris students yang disiapkan server (lihat /api/lingcore-beta). null = hasil ingatan
+   *  tab (tanpa bertanya ulang) atau server gagal menyiapkannya. */
+  student: SiswaPenguji | null;
 };
 
-const rapikanWa = (raw: string | null | undefined): string | null => {
-  const d = (raw || "").replace(/\D/g, "");
-  if (d.length < 9) return null;
-  if (d.startsWith("0")) return "62" + d.slice(1);
-  if (d.startsWith("8")) return "62" + d;
-  return d;
-};
-
-/** null = bukan penguji. Tidak pernah melempar: gagal cek = dianggap bukan penguji. */
-export async function cekPengujiLingcore(supabase: Klien, email: string | null | undefined): Promise<PengujiLingcore | null> {
+/**
+ * null = bukan penguji. Tidak pernah melempar: gagal cek = dianggap bukan penguji.
+ *
+ * Dua tahap supaya siswa biasa (hampir semua pemanggil) tidak membebani server Linguo:
+ *  1. tanya Supabase langsung (baris `interns` milik email ini / fungsi penentu akses);
+ *  2. HANYA kalau penguji → /api/lingcore-beta menyiapkan baris students-nya (browser tak
+ *     boleh membuat baris itu sendiri), supaya login pertama langsung masuk dashboard.
+ * Hasil tahap 1 diingat selama tab hidup; `siapkan` memaksa tahap 2 dijalankan lagi.
+ */
+export async function cekPengujiLingcore(supabase: Klien, email: string | null | undefined, siapkan = false): Promise<PengujiLingcore | null> {
   const alamat = (email || "").trim();
   if (!alamat) return null;
-  // Hasilnya diingat selama tab hidup: dashboard memuat ulang datanya berkali-kali, dan
-  // siswa biasa (hampir semua pemanggil) tak perlu ditanya ke server tiap kali.
   const kunci = `linguo_lingcore_beta_${alamat.toLowerCase()}`;
-  try {
-    const ingat = sessionStorage.getItem(kunci);
-    if (ingat) return JSON.parse(ingat) as PengujiLingcore | null;
-  } catch { /* lanjut tanya server */ }
-  const hasil = await tanyaServer(supabase, alamat);
-  if (hasil !== undefined) {
-    try { sessionStorage.setItem(kunci, JSON.stringify(hasil)); } catch { /* private mode */ }
+  let ingat: string | null = null;
+  try { ingat = sessionStorage.getItem(kunci); } catch { /* lanjut tanya server */ }
+  if (ingat === "0") return null;
+  if (ingat === "1" && !siapkan) return { student: null };
+  if (ingat !== "1") {
+    const ya = await tanyaSupabase(supabase, alamat);
+    if (ya === undefined) return null; // gagal bertanya → jangan diingat
+    try { sessionStorage.setItem(kunci, ya ? "1" : "0"); } catch { /* private mode */ }
+    if (!ya) return null;
   }
-  return hasil ?? null;
+  return { student: await siapkanProfil(supabase) };
 }
 
-/** undefined = gagal bertanya (jangan diingat); null = bukan penguji. */
-async function tanyaServer(supabase: Klien, alamat: string): Promise<PengujiLingcore | null | undefined> {
+/** undefined = gagal bertanya. */
+async function tanyaSupabase(supabase: Klien, alamat: string): Promise<boolean | undefined> {
   try {
     const baris = await supabase
       .from("interns")
-      .select("name, phone")
+      .select("id")
       .ilike("email", alamat.replace(/[\\%_]/g, "\\$&"))
       .eq("status", "active")
       .limit(1);
-    const intern = (baris.data as { name?: string | null; phone?: string | null }[] | null)?.[0];
-    if (intern) return { nama: (intern.name || "").trim() || null, whatsapp: rapikanWa(intern.phone) };
+    if ((baris.data?.length ?? 0) > 0) return true;
     // Baris tak terbaca (policy `interns` dirapatkan) → tanya fungsi penentu aksesnya.
     const rpc = await supabase.rpc("lingcore_beta_akses");
-    if (!rpc.error && rpc.data === true) return { nama: null, whatsapp: null };
-    if (baris.error && rpc.error) return undefined;
-    return null;
+    if (!rpc.error) return rpc.data === true;
+    return baris.error ? undefined : false;
   } catch { return undefined; }
+}
+
+async function siapkanProfil(supabase: Klien): Promise<SiswaPenguji | null> {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) return null;
+    const res = await fetch("/api/lingcore-beta", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accessToken: session.access_token }),
+    });
+    if (!res.ok) return null;
+    const j = (await res.json()) as { penguji?: boolean; student?: SiswaPenguji | null };
+    return j.penguji ? j.student ?? null : null;
+  } catch { return null; }
 }
 
 /**

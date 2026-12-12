@@ -3981,32 +3981,18 @@ export default function AkunPage() {
       // [lingcore-beta-intern-v1] Anak intern aktif: login pertama langsung ke dashboard —
       // tanpa wizard onboarding dan tanpa diminta nomor WA (nama & nomornya sudah ada di
       // data intern). Baris students dibuat/dilengkapi dari data itu.
-      const penguji = await pengujiP;
-      setPengujiLingcore(!!penguji);
+      let penguji = await pengujiP;
       if (penguji && user?.id) {
-        if (!studentData) {
-          const { data: inserted } = await supabase
-            .from("students")
-            .insert({
-              name: penguji.nama || user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Siswa",
-              email: user?.email,
-              ...(penguji.whatsapp ? { whatsapp: penguji.whatsapp } : {}),
-              avatar_url: await fotoOauthAsli(user?.user_metadata?.avatar_url ?? user?.user_metadata?.picture),
-            })
-            .select("id, name, email, whatsapp, avatar_url")
-            .single();
-          if (inserted) studentData = inserted;
-        } else if (!studentData.whatsapp && penguji.whatsapp) {
-          const { data: dilengkapi } = await supabase
-            .from("students")
-            .update({ whatsapp: penguji.whatsapp })
-            .eq("id", studentData.id)
-            .select("id, name, email, whatsapp, avatar_url")
-            .single();
-          if (dilengkapi) studentData = dilengkapi;
+        // Baris students disiapkan server (RLS menolak insert dari browser). Hasil ingatan
+        // tab tak membawa barisnya → minta disiapkan lagi hanya kalau memang belum ada.
+        if (!studentData && !penguji.student) penguji = await cekPengujiLingcore(supabase, email, true);
+        if (penguji?.student) {
+          if (!studentData) studentData = penguji.student;
+          else if (!studentData.whatsapp && penguji.student.whatsapp) studentData = { ...studentData, whatsapp: penguji.student.whatsapp };
         }
         try { localStorage.setItem(`linguo_onboarded_${user.id}`, "true"); } catch {}
       }
+      setPengujiLingcore(!!penguji);
 
       // Auto-sync avatar dari OAuth metadata kalo student udah ada tapi avatar_url null
       // (cover existing user yang dibuat sebelum patch fallback chain)
