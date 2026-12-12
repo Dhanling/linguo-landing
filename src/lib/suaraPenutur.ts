@@ -49,8 +49,12 @@ const SUARA_TOKOH_ANAK: Record<string, string> = {
   Sari: "anak-pi", Mia: "anak-pi", Rita: "anak-pi", Lucy: "anak-pi-2", Ana: "anak-pi-2",
   Bima: "anak-pa", Ben: "anak-pa", "Tomás": "anak-pa", Leo: "anak-pa-2",
   Koko: "anak-pa-3", Buzzy: "anak-pa-3", Galo: "anak-pa-3",
+  // [dek-kids-a1-4bahasa-v1] Mandarin, Jepang, Belanda, Prancis.
+  Meimei: "anak-pi", Yuki: "anak-pi", Noor: "anak-pi", "Chloé": "anak-pi",
+  Lele: "anak-pa", Haru: "anak-pa", Daan: "anak-pa", Hugo: "anak-pa",
+  Tuantuan: "anak-pa-3", Shiro: "anak-pa-3", Bolle: "anak-pa-3", Coco: "anak-pa-3",
 };
-const DEWASA = /^(ayah|ibu|bapak|pak|bu|mama|mami|papa|papi|mbak|mas|teh|uni|uda|bang|abang|cak|daeng|om|tante|paman|bibi|kakek|nenek|opa|oma|guru|polisi|petugas|penjual|dokter|perawat|sopir|kasir|pelayan|nona|tuan|nyonya|buaya|raja|ratu|mr|mrs|ms|miss|sir|teacher|mom|mum|mummy|mommy|dad|daddy|grandma|grandpa|granny|uncle|aunt|doctor|nurse|police|waiter|waitress|driver|man|woman|shopkeeper|seller|professora?|senhora?|m[ãa]e|pai|av[óô]|tio|tia|dona|seu)(?![\p{L}])/iu;
+const DEWASA = /^(ayah|ibu|bapak|pak|bu|mama|mami|papa|papi|mbak|mas|teh|uni|uda|bang|abang|cak|daeng|om|tante|paman|bibi|kakek|nenek|opa|oma|guru|polisi|petugas|penjual|dokter|perawat|sopir|kasir|pelayan|nona|tuan|nyonya|buaya|raja|ratu|mr|mrs|ms|miss|sir|teacher|mom|mum|mummy|mommy|dad|daddy|grandma|grandpa|granny|uncle|aunt|doctor|nurse|police|waiter|waitress|driver|man|woman|shopkeeper|seller|professora?|senhora?|m[ãa]e|pai|av[óô]|tio|tia|dona|seu|baba|wang laoshi|okaasan|otousan|tanaka-sensei|maman|madame|monsieur|juf|meneer|mevrouw)(?![\p{L}])/iu;
 const KOLAM_ANAK: Record<Gender, string[]> = { f: ["anak-pi", "anak-pi-2"], m: ["anak-pa", "anak-pa-2", "anak-pa-3"] };
 
 /** Suara dek Kids di luar dialog (kartu kosakata, kuis, contoh). */
