@@ -10,7 +10,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Award, BadgeCheck, Lock, Download, Share2, ExternalLink, ShieldCheck,
+  Award, BadgeCheck, Lock, Download, Share2, ShieldCheck,
   Flag, Play, CalendarDays, Info, X, Loader2, Mic, Headphones, BookOpen, PenLine,
   Sparkles, Star, ChevronRight, GraduationCap, BarChart2,
 } from "lucide-react";
@@ -641,6 +641,17 @@ async function buatPdf(pages: { el: HTMLElement; attr: string }[]): Promise<JsPd
   return pdf;
 }
 
+// [sertifikat-tombol-1-baris-v1] gaya tombol pil kecil di bawah sertifikat
+const PIL = "inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full text-[11px] font-bold transition @[380px]:text-[12px]";
+const PIL_PUTIH = `${PIL} cert-btn-ghost bg-white text-[#12172B] hover:bg-slate-50`;
+function IkonLinkedIn({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+    </svg>
+  );
+}
+
 /** Tab Sertifikat | Rapor di kepala panel detail — tampil untuk semua kelas. */
 function SlideTabs({ slide, onChange, note }: { slide: 0 | 1; onChange: (s: 0 | 1) => void; note?: string | null }) {
   const t = useT();
@@ -843,27 +854,35 @@ function IssuedDetail({ ct, studentName, defaultName, onSaveName, lingwordsUserI
         </a>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          onClick={handleDownloadPdf}
-          disabled={pdfLoading}
-          className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#16796E] px-6 text-[14px] font-extrabold text-white transition hover:bg-[#0F5A52] disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {pdfLoading ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Download className="h-[18px] w-[18px]" />}
-          {pdfLoading ? t("Membuat PDF…") : t("Unduh PDF")}
-        </button>
+      {/* [sertifikat-tombol-1-baris-v1] Pil kecil seukuran tab "Sertifikat | Rapor", satu baris. Panel sempit
+          (HP / kolom desktop kecil): tiga aksi sekunder tinggal ikon (label di aria-label/title). */}
+      <div className="@container">
+        <div className="flex flex-wrap items-center gap-1 @[380px]:gap-1.5">
+          <button
+            onClick={handleDownloadPdf}
+            disabled={pdfLoading}
+            className={`${PIL} bg-[#16796E] px-2.5 text-white hover:bg-[#0F5A52] @[380px]:px-3.5 disabled:cursor-not-allowed disabled:opacity-60`}
+          >
+            {pdfLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
+            {pdfLoading ? t("Membuat PDF…") : t("Unduh PDF")}
+          </button>
+          <button onClick={handleShare} className={`${PIL_PUTIH} px-2.5 @[380px]:px-3.5`}><Share2 className="h-3.5 w-3.5" />{t("Bagikan")}</button>
+          {([
+            { k: "Tambah ke LinkedIn", I: IkonLinkedIn, on: handleLinkedIn },
+            ...(onSaveName ? [{ k: "Ubah nama", I: PenLine, on: () => setEditOpen(true) }] : []),
+            { k: "Verifikasi keaslian", I: ShieldCheck, on: () => setVerifyOpen(true) },
+          ]).map(({ k, I, on }) => (
+            <button key={k} onClick={on} aria-label={t(k)} title={t(k)} className={`${PIL_PUTIH} w-8 justify-center @[680px]:w-auto @[680px]:px-3.5`}>
+              <I className="h-3.5 w-3.5 shrink-0" /><span className="hidden @[680px]:inline">{t(k)}</span>
+            </button>
+          ))}
+        </div>
         {/* [#3c1cce99] Siswa mengira PDF 1 halaman = rusak; padahal rapornya belum terbit. */}
         {rapor === null && (
-          <span className="order-last basis-full text-[12px] font-medium text-[#6B7280]">
+          <p className="mt-2.5 text-[12px] font-medium text-[#6B7280]">
             {t("Rapor belum diterbitkan pengajar, jadi PDF berisi sertifikat saja (1 halaman). Rapor ikut masuk PDF otomatis setelah diterbitkan.")}
-          </span>
+          </p>
         )}
-        <button onClick={handleShare} className="cert-btn-ghost inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-5 text-[14px] font-bold text-[#12172B] transition hover:bg-slate-50"><Share2 className="h-[18px] w-[18px]" />{t("Bagikan")}</button>
-        <button onClick={handleLinkedIn} className="cert-btn-ghost inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-5 text-[14px] font-bold text-[#12172B] transition hover:bg-slate-50"><ExternalLink className="h-[18px] w-[18px]" />{t("Tambah ke LinkedIn")}</button>
-        {onSaveName && (
-          <button onClick={() => setEditOpen(true)} className="cert-btn-ghost inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-5 text-[14px] font-bold text-[#12172B] transition hover:bg-slate-50"><PenLine className="h-[18px] w-[18px]" />{t("Ubah nama")}</button>
-        )}
-        <button onClick={() => setVerifyOpen(true)} className="ml-auto inline-flex h-12 items-center gap-2 px-3 text-[13px] font-bold text-[#16796E] hover:underline"><ShieldCheck className="h-[18px] w-[18px]" />{t("Verifikasi keaslian")}</button>
       </div>
 
       {editOpen && onSaveName && (
