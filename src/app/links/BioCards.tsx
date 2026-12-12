@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { useId, useState } from "react";
@@ -14,7 +13,7 @@ export default function BioCards({ items }: { items: BioLink[] }) {
   return (
     <nav className={styles.nav} aria-label="Tautan resmi Linguo">
       <ul className={styles.list}>
-        {items.map((item, index) => {
+        {items.map((item) => {
           const isOpen = expanded === item.illustration;
           const detailsId = `${prefix}-${item.illustration}`;
           const external = /^https?:\/\//i.test(item.href);
@@ -23,8 +22,10 @@ export default function BioCards({ items }: { items: BioLink[] }) {
           const title = (
             <>
               <span className={styles.art} aria-hidden="true">
-                <Image src={`/images/links/clay/${item.illustration}.webp`} alt="" width={224} height={192}
-                  sizes="(max-width: 440px) 76px, 108px" priority={index < 3} />
+                <span
+                  className={styles.iconLoop}
+                  style={{ backgroundImage: `url(/images/links/motion/${item.illustration}.webp)` }}
+                />
               </span>
               <span className={styles.label}>{item.label}</span>
             </>
