@@ -4,7 +4,7 @@
 import { useState, useEffect, useMemo, useRef, useCallback, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation"; // [perf:sidebar-nav-v1]
 import Link from "next/link"; // [kelas-detail-page-v1] card kelas → halaman /akun/kelas/[id]
-import { bobotSesi } from "@/lib/sesiSetara"; // [sertifikat-setara-60-v1]
+import { bobotSesi, progresReguler } from "@/lib/sesiSetara"; // [sertifikat-setara-60-v1]
 import { classRoomUrl, isJoinable, classRoomUrlForRoom, pickClassRoomId } from "@/lib/classRoom"; // [kelas-video-siswa-v1]
 import { LANG_FLAGS, getFlagUrl, getLangPhoto, langGlyph } from "@/lib/lang-visuals"; // [kelas-detail-page-v1]
 import { baseLanguage, displayLanguage, regulerLangName } from "@/lib/classLanguage"; // [reguler-english-conversation-v1]
@@ -4385,21 +4385,29 @@ export default function AkunPage() {
     const SESI_LEVEL = 16;
     const regsSertif: any[] = [];
     const gabungan = new Map<string, any>();
-    // [sertifikat-reguler-16-v1] Reguler (batch 8 sesi) ikut aturan yang sama sejak 27 Okt 2026
-    // (arahan owner "kaya yang lain"): 1 batch A1.1 = 8/16, sertifikat terbit sesudah 16 sesi level
-    // itu — boleh gabungan Reguler + Private.
+    // [sertifikat-reguler-8-v1] 12 Des 2026 (owner, membatalkan sertifikat-reguler-16-v1): Reguler punya
+    // sertifikat sendiri begitu batch-nya tuntas (8 sesi) & hadir ≥ 75%. Sesi Reguler-nya tetap
+    // ikut dihitung ke 16 sesi Private level yang sama, supaya yang dulu sudah terbit tak hilang.
+    const reguler: { k: string; r: any; used: number }[] = [];
     // [sertifikat-setara-60-v1] 16 Nov 2026: syarat sublevel = 16 sesi × 60 menit. Private dengan
     // durasi < 60 menit dihitung setara (30 mnt = ½ sesi) — 16 × 30 menit baru 8/16 (Murni, Hebrew A1.1).
     for (const r of activeRegs as any[]) {
       const tot = Number(r.sessions_total) || 0;
       const bobot = bobotSesi(r);
-      const gabung = r.product_type === "Reguler" ? tot < SESI_LEVEL : r.product_type === "Private" && tot > 0 && (tot < SESI_LEVEL || bobot < 1);
+      const reg8 = r.product_type === "Reguler";
+      const gabung = reg8 || r.product_type === "Private" && tot > 0 && (tot < SESI_LEVEL || bobot < 1);
       if (!gabung) { regsSertif.push(r); continue; }
       // [akun-ganti-pengajar-riwayat-v1] level band polos "A1" = sublevel A1.1 (sama dengan
       // pemetaan silabus) — dulu Devi dapat dua kartu Swedish A1.1 4/16 + A1 0/16.
       const lvlKey = /^[ABC][12]$/i.test(String(r.level || "").trim()) ? `${String(r.level).trim().toUpperCase()}.1` : String(r.level || "");
       const k = `${String(r.language || "").toLowerCase()}|${lvlKey}`;
       const used = (tot > 0 ? Math.min(Number(r.sessions_used) || 0, tot) : Number(r.sessions_used) || 0) * bobot;
+      if (reg8) {
+        const pr = progresReguler(tot, r.sessions_used, sesiPerReg.get(String(r.id)) || []);
+        regsSertif.push({ ...r, sessions_total: pr.total, sessions_used: pr.jalan, __reg8: pr });
+        reguler.push({ k, r, used });
+        continue;
+      }
       const g = gabungan.get(k);
       if (!g) {
         const baru = { ...r, sessions_used: used, sessions_total: SESI_LEVEL, __regIds: [String(r.id)], __terbaru: r.created_at, ...(bobot < 1 ? { duration: "60" } : {}) };
@@ -4413,6 +4421,10 @@ export default function AkunPage() {
       if (String(r.created_at || "") > String(g.__terbaru || "")) {
         Object.assign(g, { id: r.id, teachers: r.teachers, teacher_id: r.teacher_id, status: r.status, class_reports: r.class_reports, __terbaru: r.created_at });
       }
+    }
+    for (const x of reguler) {
+      const g = gabungan.get(x.k);
+      if (g) { g.sessions_used += x.used; g.__regIds.push(String(x.r.id)); }
     }
     const dariReg = regsSertif
       /* [sertifikat-b2b-v1] E-Book/E-Learning tanpa jatah sesi tak akan pernah terbit —
@@ -4443,13 +4455,15 @@ export default function AkunPage() {
       const dateFrom = awal.toISOString();
       const used = Math.round((r.sessions_used || 0) * 100) / 100;
       const pct = total > 0 ? Math.min(100, Math.max(0, Math.round((used / total) * 100))) : 0;
-      const issued = total > 0 && used >= total;
+      const issued = r.__reg8 ? r.__reg8.terbit : total > 0 && used >= total; // [sertifikat-reguler-8-v1]
       const lvl = String(r.level || "A1");
       const base = lvl.split(".")[0].toUpperCase();
       return {
         id: String(r.id),
         language: r.language,
         level: lvl,
+        hadir: r.__reg8?.hadir ?? null,
+        minHadir: r.__reg8?.minHadir ?? null,
         title: CEFR_TITLE[base] || "Program",
         // [sertifikat-nama-pengajar-v1] embed `teachers` kosong untuk siswa (RLS) → pakai
         // direktori pengajar (route publik / RPC batch) sebelum jatuh ke label generik.

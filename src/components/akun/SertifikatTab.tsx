@@ -85,6 +85,9 @@ export type Cert = {
   pct?: number;
   used?: number;
   total?: number;
+  /** [sertifikat-reguler-8-v1] Reguler: jumlah hadir & minimal hadir (75% batch). */
+  hadir?: number | null;
+  minHadir?: number | null;
   // v2:
   product?: string;
   /** [sertifikat-b2b-v1] nama perusahaan klien kelas B2B — tampil di kertas & header. */
@@ -384,7 +387,7 @@ export default function SertifikatTab({
         <div className="rounded-[26px] bg-white p-8 text-center sm:p-12 shadow-[0_24px_60px_-40px_rgba(18,23,43,.45)]">
           <Award className="mx-auto mb-3 h-10 w-10 text-slate-300" strokeWidth={1.6} />
           <p className="text-[15px] font-extrabold text-[#12172B]">{t("Belum ada sertifikat")}</p>
-          <p className="mt-1 text-[13px] text-[#6B7280]">{t("Sertifikat terbit otomatis setelah kamu menuntaskan satu sublevel (16 sesi).")}</p>
+          <p className="mt-1 text-[13px] text-[#6B7280]">{t("Sertifikat terbit otomatis setelah kelasmu tuntas: Private 16 sesi per sublevel, Reguler 8 sesi dengan kehadiran minimal 75%.")}</p>
         </div>
       </div>
     );
@@ -516,7 +519,7 @@ export default function SertifikatTab({
                 <Info className="h-4 w-4 text-[#16796E]" />{t("Tentang CEFR")}
                 <ChevronRight className="ml-auto h-4 w-4 text-[#16796E]" />
               </p>
-              <p className="mt-1.5 text-[12px] font-medium leading-relaxed text-[#6B7280]">{t("Sertifikat terbit otomatis setelah kamu menuntaskan satu sublevel (16 sesi).")}</p>
+              <p className="mt-1.5 text-[12px] font-medium leading-relaxed text-[#6B7280]">{t("Sertifikat terbit otomatis setelah kelasmu tuntas: Private 16 sesi per sublevel, Reguler 8 sesi dengan kehadiran minimal 75%.")}</p>
               <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#16796E]">{t("Lihat peta level A1–B2")}</span>
             </button>
           </div>
@@ -990,6 +993,8 @@ function ProgressDetail({ ct, studentName, onContinue, onSchedule }: { ct: Cert;
   const used = ct.used ?? 0;
   const pct = ct.pct ?? (total > 0 ? Math.round((used / total) * 100) : 0);
   const remain = Math.max(0, total - used);
+  // [sertifikat-reguler-8-v1] batch tuntas tapi kehadiran di bawah minimal → jelaskan sebabnya.
+  const kurangHadir = ct.minHadir != null && ct.hadir != null && remain === 0 && ct.hadir < ct.minHadir;
   const kind = productKindOf(ct.product);
   if (slide === 1) {
     return (
@@ -1067,7 +1072,9 @@ function ProgressDetail({ ct, studentName, onContinue, onSchedule }: { ct: Cert;
         <div className="flex items-center justify-between text-[13px] font-bold text-[#12172B]"><span>{t("Progress menuju sertifikat")}</span><span>{pct}%</span></div>
         <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#E8EAEE]"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: isDark ? "#2DD4BF" : "#16796E" }} /></div>
         {/* [siswa-hp-responsif-v1] teks dibungkus satu span: dulu tiap potongan jadi item flex sendiri → di HP pecah jadi kolom-kolom */}
-        <p className="mt-3 flex items-start gap-1.5 text-[13px] font-medium text-[#6B7280]"><Flag className="mt-0.5 h-4 w-4 shrink-0 text-[#16796E]" /><span>{t("Tinggal")} <b className="text-[#12172B]">{remain} {t("sesi")}</b> {t("lagi")} ({used}/{total}) {t("untuk membuka sertifikat ini.")}</span></p>
+        <p className="mt-3 flex items-start gap-1.5 text-[13px] font-medium text-[#6B7280]"><Flag className="mt-0.5 h-4 w-4 shrink-0 text-[#16796E]" />{kurangHadir
+          ? <span>{t("Kelasnya sudah selesai, tetapi kehadiranmu belum mencapai syarat sertifikat.")} {t("Hadir")} <b className="text-[#12172B]">{ct.hadir}/{total}</b>, {t("minimal")} {ct.minHadir}/{total}.</span>
+          : <span>{t("Tinggal")} <b className="text-[#12172B]">{remain} {t("sesi")}</b> {t("lagi")} ({used}/{total}) {t("untuk membuka sertifikat ini.")}</span>}</p>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="cert-tile rounded-2xl bg-slate-50 p-4 text-center"><p className="text-[22px] font-extrabold text-[#12172B]">{used}/{total}</p><p className="mt-1 text-[12px] font-medium text-[#6B7280]">{t("Sesi Selesai")}</p></div>
           <div className="cert-tile rounded-2xl bg-slate-50 p-4 text-center"><p className="text-[22px] font-extrabold text-[#12172B]">{remain}</p><p className="mt-1 text-[12px] font-medium text-[#6B7280]">{t("Sesi Tersisa")}</p></div>
@@ -1244,7 +1251,7 @@ function CefrModal({ onClose, currentLevel, isDark }: { onClose: () => void; cur
           <div className="cert-tint mt-5 flex items-start gap-2 rounded-2xl bg-[#16796E0D] p-4">
             <Award className="mt-0.5 h-4 w-4 shrink-0" style={{ color: teal }} />
             <p className="text-[12px] font-medium leading-relaxed" style={{ color: sub }}>
-              <b style={{ color: ink }}>{t("Satu sublevel = satu sertifikat.")}</b> {t("Begitu 16 sesi di satu sublevel tuntas, sertifikatnya terbit otomatis di tab ini — misal selesai A1.1 langsung lanjut A1.2. Kalau evaluasi pengajar menyatakan kamu sudah mampu, sublevel boleh dilompati.")}
+              <b style={{ color: ink }}>{t("Satu sublevel = satu sertifikat.")}</b> {t("Begitu kelasmu di satu sublevel tuntas (Private 16 sesi, Reguler 8 sesi), sertifikatnya terbit otomatis di tab ini — misal selesai A1.1 langsung lanjut A1.2. Kalau evaluasi pengajar menyatakan kamu sudah mampu, sublevel boleh dilompati.")}
             </p>
           </div>
 

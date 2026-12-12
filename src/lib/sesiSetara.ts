@@ -14,3 +14,26 @@ export function bobotSesi(r: { product_type?: string | null; duration?: string |
   const m = menitSesi(r);
   return r?.product_type === "Private" && m != null && m < 60 ? m / 60 : 1;
 }
+
+/**
+ * [sertifikat-reguler-8-v1] 12 Des 2026 (keputusan owner): sertifikat Kelas Reguler = 1 batch tuntas
+ * (8 sesi), BUKAN 16 sesi seperti Private, dengan kehadiran minimal 75% (6 dari 8).
+ * Pertemuan tanpa tanda alpa/izin/sakit dihitung hadir (presensi lama sering kosong).
+ * Kembaran: dashboard classProgress.ts, linguo-app suggest-reply, DB sertifikat_reguler_progres().
+ */
+export const REGULER_MIN_HADIR = 0.75;
+const TIDAK_HADIR = new Set(["alpa", "izin", "sakit"]);
+export function progresReguler(
+  total: number | null | undefined,
+  used: number | null | undefined,
+  jadwal: { status?: string | null; attendance_status?: string | null }[],
+): { total: number; jalan: number; hadir: number; minHadir: number; tuntas: boolean; terbit: boolean } {
+  const tot = Number(total) > 0 ? Number(total) : 8;
+  const selesai = jadwal.filter((s) => s.status === "completed");
+  const absen = selesai.filter((s) => TIDAK_HADIR.has(String(s.attendance_status || "").toLowerCase())).length;
+  const jalan = Math.min(tot, Math.max(Number(used) || 0, selesai.length));
+  const hadir = Math.max(0, Math.min(tot, Math.max(Number(used) || 0, selesai.length) - absen));
+  const minHadir = Math.ceil(tot * REGULER_MIN_HADIR);
+  const tuntas = jalan >= tot;
+  return { total: tot, jalan, hadir, minHadir, tuntas, terbit: tuntas && hadir >= minHadir };
+}

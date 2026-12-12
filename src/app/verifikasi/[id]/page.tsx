@@ -2,14 +2,14 @@
 // QR di pojok sertifikat (/akun → Certificates) mengarah ke sini dengan id
 // registrasi (UUID, tak bisa ditebak). Dibaca server-side pakai service role,
 // yang ditampilkan hanya data sertifikat: nama siswa, program, pengajar, sesi.
-// Sertifikat baru dianggap TERBIT kalau sessions_used >= sessions_total (paket per sesi: 16 sesi per level) —
+// Sertifikat baru dianggap TERBIT kalau sessions_used >= sessions_total (paket per sesi: 16 sesi per level; Reguler: 8 sesi) —
 // aturan yang sama dengan memo `certs` di src/app/akun/page.tsx.
 import { padananUjian } from "@/lib/levelEquivalence"; // [padanan-ujian-v1]
 import Link from "next/link";
 import { BadgeCheck, ShieldAlert, ShieldCheck } from "lucide-react";
 import { createClient } from "@supabase/supabase-js";
 import { sapaan } from "@/lib/teacherName"; // [panggilan-pengajar-v1]
-import { bobotSesi } from "@/lib/sesiSetara"; // [sertifikat-setara-60-v1]
+import { bobotSesi, progresReguler } from "@/lib/sesiSetara"; // [sertifikat-setara-60-v1]
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Verifikasi Sertifikat — Linguo.id", robots: { index: false, follow: false } };
@@ -35,7 +35,7 @@ async function ambil(id: string): Promise<Data | null> {
   });
   const { data: r } = await supabase
     .from("registrations")
-    .select("id, student_id, product_type, language, level, sessions_used, sessions_total, duration, students(name), teachers(name)")
+    .select("id, student_id, product_type, language, level, sessions_used, sessions_total, duration, students(name), teachers(name), regular_batches(total_sessions)")
     .eq("id", id)
     .maybeSingle();
   if (!r) return null;
@@ -44,13 +44,24 @@ async function ambil(id: string): Promise<Data | null> {
   let used = Number(reg.sessions_used) || 0;
   // [sertifikat-16-sesi-v1] Private paket < 16 sesi (bayar per sesi / paket 4–12 sesi) dijumlah per
   // bahasa + level dan baru terbit di sesi ke-16 — sama dengan memo `certs` di /akun.
-  // [sertifikat-reguler-16-v1] Reguler (batch 8 sesi, `sessions_total` sering NULL) ikut sejak 27 Okt 2026.
+  // Sesi Reguler level yang sama ikut menambah 16 sesi Private; sertifikat Reguler sendiri dihitung terpisah.
   const ikutGabung = (x: any) => {
     const t = Number(x.sessions_total) || 0;
     // [sertifikat-setara-60-v1] Private < 60 menit/sesi ikut digabung & dihitung setara 60 menit.
     return x.product_type === "Reguler" ? t < 16 : x.product_type === "Private" && t > 0 && (t < 16 || bobotSesi(x) < 1);
   };
-  if (ikutGabung(reg) && reg.student_id) {
+  let terbitReguler: boolean | null = null;
+  if (reg.product_type === "Reguler") {
+    // [sertifikat-reguler-8-v1] Reguler = 1 batch tuntas (8 sesi) + hadir ≥ 75%, sama dengan /akun.
+    const { data: jadwal } = await supabase
+      .from("schedules")
+      .select("status, attendance_status")
+      .eq("registration_id", reg.id);
+    const pr = progresReguler(total || Number(reg.regular_batches?.total_sessions) || 0, used, (jadwal as any[]) || []);
+    total = pr.total;
+    used = pr.jalan;
+    terbitReguler = pr.terbit;
+  } else if (ikutGabung(reg) && reg.student_id) {
     const { data: lain } = await supabase
       .from("registrations")
       .select("sessions_used, sessions_total, product_type, level, duration, pipeline_status, status")
@@ -72,7 +83,7 @@ async function ambil(id: string): Promise<Data | null> {
     pengajar: sapaan(reg.teachers?.name) || "Pengajar Linguo", // [panggilan-pengajar-v1] nama lengkap tak pernah tampil ke publik
     sesi: total,
     padanan: padananUjian(reg.language, reg.level)?.label || null,
-    terbit: total > 0 && used >= total,
+    terbit: terbitReguler ?? (total > 0 && used >= total),
     // sama persis dengan idNo di sertifikat
     noSertifikat: `LING-${String(reg.language || "XX").slice(0, 2).toUpperCase()}-${base}-${String(reg.id).replace(/\D/g, "").slice(0, 6).padStart(6, "0")}`,
   };
