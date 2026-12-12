@@ -13,6 +13,7 @@ import {
 } from "@/lib/simulations";
 import { officialScore, type SkillRaw } from "@/lib/simScore";
 import { getUiLang, useT } from "@/lib/uiLang"; // [ui-lang-switcher-v1]
+import KoreksiPengajar, { useKoreksi } from "./KoreksiPengajar"; // [sim-koreksi-pengajar-v1]
 import {
   ArrowLeft, BookOpen, Headphones, PenLine, Mic, Type, Trophy, Sparkles,
   CheckCircle2, XCircle, Lightbulb, MessageCircle, Target, MinusCircle,
@@ -156,7 +157,7 @@ function AnswerRow({ label, tone, letter, text, icon: Icon }: {
 }
 
 // Kartu pembahasan satu soal: soal → jawaban siswa vs kunci → alasan.
-export function ReviewCard({ r, no }: { r: ResultItem; no: number }) {
+export function ReviewCard({ r, no, dikoreksi }: { r: ResultItem; no: number; dikoreksi?: boolean }) {
   const q = r.question;
   const t = useT(); // [ui-lang-switcher-v1]
   const kIdx = keyIndexOf(q);
@@ -193,7 +194,7 @@ export function ReviewCard({ r, no }: { r: ResultItem; no: number }) {
           {r.correct === false && (
             <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-500"><XCircle className="h-3.5 w-3.5" />{t("Kurang tepat")}</span>
           )}
-          {r.ai_score != null && (
+          {r.ai_score != null && !dikoreksi && (
             <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 font-bold text-violet-600"><Sparkles className="h-3.5 w-3.5" />{t("Skor AI")} {r.ai_score}/100</span>
           )}
           {!answered && r.correct !== true && (
@@ -249,7 +250,7 @@ export function ReviewCard({ r, no }: { r: ResultItem; no: number }) {
         {/* Catatan penilai AI (writing/speaking) */}
         {r.ai_feedback && (
           <div className="rounded-xl border border-violet-100 bg-violet-50 px-3 py-2.5">
-            <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-violet-500"><Sparkles className="h-3 w-3" />{t("Catatan penilai")}</p>
+            <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-violet-500">{!dikoreksi && <Sparkles className="h-3 w-3" />}{dikoreksi ? t("Catatan pengajar") : t("Catatan penilai")}</p>
             <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-violet-800">{r.ai_feedback}</p>
           </div>
         )}
@@ -277,6 +278,9 @@ export default function ResultView({
   attemptId?: string | null; // [sim-certificate-v1] ada → tombol unduh sertifikat
 }) {
   const t = useT(); // [ui-lang-switcher-v1]
+  // [sim-koreksi-pengajar-v1] Writing/Speaking IELTS bisa dinilai ulang pengajar.
+  const koreksi = useKoreksi(attemptId, !preview && sim.test_type === "ielts");
+  const sudahDikoreksi = koreksi?.review?.status === "done";
   const pct = totals.max_score > 0 ? Math.round((totals.score / totals.max_score) * 100) : 0;
 
   // Nomor soal — samakan dgn tampilan saat mengerjakan: RESET ke 1 tiap bagian
@@ -479,7 +483,7 @@ export default function ResultView({
                           <div className="h-full rounded-full" style={{ width: `${gp}%`, background: gp >= 70 ? TEAL : gp >= 40 ? YELLOW : "#f43f5e" }} />
                         </div>
                         <p className="mt-1 text-[11px] text-slate-400">
-                          {s.detail}
+                          {sudahDikoreksi ? s.detail.replace(/^nilai AI .*$/, t("dikoreksi pengajar")) : s.detail}
                           {s.informational && ` · ${t("tidak dihitung di skala resmi ujian ini")}`}
                           {s.belowMin && ` · ${t("di bawah nilai minimum seksi")}`}
                         </p>
@@ -494,7 +498,7 @@ export default function ResultView({
               <div className="mt-4 flex items-start gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
                 <p className="text-[11px] leading-relaxed text-slate-500">
-                  {official.note}{" "}
+                  {sudahDikoreksi ? official.note.replace("dari penilaian AI", "dari koreksi pengajar") : official.note}{" "}
                   {official.estimateOnly
                     ? t("Rincian per subtes tak tersimpan pada pengerjaan ini, jadi angkanya diperkirakan dari total poin.")
                     : official.partial
@@ -579,6 +583,8 @@ export default function ResultView({
           )}
         </div>
 
+        {!preview && attemptId && <KoreksiPengajar attemptId={attemptId} status={koreksi} results={results} />}
+
         {/* ── CTA: lanjut belajar privat ─────────────────────────────────── */}
         {!preview && (
           <div className="mt-5 overflow-hidden rounded-2xl p-5 text-white sm:p-6" style={{ background: `linear-gradient(135deg, ${TEAL} 0%, ${TEAL_DEEP} 100%)` }}>
@@ -662,7 +668,7 @@ export default function ResultView({
           </p>
         ) : (
           <ol className="mt-4 space-y-3">
-            {shown.map(({ r, no }) => <ReviewCard key={r.question.id} r={r} no={no} />)}
+            {shown.map(({ r, no }) => <ReviewCard key={r.question.id} r={r} no={no} dikoreksi={sudahDikoreksi && (r.skill === "writing" || r.skill === "speaking")} />)}
           </ol>
         )}
 

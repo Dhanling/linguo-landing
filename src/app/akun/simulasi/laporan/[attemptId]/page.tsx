@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { fetchAttemptReview, fetchMyAttempts, getStudentInfo, testTypeLabel } from "@/lib/simulations";
 import { bestScores, officialScore, type OfficialScore } from "@/lib/simScore";
+import { supabase } from "@/lib/supabase-client";
 import {
   canIssueCertificate, certificateName, certificateNumber, maskedParticipantId, scoreReportFileTitle,
 } from "@/lib/simCertificate";
@@ -56,6 +57,15 @@ export default function LaporanSkorSimulasiPage() {
       // Lembar kosong / belum dinilai tak diterbitkan laporannya — sama seperti
       // sertifikat: "310 ITP" dari lembar yang tak diisi itu menyesatkan.
       if (!canIssueCertificate(attempt, official) || !official) { setState("notyet"); return; }
+      // [sim-koreksi-pengajar-v1] Writing/Speaking yang sudah dikoreksi pengajar tak lagi ditulis "nilai AI".
+      if (attempt.test_type === "ielts") {
+        const { data: kor } = await supabase.rpc("sim_review_status", { p_attempt: attemptId });
+        if (!alive) return;
+        if ((kor as any)?.review?.status === "done") {
+          official.skills.forEach((s) => { s.detail = s.detail.replace(/^nilai AI .*$/, "dikoreksi pengajar"); });
+          official.note = official.note.replace("dari penilaian AI", "dari koreksi pengajar");
+        }
+      }
 
       // Panel "Skor Terbaik": nilai tertinggi tiap seksi dari SEMUA pengerjaan
       // pada skala yang sama. Attempt yang sedang dibuka selalu ikut dihitung,

@@ -155,6 +155,13 @@ export async function POST(req: NextRequest) {
         headers: { Prefer: "return=minimal" },
         body: JSON.stringify({ email }),
       }),
+      // [sim-koreksi-pengajar-v1] Koreksi Pengajar di tagihan yang sama menempel ke
+      // pengerjaan lewat email — tanpa ini ia tak pernah tertaut.
+      rest(`simulation_reviews?external_id=eq.${encodeURIComponent(externalIdOf(inv))}&email=is.null`, {
+        method: "PATCH",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ email }),
+      }),
     ]);
 
     return NextResponse.json({ ...describe(inv, testType, email), activated: true });
