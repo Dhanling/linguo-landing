@@ -248,27 +248,37 @@ export const PERSONA_SUARA: { id: string; label: string; speaker: string }[] = [
   { id: "pria-tua", label: "Pria dewasa", speaker: "Algenib" },
 ];
 
-/* [tts-anak-v1] Suara ANAK untuk dek Kids (owner, 13 Des 2026: "sesuaikan untuk versi
-   anak cewek dan cowok, aksen Indonesia"). Google tak punya suara anak, jadi dibuat dari
-   penutur dewasa di locale yang SAMA (id-ID → aksen Indonesia asli): disintesis lebih
-   lambat `geser`× lalu diputar lebih cepat `geser`× → nada & formant naik, tempo tetap.
-   `dasar` = persona untuk locale tanpa Chirp (pt-PT Wavenet). Nomor = anak berbeda.
-   Pengolahannya di /api/tts (landing). Ubah speaker/geser → nama voice ikut berubah =
-   cache baru otomatis. 🔴 KEMBAR di dua repo (landing & admin). */
-export const PERSONA_ANAK: { id: string; speaker: string; geser: number; dasar: string }[] = [
-  { id: "anak-pi", speaker: "Zephyr", geser: 1.17, dasar: "wanita" },
-  { id: "anak-pi-2", speaker: "Aoede", geser: 1.2, dasar: "remaja-pi" },
-  { id: "anak-pa", speaker: "Umbriel", geser: 1.45, dasar: "pria" },
-  { id: "anak-pa-2", speaker: "Puck", geser: 1.4, dasar: "remaja-pa" },
-  { id: "anak-pa-3", speaker: "Fenrir", geser: 1.38, dasar: "pria" },
+/* [tts-anak-v2] Suara dek KIDS = Gemini TTS, bukan Chirp (owner, 13 Des 2026: "jangan
+   chirp yang kids, pake gemini tts aja"). Berlaku untuk SEMUA bahasa & semua suara di dek
+   Kids: tokoh anak, maskot, dan orang dewasa. Aksen ikut locale bahasanya (BIPA = id-ID).
+   `siapa` = profil suara yang dikirim ke Gemini (lihat ttsGemini.ts di landing), `geser` =
+   nada dinaikkan tipis sesudahnya supaya warnanya benar-benar anak, `cadangan` = persona
+   biasa kalau Gemini gagal (balasannya tak disimpan). Ganti speaker/geser/profil/model →
+   NAIKKAN VERSI_KIDS (folder cache + URL). 🔴 KEMBAR di dua repo (landing & admin). */
+export const VERSI_KIDS = "g38f2";
+export const MODEL_KIDS = "gemini-3.8-flash-tts";
+export type SiapaKids = "girl" | "boy" | "mascot" | "woman" | "man";
+export const PERSONA_KIDS: { id: string; speaker: string; geser: number; siapa: SiapaKids; cadangan: string }[] = [
+  { id: "anak-pi", speaker: "Leda", geser: 1.15, siapa: "girl", cadangan: "remaja-pi" },
+  { id: "anak-pi-2", speaker: "Zephyr", geser: 1.1, siapa: "girl", cadangan: "remaja-pi" },
+  { id: "anak-pa", speaker: "Iapetus", geser: 1.08, siapa: "boy", cadangan: "remaja-pa" },
+  { id: "anak-pa-2", speaker: "Umbriel", geser: 1.2, siapa: "boy", cadangan: "remaja-pa" },
+  { id: "anak-pa-3", speaker: "Puck", geser: 1.25, siapa: "mascot", cadangan: "remaja-pa" },
+  { id: "kids-ibu", speaker: "Kore", geser: 1, siapa: "woman", cadangan: "wanita" },
+  { id: "kids-ibu-2", speaker: "Gacrux", geser: 1, siapa: "woman", cadangan: "wanita-tua" },
+  { id: "kids-bapak", speaker: "Charon", geser: 1, siapa: "man", cadangan: "pria" },
+  { id: "kids-bapak-2", speaker: "Algenib", geser: 1, siapa: "man", cadangan: "pria-tua" },
 ];
-const anakPersona = (id?: string | null) =>
-  PERSONA_ANAK.find((p) => p.id === String(id ?? "").trim().toLowerCase()) ?? null;
-
-/** "<voice>~anak130" → { voice: "<voice>", geser: 1.3 }; voice biasa → geser 1. */
-export function pisahGeserAnak(voice: string): { voice: string; geser: number } {
-  const m = /^(.+)~anak(\d{3})$/.exec(voice);
-  return m ? { voice: m[1], geser: Number(m[2]) / 100 } : { voice, geser: 1 };
+export const personaKids = (id?: string | null) =>
+  PERSONA_KIDS.find((p) => p.id === String(id ?? "").trim().toLowerCase()) ?? null;
+/** Locale untuk Gemini Kids; null = bahasa tak dikenal. */
+export function localeKids(kode?: string | null): string | null {
+  const k = kodeDasar(kode);
+  return GEMINI_VOICES[k]?.locale ?? AZURE_VOICES[k]?.locale ?? localeChirp(kode);
+}
+function namaVoiceKids(kode: string | null | undefined, id?: string | null): string | null {
+  const p = personaKids(id), loc = localeKids(kode);
+  return p && loc ? `kids-${VERSI_KIDS}-${loc}-${p.id}` : null;
 }
 
 /** Aksen per bahasa → locale Chirp 3 HD. Yang pertama = bawaan (sama dengan CHIRP_LOCALES). */
@@ -311,16 +321,8 @@ export function localeAksen(kode?: string | null, aksen?: string | null): string
  * supaya cache lama tetap kena.
  */
 export function namaVoicePersona(kode?: string | null, persona?: string | null, aksen?: string | null): string | null {
-  // [tts-anak-v1] Anak: voice dasar + akhiran geser. Gemini/Azure tak didukung → suara biasa.
-  const anak = anakPersona(persona);
-  if (anak) {
-    if (penyediaTts(kode) !== "google") return null;
-    const loc = localeAksen(kode, aksen);
-    if (!loc) return null;
-    const dasar = PERSONA_OVERRIDE[loc]?.[anak.dasar]
-      ?? (VOICE_OVERRIDE[localeChirp(kode) as string] || VOICE_OVERRIDE[loc] ? null : `${loc}-Chirp3-HD-${anak.speaker}`);
-    return dasar ? `${dasar}~anak${Math.round(anak.geser * 100)}` : null;
-  }
+  // [tts-anak-v2] Persona Kids → Gemini, apa pun penyedia bahasanya.
+  if (personaKids(persona)) return namaVoiceKids(kode, persona);
   const p = personaSuara(persona);
   /* [tts-gemini-persona-v1] Bahasa Gemini (sv, kk): speaker prebuilt Gemini bernama sama
      dengan Chirp (Kore/Charon/Puck/…) → dialog tetap pria/wanita. Persona bawaan

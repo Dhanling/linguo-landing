@@ -22,7 +22,7 @@ import { toLangCode } from "@/lib/quiz/language";
 import { bacaSatuan } from "@/lib/satuanTts";
 import { KODE_CHIRP } from "@/lib/quizTts";
 import {
-  BATAS_TEKS_TTS, BUCKET_TTS, bersihkanTeksTts, jalurCacheTts, kataLepasTts, versiSuara, namaVoice, namaVoicePersona, voiceKunciTts,
+  BATAS_TEKS_TTS, BUCKET_TTS, VERSI_KIDS, personaKids, bersihkanTeksTts, jalurCacheTts, kataLepasTts, versiSuara, namaVoice, namaVoicePersona, voiceKunciTts,
 } from "@/lib/ttsVoice";
 
 /** Bahasa ini punya suara di /api/tts (Chirp 3 HD atau Azure Neural)? Beda
@@ -3061,11 +3061,12 @@ function ambilAudio(kode: string, teks: string, bolehSintesis: boolean, persona?
 
     // GET, bukan POST: balasannya boleh disimpan CDN Vercel + cache browser
     // (lihat header abadi di /api/tts) — POST tak pernah disimpan keduanya.
-    const alamatApi = `/api/tts?text=${encodeURIComponent(teks)}&lang=${encodeURIComponent(kode)}${voicePersona ? `&voice=${encodeURIComponent(persona!)}` : kataLepasTts(bersihkanTeksTts(teks)) ? "&kata=1" : ""}${segar ? "&segar=1" : ""}${versiSuara(kode) && `&sv=${versiSuara(kode)}`}`;
+    const alamatApi = `/api/tts?text=${encodeURIComponent(teks)}&lang=${encodeURIComponent(kode)}${voicePersona ? `&voice=${encodeURIComponent(persona!)}` : kataLepasTts(bersihkanTeksTts(teks)) ? "&kata=1" : ""}${segar ? "&segar=1" : ""}${voicePersona?.startsWith("kids-") ? `&kv=${VERSI_KIDS}` : ""}${versiSuara(kode) && `&sv=${versiSuara(kode)}`}`;
     const res = await fetch(alamatApi);
     if (!res.ok) return null;
-    const { audioContent } = await res.json();
+    const { audioContent, sementara } = await res.json();
     if (!audioContent) return null;
+    if (sementara) return audioContent as string; // [tts-anak-v2] suara cadangan: putar, jangan disimpan
     memori.set(kunci, audioContent);
     void keCacheTetap(kodeKunci, teks, audioContent);
     return audioContent as string;
@@ -3147,10 +3148,10 @@ const rapikan = (t: string, kode: string) => kanonikTeksTts(bacaSatuan(t, kode))
  * sudah di memori. Sengaja TIDAK menyintesis: sentuhan yang berakhir jadi
  * geseran halaman tak boleh menambah tagihan Chirp.
  */
-export function siapkanEbook(teksMentah: string, kode: string) {
+export function siapkanEbook(teksMentah: string, kode: string, suara?: string) {
   const teks = rapikan(teksMentah, kode);
   if (!teks || !bisaDibunyikan(kode)) return;
-  void ambilAudio(kode, teks, false);
+  void ambilAudio(kode, teks, false, suara);
 }
 
 /* [tts-pramuat-slide-v1] Laporan owner 16 Nov 2026: klik kalimat/kata di slide
@@ -3191,6 +3192,11 @@ export function pramuatTeks(daftar: Array<{ teks: string; sintesis?: boolean; su
   pompaPramuat();
 }
 
+/** [tts-anak-v2] Persona sebuah elemen ber-TTS: milik pembicaranya, atau bawaan kartu (dek Kids). */
+export function suaraElemen(el: HTMLElement): string | undefined {
+  return el.dataset.ucapSuara || el.closest<HTMLElement>("[data-suara-bawaan]")?.dataset.suaraBawaan || undefined;
+}
+
 /** Kumpulkan teks bersuara ([data-ucap]) di dalam sebuah kartu slide — kalimat,
  *  tombol putar & opsi dulu, kata lepas belakangan. */
 export function teksUcapDiElemen(akar: ParentNode | null): Array<{ teks: string; sintesis: boolean; suara?: string }> {
@@ -3201,7 +3207,9 @@ export function teksUcapDiElemen(akar: ParentNode | null): Array<{ teks: string;
     const t = (el.dataset.lafal || el.dataset.ucap || el.dataset.ucapOpsi || "").trim();
     if (!t) return;
     const kata = el.dataset.ucapKonteks !== undefined && !/\s/.test(t);
-    (kata ? belakang : depan).push({ teks: t, sintesis: true, ...(el.dataset.ucapSuara ? { suara: el.dataset.ucapSuara } : {}) });
+    // [tts-anak-v2] Dek Kids: kata lepas di dalam kalimat baru disintesis saat diklik (Gemini berbayar per permintaan).
+    const suara = suaraElemen(el);
+    (kata ? belakang : depan).push({ teks: t, sintesis: !(kata && suara && personaKids(suara)), ...(suara ? { suara } : {}) });
   });
   return [...depan, ...belakang];
 }

@@ -3,6 +3,7 @@
  * Gemini membalas PCM 16-bit (kadang sudah berbungkus WAV) → dijadikan mp3 di
  * sini supaya bucket `tts-cache` tetap satu tipe berkas dan klien tak berubah. */
 import { Mp3Encoder } from "@breezystack/lamejs";
+import type { SiapaKids } from "@/lib/ttsVoice";
 
 const KBPS = 64;
 const RATE_BAWAAN = 24000;
@@ -40,6 +41,11 @@ export function pcmKeMp3(pcm: Int16Array, rate: number): string {
 /** base64 mp3 untuk sepotong teks, atau lempar Error. */
 /** @param bahasa nama bahasa Inggris ("Swedish"); @param locale BCP-47 ("sv-SE"). [tts-gemini-bahasa-v1] */
 export async function sintesisGemini(model: string, speaker: string, teks: string, _bahasa?: string, locale?: string): Promise<string> {
+  const { pcm, rate } = await pcmGemini(model, speaker, teks, locale);
+  return pcmKeMp3(pcm, rate);
+}
+
+async function pcmGemini(model: string, speaker: string, teks: string, locale?: string): Promise<{ pcm: Int16Array; rate: number }> {
   const kunci = process.env.GEMINI_API_KEY || "";
   if (!kunci) throw new Error("gemini: GEMINI_API_KEY belum dipasang");
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -64,5 +70,62 @@ export async function sintesisGemini(model: string, speaker: string, teks: strin
   if (!inline?.data) throw new Error("gemini: balasan tanpa audio");
   const { pcm, rate } = keluarkanPcm(Buffer.from(inline.data, "base64"), String(inline.mimeType || ""));
   if (!pcm.length) throw new Error("gemini: audio kosong");
-  return pcmKeMp3(pcm, rate);
+  return { pcm, rate };
+}
+
+/* ── [tts-anak-v2] Dek Kids ────────────────────────────────────────────────
+   Gaya "anak" hanya aman lewat format AUDIO PROFILE … TRANSCRIPT: diuji 13 Des 2026,
+   "Say in the voice of …: teks" SELALU ikut terbaca, systemInstruction ditolak 400. */
+const PROFIL: Record<SiapaKids, string> = {
+  girl: "an 8-year-old girl. A real little girl in primary school, not an adult. Very high-pitched, small, thin, bright child's voice.",
+  boy: "an 8-year-old boy. A real little boy in primary school, not an adult. Very high-pitched, small, thin, bright child's voice.",
+  mascot: "a playful little cartoon animal boy. High-pitched, silly, bouncy child's voice, not an adult.",
+  woman: "a warm, friendly adult woman talking to children.",
+  man: "a warm, friendly adult man talking to children.",
+};
+
+function promptKids(siapa: SiapaKids, teks: string, locale: string): string {
+  let bahasa = locale;
+  try { bahasa = new Intl.DisplayNames(["en"], { type: "language" }).of(locale) || locale; } catch { /* pakai kode */ }
+  return `# AUDIO PROFILE: ${PROFIL[siapa]}
+
+### DIRECTOR'S NOTES
+Style: playful, natural, cheerful.
+Language and accent: native speaker of ${bahasa}.
+Pace: slow and clear, for children learning the language.
+
+#### TRANSCRIPT
+${teks}`;
+}
+
+/** Naikkan nada + formant `k`× (tempo ikut naik sedikit): baca sampel k× lebih rapat,
+ *  dengan sinc berjendela supaya frekuensi di atas batas tak melipat balik. */
+function geserNada(pcm: Int16Array, k: number): Int16Array {
+  if (k === 1) return pcm;
+  const N = 12, out = new Int16Array(Math.floor(pcm.length / k));
+  for (let i = 0; i < out.length; i++) {
+    const x = i * k, c = Math.floor(x);
+    let jml = 0, bobot = 0;
+    for (let n = c - N + 1; n <= c + N; n++) {
+      if (n < 0 || n >= pcm.length) continue;
+      const d = x - n, z = (Math.PI * d) / k;
+      const w = (Math.abs(d) < 1e-9 ? 1 : Math.sin(z) / z) * (0.5 + 0.5 * Math.cos((Math.PI * d) / (N + 1)));
+      jml += pcm[n] * w; bobot += w;
+    }
+    out[i] = Math.max(-32768, Math.min(32767, Math.round(bobot ? jml / bobot : 0)));
+  }
+  return out;
+}
+
+/** base64 mp3 suara tokoh Kids. Audio yang jauh kepanjangan = instruksinya ikut terbaca → ulang, lalu gagal. */
+export async function sintesisGeminiKids(
+  model: string, p: { speaker: string; geser: number; siapa: SiapaKids }, teks: string, locale: string,
+): Promise<string> {
+  const batas = 2.4 + teks.length * 0.17;
+  for (let coba = 0; coba < 2; coba++) {
+    const { pcm, rate } = await pcmGemini(model, p.speaker, promptKids(p.siapa, teks, locale), locale);
+    const detik = pcm.length / rate;
+    if (detik >= 0.25 && detik <= batas) return pcmKeMp3(geserNada(pcm, p.geser), rate);
+  }
+  throw new Error("gemini kids: durasi janggal");
 }

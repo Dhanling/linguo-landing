@@ -42,8 +42,8 @@ const KOLAM: Record<Gender, string[]> = {
   m: ["pria", "pria-tua", "remaja-pa"],
 };
 
-/* [tts-anak-v1] Dek Kids: tokoh anak bersuara anak (PERSONA_ANAK di ttsVoice.ts), orang
-   dewasa tetap dewasa. Tokoh tetap punya suara TETAP di semua sesi; maskot (Koko, Buzzy,
+/* [tts-anak-v1] Dek Kids: tokoh anak bersuara anak (PERSONA_KIDS di ttsVoice.ts), orang
+   dewasa tetap dewasa — semuanya Gemini TTS [tts-anak-v2]. Tokoh tetap punya suara TETAP di semua sesi; maskot (Koko, Buzzy,
    Galo) memakai suara ketiga supaya tak tertukar dengan Bima/Leo/Ben. */
 const SUARA_TOKOH_ANAK: Record<string, string> = {
   Sari: "anak-pi", Mia: "anak-pi", Rita: "anak-pi", Lucy: "anak-pi-2", Ana: "anak-pi-2",
@@ -53,9 +53,17 @@ const SUARA_TOKOH_ANAK: Record<string, string> = {
 const DEWASA = /^(ayah|ibu|bapak|pak|bu|mama|mami|papa|papi|mbak|mas|teh|uni|uda|bang|abang|cak|daeng|om|tante|paman|bibi|kakek|nenek|opa|oma|guru|polisi|petugas|penjual|dokter|perawat|sopir|kasir|pelayan|nona|tuan|nyonya|buaya|raja|ratu|mr|mrs|ms|miss|sir|teacher|mom|mum|mummy|mommy|dad|daddy|grandma|grandpa|granny|uncle|aunt|doctor|nurse|police|waiter|waitress|driver|man|woman|shopkeeper|seller|professora?|senhora?|m[ãa]e|pai|av[óô]|tio|tia|dona|seu)(?![\p{L}])/iu;
 const KOLAM_ANAK: Record<Gender, string[]> = { f: ["anak-pi", "anak-pi-2"], m: ["anak-pa", "anak-pa-2", "anak-pa-3"] };
 
+/** Suara dek Kids di luar dialog (kartu kosakata, kuis, contoh). */
+export const SUARA_BAWAAN_KIDS = "anak-pi";
+const KE_KIDS: Record<string, string> = {
+  wanita: "kids-ibu", "wanita-tua": "kids-ibu-2", "remaja-pi": "kids-ibu-2",
+  pria: "kids-bapak", "pria-tua": "kids-bapak-2", "remaja-pa": "kids-bapak-2",
+};
+
 function personaDialogAnak(urut: string[]): Map<string, string> {
   const dewasa = urut.filter((n) => !SUARA_TOKOH_ANAK[n] && DEWASA.test(n));
-  const out = dewasa.length ? personaDialog(dewasa) : new Map<string, string>();
+  const out = new Map<string, string>();
+  if (dewasa.length) personaDialog(dewasa).forEach((v, n) => out.set(n, KE_KIDS[v] ?? "kids-ibu"));
   const anak = urut.filter((n) => !out.has(n));
   anak.forEach((n) => { if (SUARA_TOKOH_ANAK[n]) out.set(n, SUARA_TOKOH_ANAK[n]); });
   anak.filter((n) => !out.has(n)).forEach((n) => {

@@ -44,7 +44,8 @@ import { RectFlag } from "@/components/RectFlag";
 import {
   bisaDibunyikan, bukaKunciAudio, hentikanEbookTts, siapkanEbook, ucapkanEbook, audioEbookAktif, jagaHangatTts, pramuatTeks, teksUcapDiElemen
 } from "@/lib/ebookTts";
-import { personaDialog } from "@/lib/suaraPenutur";
+import { SUARA_BAWAAN_KIDS, personaDialog } from "@/lib/suaraPenutur";
+import { KonteksSuaraKids, useSuaraKids } from "@/lib/suaraKids"; // [tts-anak-v2]
 import { bahasaIbrani, lafalKalimat, lafalKata, translitBertanya, vokalKataIbrani } from "@/lib/ibraniTts";
 // [slide-arti-v1] Arti kata yang SAMA dengan kartu ketuk-kata reader e-book
 // (cache memori → localStorage → cache bersama di server).
@@ -164,7 +165,9 @@ function tampilGulir(e: { currentTarget: EventTarget }) {
 const KARTU_KETUK = "cursor-pointer transition-[transform,box-shadow] duration-200 ease-out hover:z-10 hover:scale-[1.025] hover:shadow-lg";
 
 // [dialog-suara-penutur-v1] `suara` = persona TTS pembicara dialog (lihat suaraPenutur.ts). Kembar dashboard.
-function Ucap({ teks, lang, kalimat = true, peran, translit, suara }: { teks: string; lang?: string | null; kalimat?: boolean; peran?: Array<Peran | null>; translit?: string; suara?: string }) {
+function Ucap({ teks, lang, kalimat = true, peran, translit, suara: suaraSendiri }: { teks: string; lang?: string | null; kalimat?: boolean; peran?: Array<Peran | null>; translit?: string; suara?: string }) {
+  const suaraKids = useSuaraKids();
+  const suara = suaraSendiri ?? suaraKids;
   const [aktif, setAktif] = useState<number | null>(null);
   // [tts-karaoke-v1] Indeks kepingan yang sedang dibaca saat TTS satu kalimat diputar.
   const [baca, setBaca] = useState<number | null>(null);
@@ -311,7 +314,7 @@ function Ucap({ teks, lang, kalimat = true, peran, translit, suara }: { teks: st
           // [vc-slide-ketuk-tts-v1] data-ucap = teks yang dibunyikan; dibaca saat
           // slide dipotret untuk Kelas Video supaya kotak katanya ikut terbawa.
           <span key={i} role="button" tabIndex={-1} data-ucap={kata} data-lafal={kataTts !== kata ? kataTts : undefined} data-ucap-konteks={utuh}
-            onMouseEnter={(e) => { siapkanEbook(kataTts, lang); bukaLup(b.replace(TEPI_LUP, ""), e.currentTarget); }}
+            onMouseEnter={(e) => { siapkanEbook(kataTts, lang, suara); bukaLup(b.replace(TEPI_LUP, ""), e.currentTarget); }}
             onMouseLeave={() => setLup((l) => (l && l.kata === b.replace(TEPI_LUP, "") ? null : l))}
             onClick={bunyikan(kata, i, kataTts)}
             className="cursor-pointer rounded-[0.25em] transition-colors hover:bg-teal-100/80"
@@ -667,7 +670,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
         <div className="mt-[1.6cqh] flex min-h-0 flex-1 flex-col gap-[1.2cqh]" style={{ fontSize: "clamp(0.62rem, 1.45cqw, 1.05rem)" }}>
           <div className="min-h-0 flex-1">
             <SlideVisual visual={s.visual} aksen={tema.aksen} lang={lang}
-              ucap={lang && bisaDibunyikan(lang) ? (t) => { bukaKunciAudio(); return ucapkanEbook(t, lang); } : undefined /* [slide-banding-karaoke-v1] hasil "ok" = audio mulai → karaoke */}
+              ucap={lang && bisaDibunyikan(lang) ? (t) => { bukaKunciAudio(); return ucapkanEbook(t, lang, 1, s.kids ? SUARA_BAWAAN_KIDS : undefined); } : undefined /* [slide-banding-karaoke-v1] hasil "ok" = audio mulai → karaoke */}
               siapkan={lang && bisaDibunyikan(lang) ? (t) => siapkanEbook(t, lang) : undefined} />
           </div>
           {s.note && <p className={`shrink-0 rounded-xl border border-amber-200 bg-amber-50 px-[2.2cqw] text-amber-800 ${s.visual.kind === "tabel" ? "py-[0.6cqh] text-[0.74em] leading-snug" : "py-[0.9cqh] text-[0.86em]"}`}>{s.note}</p>}
@@ -822,7 +825,8 @@ export function SlideCard({ s, showAnswers, lang, className = "" }: {
   return (
     // `container-type: size` bikin clamp(...cqw) menskala ikut LEBAR KARTU, bukan
     // lebar layar — itu yang bikin teks slide ikut membesar saat fullscreen.
-    <div data-slide-card onClick={ketukKartuUcap} className={`relative flex flex-col overflow-hidden text-left ${className}`}
+    <KonteksSuaraKids.Provider value={s.kids ? SUARA_BAWAAN_KIDS : undefined}>
+    <div data-slide-card data-suara-bawaan={s.kids ? SUARA_BAWAAN_KIDS : undefined} onClick={ketukKartuUcap} className={`relative flex flex-col overflow-hidden text-left ${className}`}
       style={{ containerType: "size", contain: "layout", background: tema.bg, color: "#1f2937" }}>
       <style>{CSS_TERANG + CSS_JAWAB}</style>
       {/* [slide-tema-v1] Dekor: dua lingkaran warna + watermark logo. Semuanya
@@ -885,6 +889,7 @@ export function SlideCard({ s, showAnswers, lang, className = "" }: {
         <span>© PT. Linguo Edu Indonesia</span>
       </div>
     </div>
+    </KonteksSuaraKids.Provider>
   );
 }
 

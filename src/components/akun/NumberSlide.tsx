@@ -1,3 +1,4 @@
+import { useSuaraKids } from "@/lib/suaraKids";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { Volume2 } from 'lucide-react';
 import type { MateriSlide } from '@/lib/materiSlides';
@@ -37,6 +38,7 @@ export default function NumberSlide({ slide, theme, lang, renderSpeech }: {
   slide: MateriSlide; theme: NumberTheme; lang?: string | null;
   renderSpeech: (text: string, translit?: string) => ReactNode;
 }) {
+  const suaraKids = useSuaraKids(); // [tts-anak-v2]
   const { entries, labels, initial, groupFor } = prepareNumberSlide(slide, theme);
   const [selected, setSelected] = useState(initial);
   const id = useId();
@@ -49,7 +51,7 @@ export default function NumberSlide({ slide, theme, lang, renderSpeech }: {
     if (!canSpeak) return;
     bukaKunciAudio();
     hentikanEbookTts();
-    void ucapkanEbook(text, code);
+    void ucapkanEbook(text, code, 1, suaraKids);
   };
   const select = (label: string, read: boolean) => {
     setSelected(label);

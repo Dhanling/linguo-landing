@@ -1,3 +1,4 @@
+import { useSuaraKids } from "@/lib/suaraKids";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { UsersRound, Volume2 } from 'lucide-react';
 import type { MateriSlide } from '@/lib/materiSlides';
@@ -10,6 +11,7 @@ const PAGE_SIZE = 4;
 export default function PersonalPronounSlide({ slide, theme, lang, renderSpeech }: {
   slide: MateriSlide; theme: NumberTheme; lang?: string | null; renderSpeech: (text: string, translit?: string) => ReactNode;
 }) {
+  const suaraKids = useSuaraKids(); // [tts-anak-v2]
   const all = personalPronouns(slide);
   const tabs = PERSON_TABS.filter(tab => all.some(entry => entry.tab === tab.id));
   const [selected, setSelected] = useState<PersonTab>(tabs[0]?.id || 'related');
@@ -24,7 +26,7 @@ export default function PersonalPronounSlide({ slide, theme, lang, renderSpeech 
   useEffect(() => () => hentikanEbookTts(), []);
   const speak = (text: string) => {
     if (!bisaDibunyikan(code)) return;
-    bukaKunciAudio(); hentikanEbookTts(); void ucapkanEbook(text, code);
+    bukaKunciAudio(); hentikanEbookTts(); void ucapkanEbook(text, code, 1, suaraKids);
   };
   const select = (next: PersonTab, read: boolean) => {
     setSelected(next); setPage(0); hentikanEbookTts();

@@ -24,10 +24,8 @@ import os from "node:os";
 import path from "node:path";
 import {
   AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, GEMINI_VOICES, bersihkanTeksTts,
-  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, pisahGeserAnak, voiceKunciTts,
+  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, MODEL_KIDS, localeKids, personaKids, voiceKunciTts,
 } from "@/lib/ttsVoice";
-
-import { audioConfigAnak, mp3Anak } from "@/lib/ttsAnak"; // [tts-anak-v1]
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -277,6 +275,29 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   if (langBase && !penyedia) {
     return { status: 422, body: { error: `lang tidak didukung: ${langBase}` } };
   }
+  // [tts-anak-v2] Dek Kids → Gemini TTS untuk semua bahasa, sebelum penyedia lain.
+  const kids = langBase && !paksaGoogle ? personaKids(typeof suaraMentah === "string" ? suaraMentah : null) : null;
+  if (kids) {
+    const voiceKids = namaVoicePersona(langBase, kids.id) as string;
+    const jalurKids = jalurCache(voiceKids, text);
+    const ada = await dariCache(jalurKids);
+    if (ada && !senyap(ada)) return { status: 200, body: { audioContent: ada, cached: true }, abadi: true };
+    if (ip && !(await batasLaju(`tts:${ip}`, 3600, 400))) {
+      return { status: 429, body: { error: "Terlalu banyak permintaan suara — coba lagi nanti." } };
+    }
+    try {
+      const { sintesisGeminiKids } = await import("@/lib/ttsGemini");
+      const audioContent = await sintesisGeminiKids(MODEL_KIDS, kids, text, localeKids(langBase) as string);
+      after(() => keCache(jalurKids, audioContent));
+      return { status: 200, body: { audioContent }, abadi: true };
+    } catch (e: any) {
+      // Kuota/kredit Gemini habis → suara biasa supaya kelas tak bisu. Tidak disimpan CDN
+      // maupun klien (`sementara`), jadi klik berikutnya mencoba Gemini lagi.
+      console.warn("[tts] gemini kids gagal, pakai cadangan:", String(e?.message || e).slice(0, 160));
+      const h = await sintesis(teksMentah, langMentah, kids.cadangan, aksenMentah);
+      return { status: h.status, body: { ...h.body, sementara: true } };
+    }
+  }
   // Bahasa Azure tapi kuncinya belum terpasang: turun ke suara Google lama
   // kalau ada; kalau tidak, 503 (bukan 422 — bahasanya didukung, servernya
   // yang belum siap) supaya klien tetap jatuh ke suara browser.
@@ -387,9 +408,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   }
 
   const token = (await tokenAwal) ?? (await getAccessToken());
-  // [tts-anak-v1] "<voice>~anak130" → voice aslinya + faktor geser nada.
-  const { voice: voiceAsli, geser } = pisahGeserAnak(voice);
-  const voiceSintesis = kataLepas ? ((await voiceKata(languageCode, token)) ?? voice) : voiceAsli;
+  const voiceSintesis = kataLepas ? ((await voiceKata(languageCode, token)) ?? voice) : voice;
   // [tts-senyap-v1] Senyap → ulang dengan variasi kecil (kapital, tanda baca):
   // hasil Chirp untuk kata lepas acak — "ja" senyap, "Ja" bersuara, "ja!" bersuara.
   const kapital = text.charAt(0).toLocaleUpperCase() + text.slice(1);
@@ -402,7 +421,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
       body: JSON.stringify({
         input: { text: t },
         voice: { languageCode, name: voiceSintesis },
-        audioConfig: geser === 1 ? { audioEncoding: ENCODING } : audioConfigAnak(geser),
+        audioConfig: { audioEncoding: ENCODING },
       }),
     });
     if (!res.ok) {
@@ -410,7 +429,6 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
       return { status: 502, body: { error: "tts failed", detail: detail.slice(0, 300) } };
     }
     j = await res.json();
-    if (geser !== 1 && j.audioContent) j = { audioContent: mp3Anak(j.audioContent) };
     if (!chirpLocale || !j.audioContent || !senyap(j.audioContent)) break;
   }
   // Tetap senyap sesudah semua percobaan: kirim apa adanya, tapi jangan disimpan.
