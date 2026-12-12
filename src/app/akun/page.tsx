@@ -39,6 +39,7 @@ import { RectFlag } from "@/components/RectFlag";
 import KodeAfiliatorField from "@/components/KodeAfiliatorField"; // [kode-afiliator-semua-gerbang-v1]
 import SambutanSiswaLunas from "@/components/akun/SambutanSiswaLunas"; // [sambut-siswa-lunas-v1]
 import EbookPanduan, { type LangkahPanduan } from "@/components/akun/EbookPanduan"; // [sambut-siswa-lunas-v1] tur dashboard
+import { cekPengujiLingcore, bukaLingcoreBeta } from "@/lib/lingcoreBeta"; // [lingcore-beta-intern-v1]
 import OnboardingBelanja, { type KategoriBelanja } from "@/components/akun/OnboardingBelanja"; // [onboarding-belanja-v1] produk digital ikut ditawarkan di onboarding
 
 import PaymentCard, { calculateDefaultAmount } from '@/components/PaymentCard';
@@ -3420,6 +3421,10 @@ export default function AkunPage() {
   const [loginCode, setLoginCode] = useState("");
   const [codeError, setCodeError] = useState("");
   const [showOnboarding, setShowOnboarding] = useState(false);
+  // [lingcore-beta-intern-v1] anak intern aktif = penguji Lingcore (Beta): tanpa onboarding,
+  // dan dapat kartu pintu masuk Lingcore di Beranda.
+  const [pengujiLingcore, setPengujiLingcore] = useState(false);
+  const [bukaLingcore, setBukaLingcore] = useState(false);
   const [showSuccessAnim, setShowSuccessAnim] = useState(false); // [linguo-patch:onboarding-success-lottie-v1]
   const [wizardCompleted, setWizardCompleted] = useState(false);
   const [wizardData, setWizardData] = useState<{program:string;lang:string;testType:string;exp:string}|null>(null);
@@ -3896,6 +3901,8 @@ export default function AkunPage() {
 
   async function loadStudentData(email: string, silent = false) {
     if (!silent) setDataLoading(true);
+    // [lingcore-beta-intern-v1] dicek sejajar dengan query siswa, bukan menambah antrean
+    const pengujiP = cekPengujiLingcore(supabase, email);
     try {
       // [akun-student-kembar-v1] JANGAN pakai .maybeSingle() di sini. Tabel
       // `students` tidak punya unique constraint di `email`, dan kenyataannya ada
@@ -3969,6 +3976,36 @@ export default function AkunPage() {
             } catch {}
           }
         }
+      }
+
+      // [lingcore-beta-intern-v1] Anak intern aktif: login pertama langsung ke dashboard —
+      // tanpa wizard onboarding dan tanpa diminta nomor WA (nama & nomornya sudah ada di
+      // data intern). Baris students dibuat/dilengkapi dari data itu.
+      const penguji = await pengujiP;
+      setPengujiLingcore(!!penguji);
+      if (penguji && user?.id) {
+        if (!studentData) {
+          const { data: inserted } = await supabase
+            .from("students")
+            .insert({
+              name: penguji.nama || user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Siswa",
+              email: user?.email,
+              ...(penguji.whatsapp ? { whatsapp: penguji.whatsapp } : {}),
+              avatar_url: await fotoOauthAsli(user?.user_metadata?.avatar_url ?? user?.user_metadata?.picture),
+            })
+            .select("id, name, email, whatsapp, avatar_url")
+            .single();
+          if (inserted) studentData = inserted;
+        } else if (!studentData.whatsapp && penguji.whatsapp) {
+          const { data: dilengkapi } = await supabase
+            .from("students")
+            .update({ whatsapp: penguji.whatsapp })
+            .eq("id", studentData.id)
+            .select("id, name, email, whatsapp, avatar_url")
+            .single();
+          if (dilengkapi) studentData = dilengkapi;
+        }
+        try { localStorage.setItem(`linguo_onboarded_${user.id}`, "true"); } catch {}
       }
 
       // Auto-sync avatar dari OAuth metadata kalo student udah ada tapi avatar_url null
@@ -4104,7 +4141,7 @@ export default function AkunPage() {
       const sudahOnboarding =
         !!localStorage.getItem(`linguo_onboarded_${studentData.id}`) ||
         !!localStorage.getItem(`linguo_onboarded_${user?.id || email}`);
-      if (regs.length === 0 && !sudahOnboarding) {
+      if (regs.length === 0 && !sudahOnboarding && !penguji) { // [lingcore-beta-intern-v1]
         setShowOnboarding(true);
       }
 
@@ -5303,6 +5340,30 @@ export default function AkunPage() {
                            menitipkan modul mana yang readernya harus terbuka. */
                         onOpenEbook={(purchaseId) => { setBukaEbook(purchaseId); setActiveTab("pustaka"); }}
                       />
+
+                      {/* [lingcore-beta-intern-v1] Pintu masuk Lingcore (Beta) — hanya penguji
+                          (anak intern aktif). Dibuka di tab baru, sesi ikut diserahkan. */}
+                      {pengujiLingcore && !previewMode && (
+                        <section className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0F6E6E] to-[#1A9E9E] p-5 text-white shadow-sm">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <h2 className="text-[18px] font-extrabold">Lingcore</h2>
+                              <span className="rounded-full bg-[#F2CB05] px-2 py-0.5 text-[11px] font-extrabold text-[#12172B]">BETA</span>
+                            </div>
+                            <p className="mt-1 text-[13px] leading-relaxed text-white/90">
+                              Kamu termasuk penguji pertama aplikasi belajar bahasa Linguo. Coba pelajarannya, lalu kirim masukan lewat tombol bendera di dalamnya.
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            disabled={bukaLingcore}
+                            onClick={() => { setBukaLingcore(true); void bukaLingcoreBeta(supabase).finally(() => setBukaLingcore(false)); }}
+                            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-white px-5 text-[14px] font-bold text-[#0F6E6E] hover:bg-white/90 disabled:opacity-70"
+                          >
+                            {bukaLingcore ? <Loader2 className="h-4 w-4 animate-spin" /> : <Rocket className="h-4 w-4" />} Buka Lingcore
+                          </button>
+                        </section>
+                      )}
 
                       {/* [promo-paket-level-v1] hilang sendiri sesudah 31 Jan 2027 */}
                       <PromoPaketLevel program="Private" />
