@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
         external_id: externalId,
         amount: st.price,
         payer_email: email,
-        description: "Koreksi Pengajar Simulasi IELTS (Writing & Speaking)",
+        description: "Koreksi Pengajar Simulasi IELTS (Writing & Speaking) + konsultasi 30 menit",
         currency: "IDR",
         invoice_duration: 86400,
         should_send_email: true,

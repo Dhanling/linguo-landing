@@ -117,7 +117,7 @@ export default function KoreksiPengajar({ attemptId, status, results }: {
           <UserCheck className="h-5 w-5" style={{ color: TEAL }} />{t("Koreksi Writing & Speaking oleh pengajar")}
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-          {t("Nilai Writing dan Speaking di atas berasal dari AI. Pengajar bisa menilai ulang jawabanmu per kriteria resmi IELTS dan menuliskan apa yang perlu diperbaiki. Skor simulasimu ikut diperbarui.")}
+          {t("Nilai Writing dan Speaking di atas berasal dari AI. Pengajar bisa menilai ulang jawabanmu per kriteria resmi IELTS dan menuliskan apa yang perlu diperbaiki. Skor simulasimu ikut diperbarui. Sudah termasuk konsultasi 30 menit dengan pengajar untuk membahas hasilnya.")}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
           <button type="button" onClick={beli} disabled={busy}
@@ -159,6 +159,7 @@ export default function KoreksiPengajar({ attemptId, status, results }: {
         <p className="mt-1 text-sm text-slate-500">
           {r.reviewer_name && <>{t("Dikoreksi oleh")} {r.reviewer_name}. </>}{t("Skor di atas sudah memakai nilai ini.")}
         </p>
+        <p className="mt-1 text-sm text-slate-500">{t("Konsultasi 30 menit dengan pengajar dijadwalkan lewat WhatsApp admin Linguo.")}</p>
         <Catatan judul={t("Ringkasan")} isi={r.summary} />
       </div>
       {esai.map((x, i) => {
