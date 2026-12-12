@@ -10,6 +10,7 @@
 import Link from "next/link";
 import styles from "./links.module.css";
 import Image from "next/image";
+import { connection } from "next/server";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, YouTubeIcon } from "@/components/BrandIcons";
 
@@ -37,7 +38,9 @@ const SOCIAL_ICON: { match: string; label: string; Icon: typeof InstagramIcon }[
 
 const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
-export default function LinksPage() {
+export default async function LinksPage() {
+  // Harga ETP mengikuti tanggal pada saat halaman dibuka, bukan saat build.
+  await connection();
   const socials = F.social
     .map((url) => {
       const meta = SOCIAL_ICON.find((s) => url.includes(s.match));
@@ -100,6 +103,7 @@ export default function LinksPage() {
         <nav aria-label="Tautan resmi Linguo" className="mt-4 w-full space-y-2.5">
           {BIO_LINKS.map((item, index) => {
             const external = isExternal(item.href);
+            const note = item.note;
             const className = `${styles.card} ${item.highlight ? styles.highlight : ""} group`;
             const inner = (
               <>
@@ -108,9 +112,9 @@ export default function LinksPage() {
                 </span>
                 <span className="min-w-0 flex-1 py-3">
                   <span className="block text-[13px] sm:text-[15px] font-bold leading-snug tracking-tight">{item.label}</span>
-                  {item.note && (
+                  {note && (
                     <span className={`mt-1 block text-[11px] sm:text-xs leading-relaxed ${item.highlight ? "text-teal-50/90" : "text-slate-500"}`}>
-                      {item.note}
+                      {note}
                     </span>
                   )}
                 </span>
