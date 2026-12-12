@@ -11,6 +11,7 @@
 // grup). Nomor WA & sosial media JANGAN diketik ulang — ambil dari BRAND_FACTS.
 // =============================================================================
 import { BRAND_FACTS } from "@/lib/brand-facts";
+import { ETP_TOTAL_SESI, getEtpPriceLabel } from "@/lib/etpPricing";
 
 export type BioLink = {
   /** Teks tombol. */
@@ -31,7 +32,12 @@ const PENGADUAN_WA = `https://wa.me/6281320113243?text=${encodeURIComponent("Hal
 export const BIO_LINKS: BioLink[] = [
   { illustration: "support", label: "Customer Support", note: "Chat WhatsApp admin Linguo", href: CS_WA, highlight: true },
   { illustration: "reguler", label: "Pendaftaran Kelas Reguler", note: "Gelombang Jan 2027 · 6 bahasa · early bird 250rb s.d. 20 Des", href: "/jadwal-kelas-reguler" },
-  { illustration: "test-prep", label: "Pendaftaran Kelas TOEFL/IELTS Prep", note: "300rb / 2 bulan", href: "/jadwal-kelas-reguler?tab=etp" },
+  {
+    illustration: "test-prep",
+    label: "Pendaftaran Kelas TOEFL/IELTS Prep",
+    get note() { return `${getEtpPriceLabel()} · ${ETP_TOTAL_SESI} sesi`; },
+    href: "/jadwal-kelas-reguler?tab=etp",
+  },
   { illustration: "private", label: "Pendaftaran Private Class (Online/Offline)", note: `Mulai ${BRAND_FACTS.price.fromLabel} per sesi`, href: "/kelas-trial" },
   { illustration: "native", label: "Kelas Bersama Native Teacher", note: "Private dengan penutur asli", href: "/harga" },
   { illustration: "corporate", label: "Linguo for Corporate (B2B)", note: "Pelatihan bahasa untuk tim perusahaan", href: "/corporate" },
