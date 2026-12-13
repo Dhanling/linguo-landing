@@ -41,7 +41,10 @@ export default function KodeAfiliatorField({
   onChange,
   disabled,
   className = "",
-  catatanSah = "Kode dikenali dan tercatat di pesanan ini.",
+  // [kode-afiliator-tanpa-potongan-v1] Bawaan = gerbang KELAS: kode hanya mencatat
+  // afiliatornya, harga kelas tidak dipotong. Dulu centang hijaunya dikira tanda
+  // potongan sudah berlaku (Bug Tracker 2518771b).
+  catatanSah = "Kode dikenali dan tercatat. Harga kelas tetap sama, kode ini tidak memberi potongan.",
 }: {
   value: string;
   onChange: (v: string) => void;
