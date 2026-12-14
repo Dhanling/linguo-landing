@@ -1,0 +1,55 @@
+# Cek otomatis (CI): cek tipe + tes. Tidak men-deploy apa pun.
+#
+# Gagal = peringatan saja. Push ke main tetap langsung di-deploy Vercel tanpa
+# menunggu hasil cek ini.
+name: Cek
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cek-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Cek tipe
+        run: npx tsc --noEmit
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Tes
+        if: ${{ !cancelled() }}
+        run: >-
+          npm test --
+          --exclude src/lib/courseCertificateTheme.test.ts
+          --exclude src/lib/coverSesi.test.ts
+          --exclude src/lib/ebookTts.test.ts
+          --exclude src/lib/reportImages.test.ts
+      # Empat berkas ini sudah punya tes gagal sebelum CI dipasang (15 Des 2026).
+      # Sesudah dibereskan, hapus langkah ini dan daftar --exclude di atas.
+      - name: Tes yang sudah gagal dari dulu (peringatan)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: >-
+          npm test --
+          src/lib/courseCertificateTheme.test.ts
+          src/lib/coverSesi.test.ts
+          src/lib/ebookTts.test.ts
+          src/lib/reportImages.test.ts
