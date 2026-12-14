@@ -308,6 +308,10 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
     penyedia = "google";
   }
 
+  // [tts-turki-gemini-v1] Gemini gagal → bahasa yang punya Chirp (tr, sv) turun ke Google.
+  const geminiKeGoogle = penyedia === "gemini" && paksaGoogle && !!localeChirp(langBase);
+  if (geminiKeGoogle) penyedia = "google";
+
   // ⚠️ Token OAuth SENGAJA tidak diambil di sini. Untuk bahasa ber-Chirp, nama
   // voice-nya bisa dihitung tanpa memanggil Google sama sekali — dan kalau
   // mp3-nya sudah ada di cache, seluruh perjalanan ke Google jadi mubazir.
@@ -319,7 +323,10 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   // + aksen=<us|gb|au|…> → speaker & locale Chirp lain. Tak dikenal → suara biasa.
   const aksen = typeof aksenMentah === "string" ? aksenMentah.slice(0, 8) : null;
   const persona = typeof suaraMentah === "string" ? suaraMentah.slice(0, 16) : null;
-  const voicePersona = penyedia === "google" ? namaVoicePersona(langBase, persona, aksen) : null;
+  // Cadangan Gemini: namaVoicePersona memberi nama voice Gemini, jadi nama Chirp-nya dirakit di sini.
+  const voicePersona = geminiKeGoogle
+    ? (personaSuara(persona) ? `${localeChirp(langBase)}-Chirp3-HD-${personaSuara(persona)!.speaker}` : null)
+    : penyedia === "google" ? namaVoicePersona(langBase, persona, aksen) : null;
   // [tts-gemini-persona-v1] Gemini: persona pria/remaja → speaker & folder cache sendiri.
   const geminiPersona = gemini ? namaVoicePersona(langBase, persona) : null;
   const geminiSpeaker = geminiPersona ? (personaSuara(persona)?.speaker ?? gemini!.speaker) : gemini?.speaker;
@@ -381,6 +388,12 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
       const { sintesisGemini } = await import("@/lib/ttsGemini");
       audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.bahasa, gemini.locale);
     } catch (e: any) {
+      // [tts-turki-gemini-v1] Suara cadangan: diputar, tapi tak disimpan CDN/klien (`sementara`).
+      if (localeChirp(langBase)) {
+        console.warn("[tts] gemini gagal, turun ke google:", String(e?.message || e).slice(0, 160));
+        const h = await sintesis(teksMentah, langMentah, suaraMentah, aksenMentah, undefined, true);
+        return { status: h.status, body: { ...h.body, sementara: true } };
+      }
       return { status: 502, body: { error: "tts failed", detail: String(e?.message || e).slice(0, 300) } };
     }
     after(() => keCache(jalur, audioContent));
