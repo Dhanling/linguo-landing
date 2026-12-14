@@ -1225,7 +1225,8 @@ export async function GET(req: NextRequest) {
       const total = Number(r.sessions_total || 0);
       const sisa = total > 0 ? total - Number(r.sessions_used || 0) : null;
       const exp = r.expiry_date ? new Date(r.expiry_date + "T23:59:59+07:00").getTime() : null;
-      const sesiTipis = sisa !== null && sisa <= 2;
+      // [renewal-per-sesi-v2] paket 1 sesi = bayar per sesi: 0/1 berarti baru bayar, bukan hampir habis
+      const sesiTipis = sisa !== null && sisa <= 2 && !(total === 1 && sisa === 1);
       const masaTipis = exp !== null && exp < now + 7 * 86400000;
       if (!sesiTipis && !masaTipis) return false;
       // Punya registrasi privat aktif lain yang lebih baru = sudah perpanjang.
