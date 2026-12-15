@@ -669,7 +669,12 @@ export default function QuizTakePage() {
 
         {/* ── Satu soal ──────────────────────────────────────────────────── */}
         {cur && (
-          <>
+          /* [kuis-layout-tumpuk-v1] PC (lg): navigasi nomor soal di panel kanan,
+             soal + pilihan jawaban ditumpuk di kolom kiri, dan seluruh blok
+             diletakkan di tengah layar (kiri-kanan & atas-bawah) supaya tidak
+             ada ruang kosong besar di bawah kartu. HP tetap satu kolom. */
+          <div className="lg:mx-auto lg:flex lg:min-h-[calc(100vh-8rem)] lg:max-w-[1240px] lg:items-center lg:justify-center lg:gap-6">
+          <div className="lg:order-2 lg:w-[300px] lg:shrink-0 lg:self-center">
             <KuisNavBar
               total={total}
               step={step}
@@ -683,6 +688,8 @@ export default function QuizTakePage() {
               showTranslit={showTranslit}
               onToggleTranslit={() => setShowTranslit((v) => !v)}
             />
+          </div>
+          <div className="min-w-0 lg:order-1 lg:flex-1">
 
             {/* Spanduk bagian muncul sekali, tepat di soal pertama bagian itu —
                 pergantian aturan main (dari memilih ke menulis) harus terbaca
@@ -706,7 +713,7 @@ export default function QuizTakePage() {
                 layar, huruf besar & tebal. Kuis ini dikerjakan dari HP sambil kelas
                 berjalan — teks 15px yang muat rapi di monitor pengajar justru yang
                 paling sering bikin siswa salah baca soalnya sendiri. */}
-            <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-lg sm:p-7 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
+            <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-lg sm:p-7 lg:p-8">
               {/* [kuis-split-desktop-v1] Kolom kiri: nomor, bacaan/tabel/grafik, pertanyaan. */}
               <div className="min-w-0">
               <div className="mb-3 flex items-center gap-2">
@@ -732,12 +739,12 @@ export default function QuizTakePage() {
                   <IeltsVisual visual={curVisual.visual} judul={curVisual.judul} />
                 </div>
               ) : curStim.stimulus && (
-                <div className="mb-4 max-h-[48vh] overflow-y-auto rounded-2xl lg:max-h-[62vh] border border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+                <div className="mb-4 max-h-[48vh] overflow-y-auto rounded-2xl lg:max-h-[40vh] border border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
                   <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-800">{curStim.stimulus}</p>
                 </div>
               )}
               <div className="flex items-start gap-2">
-                <p className="min-w-0 flex-1 whitespace-pre-line text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl lg:text-xl">{curStim.soal}</p>
+                <p className="min-w-0 flex-1 whitespace-pre-line text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">{curStim.soal}</p>
                 {/* Reading & listening menguji membaca/menyimak — tombol dengar di
                     soalnya akan mengubah keterampilan yang diuji. */}
                 {cur.type !== "reading" && cur.type !== "listening" && (
@@ -750,7 +757,7 @@ export default function QuizTakePage() {
               </div>
 
               {/* [kuis-split-desktop-v1] Kolom kanan: jawaban. */}
-              <div className="mt-5 min-w-0 lg:mt-0 lg:border-l lg:border-slate-100 lg:pl-8">
+              <div className="mt-5 min-w-0 lg:mt-6">
                 {cur.type === "listening" && (
                   /* [kuis-ielts-real-v1] `key` = naskahnya, bukan nomor soal: 10 soal
                      IELTS yang berbagi satu rekaman memakai SATU pemutar yang tidak
@@ -777,7 +784,9 @@ export default function QuizTakePage() {
                   </div>
                 )}
                 {isMC(cur) ? (
-                  <div className="grid gap-3">
+                  /* Di PC pilihan pendek disusun 2 kolom di bawah soal; pilihan
+                     panjang tetap satu kolom supaya tidak terlipat-lipat. */
+                  <div className={`grid gap-3 ${cur.options.every((o) => String(o ?? "").length <= 48) ? "lg:grid-cols-2" : ""}`}>
                     {cur.options.map((opt, oi) => {
                       const active = Number(responses[step]) === oi;
                       const tl = showTranslit ? cur.options_translit?.[oi] : "";
@@ -970,7 +979,8 @@ export default function QuizTakePage() {
                 </div>
               );
             })()}
-          </>
+          </div>
+          </div>
         )}
 
         {/* Waktu habis bisa mengirim dari layar soal mana pun — tanpa tirai ini
@@ -1085,13 +1095,13 @@ function KuisNavBar({
   }, [step]);
 
   return (
-    <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-slate-200 bg-slate-100/95 px-4 pb-2 pt-2.5 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
-      <div className="mb-2 flex items-center gap-2">
+    <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-slate-200 bg-slate-100/95 px-4 pb-2 pt-2.5 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border lg:mb-0 lg:rounded-3xl lg:border-2 lg:bg-white lg:p-5 lg:shadow-lg">
+      <div className="mb-2 flex flex-wrap items-center gap-2 lg:mb-4">
         <span className="shrink-0 text-sm font-extrabold text-slate-700">
           Soal {step + 1}<span className="font-semibold text-slate-400"> / {total}</span>
         </span>
         {/* Legenda ala CBT — cuma di layar lebar; di HP ruangnya dipakai nomor. */}
-        <div className="ml-auto hidden items-center gap-x-3 text-[11px] font-semibold text-slate-500 md:flex">
+        <div className="ml-auto hidden items-center gap-x-3 text-[11px] font-semibold text-slate-500 md:flex lg:order-last lg:ml-0 lg:mt-2 lg:grid lg:w-full lg:grid-cols-2 lg:gap-y-1.5">
           <span className="flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: "#0f766e" }} />Soal ini
           </span>
@@ -1105,7 +1115,7 @@ function KuisNavBar({
             <span className="h-2.5 w-2.5 rounded-full border border-slate-300 bg-white" />Kosong
           </span>
         </div>
-        <span className="ml-auto shrink-0 text-xs font-bold tabular-nums text-slate-600 md:ml-0">
+        <span className="ml-auto shrink-0 text-xs font-bold tabular-nums text-slate-600 md:ml-0 lg:ml-auto">
           <span style={{ color: BRAND }}>{answeredCount}</span>/{total} terisi
         </span>
         {hasTranslit && (
@@ -1128,7 +1138,7 @@ function KuisNavBar({
             tombol "Periksa Jawaban" di soal terakhir. */}
       </div>
 
-      <div ref={stripRef} className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div ref={stripRef} className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:grid lg:max-h-[60vh] lg:grid-cols-5 lg:gap-2 lg:overflow-y-auto lg:overflow-x-hidden lg:p-1">
         {Array.from({ length: total }, (_, i) => {
           const filled = isFilled(i);
           const ragu = unknownAt(i);
@@ -1137,15 +1147,15 @@ function KuisNavBar({
           // terbaca juga dari deretan nomornya, bukan cuma dari spanduk di soal.
           const sekat = multiPart && i > 0 && partOfIndex(i) !== partOfIndex(i - 1);
           return (
-            <span key={i} className="flex shrink-0 items-center gap-1.5">
-              {sekat && <span className="mx-1 h-7 w-px shrink-0 bg-slate-300" />}
+            <span key={i} className="flex shrink-0 items-center gap-1.5 lg:contents">
+              {sekat && <span className="mx-1 h-7 w-px shrink-0 bg-slate-300 lg:hidden" />}
               {/* [kuis-hover-animasi-v1] Nomor membesar saat disentuh kursor —
                   petak 36px yang berjejer rapat perlu menunjukkan mana yang
                   sedang dibidik sebelum diklik, kalau tidak siswa mendarat di
                   soal sebelahnya. */}
               <button type="button" data-soal={i} onClick={() => onJump(i)}
                 title={`Soal ${i + 1} · ${ragu ? "dijawab tidak tahu" : filled ? "terisi" : "kosong"}`}
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 text-sm font-extrabold tabular-nums transition-all duration-150 ease-out active:scale-95 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-110 motion-safe:hover:shadow-md"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 text-sm font-extrabold tabular-nums lg:h-11 lg:w-full transition-all duration-150 ease-out active:scale-95 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-110 motion-safe:hover:shadow-md"
                 style={
                   current
                     ? { background: "#0f766e", borderColor: "#0f766e", color: "#fff" }
