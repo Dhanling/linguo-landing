@@ -105,7 +105,8 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
 /** [tts-ibrani-wavenet-v1] Suara sebuah bahasa diganti → naikkan versinya di sini.
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini3", kk: "gemini2", tr: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
+/* [tts-gemini-kata-v1] versi naik → kata lepas Gemini lama (lafal Inggris) tak dipakai lagi dari cache perangkat. */
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini4", kk: "gemini3", tr: "gemini2" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -433,6 +434,10 @@ export function kataLepasTts(teksBersih: string): boolean {
 /** Nama "voice" untuk KUNCI cache (bukan untuk Google): suara bawaan Google +
  *  kata lepas → `<voice>~kata`. Persona/suara 2/Azure/eSpeak tak berubah. */
 export function voiceKunciTts(kode: string | null | undefined, teksBersih: string, voice: string): string {
+  /* [tts-gemini-kata-v1] 15 Des 2026 (owner, Alfabet Turki di Meet): kata lepas "anne" dibaca
+     Gemini sebagai nama Inggris "Anne" walau languageCode tr-TR. Kata/frasa pendek suara
+     Gemini bawaan → kunci `~kata` + prompt penutur asli (lihat ttsGemini.ts). */
+  if (penyediaTts(kode) === "gemini") return voice === namaVoice(kode) && kataLepasTts(teksBersih) ? voice + SUFIKS_KATA_TTS : voice;
   if (penyediaTts(kode) !== "google" || voice !== namaVoiceGoogle(kode) || !kataLepasTts(teksBersih)) return voice;
   return voice + SUFIKS_KATA_TTS;
 }

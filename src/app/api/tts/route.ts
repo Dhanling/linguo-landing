@@ -345,7 +345,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
         : await resolveVoice(await getAccessToken());
 
   // [tts-kata-lepas-v1] Kata lepas → kunci `<voice>~kata` + suara satu bahasa (lihat ttsVoice.ts).
-  const kunciVoice = chirpLocale ? voiceKunciTts(langBase, text, voice) : voice;
+  const kunciVoice = chirpLocale || gemini ? voiceKunciTts(langBase, text, voice) : voice; // gemini: [tts-gemini-kata-v1]
   const kataLepas = kunciVoice !== voice;
   // Sudah pernah disintesis? Balas dari simpanan — nol karakter ditagih.
   const jalur = jalurCache(kunciVoice, text);
@@ -386,7 +386,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
     let audioContent: string;
     try {
       const { sintesisGemini } = await import("@/lib/ttsGemini");
-      audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.bahasa, gemini.locale);
+      audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.bahasa, gemini.locale, kataLepas);
     } catch (e: any) {
       // [tts-turki-gemini-v1] Suara cadangan: diputar, tapi tak disimpan CDN/klien (`sementara`).
       if (localeChirp(langBase)) {

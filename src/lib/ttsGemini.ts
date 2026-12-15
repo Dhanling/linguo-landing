@@ -40,9 +40,35 @@ export function pcmKeMp3(pcm: Int16Array, rate: number): string {
 
 /** base64 mp3 untuk sepotong teks, atau lempar Error. */
 /** @param bahasa nama bahasa Inggris ("Swedish"); @param locale BCP-47 ("sv-SE"). [tts-gemini-bahasa-v1] */
-export async function sintesisGemini(model: string, speaker: string, teks: string, _bahasa?: string, locale?: string): Promise<string> {
+export async function sintesisGemini(model: string, speaker: string, teks: string, bahasa?: string, locale?: string, kata = false): Promise<string> {
+  /* [tts-gemini-kata-v1] Kata lepas tanpa konteks ("anne") dibaca Gemini dengan lafal Inggris
+     walau languageCode tr-TR — diuji 15 Des 2026. Format AUDIO PROFILE … TRANSCRIPT (aman, tak
+     ikut terbaca; lihat Kids) menyebut penutur aslinya. Kadang Gemini MENAMBAH kalimat ("ay" →
+     "Ay, çok mutlu oldum") → durasi dipagari; dua kali janggal = jalur polos lama. */
+  if (kata && bahasa) {
+    const batas = 1.2 + teks.length * 0.15;
+    for (let coba = 0; coba < 2; coba++) {
+      try {
+        const { pcm, rate } = await pcmGemini(model, speaker, promptKata(teks, bahasa), locale);
+        const detik = pcm.length / rate;
+        if (detik >= 0.2 && detik <= batas) return pcmKeMp3(pcm, rate);
+      } catch { /* coba lagi / jalur polos */ }
+    }
+  }
   const { pcm, rate } = await pcmGemini(model, speaker, teks, locale);
   return pcmKeMp3(pcm, rate);
+}
+
+function promptKata(teks: string, bahasa: string): string {
+  return `# AUDIO PROFILE: a clear, friendly native ${bahasa} language teacher.
+
+### DIRECTOR'S NOTES
+Language and accent: native speaker of ${bahasa}. Pronounce every word the ${bahasa} way, never English.
+Pace: natural and clear.
+Read ONLY the transcript below, exactly as written, once. Do not add any other words.
+
+#### TRANSCRIPT
+${teks}`;
 }
 
 async function pcmGemini(model: string, speaker: string, teks: string, locale?: string): Promise<{ pcm: Int16Array; rate: number }> {
