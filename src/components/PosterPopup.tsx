@@ -72,7 +72,7 @@ const EXCLUDED = [
   "/akun",
   "/student",
   "/laporan-b2b",
-  "/pendataan",
+  "/pendataan", "/review-faq", "/audit-kerja",
   "/payment",
   "/kuis",
   "/auth",

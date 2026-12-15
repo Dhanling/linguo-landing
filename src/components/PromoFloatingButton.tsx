@@ -25,7 +25,7 @@ import { usePromoMerdeka } from "@/components/PromoMerdeka";
 // soal ia cuma menghalangi tombol navigasi tanpa pernah jadi klik.
 const EXCLUDED = [
   "/links", // Halaman bio memakai daftar tautan tanpa promosi mengambang.
-  "/akun", "/student", "/laporan-b2b", "/pendataan", "/payment", "/kuis",
+  "/akun", "/student", "/laporan-b2b", "/pendataan", "/review-faq", "/audit-kerja", "/payment", "/kuis",
   "/alquran", // [quran-reader-v1] layar baca penuh
   "/link", // [link-bio-v1] sticker menutupi tombol di halaman link bio
 ];

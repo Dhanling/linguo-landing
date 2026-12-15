@@ -23,7 +23,7 @@ import { REGULER_NORMAL_PRICE, REGULER_EB_END_LABEL_SHORT } from "@/lib/regulerP
 // dilewati — daftar yang sama dengan PromoTopBar.
 const EXCLUDED = [
   "/links", // Halaman bio memakai daftar tautan tanpa promosi mengambang.
-  "/akun", "/student", "/laporan-b2b", "/pendataan", "/payment", "/kuis",
+  "/akun", "/student", "/laporan-b2b", "/pendataan", "/review-faq", "/audit-kerja", "/payment", "/kuis",
   "/alquran", // [quran-reader-v1] layar baca penuh
   "/jadi-pengajar", // halaman rekrutmen pengajar (juga versi EN) — promo kelas siswa tak relevan
 ];

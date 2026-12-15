@@ -665,7 +665,7 @@ export default function ChatWidget() {
   // layar HP dan panel kata naik dari bawah — FAB ini persis menimpa keduanya.
   if (
     pathname?.startsWith("/akun") || pathname?.startsWith("/watch") ||
-    pathname?.startsWith("/pendataan") || pathname?.startsWith("/kuis") ||
+    pathname?.startsWith("/pendataan") || pathname?.startsWith("/review-faq") || pathname?.startsWith("/audit-kerja") || pathname?.startsWith("/kuis") ||
     pathname?.startsWith("/alquran")
   ) return null;
 

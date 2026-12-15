@@ -25,7 +25,7 @@ import { formatCountdown, usePromoMerdeka } from "@/components/PromoMerdeka";
 // yang justru dipakai membaca soal.
 const EXCLUDED = [
   "/links", // Halaman bio memakai daftar tautan tanpa promosi mengambang.
-  "/akun", "/student", "/laporan-b2b", "/pendataan", "/payment", "/kuis",
+  "/akun", "/student", "/laporan-b2b", "/pendataan", "/review-faq", "/audit-kerja", "/payment", "/kuis",
   "/alquran", // [quran-reader-v1] layar baca penuh
 ];
 
