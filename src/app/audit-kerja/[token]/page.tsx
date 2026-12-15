@@ -36,9 +36,50 @@ type Row = {
   role_now: string | null;
   items: Item[];
   general_notes: string | null;
+  about?: About | null;
   status: "pending" | "draft" | "submitted";
   submitted_at: string | null;
 };
+
+// [audit-kerja-v2] Bagian "Tentang kamu & Linguo".
+type About = Partial<Record<
+  | "plan_1y" | "plan_reason" | "comfort" | "comfort_good" | "comfort_bad"
+  | "workload" | "stay_factor" | "role_2027" | "training" | "message_owner",
+  string
+>>;
+
+const PLAN_1Y = [
+  "Ingin tetap di Linguo",
+  "Kemungkinan besar tetap",
+  "Belum pasti / masih menimbang",
+  "Ada rencana resign dalam 6–12 bulan",
+  "Ada rencana resign dalam < 6 bulan",
+  "Lebih suka tidak menjawab",
+];
+const COMFORT = [
+  "5 — Sangat nyaman",
+  "4 — Nyaman",
+  "3 — Biasa saja",
+  "2 — Kurang nyaman",
+  "1 — Tidak nyaman",
+];
+const WORKLOAD = [
+  "Terlalu ringan / sering menganggur",
+  "Pas",
+  "Agak berat",
+  "Terlalu berat / sering lembur",
+];
+const STAY_FACTOR = [
+  "",
+  "Gaji / penghasilan",
+  "Jenjang karier / naik jabatan",
+  "Belajar skill baru",
+  "Jam & tempat kerja fleksibel",
+  "Suasana tim / atasan",
+  "Kejelasan tugas",
+  "Beban kerja lebih seimbang",
+  "Lainnya (tulis di bawah)",
+];
 
 const CATEGORIES = [
   "Chat & balas pesan (WA/DM)",
@@ -171,6 +212,7 @@ export default function AuditKerjaPage() {
   const [items, setItems] = useState<Item[]>([]);
   const [notes, setNotes] = useState("");
   const [role, setRole] = useState("");
+  const [about, setAbout] = useState<About>({});
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(true);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -200,6 +242,12 @@ export default function AuditKerjaPage() {
         setItems(its.length ? its : [blank()]);
         setNotes(nt);
         setRole(d.role_now || "");
+        let ab: About = d.about && typeof d.about === "object" ? d.about : {};
+        try {
+          const local = JSON.parse(localStorage.getItem(lsKey) || "null");
+          if (local && local.at > Date.parse(d.updated_at || 0) && local.about) ab = local.about;
+        } catch {}
+        setAbout(ab);
         setSubmitted(d.status === "submitted");
         if (!its.length) setOpen(null);
       } catch (e: any) {
@@ -212,7 +260,7 @@ export default function AuditKerjaPage() {
 
   const save = useCallback(
     async (final = false) => {
-      const body = { token, items, general_notes: notes, role_now: role, final };
+      const body = { token, items, general_notes: notes, role_now: role, about, final };
       const r = await fetch("/api/audit-kerja", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -222,14 +270,14 @@ export default function AuditKerjaPage() {
       if (!r.ok) throw new Error(d?.error || "Gagal menyimpan");
       return d;
     },
-    [token, items, notes, role],
+    [token, items, notes, role, about],
   );
 
   // Simpan otomatis: lokal seketika, server 3 detik sesudah berhenti mengetik.
   useEffect(() => {
     if (loading || !row) return;
     if (!dirty.current) return;
-    try { localStorage.setItem(lsKey, JSON.stringify({ at: Date.now(), items, notes })); } catch {}
+    try { localStorage.setItem(lsKey, JSON.stringify({ at: Date.now(), items, notes, about })); } catch {}
     setSaveState("saving");
     const t = setTimeout(async () => {
       try {
@@ -240,9 +288,10 @@ export default function AuditKerjaPage() {
       }
     }, 3000);
     return () => clearTimeout(t);
-  }, [items, notes, role, loading, row, save, lsKey, submitted]);
+  }, [items, notes, role, about, loading, row, save, lsKey, submitted]);
 
   const touch = () => { dirty.current = true; };
+  const setA = (k: keyof About, v: string) => { touch(); setAbout((a) => ({ ...a, [k]: v })); };
 
   const update = (id: string, patch: Partial<Item>) => {
     touch();
@@ -438,7 +487,63 @@ export default function AuditKerjaPage() {
           <Plus className="h-4 w-4" /> Tambah pekerjaan lain
         </button>
 
+        {/* [audit-kerja-v2] Tentang kamu & Linguo */}
         <section className="mt-8 rounded-xl bg-white p-4 shadow-sm">
+          <h2 className="text-lg font-bold">Tentang kamu & Linguo</h2>
+          <p className="mt-1 text-xs leading-relaxed text-gray-500">
+            Jawab sejujurnya ya. Ini hanya dibaca Kak Dhani dan dipakai untuk menyusun tim 2027,
+            supaya peran & dukungannya pas buat kamu.
+          </p>
+
+          <div className="mt-4 space-y-4">
+            <div>
+              <label className={labelCls}>Selama ini, seberapa nyaman kerja di Linguo?</label>
+              <Select value={about.comfort || ""} onChange={(v) => setA("comfort", v)} options={asOpts(COMFORT)} placeholder="Pilih" />
+            </div>
+            <div>
+              <label className={labelCls}>Yang bikin nyaman / betah</label>
+              <textarea className={`${inputCls} min-h-[70px]`} value={about.comfort_good || ""} onChange={(e) => setA("comfort_good", e.target.value)} placeholder="mis. tim enak diajak kerja sama, jam fleksibel" />
+            </div>
+            <div>
+              <label className={labelCls}>Yang bikin kurang nyaman / perlu diperbaiki</label>
+              <textarea className={`${inputCls} min-h-[70px]`} value={about.comfort_bad || ""} onChange={(e) => setA("comfort_bad", e.target.value)} placeholder="mis. tugas sering mendadak, sistem sering error" />
+            </div>
+            <div>
+              <label className={labelCls}>Beban kerja sekarang</label>
+              <Select value={about.workload || ""} onChange={(v) => setA("workload", v)} options={asOpts(WORKLOAD)} placeholder="Pilih" />
+            </div>
+            <div>
+              <label className={labelCls}>Rencana 1 tahun ke depan</label>
+              <Select value={about.plan_1y || ""} onChange={(v) => setA("plan_1y", v)} options={asOpts(PLAN_1Y)} placeholder="Pilih" />
+            </div>
+            {about.plan_1y && about.plan_1y !== "Lebih suka tidak menjawab" && (
+              <div>
+                <label className={labelCls}>
+                  {/resign|Belum pasti/.test(about.plan_1y) ? "Boleh cerita alasannya / rencana berikutnya?" : "Ada yang ingin dicapai di Linguo setahun ke depan?"}
+                </label>
+                <textarea className={`${inputCls} min-h-[70px]`} value={about.plan_reason || ""} onChange={(e) => setA("plan_reason", e.target.value)} />
+              </div>
+            )}
+            <div>
+              <label className={labelCls}>Hal paling penting supaya kamu betah lebih lama</label>
+              <Select value={about.stay_factor || ""} onChange={(v) => setA("stay_factor", v)} options={asOpts(STAY_FACTOR)} placeholder="Pilih" />
+            </div>
+            <div>
+              <label className={labelCls}>Peran / pekerjaan yang ingin kamu pegang di 2027</label>
+              <textarea className={`${inputCls} min-h-[70px]`} value={about.role_2027 || ""} onChange={(e) => setA("role_2027", e.target.value)} placeholder="mis. lebih banyak ketemu klien, pegang tim magang" />
+            </div>
+            <div>
+              <label className={labelCls}>Pelatihan / skill yang ingin dipelajari</label>
+              <input className={inputCls} value={about.training || ""} onChange={(e) => setA("training", e.target.value)} placeholder="mis. pakai AI untuk kerja, sales B2B, public speaking" />
+            </div>
+            <div>
+              <label className={labelCls}>Pesan untuk Kak Dhani (opsional)</label>
+              <textarea className={`${inputCls} min-h-[70px]`} value={about.message_owner || ""} onChange={(e) => setA("message_owner", e.target.value)} />
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-4 rounded-xl bg-white p-4 shadow-sm">
           <label className="mb-1 block text-sm font-semibold text-gray-800">
             Catatan umum (opsional)
           </label>

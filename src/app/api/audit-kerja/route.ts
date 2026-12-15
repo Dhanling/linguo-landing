@@ -13,6 +13,15 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const COLS = "respondent,role_now,items,general_notes,status,submitted_at,updated_at";
+// [audit-kerja-v2] Kolom `about` (rencana 1 thn, kenyamanan kerja) ditambah belakangan
+// lewat sql/staff_audit_kerja_about_20261215.sql — kalau belum jalan, API tetap
+// berfungsi tanpa kolom itu.
+const COLS_V2 = COLS + ",about";
+
+const ABOUT_KEYS = [
+  "plan_1y", "plan_reason", "comfort", "comfort_good", "comfort_bad",
+  "workload", "stay_factor", "role_2027", "training", "message_owner",
+];
 
 const MAX_ITEMS = 150;
 const STR = 2000;
@@ -55,10 +64,16 @@ function cleanItem(raw: any) {
 export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get("token") || "";
   if (!UUID_RE.test(token)) return NextResponse.json({ error: "Link tidak valid" }, { status: 400 });
-  const r = await fetch(
-    `${SUPABASE_URL}/rest/v1/staff_work_audits?token=eq.${token}&select=${COLS}`,
+  let r = await fetch(
+    `${SUPABASE_URL}/rest/v1/staff_work_audits?token=eq.${token}&select=${COLS_V2}`,
     { headers: headers(), cache: "no-store" },
   );
+  if (!r.ok) {
+    r = await fetch(
+      `${SUPABASE_URL}/rest/v1/staff_work_audits?token=eq.${token}&select=${COLS}`,
+      { headers: headers(), cache: "no-store" },
+    );
+  }
   if (!r.ok) return NextResponse.json({ error: "Gagal memuat form" }, { status: 500 });
   const rows = await r.json();
   if (!rows?.[0]) return NextResponse.json({ error: "Form tidak ditemukan" }, { status: 404 });
@@ -87,12 +102,26 @@ export async function POST(req: NextRequest) {
   const role = s(body?.role_now, 120);
   if (role) patch.role_now = role;
   if (final) patch.submitted_at = now;
+  if (body?.about && typeof body.about === "object") {
+    const about: Record<string, string> = {};
+    for (const k of ABOUT_KEYS) {
+      const v = s(body.about[k], STR);
+      if (v) about[k] = v;
+    }
+    patch.about = about;
+  }
 
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/staff_work_audits?token=eq.${token}`, {
-    method: "PATCH",
-    headers: { ...headers(), Prefer: "return=representation" },
-    body: JSON.stringify(patch),
-  });
+  const send = (p: Record<string, unknown>) =>
+    fetch(`${SUPABASE_URL}/rest/v1/staff_work_audits?token=eq.${token}`, {
+      method: "PATCH",
+      headers: { ...headers(), Prefer: "return=representation" },
+      body: JSON.stringify(p),
+    });
+  let r = await send(patch);
+  if (!r.ok && "about" in patch) {
+    const { about: _drop, ...rest } = patch;
+    r = await send(rest);
+  }
   if (!r.ok) return NextResponse.json({ error: "Gagal menyimpan" }, { status: 500 });
   const rows = await r.json();
   if (!rows?.[0]) return NextResponse.json({ error: "Form tidak ditemukan" }, { status: 404 });
