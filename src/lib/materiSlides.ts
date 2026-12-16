@@ -200,6 +200,14 @@ export interface SifatKolom { label: string; akhiran?: string; g?: SifatGender }
 export interface SifatSel { t: string; tr?: string; arti?: string }
 export interface SifatBaris { dasar: string; dasarTr?: string; arti?: string; sel: (SifatSel | null)[] }
 
+/* [slide-angka-v1] Rumus pembentukan bilangan (permintaan owner 16 Des 2026, Meet German A1.1:
+   "satuan + und + puluhan" perlu slide khusus untuk bahasa yang urutannya beda dari Indonesia).
+   `bagian` = kata dipotong per peran; tiap peran berwarna sendiri, `nilai` tampil kecil di bawahnya.
+   `awas` = contoh jebakan (bingkai merah). `tulis` = ejaan utuh untuk TTS bila beda dari gabungan potongan. */
+export type AngkaPeran = "satuan" | "puluhan" | "sambung" | "kali" | "kurang" | "lain";
+export interface AngkaBagian { t: string; p: AngkaPeran; nilai?: string }
+export interface AngkaContoh { n: string; bagian: AngkaBagian[]; tulis?: string; catatan?: string; awas?: boolean }
+
 export type SlideVisual =
   | { kind: "isyarat"; bahasa: string; tanda?: IsyaratTanda[]; baris?: IsyaratBaris[]; nama?: [string, string]; eja?: boolean; tokoh?: "A" | "B"; avatar?: "vrm" }
   | { kind: "nada"; rows: VisualNadaRow[] }
@@ -232,7 +240,9 @@ export type SlideVisual =
   /** [slide-sifat-gender-v1] Tabel kata sifat per gender. */
   | { kind: "sifat"; aturan?: string; kolom: SifatKolom[]; baris: SifatBaris[]; ket?: string }
   /** [slide-menulis-v1] `aksara` = ScriptLang.key, `set` = ScriptSet.id asal hurufnya. */
-  | { kind: "menulis"; aksara: string; set: string; label: string; part: number; huruf: MenulisHuruf[]; ui?: "en" };
+  | { kind: "menulis"; aksara: string; set: string; label: string; part: number; huruf: MenulisHuruf[]; ui?: "en" }
+  /** [slide-angka-v1] `rumus` = pola umum (potongan berwarna), `indo` = pembanding bahasa Indonesia. KEMBAR dashboard. */
+  | { kind: "angka"; aturan?: string; rumus: AngkaBagian[]; indo?: string; contoh: AngkaContoh[]; ket?: string };
 
 export interface MateriSlide {
   type: SlideType;
@@ -490,6 +500,26 @@ function normVisual(v: any): SlideVisual | undefined {
     return baris.length ? {
       kind: "urutan", slot, baris,
       ...(Number.isFinite(kunci) && kunci >= 0 && kunci < slot.length ? { kunci } : null),
+      ...(opt(v.ket) ? { ket: opt(v.ket) } : null),
+    } : undefined;
+  }
+  if (v.kind === "angka") {
+    const PERAN = ["satuan", "puluhan", "sambung", "kali", "kurang", "lain"];
+    const bagian = (x: any): AngkaBagian[] => arr(x).map((b) => ({
+      t: typeof b?.t === "string" ? b.t : "", p: (PERAN.includes(b?.p) ? b.p : "lain") as AngkaPeran,
+      ...(opt(b?.nilai) ? { nilai: opt(b?.nilai) } : null),
+    })).filter((b) => b.t.trim()).slice(0, 7);
+    const rumus = bagian(v.rumus);
+    const contoh: AngkaContoh[] = arr(v.contoh).map((c) => ({
+      n: str(c?.n), bagian: bagian(c?.bagian),
+      ...(opt(c?.tulis) ? { tulis: opt(c?.tulis) } : null),
+      ...(opt(c?.catatan) ? { catatan: opt(c?.catatan) } : null),
+      ...(c?.awas === true ? { awas: true } : null),
+    })).filter((c) => c.n && c.bagian.length).slice(0, 8);
+    return contoh.length ? {
+      kind: "angka", rumus, contoh,
+      ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null),
+      ...(opt(v.indo) ? { indo: opt(v.indo) } : null),
       ...(opt(v.ket) ? { ket: opt(v.ket) } : null),
     } : undefined;
   }
