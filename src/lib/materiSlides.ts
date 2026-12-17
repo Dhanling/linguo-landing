@@ -208,7 +208,19 @@ export type AngkaPeran = "satuan" | "puluhan" | "sambung" | "kali" | "kurang" | 
 export interface AngkaBagian { t: string; p: AngkaPeran; nilai?: string }
 export interface AngkaContoh { n: string; bagian: AngkaBagian[]; tulis?: string; catatan?: string; awas?: boolean }
 
+/* [slide-artikel-gender-v1] Permintaan owner 17 Des 2026 (Meet Davin German A1.1 sesi 13):
+   materi gender dibuat slide khusus. "artikel" = tabel jenis artikel (tentu · tak tentu · negatif)
+   × gender (+ jamak); `t` sel memakai `[ ]` untuk bagian artikel/akhiran yang diwarnai (seperti sifat),
+   mis. "[der] Mann", "bil[en]". "gender" = satu slide per gender: ciri (akhiran/kelompok kata) +
+   contoh kata + pengecualian. */
+export type ArtikelJenis = "tentu" | "taktentu" | "negatif" | "lain";
+export interface ArtikelBaris { jenis: ArtikelJenis; label?: string; arti?: string; sel: (SifatSel | null)[] }
+export interface GenderContoh { t: string; tr?: string; arti?: string }
+export interface GenderCiri { ciri: string; ket?: string; contoh: GenderContoh[] }
+
 export type SlideVisual =
+  | { kind: "artikel"; aturan?: string; kolom: SifatKolom[]; baris: ArtikelBaris[]; ket?: string }
+  | { kind: "gender"; g: SifatGender; label: string; artikel?: string; ciri: GenderCiri[]; awas?: GenderContoh[]; ket?: string }
   | { kind: "isyarat"; bahasa: string; tanda?: IsyaratTanda[]; baris?: IsyaratBaris[]; nama?: [string, string]; eja?: boolean; tokoh?: "A" | "B"; avatar?: "vrm" }
   | { kind: "nada"; rows: VisualNadaRow[] }
   | { kind: "suku-kata"; rows: VisualSukuRow[] }
@@ -539,6 +551,40 @@ function normVisual(v: any): SlideVisual | undefined {
       }),
     })).filter((b) => b.sel.some(Boolean)).slice(0, 6);
     return baris.length ? { kind: "sifat", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
+  }
+  if (v.kind === "artikel") {
+    const G = ["m", "f", "n", "c", "pl", "mpl", "fpl", "def"];
+    const J = ["tentu", "taktentu", "negatif", "lain"];
+    const kolom: SifatKolom[] = arr(v.kolom).map((k) => ({
+      label: str(k?.label), ...(opt(k?.akhiran) ? { akhiran: opt(k?.akhiran) } : null),
+      ...(G.includes(k?.g) ? { g: k.g as SifatGender } : null),
+    })).filter((k) => k.label).slice(0, 5);
+    if (kolom.length < 2) return undefined;
+    const baris: ArtikelBaris[] = arr(v.baris).map((b) => ({
+      jenis: (J.includes(b?.jenis) ? b.jenis : "lain") as ArtikelJenis,
+      ...(opt(b?.label) ? { label: opt(b?.label) } : null), ...(opt(b?.arti) ? { arti: opt(b?.arti) } : null),
+      sel: kolom.map((_, i) => {
+        const x = arr(b?.sel)[i];
+        const t = typeof x === "string" ? str(x) : str(x?.t);
+        return t ? { t, ...(opt(x?.tr) ? { tr: opt(x?.tr) } : null), ...(opt(x?.arti) ? { arti: opt(x?.arti) } : null) } : null;
+      }),
+    })).filter((b) => b.sel.some(Boolean)).slice(0, 5);
+    return baris.length ? { kind: "artikel", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
+  }
+  if (v.kind === "gender") {
+    const G = ["m", "f", "n", "c", "pl", "mpl", "fpl", "def"];
+    const kata = (x: any): GenderContoh[] => arr(x).map((c) => typeof c === "string" ? { t: str(c) } : {
+      t: str(c?.t), ...(opt(c?.tr) ? { tr: opt(c?.tr) } : null), ...(opt(c?.arti) ? { arti: opt(c?.arti) } : null),
+    }).filter((c) => c.t);
+    const ciri: GenderCiri[] = arr(v.ciri).map((c) => ({
+      ciri: str(c?.ciri), ...(opt(c?.ket) ? { ket: opt(c?.ket) } : null), contoh: kata(c?.contoh).slice(0, 4),
+    })).filter((c) => c.ciri).slice(0, 6);
+    const awas = kata(v.awas).slice(0, 4);
+    return ciri.length && str(v.label) ? {
+      kind: "gender", g: (G.includes(v.g) ? v.g : "m") as SifatGender, label: str(v.label),
+      ...(opt(v.artikel) ? { artikel: opt(v.artikel) } : null), ciri,
+      ...(awas.length ? { awas } : null), ...(opt(v.ket) ? { ket: opt(v.ket) } : null),
+    } : undefined;
   }
   if (v.kind === "harmoni") {
     const contoh = (x: any): HarmoniContoh[] => arr(x).map((c) => ({ kata: str(c?.kata), hasil: opt(c?.hasil), baca: opt(c?.baca), arti: opt(c?.arti) }))
