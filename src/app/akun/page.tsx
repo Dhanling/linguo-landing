@@ -4055,6 +4055,7 @@ export default function AkunPage() {
           payment_verified_at, payment_rejection_reason,
           pipeline_status, archived_at, transferred_from_id,
           addons, addon_ebook_recording,
+          last_session_at, class_done_at, expiry_date,
           teachers(name, whatsapp, avatar_url)
         `)
         // [akun-student-kembar-v2] Registrasi SEMUA kembaran ber-email sama, bukan cuma
@@ -4446,7 +4447,25 @@ export default function AkunPage() {
       // level lama/cuti bikin periodenya melar (9 Feb → 24 Sep = 7,5 bulan). Lalu dijaga
       // di rentang wajar durasi kursus Linguo, 3–4 bulan (arahan Dhani 24 Sep 2026).
       const sesiPaket = total > 0 ? lewat.slice(-total) : lewat;
-      const dateTo = sesiPaket[sesiPaket.length - 1] || null;
+      // [sertifikat-periode-tanpa-jadwal-v1] Paket lama tanpa baris jadwal (impor/Private
+      // 2025–2026) dulu jatuh ke "hari ini" → periode Sep–Des 2026 padahal kelasnya selesai
+      // Agustus (laporan Jia #8b1b171f, Citra Spanish B1.2). Kini pakai jejak nyata dulu:
+      // last_session_at, lalu yang paling awal dari class_done_at / expiry_date / tanggal
+      // daftar level berikutnya di bahasa yang sama.
+      const tglDaftar = (x: any) => String(x?.registration_date || x?.created_at || "");
+      const akhirTanpaJadwal = (): string | null => {
+        if (r.last_session_at) return String(r.last_session_at);
+        const lanjut = regsSertif
+          .filter((x: any) => x !== r && x.language === r.language && tglDaftar(x) > tglDaftar(r))
+          .map(tglDaftar);
+        const kandidat = [r.class_done_at, r.expiry_date, ...lanjut]
+          .filter(Boolean)
+          .map((v: any) => new Date(v))
+          .filter((d) => !isNaN(d.getTime()) && d.getTime() <= now)
+          .sort((x, y) => x.getTime() - y.getTime());
+        return kandidat[0]?.toISOString() || null;
+      };
+      const dateTo = sesiPaket[sesiPaket.length - 1] || akhirTanpaJadwal() || null;
       const akhir = new Date(dateTo || Date.now());
       const mundur = (bln: number) => { const d = new Date(akhir); d.setMonth(d.getMonth() - bln); return d; };
       let awal = new Date(sesiPaket[0] || r.registration_date || r.created_at || mundur(3).toISOString());
