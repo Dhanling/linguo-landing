@@ -65,7 +65,7 @@ function pickPrimaryPlatform(platforms: string[]): string {
 const EBOOK_LANGUAGES: Record<string, string> = {
   English: "Inggris", Spanish: "Spanyol", Japanese: "Jepang", Mandarin: "Mandarin",
   Korean: "Korea", German: "Jerman", Italian: "Italia", Thai: "Thailand",
-  French: "Prancis", Turkish: "Turki",
+  French: "Prancis", Turkish: "Turki", Arabic: "Arab",
 };
 type Program = "e_learning" | "e_book";
 const asProgram = (v: unknown): Program => (v === "e_book" ? "e_book" : "e_learning");

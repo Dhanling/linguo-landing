@@ -99,6 +99,7 @@ export const EBOOK_LANGUAGES = [
   { value: "Thai", label: "Thailand", flag: "🇹🇭" },
   { value: "French", label: "Prancis", flag: "🇫🇷" },
   { value: "Turkish", label: "Turki", flag: "🇹🇷" },
+  { value: "Arabic", label: "Arab", flag: "🇸🇦" },
 ] as const;
 
 const STEPS = [
@@ -589,7 +590,7 @@ function LingfluencerPage() {
             {/* [aeo-klaim-toko-v1] Dulu "10+ bahasa + komunitas" — sisa dari zaman
                 paket e-learning semua-bahasa yang sudah tidak dijual. */}
             <div className="text-xs text-slate-500 mt-1">
-              {isEbook ? "Pilih 1 dari 10 bahasa + komunitas" : "Pilih bahasamu + komunitas"}
+              {isEbook ? "Pilih 1 dari 11 bahasa + komunitas" : "Pilih bahasamu + komunitas"}
             </div>
           </motion.div>
           <motion.div
