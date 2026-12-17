@@ -56,6 +56,7 @@ import ArabicPronounSlide from "./ArabicPronounSlide";
 import { ARABIC_PRONOUN_BACKGROUND, isMsaPronounSlide } from "@/lib/arabicPronouns";
 import NumberSlide from "./NumberSlide";
 import { pasangkanLawanKata, uraiPola, warnaContoh, kepingPeran, WARNA_PERAN, type Peran, type SegmenPola } from "./slidePolaKata";
+import { warnaGanti, segmenRumusGanti } from "./slidePolaGanti";
 import { numberSlideTheme } from "@/lib/numberSlideTheme";
 import DutchNumberSlide, { isDutchNumberSlide } from "./DutchNumberSlide";
 
@@ -165,7 +166,7 @@ function tampilGulir(e: { currentTarget: EventTarget }) {
 const KARTU_KETUK = "cursor-pointer transition-[transform,box-shadow] duration-200 ease-out hover:z-10 hover:scale-[1.025] hover:shadow-lg";
 
 // [dialog-suara-penutur-v1] `suara` = persona TTS pembicara dialog (lihat suaraPenutur.ts). Kembar dashboard.
-function Ucap({ teks, lang, kalimat = true, peran, translit, suara: suaraSendiri }: { teks: string; lang?: string | null; kalimat?: boolean; peran?: Array<Peran | null>; translit?: string; suara?: string }) {
+function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suaraSendiri }: { teks: string; lang?: string | null; kalimat?: boolean; peran?: Array<Peran | null>; warna?: Array<string | null>; translit?: string; suara?: string }) {
   const suaraKids = useSuaraKids();
   const suara = suaraSendiri ?? suaraKids;
   const [aktif, setAktif] = useState<number | null>(null);
@@ -191,12 +192,14 @@ function Ucap({ teks, lang, kalimat = true, peran, translit, suara: suaraSendiri
   // dengan tanda baca di tempat yang benar, tanpa membalik tata letak kartu.
   // [slide-pola-warna-v1] `peran` = warna kata sifat/benda/kerja per kata berhuruf (urut).
   if (!lang || !bisaDibunyikan(lang)) {
-    if (!peran?.some(Boolean)) return <span dir="auto">{teks}</span>;
+    if (!peran?.some(Boolean) && !warna?.some(Boolean)) return <span dir="auto">{teks}</span>;
     let n = 0;
     return <span dir="auto">{teks.split(/(\s+)/).map((b, i) => {
       if (!/\p{L}/u.test(b.replace(TEPI, ""))) return b;
-      const p = peran[n++];
-      return p ? <span key={i} style={{ color: WARNA_PERAN[p].teks, fontWeight: 800 }}>{b}</span> : b;
+      const k = n++, p = peran?.[k];
+      // [slide-ganti-warna-v1] `warna` = warna mentah per kata (Der Lehrer ↔ Er), menang atas peran.
+      const w = warna?.[k] ?? (p ? WARNA_PERAN[p].teks : null);
+      return w ? <span key={i} style={{ color: w, fontWeight: 800 }}>{b}</span> : b;
     })}</span>;
   }
 
@@ -305,9 +308,10 @@ function Ucap({ teks, lang, kalimat = true, peran, translit, suara: suaraSendiri
       {bagian.map((b, i) => {
         const kata = b.replace(TEPI, "");
         if (!/\p{L}/u.test(kata)) return b;
-        const pr = peran?.[urutKata++];
+        const ke = urutKata++, pr = peran?.[ke];
         if (penanda[i]) return b; // [tts-tanpa-gender-v1] "(f.)" tampil saja, tak berbunyi
-        const warnaPeran = pr ? { color: WARNA_PERAN[pr].teks, fontWeight: 800 } : undefined;
+        const wk = warna?.[ke] ?? (pr ? WARNA_PERAN[pr].teks : null); // [slide-ganti-warna-v1]
+        const warnaPeran = wk ? { color: wk, fontWeight: 800 } : undefined;
         const kataTts = !bahasaIbrani(lang) ? kata
           : trKata.has(i) ? vokalKataIbrani(kata, trKata.get(i)!) : lafalKata(lang, kata, utuh, translit);
         return (
@@ -633,6 +637,9 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
   const kosakata = s.type === "vocab" ? pasangkanLawanKata(s.items || [], s.heading) : [];
   const pola = s.type === "pattern" ? uraiPola(s.pattern, s.examples) : null;
   const warnaPola = pola ? warnaContoh(pola, s.examples || []) : [];
+  // [slide-ganti-warna-v1] Contoh "A → B": satu baris per contoh + bagian yang berganti sewarna.
+  const ganti = s.type === "pattern" && !pola ? warnaGanti(s.examples || []) : null;
+  const rumusGanti = ganti ? segmenRumusGanti(s.pattern, ganti.peta) : null;
   const n = kosakata.length || s.items?.length || s.lines?.length || s.quiz?.length || s.examples?.length || s.points?.length || s.questions?.length || 0;
   /* [dialog-gulir-v1] Dialog tidak dikecilkan dan tidak dibagi dua kolom:
      selalu satu kolom seperti chat, dialog panjang digulir di dalam kartu. */
@@ -702,18 +709,30 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
         {s.type === "pattern" && (
           <div className="space-y-[1.4cqh]">
             {s.pattern && pola && <PolaBerwarna segmen={pola} aksen={tema.aksen} en={(s as { ui?: string }).ui === "en"} />}
-            {s.pattern && !pola && (
+            {/* [slide-ganti-warna-v1] Rumus "der … → er · die … → sie": tiap segmen berwarna kata gantinya. */}
+            {s.pattern && !pola && rumusGanti && (
+              <div className="flex flex-wrap items-center justify-center gap-x-[0.9em] gap-y-[0.4em] rounded-xl border-2 bg-white px-[2.2cqw] py-[1.3cqh] text-center font-extrabold shadow-sm"
+                style={{ borderColor: tema.aksen }}>
+                {rumusGanti.map((g, gi) => (
+                  <span key={gi} className="inline-flex items-center gap-[0.9em]">
+                    {gi > 0 && <span className="text-gray-400" aria-hidden>·</span>}
+                    <span style={{ color: g.warna ?? "#374151" }}>{g.teks}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+            {s.pattern && !pola && !rumusGanti && (
               <div className="rounded-xl px-[2.2cqw] py-[1.5cqh] text-center font-bold text-white shadow-md"
                 style={{ background: `linear-gradient(90deg, ${tema.aksen}, #F59E0B)` }}>
                 {s.pattern}
               </div>
             )}
-            <ul className={`grid gap-x-[1.6cqw] gap-y-[1.1cqh] ${(s.examples || []).length > 4 ? "grid-cols-2" : "grid-cols-1"}`}>
+            <ul className={`grid gap-x-[1.6cqw] gap-y-[1.1cqh] ${!ganti && ((s.examples || []).length > 4) ? "grid-cols-2" : "grid-cols-1"}`}>
               {(s.examples || []).map((e, i) => (
-                <li key={i} data-kartu-ucap className={`${kartu} ${KARTU_KETUK}`}>
-                  <div className="font-semibold text-gray-900"><Ucap teks={e.target} lang={lang} peran={warnaPola[i]} translit={bahasaIbrani(lang) ? e.translit : undefined} /></div>
-                  {e.translit && <div className="text-[0.9em] text-gray-900">{e.translit}</div>}
-                  {e.meaning && <div className="text-gray-500">{e.meaning}</div>}
+                <li key={i} data-kartu-ucap className={`${kartu} ${KARTU_KETUK}${ganti ? " flex flex-wrap items-baseline justify-between gap-x-[2cqw] gap-y-[0.3cqh]" : ""}`}>
+                  <div className="font-semibold text-gray-900"><Ucap teks={e.target} lang={lang} peran={warnaPola[i]} warna={ganti?.warna[i]} translit={bahasaIbrani(lang) ? e.translit : undefined} /></div>
+                  {e.translit && <div className={`text-[0.9em] text-gray-900${ganti ? " order-last basis-full" : ""}`}>{e.translit}</div>}
+                  {e.meaning && <div className={ganti ? "text-right text-gray-500" : "text-gray-500"}>{e.meaning}</div>}
                 </li>
               ))}
             </ul>
