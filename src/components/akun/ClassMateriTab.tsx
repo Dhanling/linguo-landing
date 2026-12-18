@@ -736,6 +736,13 @@ export default function ClassMateriTab({
   const bolehRekaman = rekamanBolehTampil(aksesRek);
   const [kosongTerbuka, setKosongTerbuka] = useState(false);
   const [sesiTerbuka, setSesiTerbuka] = useState<number | null>(null); // nomor sesi di drawer
+  // [hangus-materi-pengganti-v1] Link WA "materi pengganti" sesi hangus membawa
+  // ?sesi=N → drawer sesi itu langsung terbuka (slide + materi + kuis). Dibaca dari
+  // window, bukan useSearchParams, supaya komponen ini tak butuh Suspense di induknya.
+  useEffect(() => {
+    const n = Number(new URLSearchParams(window.location.search).get('sesi'));
+    if (Number.isInteger(n) && n > 0) setSesiTerbuka(n);
+  }, []);
   // [kelas-materi-silabus-sesi-v1] Silabus level kelas ini (16 sesi). null = tidak
   // ketemu (bahasa/level tak terjawab kurikulum) — linimasa tetap jalan tanpa judul.
   const [silabus, setSilabus] = useState<SilabusLevel | null>(null);

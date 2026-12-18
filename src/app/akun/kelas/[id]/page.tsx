@@ -119,7 +119,9 @@ function KelasDetailInner() {
         // (baru saja klik dari beranda, sesi kemungkinan cuma telat pulih) biarkan
         // konten tampil — data lanjutan toh tetap dijaga RLS — TAPI beri tahu
         // siswanya, jangan biarkan dia membaca halaman setengah data sebagai fakta.
-        if (!handoff) router.replace("/akun");
+        // [hangus-materi-pengganti-v1] bawa ?next supaya sesudah login siswa kembali ke
+        // kelas + sesi yang dituju (link WA materi pengganti ?sesi=N), bukan ke beranda.
+        if (!handoff) router.replace(`/akun?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
         else if (alive) setSesiMati(true);
         return;
       }
