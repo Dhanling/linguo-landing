@@ -2149,6 +2149,7 @@ export function SlideVisual({ visual, aksen, ucap, siapkan, lang }: {
       : visual.kind === "gender" ? [...visual.ciri.flatMap((c) => c.contoh.map((x) => polosSifat(x.t))), ...(visual.awas || []).map((x) => polosSifat(x.t))]
       : visual.kind === "urutan" ? visual.baris.filter((b) => b.target && !b.salah).map((b) => b.kata.filter(Boolean).join(" "))
       : visual.kind === "angka" ? visual.contoh.map((c) => c.tulis || c.bagian.map((b) => b.t).join(""))
+      : visual.kind === "plural" ? visual.pola.flatMap((g) => g.contoh.flatMap((c) => [c.tunggal, polosSifat(c.jamak)]))
       : visual.kind === "alfabet" || visual.kind === "bunyi" || visual.kind === "harmoni" || visual.kind === "isyarat" || visual.kind === "menulis" ? []
       : visual.rows.map((r) => r.hanzi || "");
     teks.forEach((t) => { const u = urlKlip(t); if (u) void fetch(u, { cache: "force-cache" }).catch(() => {}); });
@@ -2176,6 +2177,7 @@ function Isi({ visual, aksen, ucap, siapkan }: { visual: Visual; aksen: string; 
   if (visual.kind === "gender") return <VisualGender v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "urutan") return <VisualUrutan v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "angka") return <VisualAngka v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
+  if (visual.kind === "plural") return <VisualPlural v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "alfabet") return <VisualAlfabet v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "menulis") return <VisualMenulis v={visual} ucap={ucap} aksen={aksen} />;
   return null;
@@ -2216,6 +2218,74 @@ function VisualMenulis({ v, ucap, aksen }: { v: Extract<Visual, { kind: "menulis
         <LatihanAksaraModal paket={paket} mulai={buka} ui={v.ui} onClose={() => setBuka(null)}
           ucap={ucap ? (t) => { void ucap(t); } : undefined} />
       )}
+    </div>
+  );
+}
+
+/* [slide-plural-v1] Pola jamak kata benda: satu kartu per pola (akhiran), tiap contoh
+   = ikon emoji 1× + kata tunggal → ikon bertumpuk 3× + kata jamak (bagian `[ ]` = pil warna).
+   Label pola ("akhiran -e") hanya tampil; yang dibunyikan cuma katanya. */
+const PLURAL_WARNA = ["#E8590C", "#2563EB", "#0F9D74", "#7C3AED", "#DB2777", "#0891B2"];
+function VisualPlural({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "plural" }>; ucap?: Ucap; siapkan?: (t: string) => void }) {
+  const { kotak, isi, skala } = useMuat(v);
+  const n = v.pola.length;
+  const kolom = n <= 1 ? 1 : 2;
+  const kata = (teks: string, tr: string | undefined, isiKata: React.ReactNode, kelas: string) => ucap
+    ? <Bunyi teks={polosSifat(teks)} tr={tr} ucap={ucap} siapkan={siapkan} className={kelas}>{isiKata}</Bunyi>
+    : <div className={kelas}>{isiKata}</div>;
+  return (
+    <div className="flex h-full flex-col gap-[0.9cqh]">
+      <style>{MUNCUL}</style>
+      {v.aturan && (
+        <div className="shrink-0 self-center rounded-full px-[1.1em] py-[0.3em] text-center text-[0.9em] font-bold" style={{ background: "#F3F4F6", color: "#374151" }}>
+          {v.aturan}
+        </div>
+      )}
+      <div ref={kotak} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin]">
+        <div ref={isi} className="grid min-h-full gap-[0.55em]" style={{ fontSize: `${skala}em`, gridTemplateColumns: `repeat(${kolom}, minmax(0,1fr))`, gridAutoRows: "minmax(0,1fr)" }}>
+          {v.pola.map((g, i) => {
+            const w = PLURAL_WARNA[i % PLURAL_WARNA.length];
+            return (
+              <div key={i} className={`sv-anim flex min-w-0 flex-col gap-[0.35em] rounded-[0.85em] px-[0.6em] py-[0.45em] ${kolom === 2 && n % 2 === 1 && i === n - 1 ? "col-span-2" : ""}`}
+                style={{ background: `color-mix(in srgb, ${w} 6%, #FFFFFF)`, border: `1px solid color-mix(in srgb, ${w} 28%, #FFFFFF)`, animation: `slideVisMuncul .3s ease-out ${i * 0.08}s both` }}>
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-[0.5em] gap-y-[0.1em]">
+                  <span dir="auto" className="rounded-[0.45em] px-[0.55em] py-[0.08em] text-[0.95em] font-extrabold text-white" style={{ background: w, boxShadow: `0 0.08em 0 color-mix(in srgb, ${w} 60%, #000)` }}>{g.label}</span>
+                  {g.ket && <span className="text-[0.74em] font-semibold leading-tight" style={{ color: "#4B5563" }}>{g.ket}</span>}
+                </div>
+                <div className="flex min-h-0 flex-1 flex-col justify-center gap-[0.3em]">
+                  {g.contoh.map((c, k) => (
+                    <div key={k} className="flex min-w-0 items-center gap-[0.4em]">
+                      {kata(c.tunggal, c.trT, (
+                        <>
+                          <span className="text-[1.5em] leading-none">{c.ikon}</span>
+                          <span className="flex min-w-0 flex-col leading-tight">
+                            <span dir="auto" className="whitespace-nowrap text-[1em] font-bold" style={{ color: "#374151" }}>{c.tunggal}</span>
+                            {c.trT && <span className="text-[0.7em] font-semibold" style={{ color: w }}>{c.trT}</span>}
+                            {c.arti && <span className="text-[0.7em]" style={{ color: "#6B7280" }}>{c.arti}</span>}
+                          </span>
+                        </>
+                      ), "flex min-w-0 flex-1 items-center gap-[0.35em] rounded-[0.55em] bg-white px-[0.4em] py-[0.15em]")}
+                      <span className="shrink-0 text-[1.1em] font-black" style={{ color: w }}>→</span>
+                      {kata(c.jamak, c.tr, (
+                        <>
+                          <span className="relative inline-flex shrink-0 leading-none" aria-hidden>
+                            {[0, 1, 2].map((x) => <span key={x} className="text-[1.25em]" style={{ marginLeft: x ? "-0.45em" : 0, transform: `translateY(${x === 1 ? "-0.12em" : "0.06em"})` }}>{c.ikon}</span>)}
+                          </span>
+                          <span className="flex min-w-0 flex-col leading-tight">
+                            <span className="whitespace-nowrap text-[1.08em] font-extrabold" style={{ color: "#111827" }}><TeksPil t={c.jamak} w={w} /></span>
+                            {c.tr && <span className="text-[0.7em] font-bold" style={{ color: w }}>{c.tr}</span>}
+                          </span>
+                        </>
+                      ), "flex min-w-0 flex-[1.25] items-center gap-[0.4em] rounded-[0.55em] px-[0.4em] py-[0.15em]")}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      {v.ket && <p className="shrink-0 text-[0.78em] font-medium" style={{ color: "#4B5563" }}>{v.ket}</p>}
     </div>
   );
 }

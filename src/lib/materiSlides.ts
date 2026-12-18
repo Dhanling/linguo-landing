@@ -218,6 +218,13 @@ export interface ArtikelBaris { jenis: ArtikelJenis; label?: string; arti?: stri
 export interface GenderContoh { t: string; tr?: string; arti?: string }
 export interface GenderCiri { ciri: string; ket?: string; contoh: GenderContoh[] }
 
+/* [slide-plural-v1] Owner 18 Des 2026 (Meet Davin German A1.1, "Lima cara membentuk Plural"):
+   materi jamak kata benda dibuat visual — tiap pola (akhiran) satu kartu, contoh = ikon emoji
+   1 benda → banyak benda, bagian yang berubah di `jamak` ditandai `[ ]` (pil berwarna).
+   TTS hanya membunyikan kata (label "akhiran -e" tidak dibacakan). */
+export interface PluralContoh { ikon: string; tunggal: string; jamak: string; tr?: string; trT?: string; arti?: string }
+export interface PluralPola { label: string; ket?: string; contoh: PluralContoh[] }
+
 export type SlideVisual =
   | { kind: "artikel"; aturan?: string; kolom: SifatKolom[]; baris: ArtikelBaris[]; ket?: string }
   | { kind: "gender"; g: SifatGender; label: string; artikel?: string; ciri: GenderCiri[]; awas?: GenderContoh[]; ket?: string }
@@ -254,7 +261,9 @@ export type SlideVisual =
   /** [slide-menulis-v1] `aksara` = ScriptLang.key, `set` = ScriptSet.id asal hurufnya. */
   | { kind: "menulis"; aksara: string; set: string; label: string; part: number; huruf: MenulisHuruf[]; ui?: "en" }
   /** [slide-angka-v1] `rumus` = pola umum (potongan berwarna), `indo` = pembanding bahasa Indonesia. KEMBAR dashboard. */
-  | { kind: "angka"; aturan?: string; rumus: AngkaBagian[]; indo?: string; contoh: AngkaContoh[]; ket?: string };
+  | { kind: "angka"; aturan?: string; rumus: AngkaBagian[]; indo?: string; contoh: AngkaContoh[]; ket?: string }
+  /** [slide-plural-v1] Pola jamak kata benda: kartu per pola, ikon emoji tunggal → jamak. */
+  | { kind: "plural"; aturan?: string; pola: PluralPola[]; ket?: string };
 
 export interface MateriSlide {
   type: SlideType;
@@ -570,6 +579,17 @@ function normVisual(v: any): SlideVisual | undefined {
       }),
     })).filter((b) => b.sel.some(Boolean)).slice(0, 5);
     return baris.length ? { kind: "artikel", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
+  }
+  if (v.kind === "plural") {
+    const pola: PluralPola[] = arr(v.pola).map((g) => ({
+      label: str(g?.label), ...(opt(g?.ket) ? { ket: opt(g?.ket) } : null),
+      contoh: arr(g?.contoh).map((c) => ({
+        ikon: str(c?.ikon), tunggal: str(c?.tunggal), jamak: str(c?.jamak),
+        ...(opt(c?.tr) ? { tr: opt(c?.tr) } : null), ...(opt(c?.trT) ? { trT: opt(c?.trT) } : null),
+        ...(opt(c?.arti) ? { arti: opt(c?.arti) } : null),
+      })).filter((c) => c.tunggal && c.jamak).slice(0, 3),
+    })).filter((g) => g.label && g.contoh.length).slice(0, 6);
+    return pola.length ? { kind: "plural", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), pola, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
   }
   if (v.kind === "gender") {
     const G = ["m", "f", "n", "c", "pl", "mpl", "fpl", "def"];

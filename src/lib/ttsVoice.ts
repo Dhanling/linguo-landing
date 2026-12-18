@@ -345,7 +345,7 @@ export function namaVoicePersona(kode?: string | null, persona?: string | null, 
  *  Teks yang MASUK ke kunci cache adalah hasil fungsi ini, bukan teks mentah. */
 export function bersihkanTeksTts(s: string): string {
   const t = String(s || "").replace(/\s*\([^)]*\)/g, "").replace(/\s*·\s*/g, ", ").trim();
-  return lafalTts(buangIsianRumpang(buangPanah(t)));
+  return lafalTts(buangIsianRumpang(buangPanah(buangLabelAkhiran(t))));
 }
 
 /* [tts-lafal-niqqud-v1] Kata tanpa tanda vokal yang salah ditebak mesin suara.
@@ -363,6 +363,20 @@ const LAFAL_TTS: [RegExp, string][] = [
 function lafalTts(t: string): string {
   if (!/[\u05D0-\u05EA]/u.test(t)) return t;
   return LAFAL_TTS.reduce((s, [re, ganti]) => s.replace(re, ganti), t);
+}
+
+/* [tts-tanpa-akhiran-v1] Owner 18 Des 2026 (slide "Lima cara membentuk Plural"):
+   "-e: der Tag → die Tage" dibacakan "minus e, der Tag…". Penanda akhiran
+   ("-e:", "-(e)n:", "¨-er", "tanpa akhiran:") cuma label untuk mata → dibuang
+   dari TTS. Teks TANPA penanda dikembalikan apa adanya (kunci cache tetap).
+   🔴 KEMBAR dengan ttsVoice.ts di repo landing/dashboard. */
+const LABEL_AKHIRAN = /^\s*(?:(?:[^:\n]{0,24}?\s)?[-¨]{1,2}(?=\(?\p{L})\(?\p{L}{0,4}\)?\p{L}{0,4}|tanpa akhiran|no ending)\s*:\s*/iu;
+const TOKEN_AKHIRAN = /(^|[\s,;(·])[-¨]{1,2}(?=\(?\p{L})\(?\p{L}{0,4}\)?\p{L}{0,4}(?=$|[\s,;.:)·])/gu;
+function buangLabelAkhiran(t: string): string {
+  const a = t.replace(LABEL_AKHIRAN, "");
+  const b = a.replace(TOKEN_AKHIRAN, "$1");
+  if (b === t) return t;
+  return b.replace(/\s+([,.;:!?])/g, "$1").replace(/,\s*,/g, ",").replace(/^[\s,]+|[\s,]+$/g, "").replace(/\s{2,}/g, " ").trim();
 }
 
 /* [tts-tanpa-panah-v1] Panah penanda intonasi ("Jesteś z Polski? ↗") cuma
