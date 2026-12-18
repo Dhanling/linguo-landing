@@ -63,7 +63,7 @@ export const PRODUCTS: ProductDef[] = [
   {
     key: "elearning",
     label: "E-Learning",
-    rates: [0.1, 0.2, 0.25, 0.3] // [afiliasi-10-v1] standard 10% (bug 4407b39f),
+    rates: [0.1, 0.2, 0.25, 0.3], // [afiliasi-10-v1] standard 10% (bug 4407b39f)
     // [elearning-per-bahasa-v1] E-learning dijual per bahasa: 6 bulan Rp79.000,
     // 1 tahun Rp150.000. Paket "12+ bahasa" 29rb/99rb/179rb sudah tidak ada.
     prices: [
@@ -74,7 +74,7 @@ export const PRODUCTS: ProductDef[] = [
   {
     key: "ebook",
     label: "E-Book",
-    rates: [0.1, 0.2, 0.25, 0.3] // [afiliasi-10-v1] standard 10% (bug 4407b39f),
+    rates: [0.1, 0.2, 0.25, 0.3], // [afiliasi-10-v1] standard 10% (bug 4407b39f)
     prices: [{ label: "E-Book Digital", amount: 29000 }],
   },
   {
