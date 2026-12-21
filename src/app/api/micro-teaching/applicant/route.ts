@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
     const res = await fetch(
       `${SUPABASE_URL}/rest/v1/teacher_applications` +
         `?microteaching_token=eq.${token}` +
-        `&select=name,microteaching_status,microteaching_deadline,microteaching_submitted_at,microteaching_video_url` +
+        `&select=name,languages,microteaching_status,microteaching_deadline,microteaching_submitted_at,microteaching_video_url` +
         `&limit=1`,
       {
         headers: {
@@ -59,6 +59,12 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       paket,
+      // [mt-materi-linguo-v1] bahasa yang dilamar ("english|C1, ielts|C1") → slug,
+      // dipakai sebagai pilihan awal materi Linguo di halaman pelamar.
+      bahasa: String(a.languages ?? "")
+        .split(",")
+        .map((x: string) => x.split("|")[0].trim().toLowerCase())
+        .filter(Boolean),
       name: a.name ?? null,
       deadline: a.microteaching_deadline ?? null,
       status: a.microteaching_status ?? null,

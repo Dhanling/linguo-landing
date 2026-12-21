@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { MateriLinguoPicker } from "@/components/microteaching/MateriLinguoPicker";
 
 const TEAL = "#1A9E9E";
 
@@ -10,6 +11,7 @@ type MtPaket = { brief?: string; panduan?: string; materi?: MtTautan[]; contoh?:
 
 type Applicant = {
   paket?: MtPaket | null;
+  bahasa?: string[];
   name: string | null;
   deadline: string | null;
   status: string | null;
@@ -261,6 +263,8 @@ function MicroTeachingInner() {
       </div>
 
       <PaketMicroTeaching paket={applicant?.paket} />
+
+      <MateriLinguoPicker token={token} bahasa={applicant?.bahasa} />
 
       {deadlinePassed && (
         <div className="mt-3 rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-700">
