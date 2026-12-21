@@ -106,7 +106,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
 /* [tts-gemini-kata-v1] versi naik → kata lepas Gemini lama (lafal Inggris) tak dipakai lagi dari cache perangkat. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini4", kk: "gemini3", tr: "gemini2" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -451,7 +451,17 @@ export function voiceKunciTts(kode: string | null | undefined, teksBersih: strin
   /* [tts-gemini-kata-v1] 15 Des 2026 (owner, Alfabet Turki di Meet): kata lepas "anne" dibaca
      Gemini sebagai nama Inggris "Anne" walau languageCode tr-TR. Kata/frasa pendek suara
      Gemini bawaan → kunci `~kata` + prompt penutur asli (lihat ttsGemini.ts). */
-  if (penyediaTts(kode) === "gemini") return voice === namaVoice(kode) && kataLepasTts(teksBersih) ? voice + SUFIKS_KATA_TTS : voice;
+  /* [tts-gemini-kata-v2] 21 Des 2026 (owner, dek Turki A1.1 di Meet: "adam", "ev", "göz", "Japonca"
+     berlafal Inggris): prompt penutur asli v1 IKUT DIBACAKAN Gemini (audio 20–40 dtk, diuji 21 Des
+     pada flash-lite & flash) → ditolak pagar durasi → jalur polos tanpa konteks = lafal Inggris.
+     Kata/frasa pendek bahasa Gemini yang punya locale Google (tr, sv) kini memakai suara Google
+     SATU bahasa (jalur [tts-kata-lepas-v1]); kunci = `<voice Google>~kata`. Kazakh tetap Gemini. */
+  if (penyediaTts(kode) === "gemini") {
+    if (!kataLepasTts(teksBersih)) return voice;
+    const google = namaVoiceGoogle(kode);
+    if (google && (voice === namaVoice(kode) || voice === google)) return google + SUFIKS_KATA_TTS;
+    return voice === namaVoice(kode) ? voice + SUFIKS_KATA_TTS : voice;
+  }
   if (penyediaTts(kode) !== "google" || voice !== namaVoiceGoogle(kode) || !kataLepasTts(teksBersih)) return voice;
   return voice + SUFIKS_KATA_TTS;
 }

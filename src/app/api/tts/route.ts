@@ -24,7 +24,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, GEMINI_VOICES, bersihkanTeksTts,
-  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, MODEL_KIDS, localeKids, personaKids, voiceKunciTts,
+  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, MODEL_KIDS, localeKids, personaKids, voiceKunciTts, kataLepasTts,
 } from "@/lib/ttsVoice";
 
 export const runtime = "nodejs";
@@ -310,7 +310,9 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
 
   // [tts-turki-gemini-v1] Gemini gagal → bahasa yang punya Chirp (tr, sv) turun ke Google.
   const geminiKeGoogle = penyedia === "gemini" && paksaGoogle && !!localeChirp(langBase);
-  if (geminiKeGoogle) penyedia = "google";
+  // [tts-gemini-kata-v2] Kata/frasa pendek tr/sv → suara Google SATU bahasa (lihat voiceKunciTts).
+  const kataKeGoogle = penyedia === "gemini" && !suaraMentah && !!localeChirp(langBase) && kataLepasTts(text);
+  if (geminiKeGoogle || kataKeGoogle) penyedia = "google";
 
   // ⚠️ Token OAuth SENGAJA tidak diambil di sini. Untuk bahasa ber-Chirp, nama
   // voice-nya bisa dihitung tanpa memanggil Google sama sekali — dan kalau

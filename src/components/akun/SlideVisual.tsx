@@ -1239,16 +1239,16 @@ function VisualHarmoni({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "harmo
     return (
       <div className="sv-anim flex min-h-0 min-w-0 flex-col justify-center gap-[0.5em]"
         style={{ animation: `slideVisMuncul .4s ease-out ${k === "belakang" ? 80 : 200}ms both` }}>
-        <div className="leading-tight">
+        <div className="text-center leading-tight">
           <div className="text-[0.78em] font-extrabold uppercase tracking-wider" style={{ color: w }}>{s.nama}</div>
           {s.ket && <div className="text-[0.7em]" style={{ color: "#6B7280" }}>{s.ket}</div>}
         </div>
         {/* Lajur 3/4 arah sudah memuat semua vokalnya → deret vokal besar tak diulang. */}
-        {!s.lajur?.length && <div className="flex flex-wrap gap-[0.3em]">{s.vokal.map((x, i) => <Chip key={i} x={x} warna={w} besar />)}</div>}
+        {!s.lajur?.length && <div className="flex flex-wrap justify-center gap-[0.3em]">{s.vokal.map((x, i) => <Chip key={i} x={x} warna={w} besar />)}</div>}
         {s.lajur?.length ? (
           <div className="flex flex-col gap-[0.25em]">
             {s.lajur.map((l, i) => (
-              <div key={i} className="flex flex-wrap items-center gap-[0.3em]">
+              <div key={i} className="flex flex-wrap items-center justify-center gap-[0.3em]">
                 {l.vokal.map((x, j) => <Chip key={j} x={x} warna={w} besar />)}
                 <span className="font-extrabold" style={{ color: "#9CA3AF" }}>→</span>
                 <span dir="auto" className="rounded-[0.5em] px-[0.5em] py-[0.1em] text-[1.05em] font-extrabold text-white" style={{ background: w }}>{l.akhiran}</span>
@@ -1256,7 +1256,7 @@ function VisualHarmoni({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "harmo
             ))}
           </div>
         ) : s.akhiran ? (
-          <div className="flex items-center gap-[0.4em]">
+          <div className="flex items-center justify-center gap-[0.4em]">
             <span className="text-[0.75em] font-bold" style={{ color: "#6B7280" }}>akhiran</span>
             <span dir="auto" className="rounded-[0.5em] px-[0.6em] py-[0.12em] text-[1.25em] font-extrabold text-white" style={{ background: w }}>{s.akhiran}</span>
           </div>
@@ -1270,8 +1270,37 @@ function VisualHarmoni({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "harmo
     );
   };
   const n = v.netral;
-  // Dengan netral: lingkaran 57% lebar, irisan 14% di tengah. Tanpa netral: dua lingkaran terpisah celah 4%.
-  const lebar = n ? 57 : 48;
+  /* [slide-harmoni-bulat-v2] Owner 21 Des 2026 (Turki A1.1 sesi 3): huruf & kartu menabrak garis
+     lingkaran, dan dua lingkaran saling tindih. Sekarang lingkaran BULAT sungguhan berdiameter D
+     (diukur dari kotak), isi tiap sisi ada di kotak yang muat di DALAM lingkaran (bujur sangkar
+     dalam ≈ 0,7D; dengan netral digeser menjauhi irisan), dan hurufnya menyusut sampai muat. */
+  const area = useRef<HTMLDivElement>(null);
+  const [uk, setUk] = useState<{ w: number; h: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const ukur = () => setUk((u) => (u && u.w === el.clientWidth && u.h === el.clientHeight ? u : { w: el.clientWidth, h: el.clientHeight }));
+    ukur();
+    const ro = new ResizeObserver(ukur);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Tanpa netral: celah 6% lebar. Dengan netral: irisan 28% diameter.
+  const IRIS = 0.28;
+  const D = uk ? Math.max(0, Math.min(uk.h, n ? uk.w / (2 - IRIS) : (uk.w * 0.94) / 2)) : 0;
+  const lebarTotal = n ? D * (2 - IRIS) : D * 2 + (uk?.w ?? 0) * 0.06;
+  const x0 = uk ? (uk.w - lebarTotal) / 2 : 0; // tepi kiri lingkaran kiri
+  const y0 = uk ? (uk.h - D) / 2 : 0;
+  const xKanan = x0 + lebarTotal - D;
+  // Kotak isi relatif terhadap lingkarannya (satuan D).
+  const kotakSisi = n ? { kiri: 0.15, lebar: 0.55, atas: 0.15, tinggi: 0.7 } : { kiri: 0.15, lebar: 0.7, atas: 0.15, tinggi: 0.7 };
+  const posKotak = (xc: number, cermin: boolean) => ({
+    left: xc + D * (cermin ? 1 - kotakSisi.kiri - kotakSisi.lebar : kotakSisi.kiri),
+    top: y0 + D * kotakSisi.atas, width: D * kotakSisi.lebar, height: D * kotakSisi.tinggi,
+  });
+  const lingkaran = (xc: number, w: string) => (
+    <div className="absolute rounded-full" style={{ left: xc, top: y0, width: D, height: D, background: `${w}12`, border: `0.16em solid ${w}88` }} />
+  );
   return (
     <div className="flex h-full flex-col gap-[1cqh]">
       <style>{MUNCUL}</style>
@@ -1280,27 +1309,48 @@ function VisualHarmoni({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "harmo
           {v.aturan}
         </div>
       )}
-      <div className="relative min-h-0 flex-1">
-        <div className="absolute inset-y-0 left-0 rounded-[50%]" style={{ width: `${lebar}%`, background: `${HARMONI_WARNA.belakang}12`, border: `0.16em solid ${HARMONI_WARNA.belakang}88` }} />
-        <div className="absolute inset-y-0 right-0 rounded-[50%]" style={{ width: `${lebar}%`, background: `${HARMONI_WARNA.depan}12`, border: `0.16em solid ${HARMONI_WARNA.depan}88` }} />
-        <div className="absolute inset-0 grid" style={{ gridTemplateColumns: n ? `${100 - lebar}% ${2 * lebar - 100}% ${100 - lebar}%` : `${lebar}% ${100 - 2 * lebar}% ${lebar}%` }}>
-          <div className={`flex min-h-0 min-w-0 py-[6%] pl-[17%] ${n ? "pr-[4%]" : "pr-[11%]"}`}><Isi s={v.belakang} k="belakang" /></div>
+      <div ref={area} className="relative min-h-0 flex-1">
+        {uk && D > 0 && (<>
+          {lingkaran(x0, HARMONI_WARNA.belakang)}
+          {lingkaran(xKanan, HARMONI_WARNA.depan)}
+          <KotakMuat style={posKotak(x0, false)} kunci={`${D}`}><Isi s={v.belakang} k="belakang" /></KotakMuat>
+          <KotakMuat style={posKotak(xKanan, true)} kunci={`${D}`}><Isi s={v.depan} k="depan" /></KotakMuat>
           {n ? (
-            <div className="sv-anim flex min-h-0 min-w-0 flex-col items-center justify-center gap-[0.35em] px-[0.2em] text-center leading-tight"
-              style={{ animation: "slideVisMuncul .4s ease-out 320ms both" }}>
-              <span className="text-[0.7em] font-extrabold uppercase tracking-wider" style={{ color: HARMONI_WARNA.netral }}>{n.nama}</span>
-              <div className="flex flex-wrap justify-center gap-[0.25em]">{n.vokal.map((x, i) => <Chip key={i} x={x} warna={HARMONI_WARNA.netral} besar />)}</div>
-              {n.ket && <span className="text-[0.66em] leading-snug" style={{ color: "#374151" }}>{n.ket}</span>}
-              {n.contoh?.map((c, i) => <Contoh key={i} c={c} warna={HARMONI_WARNA.netral} />)}
-            </div>
+            <KotakMuat style={{ left: xKanan + D * 0.02, top: y0 + D * 0.25, width: D * (IRIS - 0.04), height: D * 0.5 }} kunci={`${D}`}>
+              <div className="sv-anim flex flex-col items-center justify-center gap-[0.35em] text-center leading-tight"
+                style={{ animation: "slideVisMuncul .4s ease-out 320ms both" }}>
+                <span className="text-[0.7em] font-extrabold uppercase tracking-wider" style={{ color: HARMONI_WARNA.netral }}>{n.nama}</span>
+                <div className="flex flex-wrap justify-center gap-[0.25em]">{n.vokal.map((x, i) => <Chip key={i} x={x} warna={HARMONI_WARNA.netral} besar />)}</div>
+                {n.ket && <span className="text-[0.66em] leading-snug" style={{ color: "#374151" }}>{n.ket}</span>}
+                {n.contoh?.map((c, i) => <Contoh key={i} c={c} warna={HARMONI_WARNA.netral} />)}
+              </div>
+            </KotakMuat>
           ) : (
-            <div className="flex items-center justify-center">
+            <div className="absolute grid place-items-center" style={{ left: x0 + D, width: lebarTotal - 2 * D, top: y0, height: D }}>
               <span className="grid h-[1.8em] w-[1.8em] place-items-center rounded-full bg-white text-[1.3em] font-extrabold shadow" style={{ color: "#DC2626" }}>≠</span>
             </div>
           )}
-          <div className={`flex min-h-0 min-w-0 py-[6%] ${n ? "pl-[4%]" : "pl-[11%]"} pr-[17%]`}><Isi s={v.depan} k="depan" /></div>
-        </div>
+        </>)}
       </div>
+    </div>
+  );
+}
+
+/** [slide-harmoni-bulat-v2] Kotak berposisi mutlak; ukuran huruf isinya menyusut sampai muat (tinggi & lebar). */
+function KotakMuat({ style, kunci, children }: { style: React.CSSProperties; kunci: string; children: React.ReactNode }) {
+  const kotak = useRef<HTMLDivElement>(null);
+  const isi = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(1);
+  useLayoutEffect(() => { setK(1); }, [kunci]);
+  useLayoutEffect(() => {
+    const el = kotak.current, x = isi.current;
+    if (!el || !x) return;
+    const luber = x.offsetHeight > el.clientHeight + 1 || x.scrollWidth > el.clientWidth + 1;
+    if (luber && k > 0.35) setK((s) => Math.max(0.35, +(s - 0.05).toFixed(2)));
+  }, [k, kunci]);
+  return (
+    <div ref={kotak} className="absolute flex items-center" style={style}>
+      <div ref={isi} className="w-full" style={{ fontSize: `${k}em` }}>{children}</div>
     </div>
   );
 }
