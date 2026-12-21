@@ -1676,7 +1676,7 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
                 </>
               );
               const kelas = "sv-anim flex min-w-0 flex-col justify-center gap-[0.12em] px-[0.8em] py-[0.32em]";
-              return target && ucap && c.t
+              return target && ucap && c.t && !c.bisu
                 ? <Bunyi key={`${r}-${i}`} teks={c.t} tr={c.tr} ucap={ucap} siapkan={siapkan} className={`${kelas} !rounded-none !shadow-none`} style={gaya}>{isiSel}</Bunyi>
                 : <div key={`${r}-${i}`} className={kelas} style={gaya}>{isiSel}</div>;
             }))}

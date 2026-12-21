@@ -183,7 +183,8 @@ export interface UrutanBaris { bahasa: string; kata: string[]; verba?: number[];
    akar (stem) · persona (akhiran orang/jumlah) · waktu (penanda tense) · bantu (kata kerja bantu) · lain.
    KEMBAR dengan dashboard src/lib/materiSlides.ts. */
 export type JenisSeg = "akar" | "persona" | "waktu" | "bantu" | "lain";
-export interface TabelSel { t: string; tr?: string; arti?: string; seg?: [string, JenisSeg][] }
+/** [slide-banding-tense-v1] `bisu` = sel tak dibunyikan TTS (baris Indonesia/English di slide perbandingan tense). */
+export interface TabelSel { t: string; tr?: string; arti?: string; seg?: [string, JenisSeg][]; bisu?: boolean }
 
 /** [slide-harmoni-v1] Contoh kata; `hasil` = kata + akhiran (bagian akhirannya disorot). */
 export type HarmoniContoh = { kata: string; hasil?: string; baca?: string; arti?: string };
@@ -499,7 +500,7 @@ function normVisual(v: any): SlideVisual | undefined {
     const sel = (x: any): TabelSel => {
       if (typeof x === "string") return { t: str(x) };
       const sg = seg(x?.seg);
-      return { t: str(x?.t) || (sg ? sg.map((p) => p[0]).join("") : ""), tr: opt(x?.tr), arti: opt(x?.arti), ...(sg ? { seg: sg } : null) };
+      return { t: str(x?.t) || (sg ? sg.map((p) => p[0]).join("") : ""), tr: opt(x?.tr), arti: opt(x?.arti), ...(sg ? { seg: sg } : null), ...(x?.bisu === true ? { bisu: true } : null) };
     };
     const baris = arr(v.baris).map((b) => kolom.map((_, i) => sel(arr(b)[i]))).filter((b) => b.some((x) => x.t)).slice(0, 14);
     const sorot = strList(v.sorot);
