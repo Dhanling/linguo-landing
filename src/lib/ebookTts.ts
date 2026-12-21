@@ -3036,7 +3036,10 @@ function ambilAudio(kode: string, teks: string, bolehSintesis: boolean, persona?
   // [dialog-suara-penutur-v1] Persona pembicara dialog → nama voice sendiri (cache
   // sendiri); null = bahasa tanpa Chirp / persona bawaan → jalur lama apa adanya.
   const voicePersona = persona ? namaVoicePersona(kode, persona) : null;
-  const kodeKunci = voicePersona ? `${kode}@${voicePersona}` : kode;
+  // [tts-persona-kata-v1] Frasa pendek suara persona → suara satu bahasa: ruang kunci baru
+  // supaya rekaman Chirp lama yang mengeja huruf ("A-I") tak diputar lagi dari perangkat.
+  const personaKata = !!voicePersona && voiceKunciTts(kode, bersihkanTeksTts(teks).slice(0, BATAS_TEKS_TTS), voicePersona) !== voicePersona;
+  const kodeKunci = voicePersona ? `${kode}@${voicePersona}${personaKata ? "~kata" : ""}` : kode;
   const kunci = `${kodeKunci}|${teks}`;
   const ada = memori.get(kunci);
   if (ada) return Promise.resolve(ada);
@@ -3061,7 +3064,7 @@ function ambilAudio(kode: string, teks: string, bolehSintesis: boolean, persona?
 
     // GET, bukan POST: balasannya boleh disimpan CDN Vercel + cache browser
     // (lihat header abadi di /api/tts) — POST tak pernah disimpan keduanya.
-    const alamatApi = `/api/tts?text=${encodeURIComponent(teks)}&lang=${encodeURIComponent(kode)}${voicePersona ? `&voice=${encodeURIComponent(persona!)}` : kataLepasTts(bersihkanTeksTts(teks)) ? "&kata=1" : ""}${segar ? "&segar=1" : ""}${voicePersona?.startsWith("kids-") ? `&kv=${VERSI_KIDS}` : ""}${versiSuara(kode) && `&sv=${versiSuara(kode)}`}`;
+    const alamatApi = `/api/tts?text=${encodeURIComponent(teks)}&lang=${encodeURIComponent(kode)}${voicePersona ? `&voice=${encodeURIComponent(persona!)}${personaKata ? "&kata=1" : ""}` : kataLepasTts(bersihkanTeksTts(teks)) ? "&kata=1" : ""}${segar ? "&segar=1" : ""}${voicePersona?.startsWith("kids-") ? `&kv=${VERSI_KIDS}` : ""}${versiSuara(kode) && `&sv=${versiSuara(kode)}`}`;
     const res = await fetch(alamatApi);
     if (!res.ok) return null;
     const { audioContent, sementara } = await res.json();

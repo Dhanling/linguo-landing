@@ -150,8 +150,11 @@ async function sintesisAzure(locale: string, voice: string, text: string): Promi
    Neural2 → Wavenet → Standard, perempuan dulu (selaras Kore). Dicari sekali per
    kontainer; null = tak ada (kata tetap pakai Chirp). */
 const _voiceKata = new Map<string, Promise<string | null>>();
-function voiceKata(locale: string, token: string): Promise<string | null> {
-  let p = _voiceKata.get(locale);
+// [tts-persona-kata-v1] Speaker Chirp berjenis pria → suara satu bahasa PRIA.
+const SPEAKER_PRIA = /-Chirp3-HD-(Charon|Puck|Algenib|Fenrir|Orus|Enceladus|Iapetus|Umbriel|Algieba|Alnilam|Rasalgethi|Achird|Zubenelgenubi|Sadachbia|Sadaltager|Schedar)$/;
+function voiceKata(locale: string, token: string, pria = false): Promise<string | null> {
+  const kunciPeta = pria ? `${locale}|pria` : locale;
+  let p = _voiceKata.get(kunciPeta);
   if (!p) {
     p = (async () => {
       const res = await fetch(`https://texttospeech.googleapis.com/v1/voices?languageCode=${encodeURIComponent(locale)}`, {
@@ -163,11 +166,11 @@ function voiceKata(locale: string, token: string): Promise<string | null> {
       const calon = ((j.voices || []) as Array<{ name?: string; ssmlGender?: string; languageCodes?: string[] }>)
         .filter((v) => v.name && (v.languageCodes || []).includes(locale) && peringkat(v.name) < 9)
         .sort((a, b) => peringkat(a.name!) - peringkat(b.name!)
-          || (a.ssmlGender === "FEMALE" ? 0 : 1) - (b.ssmlGender === "FEMALE" ? 0 : 1)
+          || (a.ssmlGender === (pria ? "MALE" : "FEMALE") ? 0 : 1) - (b.ssmlGender === (pria ? "MALE" : "FEMALE") ? 0 : 1)
           || a.name!.localeCompare(b.name!));
       return calon[0]?.name ?? null;
-    })().catch(() => { _voiceKata.delete(locale); return null; });
-    _voiceKata.set(locale, p);
+    })().catch(() => { _voiceKata.delete(kunciPeta); return null; });
+    _voiceKata.set(kunciPeta, p);
   }
   return p;
 }
@@ -423,7 +426,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   }
 
   const token = (await tokenAwal) ?? (await getAccessToken());
-  const voiceSintesis = kataLepas ? ((await voiceKata(languageCode, token)) ?? voice) : voice;
+  const voiceSintesis = kataLepas ? ((await voiceKata(languageCode, token, SPEAKER_PRIA.test(voice))) ?? voice) : voice;
   // [tts-senyap-v1] Senyap → ulang dengan variasi kecil (kapital, tanda baca):
   // hasil Chirp untuk kata lepas acak — "ja" senyap, "Ja" bersuara, "ja!" bersuara.
   const kapital = text.charAt(0).toLocaleUpperCase() + text.slice(1);

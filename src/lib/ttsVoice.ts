@@ -462,6 +462,13 @@ export function voiceKunciTts(kode: string | null | undefined, teksBersih: strin
     if (google && (voice === namaVoice(kode) || voice === google)) return google + SUFIKS_KATA_TTS;
     return voice === namaVoice(kode) ? voice + SUFIKS_KATA_TTS : voice;
   }
+  /* [tts-persona-kata-v1] 21 Des 2026 (owner, dialog Finlandia di Meet: Juha "Ai, eno!" dieja
+     "A-I-E-N-O"). Suara PERSONA Chirp (pria/remaja/…) pun mengeja frasa pendek huruf per huruf —
+     diuji Whisper pada fi-FI-Chirp3-HD-Charon. Frasa ≤3 kata suara persona Chirp kini juga ke
+     suara Google SATU bahasa (gender sesuai persona); kunci `<voice persona>~kata`. */
+  if (penyediaTts(kode) === "google" && /-Chirp3-HD-/.test(voice) && voice !== namaVoiceGoogle(kode) && kataLepasTts(teksBersih)) {
+    return voice + SUFIKS_KATA_TTS;
+  }
   if (penyediaTts(kode) !== "google" || voice !== namaVoiceGoogle(kode) || !kataLepasTts(teksBersih)) return voice;
   return voice + SUFIKS_KATA_TTS;
 }
