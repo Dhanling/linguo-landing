@@ -2464,6 +2464,13 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
                   <PromoPaketLevel compact program={enrollProgram.replace("Kelas ", "")} />
                 )}
                 <p className="text-sm font-semibold text-gray-700">Pilih durasi per sesi:</p>
+                {/* [sertifikat-standar-jam-v1] */}
+                {enrollProgram === "Kelas Private" && (
+                  <p className="text-xs text-amber-800 bg-amber-50 rounded-xl px-3 py-2">
+                    Standar sertifikat = 16 jam belajar per sublevel (16 sesi × 60 menit). Pilih 30/45 menit? Untuk dapat sertifikat, kekurangan jamnya ditambah (tidak wajib).{" "}
+                    <a href="/harga#standar-sertifikat" target="_blank" className="underline">Detail</a>
+                  </p>
+                )}
                 {DURATION_OPTIONS.map(d => (
                   <button key={d.val} onClick={() => { setEnrollDuration(d.val); setEnrollStep(3); }}
                     className={`w-full flex items-center justify-between p-4 rounded-2xl text-left transition-all ${enrollDuration === d.val ? "bg-gray-100" : "bg-gray-50 hover:bg-gray-100"}`}>

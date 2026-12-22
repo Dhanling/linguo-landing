@@ -804,6 +804,14 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
                           </button>
                         ))}
                       </div>
+                      {/* [sertifikat-standar-jam-v1] */}
+                      {program !== "Kelas Kids" && duration < 60 && (
+                        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                          Standar sertifikat = 16 jam belajar per sublevel. 16 sesi × {duration} menit = {(16 * duration) / 60} jam,
+                          jadi untuk dapat sertifikat perlu tambah {16 - (16 * duration) / 60} jam (tidak wajib).{" "}
+                          <a href="/harga#standar-sertifikat" target="_blank" className="underline">Detail</a>
+                        </p>
+                      )}
                     </section>
                   )}
                   {/* [private-addon-ebook-recording-v1] Add-on modul + recording untuk

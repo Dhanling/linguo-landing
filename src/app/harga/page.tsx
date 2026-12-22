@@ -585,7 +585,7 @@ export default function HargaPage() {
               isNative
                 ? "Pengajar native speaker — imersi & pelafalan autentik"
                 : "Pengajar lokal berpengalaman & bersertifikat",
-              "E-Certificate setelah selesai paket",
+              "E-Certificate setelah sublevel tuntas (min. 16 jam)",
             ].map(item => (
               <div key={item} className="flex items-center gap-2.5 text-sm text-slate-600">
                 <div className="w-4 h-4 rounded-full bg-[#1A9E9E]/15 flex items-center justify-center flex-shrink-0">
@@ -600,6 +600,37 @@ export default function HargaPage() {
           <p className="text-xs text-slate-400 mt-4 pt-4 border-t border-slate-100">
             Tersedia durasi 30 menit & 45 menit (harga proporsional). Paket standar: 16 sesi per sublevel.
           </p>
+        </div>
+
+        {/* [sertifikat-standar-jam-v1] owner 22 Des 2026: siswa perlu tahu syarat minimal sertifikat sebelum memilih paket */}
+        <div id="standar-sertifikat" className="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-6 shadow-sm">
+          <h3 className="font-bold text-slate-800 mb-1">Standar E-Certificate</h3>
+          <p className="text-sm text-slate-600">
+            Sertifikat terbit otomatis setelah <b>1 sublevel tuntas minimal 16 jam belajar</b> (16 sesi × 60 menit) —
+            supaya fondasinya kuat dan tidak naik level terlalu cepat.
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead>
+                <tr className="text-slate-500 border-b border-amber-200">
+                  <th className="py-2 pr-3 font-semibold">Durasi per sesi</th>
+                  <th className="py-2 pr-3 font-semibold">16 sesi =</th>
+                  <th className="py-2 font-semibold">Untuk sertifikat</th>
+                </tr>
+              </thead>
+              <tbody className="text-slate-700">
+                <tr className="border-b border-amber-100"><td className="py-2 pr-3">60 menit atau lebih</td><td className="py-2 pr-3">16 jam</td><td className="py-2">Langsung memenuhi</td></tr>
+                <tr className="border-b border-amber-100"><td className="py-2 pr-3">45 menit</td><td className="py-2 pr-3">12 jam</td><td className="py-2">Tambah 4 jam (mis. 6 sesi × 45 menit)</td></tr>
+                <tr><td className="py-2 pr-3">30 menit</td><td className="py-2 pr-3">8 jam</td><td className="py-2">Tambah 8 jam (total 32 sesi × 30 menit)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul className="mt-4 space-y-1.5 text-xs text-slate-500 list-disc pl-4">
+            <li>Tambahan jam <b>tidak wajib</b> — hanya kalau kamu ingin sertifikat. Tetap boleh lanjut ke sublevel berikutnya, tanpa sertifikat untuk sublevel itu.</li>
+            <li>Ambil paket lebih kecil (mis. 4 atau 8 sesi) juga boleh; jamnya dijumlah per bahasa & sublevel sampai 16 jam.</li>
+            <li>Kelas Reguler (grup batch): sertifikat terbit setelah 1 batch 8 pertemuan selesai dengan kehadiran minimal 75%.</li>
+            <li>Sertifikat Linguo adalah sertifikat penyelesaian kelas, bukan sertifikat kompetensi resmi seperti TOEFL/IELTS/JLPT.</li>
+          </ul>
         </div>
 
         {/* [speaking-test-bayar-v1] Placement test dua jalur */}
