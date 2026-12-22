@@ -577,6 +577,27 @@ function PolaBerwarna({ segmen, aksen, en }: { segmen: SegmenPola[]; aksen: stri
 
 /* ── Isi satu slide ──────────────────────────────────────────────────────── */
 
+/* [dialog-warna-penutur-v1] 22 Des 2026 (owner, dek Italian A1.1 "Ti presento Sari"):
+   pembicara ke-3 dst. (Sari, Signora Rossi) dulu sewarna dengan pembicara ke-2 —
+   tak jelas siapa yang bicara. Tiap pembicara kini punya warna sendiri menurut
+   urutan munculnya: ke-1 putih/teal (kiri), ke-2 warna tema, ke-3 dst. palet ini.
+   🔴 KEMBAR dengan src/components/materi/SlideDeckViewer.tsx di linguo-admin-dashboard. */
+const WARNA_PENUTUR_LAIN = [
+  { lembut: "#FEF3C7", aksen: "#B45309" },
+  { lembut: "#EDE9FE", aksen: "#6D28D9" },
+  { lembut: "#FCE7F3", aksen: "#BE185D" },
+  { lembut: "#DCFCE7", aksen: "#15803D" },
+  { lembut: "#FFEDD5", aksen: "#C2410C" },
+];
+function warnaPenutur(speakers: (string | undefined)[], tema: { aksen: string; lembut: string }) {
+  const urut: string[] = [];
+  for (const sp of speakers) { const k = sp?.trim(); if (k && !urut.includes(k)) urut.push(k); }
+  const palet = WARNA_PENUTUR_LAIN.filter((w) => w.aksen.toLowerCase() !== tema.aksen.toLowerCase() && w.lembut.toLowerCase() !== tema.lembut.toLowerCase());
+  const peta = new Map<string, { lembut: string; aksen: string } | null>();
+  urut.forEach((k, i) => peta.set(k, i === 0 ? null : i === 1 ? tema : palet[(i - 2) % palet.length]));
+  return peta;
+}
+
 export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean; lang?: string | null }) {
   if (isDutchNumberSlide(s, lang)) {
     return <DutchNumberSlide key={s.heading} slide={s} renderSpeech={text => <Ucap teks={text} lang={lang} />} />;
@@ -747,12 +768,13 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
             {(s.lines || []).map((l, i) => {
               // Pembicara pertama di kiri, yang lain di kanan — seperti gelembung chat.
               const kiri = !l.speaker || l.speaker === s.lines?.[0]?.speaker;
+              const w = (!kiri && warnaPenutur((s.lines || []).map((x) => x.speaker), tema).get(l.speaker?.trim() ?? "")) || tema;
               return (
                 <div key={i} className={`mb-[1cqh] flex break-inside-avoid ${kiri ? "justify-start" : "justify-end"}`}>
                   <div data-kartu-ucap className={`${KARTU_KETUK} max-w-[86%] rounded-2xl px-[2cqw] py-[0.9cqh] shadow-sm ${kiri ? "rounded-bl-sm border border-[color:var(--tepi,transparent)] bg-white" : "rounded-br-sm"}`}
-                    style={kiri ? undefined : { background: tema.lembut }}>
+                    style={kiri ? undefined : { background: w.lembut }}>
                     {/* [dialog-3-baris-v1] Tiga baris: pembicara, kalimat bahasa target, arti. */}
-                    {l.speaker && <div className="text-[0.76em] font-extrabold leading-tight" style={{ color: kiri ? TEAL : tema.aksen }}>{l.speaker}</div>}
+                    {l.speaker && <div className="text-[0.76em] font-extrabold leading-tight" style={{ color: kiri ? TEAL : w.aksen }}>{l.speaker}</div>}
                     <div className="font-semibold text-gray-900">
                       <Ucap teks={l.text} lang={lang} translit={l.translit} suara={personaDialog((s.lines || []).map((x) => x.speaker), s.kids).get(l.speaker?.trim() ?? "")} />
                     </div>
