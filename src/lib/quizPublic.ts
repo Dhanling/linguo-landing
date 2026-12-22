@@ -219,10 +219,21 @@ async function callQuizPublic<T = any>(
 export async function loadPublicQuiz(
   token: string,
 ): Promise<{ quiz?: PublicQuiz; error?: string; code?: string }> {
-  const { data, error } = await callQuizPublic({ action: "load", token }, 30000);
-  if (error) return { error };
-  if (!data?.ok) return { error: data?.error || "Gagal memuat kuis", code: data?.code };
-  return { quiz: data.quiz as PublicQuiz };
+  /* [kuis-muat-coba-ulang-v1] (laporan Dea 22 Des, 53f32708) Siswa membuka link dari grup
+     WA pas kelas mulai — sinyal HP sedang sibuk dipakai Meet. Satu kali gagal jaringan dulu
+     langsung jadi layar "Kuis tidak ditemukan" tanpa jalan keluar, padahal kuisnya ada.
+     Sekarang dicoba sampai 3x sendiri; yang tidak dicoba ulang cuma jawaban pasti dari
+     server (kuis memang tidak ada / sedang ditutup). */
+  let last: { error?: string; code?: string } = {};
+  for (let percobaan = 0; percobaan < 3; percobaan++) {
+    if (percobaan > 0) await new Promise((r) => setTimeout(r, 1500 * percobaan));
+    const { data, error } = await callQuizPublic({ action: "load", token }, 20000);
+    if (data?.ok) return { quiz: data.quiz as PublicQuiz };
+    const code = (data as any)?.code as string | undefined;
+    if (code === "not_found" || code === "closed") return { error: data?.error || error || "Kuis tidak ditemukan", code };
+    last = { error: error || data?.error || "Gagal memuat kuis", code: code || "network" };
+  }
+  return last;
 }
 
 export async function submitPublicQuiz(

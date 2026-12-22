@@ -184,15 +184,18 @@ export default function QuizTakePage() {
   const autoSentRef = useRef(false);
   const startKey = `linguo-kuis-mulai-${token}`;
 
+  /* [kuis-muat-coba-ulang-v1] dinaikkan tombol "Coba lagi" di layar galat muat. */
+  const [muatKe, setMuatKe] = useState(0);
   useEffect(() => {
     (async () => {
       setLoading(true);
+      setLoadErr(null);
       const r = await loadPublicQuiz(token);
       if (r.quiz) setQuiz(r.quiz);
       else setLoadErr({ msg: r.error || "Kuis tidak ditemukan", code: r.code });
       setLoading(false);
     })();
-  }, [token]);
+  }, [token, muatKe]);
 
   const answeredCount = useMemo(
     () => Object.values(responses).filter(isAnswered).length,
@@ -440,6 +443,30 @@ export default function QuizTakePage() {
       <Shell>
         <div className="grid place-items-center py-24">
           <Loader2 className="h-8 w-8 animate-spin" style={{ color: BRAND }} />
+        </div>
+      </Shell>
+    );
+  }
+
+  if (loadErr && loadErr.code !== "closed" && loadErr.code !== "not_found") {
+    /* [kuis-muat-coba-ulang-v1] Gagal jaringan/server ≠ kuis tidak ada. Dulu keduanya
+       jatuh ke "Kuis tidak ditemukan" dan siswa menyerah (laporan Dea 22 Des). */
+    return (
+      <Shell>
+        <div className="mx-auto max-w-md py-20 text-center">
+          <h1 className="text-lg font-bold text-slate-800">Kuis belum berhasil dimuat</h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Sepertinya sinyal sedang lemah. Kuisnya ada, coba muat sekali lagi ya.
+          </p>
+          <button type="button" onClick={() => setMuatKe((n) => n + 1)}
+            className="mt-5 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+            style={{ background: BRAND }}>
+            <RotateCcw className="h-4 w-4" /> Coba lagi
+          </button>
+          <p className="mt-4 text-xs text-slate-400">
+            Masih gagal? Kalau dibuka dari WhatsApp, ketuk ⋮ lalu pilih &quot;Buka di Chrome/Safari&quot;, atau pindah ke Wi-Fi.
+          </p>
+          <p className="mt-2 text-[11px] text-slate-300">{loadErr.msg}</p>
         </div>
       </Shell>
     );
