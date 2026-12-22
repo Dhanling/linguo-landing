@@ -39,7 +39,7 @@ const data: KonjugasiBahasa = {
         { ...P.nos, bentuk: [["fal", "akar"], ["amos", "persona"]] },
         { ...P.voces, bentuk: [["fal", "akar"], ["am", "persona"]] },
       ],
-      catatan: ["'A gente' (= kita, sangat umum di Brasil) memakai bentuk você: a gente fala.", "Pola sama: morar, trabalhar, estudar."],
+      catatan: ["'A gente' (= kita, sangat umum di Brasil) memakai bentuk você: a gente fala.", "Pola sama: morar, trabalhar, estudar.", "Di Brasil Selatan & Timur Laut juga tu: tu falas (baku) / tu fala (lisan)."],
       contoh: { kalimat: "Eu moro em Jacarta e falo um pouco de português.", arti: "Saya tinggal di Jakarta dan bisa sedikit bahasa Portugis." },
     },
     {
@@ -55,7 +55,7 @@ const data: KonjugasiBahasa = {
         { ...P.nos, bentuk: [["com", "akar"], ["emos", "persona"]] },
         { ...P.voces, bentuk: [["com", "akar"], ["em", "persona"]] },
       ],
-      catatan: ["-IR (abrir): abro, abre, abrimos, abrem."],
+      catatan: ["-IR (abrir): abro, abre, abrimos, abrem.", "Regional: tu comes (baku) / tu come (lisan)."],
       contoh: { kalimat: "A gente come arroz e feijão todo dia.", arti: "Kami makan nasi dan kacang merah tiap hari." },
     },
     {

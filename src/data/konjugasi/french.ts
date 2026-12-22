@@ -27,7 +27,7 @@ const data: KonjugasiBahasa = {
         { ...P.vous, bentuk: [["êtes", "akar"]] },
         { ...P.ils, bentuk: [["sont", "akar"]] },
       ],
-      catatan: ["Tak beraturan — hafalkan utuh. Profesi tanpa artikel: Je suis professeur."],
+      catatan: ["Tak beraturan — hafalkan utuh. Profesi tanpa artikel: Je suis professeur.", "Inversi: Est-il … ? (tanpa -t-), Êtes-vous … ?"],
       contoh: { kalimat: "Nous sommes indonésiens.", arti: "Kami orang Indonesia." },
     },
     {
@@ -48,6 +48,7 @@ const data: KonjugasiBahasa = {
       catatan: [
         "parle, parles, parlent diucapkan sama: [parl]. -ent tidak dibaca!",
         "Di depan vokal: j'habite, j'étudie.",
+        "Inversi: parle-t-il ? (-t- penyisip bila verba berakhir vokal), tapi parlent-ils ?",
       ],
       contoh: { kalimat: "J'habite à Jakarta et je parle un peu français.", arti: "Saya tinggal di Jakarta dan bisa sedikit bahasa Prancis." },
     },
@@ -87,7 +88,7 @@ const data: KonjugasiBahasa = {
         { ...P.vous, bentuk: [["allez ", "bantu"], ["parl", "akar"], ["er", "lain"]] },
         { ...P.ils, bentuk: [["vont ", "bantu"], ["parl", "akar"], ["er", "lain"]] },
       ],
-      catatan: ["Verba utamanya tetap infinitif; yang berubah hanya aller.", "Negatif mengapit aller: Je ne vais pas parler."],
+      catatan: ["Verba utamanya tetap infinitif; yang berubah hanya aller.", "Negatif mengapit aller: Je ne vais pas parler.", "Inversi: va-t-il parler ? (-t- penyisip), vas-tu parler ?"],
       contoh: { kalimat: "Demain, je vais parler avec le directeur.", arti: "Besok saya akan bicara dengan direktur." },
     },
     {
@@ -124,7 +125,7 @@ const data: KonjugasiBahasa = {
         "je + ai menyatu jadi j'ai parlé.",
         "Participe: -er → -é, -ir → -i (fini), -re → -u (vendu).",
         "Verba gerak (DR & MRS VANDERTRAMP) pakai être dan participe ikut gender/jumlah: elle est allée.",
-      ],
+       "Inversi: a-t-il parlé ? (-t- penyisip), as-tu parlé ?"],
       contoh: { kalimat: "Hier, j'ai parlé avec ma prof.", arti: "Kemarin saya bicara dengan guru saya." },
     },
     {
@@ -163,7 +164,7 @@ const data: KonjugasiBahasa = {
         { ...P.vous, bentuk: [["parler", "akar"], ["ez", "persona"]] },
         { ...P.ils, bentuk: [["parler", "akar"], ["ont", "persona"]] },
       ],
-      catatan: ["Verba -RE buang -e dulu: vendre → je vendrai.", "Akar tak beraturan: être → ser-, avoir → aur-, aller → ir-, faire → fer-."],
+      catatan: ["Verba -RE buang -e dulu: vendre → je vendrai.", "Akar tak beraturan: être → ser-, avoir → aur-, aller → ir-, faire → fer-.", "Inversi: parlera-t-il ? (-t- penyisip), parleras-tu ?"],
       contoh: { kalimat: "Dans un an, je parlerai couramment.", arti: "Setahun lagi saya akan lancar berbicara." },
     },
     {

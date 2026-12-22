@@ -39,7 +39,7 @@ const data: KonjugasiBahasa = {
       arti: "berada / sedang (sementara)",
       cocok: [/verbo estar\b/i, /\bser vs estar/i],
       baris: akhiran("est", "oy", "ás", "á", "amos", "áis", "án"),
-      catatan: ["Hanya yo (estoy) yang menyimpang dari pola -AR biasa."],
+      catatan: ["Hanya yo (estoy) yang menyimpang dari pola -AR biasa.", "Voseo (Argentina dll.): vos estás; Amerika Latin: ustedes están (bukan vosotros)."],
       contoh: { kalimat: "Estoy cansado, pero estoy en casa.", arti: "Saya capek, tapi saya ada di rumah." },
     },
     {
@@ -50,7 +50,7 @@ const data: KonjugasiBahasa = {
       arti: "berbicara",
       cocok: [/verbos? regulares? -?ar\b/i, /akhiran -o, -as/i],
       baris: akhiran("habl", "o", "as", "a", "amos", "áis", "an"),
-      catatan: ["Pronomina sering dibuang: akhiran sudah menunjukkan siapa pelakunya.", "Pola sama untuk trabajar, estudiar, cantar."],
+      catatan: ["Pronomina sering dibuang: akhiran sudah menunjukkan siapa pelakunya.", "Pola sama untuk trabajar, estudiar, cantar.", "Amerika Latin: ustedes hablan menggantikan vosotros habláis; Argentina/Uruguay/Amerika Tengah: vos hablás (= tú hablas)."],
       contoh: { kalimat: "Hablo español un poco.", arti: "Saya bisa sedikit berbicara bahasa Spanyol." },
     },
     {
@@ -68,7 +68,7 @@ const data: KonjugasiBahasa = {
         [["viv", "akar"], ["ís", "persona"]],
         [["com", "akar"], ["en", "persona"]],
       ),
-      catatan: ["comemos / coméis (-ER) vs vivimos / vivís (-IR)."],
+      catatan: ["comemos / coméis (-ER) vs vivimos / vivís (-IR).", "Voseo (Argentina dll.): vos comés, vos vivís."],
       contoh: { kalimat: "Vivimos en Yakarta y comemos arroz.", arti: "Kami tinggal di Jakarta dan makan nasi." },
     },
     {
@@ -99,7 +99,7 @@ const data: KonjugasiBahasa = {
         [["quer", "akar"], ["éis", "persona"]],
         [["qu", "akar"], ["ie", "lain"], ["r", "akar"], ["en", "persona"]],
       ),
-      catatan: ["Pola lain: o→ue (poder → puedo), e→i (pedir → pido).", "Yang berubah hanya baris yo, tú, él, ellos — bentuknya seperti sepatu."],
+      catatan: ["Pola lain: o→ue (poder → puedo), e→i (pedir → pido).", "Yang berubah hanya baris yo, tú, él, ellos — bentuknya seperti sepatu.", "Voseo (Argentina dll.): vos querés — TANPA e→ie."],
       contoh: { kalimat: "¿Quieres un café? — Sí, quiero.", arti: "Kamu mau kopi? — Iya, mau." },
     },
     {

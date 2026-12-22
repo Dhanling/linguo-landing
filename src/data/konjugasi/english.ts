@@ -17,7 +17,7 @@ const data: KonjugasiBahasa = {
         { pronomina: "we", arti: "kami / kita", bentuk: [["are", "akar"]] },
         { pronomina: "they", arti: "mereka", bentuk: [["are", "akar"]] },
       ],
-      catatan: ["Singkatan lisan: I'm, you're, he's, we're, they're.", "Negatif cukup tambah not: I'm not, he isn't, they aren't."],
+      catatan: ["Singkatan lisan: I'm, you're, he's, we're, they're.", "Negatif cukup tambah not: I'm not, he isn't, they aren't.", "Tanya negatif untuk I: Aren't I? (bukan 'amn't I')"],
       contoh: { kalimat: "I am a student and she is a teacher.", arti: "Saya pelajar dan dia guru." },
     },
     {
@@ -125,7 +125,7 @@ const data: KonjugasiBahasa = {
         { pronomina: "we", arti: "kami / kita", bentuk: [["will ", "bantu"], ["work", "akar"]] },
         { pronomina: "they", arti: "mereka", bentuk: [["will ", "bantu"], ["work", "akar"]] },
       ],
-      catatan: ["Singkatan: I'll, she'll. Negatif: won't (= will not)."],
+      catatan: ["Singkatan: I'll, she'll. Negatif: won't (= will not).", "I/we shall juga benar (Inggris formal); tawaran: Shall I help you?"],
       contoh: { kalimat: "Don't worry, I'll work on it tonight.", arti: "Tenang, nanti malam saya kerjakan." },
     },
     {
