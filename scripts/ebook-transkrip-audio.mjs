@@ -42,6 +42,7 @@
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { ttsGemini, gabungMp3, suaraGemini, SUARA_PENUTUR_BAKU, potongTeks, MODEL_TTS } from "./lib/tts-gemini.mjs";
 
 const BUCKET = "lms-audio";
 const FN = "simulation-tts";
@@ -191,7 +192,10 @@ const GAYA_UJIAN_LAIN = [
   [/^topik/i, () => gayaUjian("standard Seoul Korean", "TOPIK II", WAJAR)],
   [/^goethe-a/i, () => gayaUjian("standard High German", "Goethe-Zertifikat", PELAN)],
   [/^goethe/i, () => gayaUjian("standard High German", "Goethe-Zertifikat", WAJAR)],
+  [/^delf-a1/i, () => gayaUjian("standard metropolitan French", "DELF", PELAN)],
   [/^delf/i, () => gayaUjian("standard metropolitan French", "DELF", WAJAR)],
+  [/^dele-a/i, () => gayaUjian("standard Peninsular Spanish", "DELE", PELAN)],
+  [/^dele/i, () => gayaUjian("standard Peninsular Spanish", "DELE", WAJAR)],
 ];
 const GAYA_LAIN = GAYA_UJIAN_LAIN.find(([pola]) => pola.test(slug))?.[1]();
 /* Penutur generik modul ujian non-Inggris (dikunci di brief: Man, Woman, Narrator,
@@ -202,42 +206,14 @@ const GAYA_LAIN = GAYA_UJIAN_LAIN.find(([pola]) => pola.test(slug))?.[1]();
    ditaruh langsung di peta penutur. Mandarin Taiwan tak punya Chirp → Wavenet cmn-TW. */
 const LOKAL_GOOGLE = [[/^(hsk)/i, "cmn-CN"], [/^tocfl/i, "cmn-TW"], [/^jlpt/i, "ja-JP"], [/^topik/i, "ko-KR"], [/^goethe/i, "de-DE"], [/^delf/i, "fr-FR"]]
   .find(([pola]) => pola.test(slug))?.[1];
-const PELAN_GOOGLE = /^(hsk[12]|tocfl-a|jlpt-n[45]|topik1|goethe-a)/i.test(slug) ? 0.9 : 1.0;
-if (GAYA_LAIN && LOKAL_GOOGLE) {
-  const c = (n) => `${LOKAL_GOOGLE}-Chirp3-HD-${n}`;
-  Object.assign(SUARA_MODUL, LOKAL_GOOGLE === "cmn-TW"
-    ? { man: "cmn-TW-Wavenet-B", woman: "cmn-TW-Wavenet-A", speaker: "cmn-TW-Wavenet-A", model: "cmn-TW-Wavenet-C", narrator: "cmn-TW-Wavenet-C" }
-    : { man: c("Charon"), woman: c("Kore"), speaker: c("Aoede"), model: c("Puck"), narrator: c("Leda") });
-}
-let tokenGoogle = null;
-async function aksesGoogle() {
-  if (tokenGoogle && tokenGoogle.habis > Date.now()) return tokenGoogle.token;
-  const sa = JSON.parse(readFileSync(`${process.env.HOME}/linguo-audio-gen/linguo-tts-key.json`, "utf8"));
-  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
-  const t = Math.floor(Date.now() / 1000);
-  const isi = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/cloud-platform", aud: sa.token_uri, iat: t, exp: t + 3600 })}`;
-  const tanda = (await import("node:crypto")).sign("RSA-SHA256", Buffer.from(isi), sa.private_key).toString("base64url");
-  const r = await fetch(sa.token_uri, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${isi}.${tanda}` }) });
-  const j = await r.json();
-  if (!j.access_token) throw new Error(`token Google gagal: ${JSON.stringify(j).slice(0, 200)}`);
-  tokenGoogle = { token: j.access_token, habis: Date.now() + 50 * 60 * 1000 };
-  return tokenGoogle.token;
-}
-/** Satu potongan → Buffer MP3 langsung dari Google (tanpa mampir bucket). */
-async function ttsGoogle(teks, voice, coba = 0) {
-  const res = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
-    method: "POST", headers: { Authorization: `Bearer ${await aksesGoogle()}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ input: { text: teks }, voice: { languageCode: LOKAL_GOOGLE, name: voice },
-      audioConfig: { audioEncoding: "MP3", sampleRateHertz: 24000, speakingRate: PELAN_GOOGLE } }),
-  });
-  const j = await res.json().catch(() => ({}));
-  if (!res.ok || !j.audioContent) {
-    if (coba < 6) { console.log(`\n    ↻ Google ${res.status} ${String(j.error?.message ?? "").slice(0, 120)} — ulang`); await new Promise((r) => setTimeout(r, 5000 * (coba + 1))); return ttsGoogle(teks, voice, coba + 1); }
-    throw new Error(`Google TTS ${res.status}: ${JSON.stringify(j.error ?? j).slice(0, 300)}`);
-  }
-  return Buffer.from(j.audioContent, "base64");
-}
+const PELAN_GOOGLE = /^(hsk[12]|tocfl-a|jlpt-n[45]|topik1|goethe-a|delf-a1|dele-a)/i.test(slug) ? 0.9 : 1.0;
+/* [tts-gemini-flash-lite-v1] 23 Des 2026: owner memutuskan SEMUA audio buatan skrip
+   memakai Google Gemini Flash Lite 3.8 TTS (scripts/lib/tts-gemini.mjs). Penutur generik
+   modul ujian non-Inggris → suara Gemini baku (pria tetap pria). Bahasa dideteksi model
+   dari teksnya, jadi tak perlu locale. Jalur Chirp/OpenAI di bawah tak dipakai lagi. */
+if (GAYA_LAIN) Object.assign(SUARA_MODUL, SUARA_PENUTUR_BAKU);
+/** Modul pemula dibacakan sedikit lebih pelan (atempo). */
+const TEMPO_GEMINI = PELAN_GOOGLE < 1 ? 0.92 : 1;
 const GAYA = GAYA_LAIN ?? (/toefl/i.test(slug) ? GAYA_TOEFL : /pte/i.test(slug) ? GAYA_PTE : GAYA_IELTS);
 
 /* ── pembantu ──────────────────────────────────────────────────────────────── */
@@ -421,14 +397,10 @@ for (const f of berkasUnit) {
 
   const bagian = [];
   for (const [i, p] of potongan.entries()) {
-    if (LOKAL_GOOGLE && GAYA_LAIN) { bagian.push(await ttsGoogle(p.teks, p.voice)); process.stdout.write(`\r  TTS ${i + 1}/${potongan.length}`); continue; }
-    const url = await ttsPotong(p.teks, p.voice, p.gaya);
-    const jalur = jalurBucket(url);
-    if (jalur) sampah.push(jalur);
-    bagian.push(await unduh(url));
-    process.stdout.write(`\r  TTS ${i + 1}/${potongan.length}`);
+    for (const t of potongTeks(p.teks)) bagian.push(await ttsGemini(t, suaraGemini(p.voice), { tempo: TEMPO_GEMINI }));
+    process.stdout.write(`\r  TTS ${i + 1}/${potongan.length} (${MODEL_TTS})`);
   }
-  const mp3 = Buffer.concat(bagian);
+  const mp3 = gabungMp3(bagian, { jeda: 0.6 });
   const jalurAkhir = `ebook/${slug}/unit-${String(no).padStart(2, "0")}.mp3`;
   const { error } = await sb.storage.from(BUCKET)
     .upload(jalurAkhir, mp3, { contentType: "audio/mpeg", upsert: true, cacheControl: "3600" });
