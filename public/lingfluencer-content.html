@@ -381,6 +381,14 @@
       try {
         var res = await sb.from("lingfluencer_content").insert([payload]);
         if (res.error) throw res.error;
+        // [lingfluencer-review5-v1] pengingat ulasan Google otomatis lewat WA (best-effort)
+        try {
+          fetch("/api/lingfluencer-content/review", {
+            method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ whatsapp: payload.whatsapp })
+          }).catch(function () {});
+        } catch (e2) {}
         $("formBody").style.display = "none";
         $("successBox").classList.add("show");
         window.scrollTo({ top: 0, behavior: "smooth" });

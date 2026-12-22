@@ -25,6 +25,10 @@
     {
       "path": "/api/cron/indexnow",
       "schedule": "30 23 * * *"
+    },
+    {
+      "path": "/api/cron/lingfluencer-review",
+      "schedule": "0 2 * * *"
     }
   ]
 }
