@@ -1,0 +1,245 @@
+{
+ "jenis": "testprep",
+ "skill": "LESEN · TEIL 2 & 3",
+ "title": "Lesen Teil 2 dan 3: iklan, halaman web, dan papan pengumuman",
+ "title_target": "Lesen — Anzeigen, Webseiten und Schilder",
+ "goal": "Memilih iklan atau halaman web yang benar-benar memenuhi kebutuhan di soal (Teil 2), dan membaca papan pengumuman pendek sampai ke detail hari, jam, dan syaratnya (Teil 3) — tanpa membuang waktu membaca kata demi kata.",
+ "bekal": [
+  "memecah situasi di soal menjadi syarat yang harus dipenuhi (apa, kapan, untuk siapa, berapa)",
+  "mencoret pilihan yang cocok temanya tapi gagal di satu syarat",
+  "memahami kosakata papan dan jam buka: *Ruhetag, geschlossen, außer, nur, ab sofort*"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "tabel", "head": ["Hal", "Lesen Teil 2", "Lesen Teil 3"], "rows": [
+     ["Soal", "6–10", "11–15"],
+     ["Teks", "untuk tiap soal: **dua** iklan atau cuplikan halaman web", "untuk tiap soal: **satu** papan, pengumuman, atau tulisan di tempat umum; tempatnya disebut (*Am Bahnhof, Im Hotelzimmer*)"],
+     ["Tugas", "situasi + pertanyaan *Wo finden Sie Informationen?* → pilih **a** atau **b**", "satu pernyataan → **Richtig** atau **Falsch**"],
+     ["Nilai", "1 poin per soal", "1 poin per soal"]
+    ]},
+    {"type": "p", "text": "Kedua bagian ini dibangun dari teks yang sangat pendek — kadang hanya tiga baris. Yang diuji bukan kecepatan membaca teks panjang, melainkan **ketelitian pada satu syarat**. Di Teil 2 kedua pilihan hampir selalu bertema sama (dua-duanya tentang apartemen, dua-duanya tentang perjalanan); hanya satu yang cocok dengan *semua* detail situasinya."}
+   ]
+  },
+  {
+   "title": "Strategi Teil 2: situasi = daftar syarat",
+   "blocks": [
+    {"type": "p", "text": "Ubah kalimat situasi menjadi daftar syarat kecil. Lalu periksa kedua teks terhadap daftar itu. Teks yang gagal di satu syarat saja sudah tersingkir."},
+    {"type": "tabel", "head": ["Situasi", "Syarat yang dicek", "Jebakan khas di pilihan yang salah"], "rows": [
+     ["*Sie studieren in Frankfurt und möchten eine Wohnung mieten.*", "Frankfurt · **menyewa** · tempat tinggal", "iklan agen yang **menjual** (*Kaufangebote*) rumah dan apartemen"],
+     ["*Sie suchen eine Wohnung für Ihren Urlaub.*", "untuk **liburan** · tempat tinggal", "apartemen sewa bulanan (*450 € kalt + Nebenkosten*) — untuk tinggal tetap"],
+     ["*Sie möchten am Sonntag ins Museum.*", "**hari Minggu** · buka", "museum yang *sonntags geschlossen*"],
+     ["*In Ihrer Freizeit möchten Sie Fußball spielen.*", "**bermain sendiri** · waktu luang", "situs berita atau tiket menonton sepak bola"],
+     ["*Sie arbeiten am Tag und möchten Deutsch lernen.*", "kursus · **malam/akhir pekan**", "kursus intensif pagi hari"]
+    ]},
+    {"type": "kotak", "title": "Urutan kerja yang cepat", "items": [
+     "1) Baca situasinya, lingkari kata kerja (*mieten, kaufen, spielen, lernen*) dan kata waktu/tempat. 2) Lirik judul kedua teks — biasanya sudah menyingkirkan satu. 3) Kalau dua-duanya masih mungkin, cari baris jam, harga, atau syarat (*nur, ab, keine, außer*).",
+     "Jangan memilih teks yang **lebih panjang** atau **lebih menarik**. Teks terpanjang tidak lebih sering benar."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi Teil 3: papan punya tempat, waktu, dan syarat",
+   "blocks": [
+    {"type": "p", "text": "Setiap papan di Teil 3 diberi keterangan tempat — *An der Tür der Sprachschule, Im Hotelzimmer, Am Fahrkartenautomaten*. Bacalah keterangan itu dulu: ia memberi tahu siapa pembaca papannya. Lalu baca pernyataan, dan cari di papan **satu baris** yang menjawabnya. Papan resmi suka memakai singkatan dan kata-kata padat."},
+    {"type": "tabel", "head": ["Di papan", "Arti", "Contoh"], "rows": [
+     ["geöffnet · geschlossen · offen · zu", "buka · tutup · buka · tutup", "Heute geschlossen."],
+     ["Öffnungszeiten · Mo–Fr · Sa/So", "jam buka · Senin–Jumat · Sabtu/Minggu", "Mo–Fr 9–18 Uhr"],
+     ["Ruhetag · Feiertag · Urlaub", "hari libur rutin (toko/restoran) · hari raya · cuti", "Montag Ruhetag"],
+     ["außer · nur · ab · bis · ab sofort", "kecuali · hanya · mulai · sampai · mulai sekarang", "täglich außer Dienstag"],
+     ["verboten · erlaubt · bitte nicht", "dilarang · diizinkan · mohon jangan", "Rauchen verboten."],
+     ["Eingang · Ausgang · Notausgang · Aufzug", "pintu masuk · pintu keluar · pintu darurat · lift", "Eingang um die Ecke."],
+     ["bar · mit Karte · Kasse", "tunai · dengan kartu · kasir", "Nur Kartenzahlung."],
+     ["Vertretung", "dokter pengganti", "Vertretung: Dr. Huber"]
+    ]},
+    {"type": "passage", "title": "Contoh · Am Restaurant", "paragraphs": [
+     "Mittagstisch Mo–Fr 11.30–14.30 Uhr. Am Wochenende nur abends ab 18 Uhr geöffnet."
+    ]},
+    {"type": "p", "text": "Pernyataan: *Am Sonntagmittag können Sie hier essen.* — **Falsch**. Kata *essen* dan jam siang ada di papan, tapi untuk Senin–Jumat. Akhir pekan hanya *abends*. Pernyataan Teil 3 hampir selalu menguji **hari atau jam yang tidak termasuk**."}
+   ]
+  },
+  {
+   "title": "Kosakata iklan, halaman web, dan jam buka",
+   "blocks": [
+    {"type": "p", "text": "Iklan dan halaman web di Teil 2 memakai bahasa yang padat: singkatan, kata majemuk, tanpa kalimat lengkap. Kata-kata di bawah membuat kamu bisa memutuskan dalam hitungan detik."},
+    {"type": "tabel", "head": ["Di iklan/web", "Arti", "Contoh"], "rows": [
+     ["zu vermieten · zu verkaufen · mieten · kaufen", "disewakan · dijual · menyewa · membeli", "Wohnung zu vermieten"],
+     ["kalt · warm · Nebenkosten", "sewa tanpa biaya pemanas/air · termasuk biaya · biaya tambahan", "450 € kalt + Nebenkosten"],
+     ["WG (Wohngemeinschaft) · möbliert · m²", "rumah bersama · berperabot · meter persegi", "WG-Zimmer, möbliert, 14 m²"],
+     ["Ferienwohnung · Ferienhaus · pro Nacht", "apartemen liburan · rumah liburan · per malam", "Ferienwohnung, 95 € pro Nacht"],
+     ["Verleih · leihen · gebraucht · neu", "penyewaan barang · meminjam/menyewa · bekas · baru", "Fahrradverleih · gebrauchte Möbel"],
+     ["Angebot · Sonderangebot · gratis · kostenlos · Rabatt", "penawaran · penawaran khusus · gratis · gratis · diskon", "Eintritt kostenlos"],
+     ["Anmeldung · anmelden · Kursgebühr · Plätze frei", "pendaftaran · mendaftar · biaya kursus · tempat masih tersedia", "Anmeldung bis 15. März"],
+     ["täglich · werktags · am Wochenende · rund um die Uhr", "setiap hari · hari kerja · akhir pekan · 24 jam", "Notdienst rund um die Uhr"],
+     ["sucht · gesucht · Stelle · Aushilfe", "mencari · dicari · lowongan · pekerja bantu", "Kellner/in gesucht"],
+     ["für Kinder · für Erwachsene · für Anfänger", "untuk anak · untuk dewasa · untuk pemula", "Schwimmkurs für Anfänger"]
+    ]},
+    {"type": "sub", "text": "Contoh dibedah: satu situasi, dua iklan yang mirip"},
+    {"type": "passage", "title": "Situation: Sie möchten mit Ihrer Familie (2 Kinder) am Sonntag ins Museum.", "paragraphs": [
+     {"label": "a", "text": "**Technikmuseum** — Di–So 10–18 Uhr. Erwachsene 8 €, Kinder bis 14 Jahre frei. Familienführung jeden Sonntag um 11 Uhr."},
+     {"label": "b", "text": "**Kunsthalle** — Mo–Fr 10–20 Uhr. Erwachsene 12 €, Kinder 6 €. Abendführung donnerstags."}
+    ]},
+    {"type": "p", "text": "Kedua teks museum, kedua teks menyebut harga anak. Syarat yang menentukan: **hari Minggu**. Kunsthalle hanya Senin–Jumat, jadi jawabannya **a** — dan *Familienführung jeden Sonntag* menegaskannya. Kalau kamu memilih karena \"Kunsthalle lebih menarik\", kamu memilih dengan selera, bukan dengan syarat."},
+    {"type": "kotak", "title": "Kesalahan khas di Teil 2 dan 3", "items": [
+     "**Memilih teks yang memuat kata dari situasi.** Situasi *ein Fahrrad kaufen* dan iklan *Fahrradverleih* sama-sama memuat *Fahrrad* — tapi meminjam bukan membeli.",
+     "**Mengabaikan singkatan hari.** *Mo–Fr* tidak termasuk Sabtu; *Di–So* tidak termasuk Senin.",
+     "**Membaca papan tanpa keterangan tempatnya.** *Im Hotelzimmer* memberi tahu bahwa papan itu untuk tamu, bukan untuk staf."
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan latihan Teil 2",
+   "blocks": [
+    {"type": "p", "text": "Lima situasi. Untuk tiap situasi baca dua teks a dan b, lalu jawab di Latihan 1. Pasang timer 7 menit."},
+    {"type": "sub", "text": "Situation 1: Sie möchten am Sonntag mit Ihren Kindern schwimmen gehen."},
+    {"type": "passage", "title": "Texte a und b", "paragraphs": [
+     {"label": "a", "text": "**Hallenbad Nord** — Mo–Fr 7–21 Uhr, Sa 8–18 Uhr. Sonntags geschlossen. Erwachsene 4 €, Kinder 2 €."},
+     {"label": "b", "text": "**Freizeitbad Aquamar** — täglich 9–20 Uhr, auch an Sonn- und Feiertagen. Familienkarte 18 €. Rutsche und Kinderbecken!"}
+    ]},
+    {"type": "sub", "text": "Situation 2: Sie studieren drei Monate in Frankfurt und suchen ein Zimmer."},
+    {"type": "passage", "title": "Texte a und b", "paragraphs": [
+     {"label": "a", "text": "**WG-Zimmer frei!** 14 m², nahe Universität, ab 1. März für 3 bis 6 Monate. 380 € warm. Tel. 069 4471 23."},
+     {"label": "b", "text": "**Ferienwohnung am Main** — für 2 bis 4 Personen, 95 € pro Nacht. Nur für Urlauber, maximal zwei Wochen."}
+    ]},
+    {"type": "sub", "text": "Situation 3: Sie möchten billig ein Fahrrad kaufen."},
+    {"type": "passage", "title": "Texte a und b", "paragraphs": [
+     {"label": "a", "text": "**Fahrradverleih am Bahnhof** — Räder pro Tag 12 €, pro Woche 50 €. Helm gratis."},
+     {"label": "b", "text": "**Flohmarkt** jeden Samstag auf dem Schulhof: Kleidung, Bücher, Möbel, Fahrräder — alles sehr billig!"}
+    ]},
+    {"type": "sub", "text": "Situation 4: Sie haben am Samstag starke Zahnschmerzen."},
+    {"type": "passage", "title": "Texte a und b", "paragraphs": [
+     {"label": "a", "text": "**Zahnärztlicher Notdienst** — am Wochenende und an Feiertagen von 9 bis 21 Uhr. Telefon: 0800 112 4400."},
+     {"label": "b", "text": "**Zahnarztpraxis Dr. Roth** — Mo–Do 8–18 Uhr, Fr 8–13 Uhr. Termine nur am Telefon."}
+    ]},
+    {"type": "sub", "text": "Situation 5: Sie arbeiten tagsüber und möchten Deutsch lernen."},
+    {"type": "passage", "title": "Texte a und b", "paragraphs": [
+     {"label": "a", "text": "**Intensivkurs Deutsch A1** — Montag bis Freitag, 9 bis 13 Uhr, vier Wochen."},
+     {"label": "b", "text": "**Deutsch am Abend** — A1-Kurs, Dienstag und Donnerstag 18.30 bis 20.30 Uhr. Auch online."}
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan latihan Teil 3",
+   "blocks": [
+    {"type": "p", "text": "Delapan papan. Baca keterangan tempatnya dulu, lalu pernyataan di Latihan 2. Pasang timer 8 menit."},
+    {"type": "passage", "title": "Schild 1 · An der Bäckerei", "paragraphs": [
+     "Montag Ruhetag. Dienstag bis Samstag 6.30–18 Uhr. Sonntag 7–11 Uhr."
+    ]},
+    {"type": "passage", "title": "Schild 2 · Im Museum", "paragraphs": [
+     "Fotografieren erlaubt – aber bitte ohne Blitz!"
+    ]},
+    {"type": "passage", "title": "Schild 3 · An der Arztpraxis", "paragraphs": [
+     "Liebe Patienten, wir haben vom 3. bis 17. August Urlaub. Vertretung: Dr. Huber, Bahnhofstraße 12."
+    ]},
+    {"type": "passage", "title": "Schild 4 · Im Supermarkt", "paragraphs": [
+     "Kasse 1: nur Kartenzahlung. Kasse 2 und 3: bar und mit Karte."
+    ]},
+    {"type": "passage", "title": "Schild 5 · Am Schwimmbad", "paragraphs": [
+     "Kinder unter 6 Jahren nur mit Mutter oder Vater!"
+    ]},
+    {"type": "passage", "title": "Schild 6 · An der Tür der Sprachschule", "paragraphs": [
+     "Ab sofort: Das Sekretariat ist im Erdgeschoss, Raum 12."
+    ]},
+    {"type": "passage", "title": "Schild 7 · Im Hotelzimmer", "paragraphs": [
+     "Frühstück im Restaurant: Mo–Fr 6.30–10 Uhr, Sa/So 7.30–11 Uhr. Frühstück aufs Zimmer: 8 Euro extra."
+    ]},
+    {"type": "passage", "title": "Schild 8 · Am Fahrkartenautomaten", "paragraphs": [
+     "Dieser Automat nimmt keine Scheine. Bitte zahlen Sie mit Münzen oder mit Karte."
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "p", "text": "Teil 2 dan 3 paling cepat naik nilainya kalau matamu terbiasa dengan teks Jerman yang asli: jam buka di pintu toko, iklan apartemen, jadwal bus. Kalau kamu tinggal di Indonesia, cari bahan serupa di internet: situs toko, museum, kolam renang, atau kantor pos di kota Jerman mana pun."},
+    {"type": "list", "items": [
+     "Pilih lima halaman jam buka (*Öffnungszeiten*). Untuk tiap halaman, tulis satu pernyataan Richtig dan satu Falsch tentang hari Sabtu atau Minggu.",
+     "Pilih dua iklan apartemen (*Wohnung mieten*) dan dua iklan liburan (*Ferienwohnung*). Tulis situasi untuk tiap pasangan — seperti soal Teil 2 — lalu tentukan syarat yang membedakannya.",
+     "Catat setiap singkatan yang belum kamu kenal (*Mo–Fr, NK, inkl., ca., Tel.*) dan cari artinya."
+    ]},
+    {"type": "kotak", "title": "Daftar periksa sesudah latihan", "items": [
+     "Teil 2: apakah aku menuliskan syarat situasi sebelum membaca iklan?",
+     "Teil 3: apakah aku membaca keterangan tempat papan lebih dulu?",
+     "Apakah Teil 2 dan 3 selesai dalam 15 menit, termasuk waktu memeriksa?"
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "Teil 2. Lesen Sie die Situationen 1 bis 5. Wo finden Sie Informationen? Kreuzen Sie an: a oder b. — Artinya: baca situasi 1–5. Di mana kamu menemukan informasinya? Pilih a atau b.",
+   "tipe": "isian",
+   "pilihan": ["a", "b"],
+   "items": [
+    "1. Sie möchten am Sonntag mit Ihren Kindern schwimmen gehen. ____",
+    "2. Sie studieren drei Monate in Frankfurt und suchen ein Zimmer. ____",
+    "3. Sie möchten billig ein Fahrrad kaufen. ____",
+    "4. Sie haben am Samstag starke Zahnschmerzen. ____",
+    "5. Sie arbeiten tagsüber und möchten Deutsch lernen. ____"
+   ]
+  },
+  {
+   "prompt": "Teil 3. Lesen Sie die Schilder 1 bis 8. Kreuzen Sie an: Richtig oder Falsch. — Artinya: baca papan 1–8. Pilih Richtig atau Falsch.",
+   "tipe": "isian",
+   "pilihan": ["Richtig", "Falsch"],
+   "items": [
+    "Schild 1: Am Sonntag können Sie hier Brötchen kaufen. ____",
+    "Schild 2: Im Museum darf man keine Fotos machen. ____",
+    "Schild 3: Am 10. August ist die Praxis geöffnet. ____",
+    "Schild 4: Mit Bargeld bezahlen Sie an Kasse 2. ____",
+    "Schild 5: Ein Kind mit fünf Jahren braucht Mama oder Papa im Schwimmbad. ____",
+    "Schild 6: Zum Sekretariat müssen Sie in den ersten Stock gehen. ____",
+    "Schild 7: Am Sonntag können Sie um 10.30 Uhr im Restaurant frühstücken. ____",
+    "Schild 8: Hier können Sie mit einem 20-Euro-Schein bezahlen. ____"
+   ]
+  },
+  {
+   "prompt": "Was bedeutet das Wort auf dem Schild? Ein Wort bleibt übrig. — Artinya: apa arti kata di papan ini? Satu arti tidak terpakai.",
+   "tipe": "isian",
+   "pilihan": ["tutup", "buka", "hari libur rutin", "dilarang", "pintu masuk", "pintu keluar"],
+   "items": [
+    "geschlossen = ____",
+    "geöffnet = ____",
+    "Ruhetag = ____",
+    "verboten = ____",
+    "Eingang = ____"
+   ]
+  }
+ ],
+ "answers": [
+  "b — a — b — a — b",
+  "Richtig — Falsch — Falsch — Richtig — Richtig — Falsch — Richtig — Falsch",
+  "tutup — buka — hari libur rutin — dilarang — pintu masuk"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "b", "*täglich … auch an Sonn- und Feiertagen* + kolam anak. (a) juga kolam renang dan bahkan menyebut harga anak — tapi *Sonntags geschlossen*."],
+     ["2", "a", "*ab 1. März für 3 bis 6 Monate*, dekat universitas. (b) juga di Frankfurt, tapi *nur für Urlauber, maximal zwei Wochen*."],
+     ["3", "b", "Pasar loak menjual sepeda *sehr billig*. (a) menyebut *Fahrräder* dan harga — tapi untuk **menyewa** (*Verleih*), bukan membeli."],
+     ["4", "a", "Dokter gigi darurat *am Wochenende*. Praktik Dr. Roth hanya Senin–Jumat; Sabtu tidak ada di jadwalnya."],
+     ["5", "b", "Kursus malam (18.30–20.30). Kursus intensif pagi berbenturan dengan jam kerja (*tagsüber* = siang hari)."]
+    ]},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["Schild 1", "Richtig", "*Sonntag 7–11 Uhr* — buka, walau hanya pagi. Yang libur hari Senin (*Montag Ruhetag*)."],
+     ["Schild 2", "Falsch", "*Fotografieren erlaubt* — boleh memotret, hanya tanpa *Blitz* (lampu kilat). Kata *bitte ohne* menipu orang yang membaca sekilas."],
+     ["Schild 3", "Falsch", "Tanggal 10 berada di dalam *vom 3. bis 17. August Urlaub* — praktik tutup, pasien ke Dr. Huber."],
+     ["Schild 4", "Richtig", "*Kasse 2 und 3: bar und mit Karte* — *bar* = *mit Bargeld*. Kasir 1 hanya kartu, tapi pernyataan bicara tentang kasir 2."],
+     ["Schild 5", "Richtig", "Anak lima tahun termasuk *unter 6 Jahren*, jadi *nur mit Mutter oder Vater*."],
+     ["Schild 6", "Falsch", "*im Erdgeschoss* — lantai dasar. *Ab sofort* menandakan ada perubahan tempat; jangan berasumsi lantai lama."],
+     ["Schild 7", "Richtig", "Akhir pekan *Sa/So 7.30–11 Uhr* — 10.30 masih masuk. Jam hari kerja (sampai 10) adalah pengecohnya."],
+     ["Schild 8", "Falsch", "*keine Scheine* = tidak menerima uang kertas; hanya koin atau kartu."],
+     ["Latihan 3", "—", "*geschlossen* tutup · *geöffnet* buka · *Ruhetag* hari libur rutin · *verboten* dilarang · *Eingang* pintu masuk. Sisa: *pintu keluar* = *Ausgang*."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Teil 2: kedua teks bertema sama. Yang membedakan satu syarat — menyewa vs membeli, liburan vs tinggal, hari, jam, untuk siapa.",
+     "Teil 3: pernyataan paling sering menguji hari, jam, atau kelompok orang **yang dikecualikan** (*außer, nur, unter 6 Jahren*).",
+     "Jangan terpancing kata yang sama di papan; cek detail di sekitarnya."
+    ]}
+   ]
+  }
+ ]
+}

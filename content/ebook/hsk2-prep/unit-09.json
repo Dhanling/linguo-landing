@@ -1,0 +1,211 @@
+{
+ "jenis": "testprep",
+ "skill": "WRITING · 书写 第二部分",
+ "title": "Writing Part 2: menulis aksara dari pinyin",
+ "title_target": "[书写|Shūxiě][第二部分|dì-èr bùfen] — [看|kàn][拼音|pīnyīn][写|xiě][汉字|Hànzì]",
+ "goal": "Menulis 99 aksara wajib-tulis HSK 1–2 dari pinyinnya di dalam kalimat, dan memilih aksara yang tepat ketika beberapa aksara berbunyi sama atau mirip.",
+ "bekal": [
+  "menulis ke-99 aksara wajib-tulis HSK 1–2 dengan goresan lengkap",
+  "membedakan aksara sebunyi seperti 十/时, 五/午, 他/她, 的/地 lewat makna kalimat",
+  "memeriksa jawaban dalam lima detik: pinyin, nada, kelas kata, bentuk"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "**第二部分 (Part 2) Writing, nomor 56–60**, adalah satu-satunya bagian HSK 2 yang memintamu **menghasilkan** aksara, bukan memilih. Tiap soal berupa satu kalimat yang seluruh aksaranya diberi pinyin. Di satu tempat ada kurung kosong; di atas kurung itu tercetak pinyinnya. Kamu menulis **satu aksara** yang tepat."},
+    {"type": "p", "text": "Contoh resmi dari dokumen 新版 HSK: [你|Nǐ][想|xiǎng][喝|hē]（ chá ）[还是|háishi][喝|hē][咖啡|kāfēi]？ — jawabannya **茶**. Perhatikan: kamu tidak perlu menebak kata, karena pinyin sudah diberikan. Yang diuji adalah apakah tanganmu bisa menulis aksaranya, dan apakah kamu memilih aksara yang benar ketika bunyinya sama dengan aksara lain."},
+    {"type": "tabel", "head": ["Hal", "Yang perlu kamu tahu"], "rows": [
+     ["Nomor soal", "56–60, lima soal; seluruh Writing 10 soal dalam 10 menit"],
+     ["Bahan jawaban", "hanya dari daftar resmi **书写字 HSK 1–2, 99 aksara** (lihat tabel di bawah dan lampiran)"],
+     ["Versi kertas", "kamu menulis tangan di kotak jawaban. Tulis rapi dan lengkap — aksara yang kurang satu goresan bisa menjadi aksara lain, jadi anggap saja tidak akan dihitung benar"],
+     ["Versi komputer", "kamu mengetik pinyin lalu memilih aksara yang benar dari daftar yang muncul — jebakannya justru di aksara sebunyi"],
+     ["Penilaian", "benar atau salah per soal; tidak ada pengurangan, jadi selalu tulis sesuatu"]
+    ]},
+    {"type": "kotak", "title": "Dua kemampuan yang diuji sekaligus", "items": [
+     "**Ingatan bentuk.** Di versi kertas, tanganmu harus ingat 99 aksara tanpa melihat contoh. Membaca aksara jauh lebih mudah daripada menuliskannya — banyak orang yang lancar membaca HSK 2 ternyata macet ketika harus menulis 爸 atau 岁.",
+     "**Ingatan makna.** Di kedua versi, kamu harus memilih di antara aksara yang bunyinya sama: *shí* bisa 十 atau 时, *wǔ* bisa 五 atau 午, *tā* bisa 他 atau 她, *de* bisa 的 atau 地. Pinyin tidak membedakannya — kalimatnya yang membedakan."
+    ]}
+   ]
+  },
+  {
+   "title": "99 aksara wajib-tulis, dikelompokkan",
+   "blocks": [
+    {"type": "p", "text": "Inilah seluruh bahan jawaban Part 2. Kelompoknya kami susun menurut makna supaya mudah dihafal bersama; satu aksara cukup muncul sekali. Targetmu: bisa menulis semuanya dari pinyin, tanpa melihat."},
+    {"type": "tabel", "head": ["Kelompok", "Aksara"], "rows": [
+     ["Angka & jumlah (18)", "[一|yī] [二|èr] [三|sān] [四|sì] [五|wǔ] [六|liù] [七|qī] [八|bā] [九|jiǔ] [十|shí] [百|bǎi] [两|liǎng] [半|bàn] [几|jǐ] [多|duō] [少|shǎo] [个|gè] [岁|suì]"],
+     ["Orang & keluarga (14)", "[人|rén] [我|wǒ] [你|nǐ] [他|tā] [她|tā] [们|men] [爸|bà] [妈|mā] [哥|gē] [姐|jiě] [儿|ér] [子|zǐ] [女|nǚ] [男|nán]"],
+     ["Waktu (11)", "[年|nián] [月|yuè] [日|rì] [天|tiān] [时|shí] [今|jīn] [午|wǔ] [点|diǎn] [分|fēn] [现|xiàn] [后|hòu]"],
+     ["Tempat & arah (7)", "[上|shàng] [下|xià] [中|zhōng] [边|biān] [家|jiā] [国|guó] [间|jiān]"],
+     ["Kata kerja (16)", "[爱|ài] [打|dǎ] [叫|jiào] [来|lái] [去|qù] [说|shuō] [写|xiě] [学|xué] [习|xí] [要|yào] [会|huì] [有|yǒu] [是|shì] [在|zài] [生|shēng] [过|guò]"],
+     ["Sifat & keterangan (14)", "[大|dà] [小|xiǎo] [好|hǎo] [长|cháng] [很|hěn] [不|bù] [没|méi] [也|yě] [还|hái] [可|kě] [以|yǐ] [同|tóng] [为|wèi] [对|duì]"],
+     ["Benda & bahasa (10)", "[茶|chá] [书|shū] [字|zì] [文|wén] [汉|hàn] [语|yǔ] [名|míng] [口|kǒu] [工|gōng] [比|bǐ]"],
+     ["Partikel, kata tanya & tunjuk (9)", "[的|de] [地|de] [了|le] [吗|ma] [么|me] [什|shén] [这|zhè] [那|nà] [和|hé]"]
+    ]},
+    {"type": "p", "text": "Dua catatan. Pertama, beberapa aksara punya lebih dari satu bacaan: [长|cháng] (panjang) juga dibaca *zhǎng*; [地|de] (penanda keterangan) juga *dì* (tanah, tempat, seperti di [地方|dìfang]); [还|hái] juga *huán*; [为|wèi] juga *wéi*. Di soal, pinyin di atas kurung selalu memberitahumu bacaan mana yang dimaksud. Kedua, [比|bǐ] kami taruh di kelompok benda & bahasa hanya agar tabelnya rapi — maknanya \"dibanding\" (lihat Unit 2)."}
+   ]
+  },
+  {
+   "title": "Jebakan: aksara yang bunyinya sama atau mirip",
+   "blocks": [
+    {"type": "p", "text": "Inilah inti Part 2. Pembuat soal suka memilih kalimat yang menuntutmu membedakan aksara sebunyi. Hafalkan tabel ini sebagai **pasangan**, masing-masing dengan satu kata pengingat."},
+    {"type": "tabel", "head": ["Pinyin", "Aksara", "Pembeda", "Kata pengingat"], "rows": [
+     ["shí", "十 · 时", "十 = angka sepuluh; 时 = waktu (ada 日)", "[十|shí][岁|suì] · [时间|shíjiān], [时候|shíhou]"],
+     ["wǔ", "五 · 午", "五 = angka lima; 午 = tengah hari", "[五|wǔ][个|gè] · [中午|zhōngwǔ], [下午|xiàwǔ], [午饭|wǔfàn]"],
+     ["tā", "他 · 她", "他 = laki-laki atau tak jelas; 她 = perempuan (ada 女)", "[他|tā][是|shì][爸爸|bàba] · [她|tā][是|shì][妈妈|māma]"],
+     ["de", "的 · 地", "的 sebelum kata benda (milik, sifat); 地 sebelum kata kerja (cara)", "[我|wǒ][的|de][书|shū] · [高兴|gāoxìng][地|de][说|shuō]"],
+     ["zài", "在", "di daftar wajib-tulis hanya ada 在 (di; sedang). 再 (lagi) bukan aksara wajib-tulis", "[在|zài][家|jiā] · [再见|zàijiàn] tetap harus kamu baca"],
+     ["nà", "那", "那 = itu (nada 4). 哪 = mana (nada 3) — bukan aksara wajib-tulis", "[那|nà][个|ge][人|rén] · [哪|nǎ][个|ge]？"],
+     ["èr · ér", "二 · 儿", "二 = angka dua; 儿 = anak, juga akhiran -r", "[二|èr][月|yuè] · [儿子|érzi], [哪儿|nǎr]"],
+     ["èr · liǎng", "二 · 两", "keduanya \"dua\": 两 sebelum kata bantu bilangan; 二 dalam angka & urutan", "[两|liǎng][个|gè] · [十二|shí'èr], [第二|dì-èr]"],
+     ["zǐ · zì", "子 · 字", "子 = anak, akhiran benda; 字 = aksara (子 di bawah atap 宀)", "[儿子|érzi] · [名字|míngzi], [汉字|Hànzì]"],
+     ["yī · yǐ", "一 · 以", "一 = satu; 以 di [可以|kěyǐ], [以后|yǐhòu]", "[一|yì][天|tiān] · [可以|kěyǐ]"],
+     ["mā · ma", "妈 · 吗", "妈 = ibu (女); 吗 = partikel tanya (口)", "[妈妈|māma] · [好|hǎo][吗|ma]？"],
+     ["shǎo · xiǎo", "少 · 小", "bentuknya mirip: 少 = sedikit (ada goresan miring bawah); 小 = kecil", "[多少|duōshao] · [小|xiǎo][狗|gǒu]"]
+    ]},
+    {"type": "kotak", "title": "Bagaimana dengan 做, 作, 再, 哪, 得?", "items": [
+     "Aksara-aksara ini HARUS kamu baca di HSK 2 (semuanya ada di kosakata HSK 1–2), tapi **tidak ada di daftar 99 aksara wajib-tulis**. Karena jawaban Part 2 hanya diambil dari 99 aksara itu, pinyin *zài* di kurung hampir pasti 在, *nà* hampir pasti 那, *de* hampir pasti 的 atau 地.",
+     "Jangan jadikan ini alasan malas: di HSK 3, 再, 哪, 得, 做 mulai wajib ditulis. Kenali bentuknya sekarang."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi dan contoh dibedah",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Baca seluruh kalimat**, bukan hanya pinyin di atas kurung. Artinya harus jelas dulu.",
+     "**Tentukan kelas kata** di posisi kurung: angka? kata ganti? kata kerja? partikel? Ini yang memisahkan 十/时 dan 的/地.",
+     "**Cek nadanya.** *nà* (4) ≠ *nǎ* (3), *mā* (1) ≠ *ma* (netral), *shí* (2) ≠ *shì* (4).",
+     "**Tulis, lalu periksa bentuknya**: komponennya lengkap? Bagian kiri sempit, kanan lebar? Goresan yang menembus atau tidak menembus sudah benar (土 vs 士 di 地)?",
+     "**Kalau lupa bentuknya**, cari aksara itu di bagian lain kertas ujian — soal Listening Part 3 dan semua soal Reading penuh aksara HSK 1–2 yang tercetak. Tak jarang aksara yang kamu cari ada di situ."
+    ]},
+    {"type": "tabel", "head": ["Soal", "Analisis", "Jawaban"], "rows": [
+     ["[我|Wǒ][是|shì][印尼|Yìnní] ____（rén）。", "setelah nama negara → \"orang\"", "人"],
+     ["[我|Wǒ][有|yǒu][两|liǎng] ____（ge）[哥哥|gēge]。", "setelah 两 dan sebelum kata benda → kata bantu bilangan umum", "个"],
+     ["[这|Zhè][是|shì][我|wǒ] ____（de）[杯子|bēizi]。", "sebelum kata benda, menyatakan milik → 的, bukan 地", "的"],
+     ["[你|Nǐ][叫|jiào][什么|shénme] ____（míng）[字|zi]？", "kata [名字|míngzi] (nama); 名 = 夕 + 口", "名"],
+     ["[我|Wǒ][爸爸|bàba][今年|jīnnián][五十|wǔshí] ____（suì）。", "setelah umur → \"tahun (usia)\"; 岁 = 山 + 夕", "岁"]
+    ]},
+    {"type": "sub", "text": "Lima aksara yang paling sering salah tulis"},
+    {"type": "tabel", "head": ["Aksara", "Kesalahan umum", "Cara mengingat"], "rows": [
+     ["[我|wǒ]", "goresan miring kanan atas dan titiknya hilang", "tujuh goresan; goresan terakhirnya titik kecil di kanan atas — jangan dilupakan"],
+     ["[爸|bà]", "bagian bawah 巴 tertukar dengan 已 atau 己", "\"ayah\" 父 di atas, bunyi 巴 *bā* di bawah"],
+     ["[岁|suì]", "夕 di bawah ditulis 歹 atau 久", "gunung 山 di atas, 夕 (senja) di bawah"],
+     ["[长|cháng]", "goresan ketiga dipecah jadi dua (garis tegak + kait terpisah)", "empat goresan saja: 丿 一 ㇙ ㇏ — goresan ketiga tegak lalu naik ke kanan dalam satu tarikan"],
+     ["[么|me]", "ditulis seperti 公 atau 幺", "tiga goresan: 丿 ㇜ 丶 — tanpa \"atap\" 八"]
+    ]},
+    {"type": "kotak", "title": "Kesalahan khas penutur Indonesia", "items": [
+     "**Mengandalkan keyboard pinyin.** Kalau kamu belajar Mandarin dengan mengetik, tanganmu mungkin belum pernah menulis 爸 atau 写. Di versi kertas, itu fatal. Tulis tangan minimal 15 menit sehari selama dua minggu terakhir.",
+     "**Memilih aksara pertama yang muncul di daftar ketik.** Di versi komputer, mengetik *shi* memunculkan 是 lebih dulu dari 时 atau 十. Berhenti sejenak dan baca maknanya.",
+     "**Kebalikan 的/地.** Bahasa Indonesia tidak membedakan \"yang\" dan \"dengan cara\" lewat satu partikel, jadi keduanya terasa sama. Ingat: **地 + kata kerja**."
+    ]}
+   ]
+  },
+  {
+   "title": "Rencana tulis tangan 7 hari",
+   "blocks": [
+    {"type": "p", "text": "Bagi 99 aksara menjadi tujuh kelompok kecil. Tiap hari: tulis kelompok hari itu lima kali sambil mengucapkan pinyinnya, lalu tutup tabel dan tulis dari ingatan. Hari berikutnya mulai dengan menulis kelompok kemarin tanpa melihat."},
+    {"type": "tabel", "head": ["Hari", "Fokus", "Cara menguji diri"], "rows": [
+     ["1", "angka & jumlah (18)", "tulis tanggal lahir dan umur semua anggota keluargamu dalam aksara"],
+     ["2", "orang & keluarga (14)", "tulis \"ini ayahku, ini ibuku…\" untuk tiap anggota keluarga"],
+     ["3", "waktu (11)", "tulis jadwal harianmu: [上午|shàngwǔ]…[点|diǎn], [下午|xiàwǔ]…[点|diǎn]"],
+     ["4", "tempat & arah + kata kerja (23)", "tulis lima kalimat [我|wǒ][在|zài]…[学|xué]…"],
+     ["5", "sifat & keterangan (14)", "tulis lima kalimat dengan [很|hěn], [不|bù], [也|yě], [还|hái]"],
+     ["6", "benda & bahasa + partikel (19)", "tulis tiga pertanyaan dengan [吗|ma] dan tiga dengan [什么|shénme]"],
+     ["7", "pasangan sebunyi (tabel jebakan)", "minta teman membacakan pinyin secara acak; kamu menulis aksaranya"]
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "第二部分：看拼音写汉字。 — Artinya: lihat pinyin, tulis SATU aksara yang tepat di kurung.",
+   "tipe": "isian",
+   "items": [
+    "[我|Wǒ][家|jiā][有|yǒu] ____（sì）[口|kǒu][人|rén]。",
+    "[现在|Xiànzài][是|shì][下午|xiàwǔ][两|liǎng] ____（diǎn）。",
+    "[她|Tā][是|shì][我|wǒ][的|de][姐|jiě] ____（jie）。",
+    "[你|Nǐ][会|huì][说|shuō] ____（Hàn）[语|yǔ][吗|ma]？",
+    "[我|Wǒ][想|xiǎng][买|mǎi][一|yì][本|běn] ____（shū）。"
+   ]
+  },
+  {
+   "prompt": "第二部分：看拼音写汉字。 — Artinya: lihat pinyin, tulis SATU aksara yang tepat di kurung.",
+   "tipe": "isian",
+   "items": [
+    "[我们|Wǒmen][明天|míngtiān][上午|shàngwǔ][九|jiǔ][点|diǎn] ____（qù）[医院|yīyuàn]。",
+    "[他|Tā][比|bǐ][我|wǒ] ____（dà）[两|liǎng][岁|suì]。",
+    "[这|Zhè][个|ge][字|zì][怎么|zěnme] ____（xiě）？",
+    "[你|Nǐ][家|jiā][离|lí][学校|xuéxiào][远|yuǎn] ____（ma）？",
+    "[我|Wǒ][很|hěn] ____（ài）[吃|chī][饺子|jiǎozi]。"
+   ]
+  },
+  {
+   "prompt": "选择正确的汉字。 — Artinya: pilih aksara yang tepat untuk kurung berpinyin.",
+   "tipe": "isian",
+   "pilihan": ["A", "B", "C"],
+   "items": [
+    "[现在|Xiànzài][是|shì][中午|zhōngwǔ][十二|shí'èr][点|diǎn]，[我们|wǒmen][去|qù][吃|chī]（wǔ）[饭|fàn][吧|ba]。 (A) 五 (B) 午 (C) 么 ____",
+    "[李|Lǐ][女士|nǚshì][今天|jīntiān][没|méi][来|lái]，（tā）[生病|shēngbìng][了|le]。 (A) 她 (B) 他 (C) 地 ____",
+    "[我|Wǒ][每天|měi tiān][都|dōu][高高兴兴|gāogāoxìngxìng]（de）[去|qù][上班|shàngbān]。 (A) 的 (B) 地 (C) 他 ____",
+    "[我|Wǒ][女儿|nǚ'ér][今年|jīnnián]（shí）[岁|suì]。 (A) 时 (B) 是 (C) 十 ____",
+    "（Nà）[个|ge][人|rén][是|shì][谁|shéi]？ (A) 那 (B) 哪 (C) 吗 ____",
+    "[你|Nǐ][明天|míngtiān]（zài）[家|jiā][吗|ma]？ (A) 再 (B) 子 (C) 在 ____"
+   ]
+  },
+  {
+   "prompt": "Tiap kalimat memuat SATU aksara yang salah (bunyinya sama atau mirip dengan yang benar). Tulis aksara yang benar.",
+   "tipe": "isian",
+   "items": [
+    "[我|Wǒ][妈妈|māma][是|shì][医生|yīshēng]，[他|tā][在|zài][医院|yīyuàn][工作|gōngzuò]。 Aksara yang benar: ____",
+    "[我|Wǒ][每天|měi tiān][下五|xiàwǔ][六|liù][点|diǎn][下班|xiàbān]。 Aksara yang benar: ____",
+    "[她|Tā][高兴|gāoxìng][的|de][笑|xiào][了|le]。 Aksara yang benar: ____",
+    "[你|Nǐ][什么|shénme][是候|shíhou][回家|huí jiā]？ Aksara yang benar: ____"
+   ]
+  }
+ ],
+ "answers": [
+  "四 — 点 — 姐 — 汉 — 书",
+  "去 — 大 — 写 — 吗 — 爱",
+  "B — A — B — C — A — C",
+  "她 — 午 — 地 — 时"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 dan 2 (menulis aksara)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1.1", "四", "[四口人|sì kǒu rén] = empat orang (anggota keluarga). Tulis bingkai, isi, baru garis bawah penutup. Jangan tertukar dengan 西 atau angka Arab."],
+     ["1.2", "点", "[两点|liǎng diǎn] = jam dua. Empat titik di bawah (灬) wajib lengkap. Pengecoh lisan: [分|fēn] juga satuan waktu, tapi pinyinnya lain."],
+     ["1.3", "姐", "[姐姐|jiějie] = kakak perempuan; aksara kedua dibaca nada netral, tapi aksaranya sama. 女 di kiri — cocok dengan [她|tā] di awal kalimat."],
+     ["1.4", "汉", "[汉语|Hànyǔ] = bahasa Mandarin. 氵 + 又; jangan menulis 又 saja."],
+     ["1.5", "书", "[一本书|yì běn shū] = sebuah buku. 本 adalah kata bantu bilangan untuk buku. 书 hanya empat goresan; titiknya terakhir."],
+     ["2.1", "去", "[去医院|qù yīyuàn] = pergi ke rumah sakit. 土 di atas, 厶 di bawah. Pengecoh lisan: [来|lái] berlawanan arah."],
+     ["2.2", "大", "[比我大两岁|bǐ wǒ dà liǎng suì] = dua tahun lebih tua dari saya. Untuk umur, Mandarin memakai 大 (besar), bukan \"tua\"."],
+     ["2.3", "写", "[怎么写|zěnme xiě] = bagaimana menulisnya. Jangan tertukar dengan [学|xué] yang juga punya \"atap\" — 写 memakai 冖 tanpa titik."],
+     ["2.4", "吗", "Partikel tanya ya/tidak, nada netral *ma*. 口 di kiri — bukan 妈 (*mā*, 女)."],
+     ["2.5", "爱", "[爱吃|ài chī] = suka sekali makan. 爱 = 爫 + 冖 + 友; aksara terpanjang di soal ini (10 goresan), sering ditulis kurang satu goresan."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 dan 4 (aksara sebunyi)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["3.1", "B (午)", "*[中午|zhōngwǔ]…[午饭|wǔfàn]* = makan siang. A 五 sebunyi tapi berarti lima. C 么 hanya mirip bentuk."],
+     ["3.2", "A (她)", "[李女士|Lǐ nǚshì] = Ibu Li, perempuan → 她. B 他 sebunyi, untuk laki-laki. C 地 hanya mirip bentuk kanannya."],
+     ["3.3", "B (地)", "[高高兴兴地去上班|gāogāoxìngxìng de qù shàngbān]: sebelum kata kerja [去|qù] → 地. A 的 adalah jebakan utama."],
+     ["3.4", "C (十)", "umur [十岁|shí suì] = sepuluh tahun → angka. A 时 sebunyi (*shí*), berarti waktu. B 是 dibaca *shì*, nada berbeda."],
+     ["3.5", "A (那)", "*Nà* nada 4 = itu. B 哪 dibaca *nǎ* (nada 3) = mana; lagi pula kalimatnya sudah punya kata tanya [谁|shéi]."],
+     ["3.6", "C (在)", "[在家|zài jiā] = di rumah. A 再 (lagi) sebunyi tapi bukan kata depan tempat — dan bukan aksara wajib-tulis HSK 2."],
+     ["4.1", "她", "Yang dibicarakan [妈妈|māma], jadi 他 salah → 她."],
+     ["4.2", "午", "[下午|xiàwǔ] = sore; 五 adalah angka. Kalimatnya: setiap hari saya pulang kerja jam enam sore."],
+     ["4.3", "地", "[高兴地笑了|gāoxìng de xiào le] = tertawa dengan gembira; sebelum kata kerja [笑|xiào] → 地, bukan 的."],
+     ["4.4", "时", "[什么时候|shénme shíhou] = kapan. 是 (*shì*) bukan aksara untuk *shí*; 时 punya 日 (matahari, waktu)."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Jawaban Part 2 hanya dari **99 aksara wajib-tulis**. Kuasai ke-99 aksara itu, dan tak ada soal Part 2 yang di luar jangkauanmu.",
+     "Pinyin tidak membedakan 十/时, 五/午, 他/她, 的/地 — **maknanya** yang membedakan. Tentukan kelas kata di posisi kurung sebelum menulis.",
+     "Di versi kertas, tulis **lengkap dan rapi**: satu goresan yang hilang bisa mengubah aksaramu menjadi aksara lain."
+    ]}
+   ]
+  }
+ ]
+}

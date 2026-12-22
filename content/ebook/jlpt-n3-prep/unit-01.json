@@ -1,0 +1,212 @@
+{
+ "jenis": "testprep",
+ "skill": "文字・語彙 · 漢字読み",
+ "title": "漢字読み: membaca kanji tanpa terjebak bunyi",
+ "title_target": "文字・語彙 問題1 — 漢字の読み方",
+ "goal": "Menjawab soal 漢字読み dalam 15–20 detik per soal dengan memeriksa lima titik jebakan bunyi: panjang-pendek, っ kecil, tanda dakuten, bunyi ゃゅょ, dan bacaan khusus.",
+ "bekal": [
+  "mengenali lima pola pengecoh yang dipakai di hampir setiap soal 漢字読み",
+  "membedakan bacaan on'yomi dan kun'yomi dari bentuk katanya (kanji tunggal + okurigana vs. gabungan kanji)",
+  "menghafal kosakata kanji dengan cara yang tahan jebakan: bunyi panjang dan っ ikut dihafal, bukan ditebak"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Sesi pertama JLPT N3 adalah **言語知識（文字・語彙）**, 30 menit untuk kira-kira 35 soal. Soal pembukanya, **問題1 漢字読み**, berisi kira-kira **8 soal**: satu kalimat bahasa Jepang, satu kata kanji di dalamnya bergaris bawah, dan empat pilihan cara baca dalam hiragana. Tugasmu cuma satu — memilih bacaan yang benar. Di buku ini kata yang bergaris bawah ditandai **tebal**."},
+    {"type": "p", "text": "Kedengarannya mudah, dan memang ini bagian yang paling cepat. Masalahnya, keempat pilihan hampir selalu **mirip sekali**: berbeda satu bunyi panjang, satu っ kecil, atau satu titik dakuten. Peserta yang \"kira-kira tahu\" kata itu akan ragu di antara dua pilihan; peserta yang menghafal bunyinya persis akan menjawab dalam lima detik. Bagian ini menghadiahi hafalan yang presisi, bukan pemahaman umum."},
+    {"type": "tabel", "head": ["Hal", "Keterangan"], "rows": [
+     ["Letak", "Sesi 1 · 言語知識（文字・語彙）, 30 menit, ± 35 soal"],
+     ["Jumlah soal 漢字読み", "± 8 (patokan resmi; bisa sedikit berbeda tiap ujian)"],
+     ["Pilihan", "4 bacaan dalam hiragana, nomor 1–4"],
+     ["Skor", "Masuk bagian 言語知識（文字・語彙・文法）, skala 0–60, batas minimal 19"],
+     ["Target waktu", "15–20 detik per soal; sisa waktunya kamu tabung untuk 文脈規定 dan 用法 yang lebih lama"]
+    ]},
+    {"type": "kotak", "title": "Satu hal yang sering disalahpahami", "items": [
+     "Kalimat di sekitar kata bergaris bawah **tidak perlu dibaca** untuk sebagian besar soal. Lihat kata kanjinya, ucapkan bacaannya dalam hati, cocokkan. Baca kalimatnya hanya kalau kanji itu punya dua bacaan yang sama-sama lazim — misalnya 生 (せい・しょう・なま・い-きる) atau 上手 (じょうず) vs 上手 (うわて) — dan konteks yang menentukan.",
+     "Tidak ada pengurangan nilai untuk jawaban salah. Jangan pernah mengosongkan lembar jawaban."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: lima titik jebakan",
+   "blocks": [
+    {"type": "p", "text": "Pembuat soal tidak mengarang pengecoh secara acak. Mereka mengubah bacaan yang benar di **satu titik** saja, dan titiknya hampir selalu salah satu dari lima berikut. Begitu kamu tahu titiknya, kamu tinggal memeriksa titik itu di keempat pilihan."},
+    {"type": "tabel", "head": ["Titik jebakan", "Contoh benar", "Pengecoh khas", "Cara memeriksa"], "rows": [
+     ["1. Bunyi panjang (長音)", "こうつう 交通", "こつう · こうずう", "Kanji on'yomi yang berakhir -ou/-uu/-ei hampir selalu panjang: 交 こう, 通 つう, 東 とう, 生 せい. Hafalkan panjangnya bersama kanjinya."],
+     ["2. っ kecil (促音)", "けっか 結果", "けつか · けか", "Gabungan dua on'yomi di mana kanji pertama berakhir つ/く/ち/き dan kanji kedua mulai k/s/t/p sering memadat jadi っ: 結(けつ)+果(か) → けっか, 出(しゅつ)+発(はつ) → しゅっぱつ."],
+     ["3. Dakuten & handakuten", "しゅっぱつ 出発 · かいだん 階段", "しゅっはつ · かいたん", "Sesudah っ, は-gyō berubah jadi ぱ: 出発, 一杯, 失敗. Perubahan bunyi dalam kata majemuk (連濁): て+かみ → てがみ."],
+     ["4. ゃ・ゅ・ょ (拗音)", "しょうらい 将来 · りょこう 旅行", "しょらい · そうらい · りょうこう", "Telinga penutur Indonesia sering membuang y atau u-nya. Tulis bacaannya sekali dengan tangan saat menghafal — tangan mengingat ょう."],
+     ["5. Bacaan kun vs on, dan bacaan khusus", "けさ 今朝 · おとな 大人", "こんちょう · だいじん", "Kanji tunggal + okurigana (暗い, 預ける) hampir selalu kun'yomi. Bacaan khusus (熟字訓) tidak bisa ditebak — harus dihafal sebagai satu kata."]
+    ]},
+    {"type": "sub", "text": "Urutan kerja per soal"},
+    {"type": "list", "items": [
+     "**Ucapkan bacaannya dalam hati SEBELUM melihat pilihan.** Kalau kamu melihat pilihan dulu, keempatnya akan terdengar benar.",
+     "**Cari pilihan yang sama persis** dengan bacaanmu. Kalau ketemu, pilih dan pindah soal.",
+     "**Kalau ragu di antara dua**, cari titik bedanya (panjang? っ? titik?). Lalu tanyakan: kanji ini on'yomi-nya berakhir apa? Kata ini kata kerja ber-okurigana atau gabungan kanji?",
+     "**Kalau tetap ragu,** pilih yang lebih alami di telinga dan lanjut. Jangan habiskan lebih dari 30 detik di satu soal 漢字読み."
+    ]},
+    {"type": "kotak", "title": "Kesalahan khas penutur Indonesia", "items": [
+     "**Bunyi panjang terasa \"opsional\".** Dalam bahasa Indonesia, panjang-pendek vokal tidak membedakan arti, jadi otak kita tidak mencatatnya. Dalam bahasa Jepang, おばさん (bibi) dan おばあさん (nenek) adalah dua orang yang berbeda. Saat menghafal kosakata, ucapkan bunyi panjangnya berlebihan: こ-o-つ-u-う.",
+     "**っ kecil dibaca sebagai huruf mati yang tak terdengar.** Padahal っ adalah satu ketukan penuh jeda. Latih dengan bertepuk: けっか = け・っ・か (tiga ketukan), けか = dua ketukan.",
+     "**Menghafal dari rōmaji.** Rōmaji kekko, kekka, keka mudah tertukar di kepala. Hafalkan langsung dari hiragana."
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "p", "text": "Empat soal contoh dalam bentuk ujian. Perhatikan bagaimana tiap pengecoh hanya mengubah satu titik."},
+    {"type": "tabel", "head": ["Soal", "Pilihan", "Jawaban", "Titik jebakan"], "rows": [
+     ["この町は**交通**が便利です。", "(1) こつう (2) こうつう (3) こうずう (4) ごうつう", "2", "Bunyi panjang (1), dakuten (3)(4). 交 = こう, 通 = つう — dua-duanya panjang."],
+     ["**出発**は午前八時です。", "(1) しゅっぱつ (2) しゅうはつ (3) しゅっはつ (4) しゅぱつ", "1", "っ kecil (2)(4) dan handakuten (3). Sesudah っ, はつ berubah menjadi ぱつ."],
+     ["部屋が**暗くて**、字が読めない。", "(1) くろくて (2) くらくて (3) かるくて (4) あかくて", "2", "Kun'yomi kata sifat. Pengecoh (1) 黒い dan (4) 赤い sama-sama kata sifat warna — pembuat soal sengaja memakai kata yang mirip bunyinya."],
+     ["**今朝**、雪が降った。", "(1) いまあさ (2) こんちょう (3) けさ (4) こんあさ", "3", "Bacaan khusus. (1) dan (2) adalah hasil \"menebak\" kanji per kanji, persis seperti yang diharapkan pembuat soal dari peserta yang tidak menghafal."]
+    ]},
+    {"type": "p", "text": "Pola yang perlu kamu tangkap: di soal kedua, **tiga dari empat pilihan** memakai bunyi yang sama (しゅ…はつ/ぱつ). Pembuat soal ingin kamu ragu di detail. Kalau kamu sudah tahu titiknya adalah っ + ぱ, dua detik cukup."}
+   ]
+  },
+  {
+   "title": "Bahan latihan: kosakata kanji yang sering diuji",
+   "blocks": [
+    {"type": "p", "text": "Tidak ada daftar kanji resmi untuk N3 — Japan Foundation berhenti menerbitkannya sejak format baru 2010. Tabel di bawah adalah kata-kata dengan pola bunyi yang **paling sering dipakai sebagai jebakan** di level ini, dikelompokkan menurut titik jebakannya. Tutup kolom bacaan, baca kanjinya keras-keras, lalu periksa."},
+    {"type": "sub", "text": "1. Bunyi panjang"},
+    {"type": "tabel", "head": ["Kata", "Bacaan", "Arti", "Jangan tertukar dengan"], "rows": [
+     ["[交通|こうつう]", "こうつう", "lalu lintas, transportasi", "こつう ✗"],
+     ["[将来|しょうらい]", "しょうらい", "masa depan", "しょらい ✗"],
+     ["[郵便|ゆうびん]", "ゆうびん", "pos", "ゆびん ✗"],
+     ["[規則|きそく]", "きそく", "aturan", "きぞく ✗ (貴族 bangsawan)"],
+     ["[経験|けいけん]", "けいけん", "pengalaman", "けんけん ✗"],
+     ["[空港|くうこう]", "くうこう", "bandara", "くこう ✗"],
+     ["[普通|ふつう]", "ふつう", "biasa", "ふうつう ✗ — 普 pendek!"],
+     ["[効果|こうか]", "こうか", "efek", "こか ✗"]
+    ]},
+    {"type": "sub", "text": "2. っ kecil dan perubahan bunyi"},
+    {"type": "tabel", "head": ["Kata", "Bacaan", "Arti", "Polanya"], "rows": [
+     ["[結果|けっか]", "けっか", "hasil", "けつ + か"],
+     ["[出発|しゅっぱつ]", "しゅっぱつ", "keberangkatan", "しゅつ + はつ → っぱ"],
+     ["[実際|じっさい]", "じっさい", "kenyataannya", "じつ + さい"],
+     ["[失敗|しっぱい]", "しっぱい", "kegagalan", "しつ + はい → っぱ"],
+     ["[学校|がっこう]", "がっこう", "sekolah", "がく + こう"],
+     ["[一般|いっぱん]", "いっぱん", "umum", "いち + はん → っぱ"],
+     ["[階段|かいだん]", "かいだん", "tangga", "だん, bukan たん"],
+     ["[手紙|てがみ]", "てがみ", "surat", "連濁: かみ → がみ"]
+    ]},
+    {"type": "sub", "text": "3. Kun'yomi ber-okurigana dan bacaan khusus"},
+    {"type": "tabel", "head": ["Kata", "Bacaan", "Arti", "Catatan"], "rows": [
+     ["[預|あず]ける", "あずける", "menitipkan", "pengecoh: さずける, とどける"],
+     ["[迷|まよ]う", "まよう", "tersesat, bimbang", "pengecoh: まがう, まわる"],
+     ["[暗|くら]い", "くらい", "gelap", "pengecoh: くろい (hitam)"],
+     ["[温|あたた]かい", "あたたかい", "hangat", "温度 = おんど (on'yomi pendek)"],
+     ["[今朝|けさ]", "けさ", "tadi pagi", "bacaan khusus"],
+     ["[大人|おとな]", "おとな", "orang dewasa", "bacaan khusus"],
+     ["[景色|けしき]", "けしき", "pemandangan", "bukan けいしき"],
+     ["[眼鏡|めがね]", "めがね", "kacamata", "bacaan khusus"]
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "p", "text": "漢字読み dilatih dengan kebiasaan kecil setiap hari, bukan dengan satu sesi panjang. Selama dua minggu, kerjakan ini:"},
+    {"type": "list", "items": [
+     "**Buku catatan jebakan.** Setiap kali salah di soal 漢字読み (di buku ini atau di tempat lain), tulis katanya, bacaan yang benar, bacaan yang kamu pilih, dan titik jebakannya (panjang/っ/titik/ゃゅょ/khusus).",
+     "**Baca keras 20 kata kanji per hari** dari bacaan yang sedang kamu pelajari. Rekam dirimu, lalu periksa bunyi panjang dan っ-nya.",
+     "**Tes kecepatan.** Kerjakan Latihan 1 di bawah dengan stopwatch. Target: delapan soal dalam dua menit."
+    ]},
+    {"type": "kotak", "title": "Periksa dirimu", "items": [
+     "Apakah kamu mengucapkan bacaan dalam hati SEBELUM melihat pilihan?",
+     "Dari kesalahanmu, titik jebakan mana yang paling sering? Kalau lebih dari separuh kesalahan adalah bunyi panjang, latih pendengaran juga — telinga dan mata saling membantu.",
+     "Apakah kamu bisa menyelesaikan 8 soal dalam 2–3 menit? Kalau belum, masalahnya hafalan, bukan strategi."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題1 ＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらんでください。 — Artinya: pilih cara baca yang paling tepat untuk kata yang digarisbawahi (di sini dicetak tebal), dari pilihan 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "毎朝、**駅前**の店でパンを買う。 (1) えきさき (2) やくまえ (3) えきぜん (4) えきまえ ____",
+    "この道は夜になると**暗く**なる。 (1) あおく (2) くらく (3) くろく (4) かるく ____",
+    "来月から会社の**規則**が変わる。 (1) きそく (2) きぞく (3) ぎそく (4) きっそく ____",
+    "試験の**結果**はメールで知らせます。 (1) けか (2) けつか (3) けっか (4) げっか ____",
+    "弟は**将来**、医者になりたいそうだ。 (1) しょらい (2) しょうらい (3) そうらい (4) しょうれい ____",
+    "荷物を**預けて**から、買い物に行った。 (1) たすけて (2) さずけて (3) とどけて (4) あずけて ____",
+    "部屋の**温度**を少し上げてください。 (1) おんどう (2) うんど (3) おんど (4) ぬくど ____",
+    "新しい**製品**の説明を聞いた。 (1) せいひん (2) せいびん (3) せいしな (4) さいひん ____"
+   ]
+  },
+  {
+   "prompt": "Bunyi panjang dan っ kecil. ＿＿＿のことばの読み方として最もよいものを一つえらんでください。 — Artinya: pilih cara baca yang paling tepat untuk kata yang dicetak tebal.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "来月から**東京**で働きます。 (1) ときょう (2) とうきょ (3) とうきょう (4) ときょ ____",
+    "雨のため、**運動会**は中止になった。 (1) うんどうかい (2) うんどかい (3) うんとうかい (4) うんどうがい ____",
+    "**出発**の時間が少し遅れた。 (1) しゅうはつ (2) しゅはつ (3) しゅっはつ (4) しゅっぱつ ____",
+    "父は**郵便局**に勤めている。 (1) ゆびんきょく (2) ゆうびんきょく (3) ゆうびんきょっく (4) ゆうびんぎょく ____",
+    "この**作品**は十年前に作られた。 (1) さっぴん (2) さくひん (3) さくしな (4) さくびん ____",
+    "**実際**に使ってみると、とても便利だった。 (1) じさい (2) じつさい (3) じっさい (4) じっざい ____"
+   ]
+  },
+  {
+   "prompt": "Kun'yomi dan bacaan khusus. ＿＿＿のことばの読み方として最もよいものを一つえらんでください。 — Artinya: pilih cara baca yang paling tepat untuk kata yang dicetak tebal.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "**今朝**は寒くて、なかなか起きられなかった。 (1) いまあさ (2) こんちょう (3) けさ (4) きょう ____",
+    "子どもが二人とも**大人**になった。 (1) おとな (2) だいじん (3) おおひと (4) たいじん ____",
+    "机の上に**手紙**が置いてあった。 (1) てかみ (2) しゅし (3) てし (4) てがみ ____",
+    "道に**迷って**、約束の時間に遅れた。 (1) まよって (2) まいって (3) まがって (4) まわって ____",
+    "山の上から町の**景色**を[眺|なが]めた。 (1) けいしょく (2) けしき (3) けいしき (4) かげいろ ____"
+   ]
+  }
+ ],
+ "answers": [
+  "4 — 2 — 1 — 3 — 2 — 4 — 3 — 1",
+  "3 — 1 — 4 — 2 — 2 — 3",
+  "3 — 1 — 4 — 1 — 2"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "4 えきまえ", "駅 = えき (on), 前 = まえ (kun). Gabungan on + kun seperti ini (重箱読み) memang ada. (3) えきぜん memakai on'yomi 前 = ぜん yang ada di 午前 — pengecoh \"bacaan lain dari kanji yang sama\"."],
+     ["2", "2 くらく", "暗い → 暗く. (3) くろく = 黒く (hitam), (1) あおく = 青く. Kata sifat warna sengaja dipasang karena bunyinya dekat."],
+     ["3", "1 きそく", "規則 dibaca pendek-pendek: き・そく. (2) きぞく = 貴族 (bangsawan) — kata sungguhan, jadi terdengar meyakinkan. (4) menambah っ yang tidak ada."],
+     ["4", "3 けっか", "けつ + か memadat jadi けっか. (1) dan (2) menghilangkan atau tidak memadatkan っ; (4) menambah dakuten."],
+     ["5", "2 しょうらい", "将 = しょう (panjang). (1) membuang u-nya — kesalahan paling khas penutur Indonesia. (3) membuang y-nya."],
+     ["6", "4 あずけて", "預ける = menitipkan. (3) とどけて = 届けて (mengantarkan), (1) たすけて = 助けて (menolong): semuanya kata kerja -ける yang lazim, dipilih supaya kamu ragu."],
+     ["7", "3 おんど", "温度: おん + ど, dua-duanya pendek. (1) menambah bunyi panjang yang tidak ada — jebakan terbalik. Jangan memanjangkan semua bunyi \"supaya aman\"."],
+     ["8", "1 せいひん", "製 = せい, 品 = ひん. (3) しな adalah kun'yomi 品 (品物 しなもの) — benar untuk kata lain, salah di sini."]
+    ]},
+    {"type": "sub", "text": "Latihan 2"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3 とうきょう", "Dua bunyi panjang: とう + きょう. Tiap pengecoh membuang salah satunya."],
+     ["2", "1 うんどうかい", "運 うん, 動 どう, 会 かい. (4) がい: 会 tidak mengalami 連濁 di kata ini."],
+     ["3", "4 しゅっぱつ", "しゅつ + はつ → しゅっぱつ. (3) しゅっはつ hampir benar, tapi sesudah っ bunyi は berubah menjadi ぱ."],
+     ["4", "2 ゆうびんきょく", "郵 = ゆう (panjang), 局 = きょく. (4) menambah dakuten; (3) menambah っ."],
+     ["5", "2 さくひん", "作品 tidak memadat: さく + ひん. (1) さっぴん meniru pola 一品 (いっぴん). Tidak semua gabungan く + h menjadi っぴ — inilah sebabnya っ harus dihafal per kata."],
+     ["6", "3 じっさい", "じつ + さい → じっさい. (2) tidak memadatkan; (4) menambah dakuten."]
+    ]},
+    {"type": "sub", "text": "Latihan 3"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3 けさ", "Bacaan khusus (熟字訓). (4) きょう = 今日, kanji yang mirip di awal."],
+     ["2", "1 おとな", "Bacaan khusus. (2) だいじん = 大臣 (menteri) — kata sungguhan yang terlihat seperti tebakan masuk akal."],
+     ["3", "4 てがみ", "連濁: て + かみ → てがみ. (1) lupa dakutennya; (2) adalah tebakan on'yomi."],
+     ["4", "1 まよって", "迷う → 迷って. (3) まがって = 曲がって (berbelok) — cocok dengan \"jalan\", jadi pengecoh makna."],
+     ["5", "2 けしき", "景色 = けしき, 景 dibaca pendek di sini walaupun on'yomi-nya けい (風景 ふうけい). (3) けいしき = 形式 (bentuk, formalitas)."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Hampir setiap pengecoh mengubah bacaan yang benar di SATU titik: panjang, っ, titik, ゃゅょ, atau kun/on. Cari titiknya, jangan membaca ulang keempat pilihan dari awal.",
+     "Pengecoh yang paling berbahaya adalah **kata sungguhan** (きぞく, だいじん, けいしき, まがって). Kalau satu pilihan terdengar seperti kata yang kamu kenal, pastikan maknanya cocok dengan kanjinya.",
+     "Hafalkan kosakata kanji bersama bunyinya yang persis. Strategi tidak bisa menggantikan hafalan di bagian ini — tapi strategi mencegah hafalan yang benar dikalahkan oleh keraguan."
+    ]}
+   ]
+  }
+ ]
+}

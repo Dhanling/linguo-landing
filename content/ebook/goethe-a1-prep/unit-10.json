@@ -1,0 +1,290 @@
+{
+ "jenis": "testprep",
+ "skill": "MODELLTEST · ALLE TEILE",
+ "title": "Tes latihan mini: semua bagian dalam satu duduk",
+ "title_target": "Modelltest — Hören, Lesen, Schreiben, Sprechen",
+ "goal": "Mengerjakan satu tes latihan mini yang memuat semua Teil Start Deutsch 1 dalam skala lebih kecil, menghitung perkiraan skormu dengan rumus resmi (×1,66), dan tahu bagian mana yang masih perlu diulang sebelum hari ujian.",
+ "bekal": [
+  "merasakan urutan dan tempo ujian: Hören, Lesen, Schreiben, lalu Sprechen",
+  "menghitung perkiraan skor 0–100 dari hasil latihan",
+  "memilih unit yang harus diulang berdasarkan bagian dengan skor terendah"
+ ],
+ "sections": [
+  {
+   "title": "Cara memakai tes mini ini",
+   "blocks": [
+    {"type": "p", "text": "Tes ini memuat semua Teil ujian asli, tetapi dengan jumlah soal lebih sedikit: **8 soal Hören, 9 soal Lesen, 3 kolom formulir dan satu pesan pendek di Schreiben, serta tugas Sprechen untuk dinilai sendiri**. Waktunya juga diperkecil. Kerjakan dalam satu duduk, tanpa kamus, tanpa jeda di antara bagian tertulis — persis seperti hari ujian."},
+    {"type": "tabel", "head": ["Bagian", "Soal di tes mini", "Waktu tes mini", "Di ujian asli"], "rows": [
+     ["Hören", "Teil 1: 3 · Teil 2: 2 · Teil 3: 3", "± 10 menit (putar audio sekali jalan)", "15 soal · ca. 20 menit"],
+     ["Lesen", "Teil 1: 3 · Teil 2: 3 · Teil 3: 3", "12 menit", "15 soal · 25 menit"],
+     ["Schreiben", "Teil 1: 3 kolom · Teil 2: 1 pesan", "12 menit", "5 kolom + 1 pesan · 20 menit"],
+     ["Sprechen", "Teil 1–3, dinilai sendiri", "± 10 menit", "kelompok · ca. 15 menit"]
+    ]},
+    {"type": "kotak", "title": "Aturan main", "items": [
+     "Audio Hören: putar naskah di bagian *Modelltest · Hören* dari awal sampai akhir. Untuk Teil 1 dan Teil 3, putar tiap nomor **dua kali**; untuk Teil 2 hanya **sekali**. Jangan menghentikan audio di tengah nomor.",
+     "Tulis jawaban dulu di kertas, lalu masukkan ke latihan di reader — sama seperti menyalin ke Antwortbogen.",
+     "Jangan membaca naskah audio atau kunci sebelum selesai. Skor yang jujur lebih berguna daripada skor yang tinggi."
+    ]}
+   ]
+  },
+  {
+   "title": "Hören",
+   "blocks": [
+    {"type": "p", "text": "Baca dulu soal-soal di Latihan 1 dan 2, lalu putar audionya. **Teil 1** (Nummer 1–3): percakapan, a/b/c, dua kali. **Teil 2** (Nummer 4–5): pengumuman, Richtig/Falsch, sekali. **Teil 3** (Nummer 6–8): pesan telepon, a/b/c, dua kali. Kerjakan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/goethe-a1-prep/unit-10.mp3", "title": "Modelltest · Hören", "lines": [
+     {"text": "**Teil 1. Nummer 1**"},
+     {"speaker": "Man", "text": "Wann beginnt der Film heute Abend?"},
+     {"speaker": "Woman", "text": "Um acht. Ach nein, um acht beginnt der andere Film. Unser Film beginnt um halb neun."},
+     {"speaker": "Man", "text": "Gut. Dann treffen wir uns um halb acht und essen vorher noch eine Pizza."},
+     {"text": "**Nummer 2**"},
+     {"speaker": "Woman", "text": "Die Schuhe hier sind schön, aber zu teuer."},
+     {"speaker": "Man", "text": "Die Jacke ist heute im Angebot."},
+     {"speaker": "Woman", "text": "Hm, ich habe schon zwei Jacken. Ich nehme den Rock, den blauen, bitte."},
+     {"text": "**Nummer 3**"},
+     {"speaker": "Man", "text": "Entschuldigung, gibt es hier eine Apotheke?"},
+     {"speaker": "Woman", "text": "Die Apotheke am Marktplatz ist heute leider geschlossen. Aber es gibt noch eine neben der Post. Die Post ist gegenüber vom Bahnhof."},
+     {"speaker": "Man", "text": "Neben der Post. Danke schön."},
+     {"text": "**Teil 2. Nummer 4**"},
+     {"speaker": "Woman", "text": "Liebe Fahrgäste, der Bus nach Potsdam fährt heute nicht um neun Uhr zehn, sondern um neun Uhr vierzig. Bitte warten Sie an Haltestelle B."},
+     {"text": "**Nummer 5**"},
+     {"speaker": "Man", "text": "Liebe Kunden, nur heute im zweiten Stock: alle Fernseher und Computer zwanzig Prozent billiger!"},
+     {"text": "**Teil 3. Nummer 6**"},
+     {"speaker": "Woman", "text": "Hallo Tom, hier ist Mama. Ich komme heute spät nach Hause. Kannst du bitte einkaufen? Wir brauchen Milch und Brot. Kochen mache ich dann. Und bitte ruf morgen Oma an, sie hat Geburtstag!"},
+     {"text": "**Nummer 7**"},
+     {"speaker": "Man", "text": "Guten Tag, Frau Nguyen, hier ist das Bürgeramt. Ihr Termin am Montag um neun Uhr geht leider nicht. Können Sie am Montag um elf Uhr kommen? Bitte bringen Sie Ihren Pass mit. Danke."},
+     {"text": "**Nummer 8**"},
+     {"speaker": "Woman", "text": "Hi Lukas, hier ist Anna. Es regnet, wir können nicht im Park spielen. Wir treffen uns lieber im Café Mozart. Das ist direkt neben der Schule. Bis um drei!"}
+    ]}
+   ]
+  },
+  {
+   "title": "Lesen",
+   "blocks": [
+    {"type": "p", "text": "Pasang timer **12 menit** untuk ketiga Teil."},
+    {"type": "sub", "text": "Teil 1 — Latihan 3, nomor 1–3"},
+    {"type": "passage", "title": "E-Mail von Lina", "paragraphs": [
+     "Hallo Sven,",
+     "ich bin jetzt in Wien! Der Deutschkurs ist super. Wir sind zwölf Personen aus acht Ländern. Der Kurs ist jeden Tag von 9 bis 13 Uhr, am Nachmittag sehe ich die Stadt an. Am Wochenende fahre ich mit drei Freundinnen aus dem Kurs nach Salzburg. Am 30. Juli komme ich zurück.",
+     "Viele Grüße, Lina"
+    ]},
+    {"type": "sub", "text": "Teil 2 — Latihan 4"},
+    {"type": "passage", "title": "Situation 1: Sie möchten am Abend mit Freunden Pizza essen.", "paragraphs": [
+     {"label": "a", "text": "**Pizzeria Roma** — täglich 11–23 Uhr. Auch zum Mitnehmen."},
+     {"label": "b", "text": "**Bäckerei Hof** — frische Brötchen und Kuchen. Mo–Sa 6–14 Uhr."}
+    ]},
+    {"type": "passage", "title": "Situation 2: Sie suchen einen Job am Wochenende.", "paragraphs": [
+     {"label": "a", "text": "**Café Sonne** sucht Kellner/in. Arbeitszeit: Montag bis Freitag, 7–15 Uhr."},
+     {"label": "b", "text": "**Kino Astoria** sucht Hilfe an der Kasse — nur Samstag und Sonntag."}
+    ]},
+    {"type": "passage", "title": "Situation 3: Sie möchten wissen, wann Züge nach Berlin fahren.", "paragraphs": [
+     {"label": "a", "text": "**www.bahn-info.de** — Fahrpläne und Tickets für ganz Deutschland."},
+     {"label": "b", "text": "**www.berlin-hotels.de** — Hotels in Berlin ab 49 Euro pro Nacht."}
+    ]},
+    {"type": "sub", "text": "Teil 3 — Latihan 3, nomor 4–6"},
+    {"type": "passage", "title": "Schild 1 · An der Post", "paragraphs": [
+     "Pakete nur bis 17 Uhr. Briefe bis 18 Uhr."
+    ]},
+    {"type": "passage", "title": "Schild 2 · Im Zug", "paragraphs": [
+     "Wagen 9: Ruhebereich. Bitte nicht telefonieren."
+    ]},
+    {"type": "passage", "title": "Schild 3 · An der Bibliothek", "paragraphs": [
+     "Ab 1. Oktober: Montag geschlossen. Dienstag bis Samstag 10–19 Uhr."
+    ]}
+   ]
+  },
+  {
+   "title": "Schreiben dan Sprechen",
+   "blocks": [
+    {"type": "sub", "text": "Schreiben Teil 1 — Latihan 5"},
+    {"type": "passage", "title": "Ihre Freundin Siti", "paragraphs": [
+     "Ihre Freundin Siti Rahma aus Malaysia möchte im Hotel Lindenhof ein Zimmer reservieren. Sie kommt am 12. Mai mit ihrem Mann an und bleibt drei Nächte. Sie möchten jeden Morgen im Hotel frühstücken. Siti bezahlt mit Kreditkarte. Helfen Sie Siti und ergänzen Sie das Formular."
+    ]},
+    {"type": "tabel", "head": ["Hotel Lindenhof · Reservierung", "Eintrag"], "rows": [
+     ["Name", "Rahma, Siti (0)"],
+     ["Anzahl der Personen", "(1)"],
+     ["Anreise", "12. Mai"],
+     ["Anzahl der Nächte", "(2)"],
+     ["Frühstück: ja · nein", "(3)"],
+     ["Zahlung", "Kreditkarte"]
+    ]},
+    {"type": "sub", "text": "Schreiben Teil 2 — tulis di kertas (ca. 30 kata, 8 menit)"},
+    {"type": "kotak", "title": "Aufgabe", "items": [
+     "Sie können morgen nicht zum Fußballtraining kommen. Schreiben Sie Ihrem Trainer, Herrn Becker, eine Nachricht:",
+     "– Warum schreiben Sie? · – Warum können Sie nicht kommen? · – Fragen Sie: Wann ist das nächste Training?",
+     "Artinya: kamu tidak bisa ikut latihan sepak bola besok. Tulis pesan ke pelatih, Pak Becker: kenapa kamu menulis, kenapa tidak bisa datang, dan tanyakan kapan latihan berikutnya."
+    ]},
+    {"type": "sub", "text": "Sprechen — rekam dirimu, nilai dengan tabel di pembahasan"},
+    {"type": "list", "items": [
+     "**Teil 1.** Perkenalkan diri dengan kata kunci *Name? Alter? Land? Wohnort? Sprachen? Beruf? Hobby?* Lalu eja nama keluargamu dan sebutkan nomor ponselmu.",
+     "**Teil 2.** Tema *Arbeit*: buat pertanyaan untuk kartu *Kollegen* dan *Pause*, lalu jawab sendiri. Tema *Reisen*: kartu *Hotel* dan *Koffer*.",
+     "**Teil 3.** Buat permintaan untuk gambar: *ein Regenschirm*, *eine Fahrkarte*. Lalu buat satu tanggapan menerima dan satu menolak dengan sopan."
+    ]}
+   ]
+  },
+  {
+   "title": "Menghitung perkiraan skor",
+   "blocks": [
+    {"type": "p", "text": "Di ujian asli, poin mentah tiap bagian (maks. 15) dikali **1,66**, lalu dijumlah: maksimal 100, **lulus mulai 60**. Tes mini ini punya jumlah soal lebih sedikit, jadi tabel di bawah mengubah hasilmu ke skala ujian asli. Hasilnya **perkiraan**, bukan prediksi pasti — satu tes kecil tidak bisa mengukur sepresisi ujian penuh."},
+    {"type": "tabel", "head": ["Benar di tes mini", "Hören (dari 8) → poin perkiraan", "Lesen (dari 9) → poin perkiraan"], "rows": [
+     ["9", "—", "25"],
+     ["8", "25", "22"],
+     ["7", "22", "19"],
+     ["6", "19", "17"],
+     ["5", "16", "14"],
+     ["4", "12", "11"],
+     ["3", "9", "8"],
+     ["2", "6", "6"],
+     ["0–1", "0–3", "0–3"]
+    ]},
+    {"type": "tabel", "head": ["Schreiben (perkiraan)", "Cara menghitung"], "rows": [
+     ["Teil 1", "benar dari 3 kolom × 1,67 → maks. 5"],
+     ["Teil 2", "nilai sendiri dengan kriteria Unit 7: tiap poin isi 3 / 1,5 / 0 + sapaan & salam 1 / 0,5 / 0 → maks. 10"],
+     ["Poin Schreiben", "(Teil 1 + Teil 2) × 1,66 → maks. 25"]
+    ]},
+    {"type": "tabel", "head": ["Sprechen (perkiraan, nilai sendiri)", "Poin penuh", "Setengah", "0"], "rows": [
+     ["Teil 1: tujuh kata kunci + mengeja + angka", "3", "1,5", "0"],
+     ["Teil 2: dua pertanyaan + dua jawaban", "6 (tiap tugas 1,5)", "—", "—"],
+     ["Teil 3: dua permintaan + dua tanggapan", "6 (tiap tugas 1,5)", "—", "—"],
+     ["Poin Sprechen", "(Teil 1 + 2 + 3) × 1,66 → maks. 25", "", ""]
+    ]},
+    {"type": "tabel", "head": ["Total perkiraan", "Artinya", "Langkah berikutnya"], "rows": [
+     ["80–100", "aman lulus, bahkan *gut* atau *sehr gut*", "pertahankan; kerjakan ulang tes mini seminggu sebelum ujian"],
+     ["65–79", "kemungkinan besar lulus", "ulang unit bagian yang skornya paling rendah"],
+     ["55–64", "di garis batas", "fokus ke Schreiben dan Sprechen — poin paling cepat naik; ulang Unit 7–9"],
+     ["di bawah 55", "belum siap", "ulang Unit 1–2 (kosakata & tata bahasa) lalu unit tiap bagian; pertimbangkan menunda ujian"]
+    ]},
+    {"type": "p", "text": "Ingat juga aturan resmi ini: kalau bagian tertulis (Hören + Lesen + Schreiben) di bawah **35** poin, lulus tidak mungkin lagi walau Sprechen sempurna. Jadi jangan mengandalkan Sprechen untuk menutup Hören dan Lesen yang lemah."}
+   ]
+  },
+  {
+   "title": "Dari skor ke unit yang perlu diulang",
+   "blocks": [
+    {"type": "p", "text": "Sesudah mencocokkan kunci, lihat **nomor mana yang salah** dan pakai tabel ini untuk menentukan unit yang perlu diulang. Satu kesalahan bisa kebetulan; dua kesalahan dengan jenis yang sama adalah pola."},
+    {"type": "tabel", "head": ["Yang salah", "Kemungkinan sebabnya", "Ulang"], "rows": [
+     ["Hören 1, 2, 3", "terkecoh ralat atau pilihan yang ditolak", "Unit 3 · bagian jebakan dan Übung B"],
+     ["Hören 4, 5", "memilih Richtig karena kata yang sama; tidak menunggu *sondern*", "Unit 4 · strategi Teil 2"],
+     ["Hören 6, 7, 8", "memilih rencana lama atau masa lalu, bukan permintaan", "Unit 4 · strategi Teil 3"],
+     ["Lesen 1–3", "kata yang sama dikira bukti Richtig", "Unit 5"],
+     ["Lesen Teil 2", "memilih berdasarkan tema, bukan syarat", "Unit 6 · Teil 2"],
+     ["Lesen 4–6", "hari, jam, atau syarat pengecualian terlewat", "Unit 6 · Teil 3"],
+     ["Schreiben 1–3", "salah salin atau tidak menyimpulkan dari teks", "Unit 7 · Teil 1"],
+     ["Schreiben Teil 2 < 7 poin", "poin isi terlewat; sapaan/salam hilang", "Unit 7 · Teil 2"],
+     ["Sprechen Teil 1 < 3", "kata kunci terlewat; ejaan huruf salah", "Unit 8"],
+     ["Sprechen Teil 2/3 < 5", "pertanyaan bukan pertanyaan; permintaan berupa deskripsi", "Unit 9"],
+     ["angka dan jam di mana pun", "*vierundzwanzig*, *halb acht*", "Unit 1"]
+    ]},
+    {"type": "kotak", "title": "Tes resmi sebagai gladi resik", "items": [
+     "Sesudah tes mini dan perbaikan, kerjakan satu **Übungssatz resmi** Start Deutsch 1 yang bisa diunduh gratis dari situs Goethe-Institut — lengkap dengan audio. Kerjakan berwaktu, dua sampai tiga hari sebelum ujian, lalu hitung skornya dengan rumus ×1,66.",
+     "Hasil Übungssatz resmi adalah gambaran terbaik untuk hari ujian. Kalau di sana skormu sudah 65 ke atas, kamu siap."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "Hören Teil 1 und Teil 3. Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal. — Artinya: mana yang benar? Pilih a, b, atau c. Setiap teks diputar dua kali.",
+   "tipe": "isian",
+   "pilihan": ["a", "b", "c"],
+   "items": [
+    "1. Wann beginnt der Film? (a) Um 19.30 Uhr. (b) Um 20 Uhr. (c) Um 20.30 Uhr. ____",
+    "2. Was kauft die Frau? (a) Einen Rock. (b) Schuhe. (c) Eine Jacke. ____",
+    "3. Wo ist eine Apotheke geöffnet? (a) Am Marktplatz. (b) Neben der Post. (c) Im Bahnhof. ____",
+    "6. Was soll Tom heute machen? (a) Einkaufen. (b) Kochen. (c) Oma anrufen. ____",
+    "7. Wann soll Frau Nguyen kommen? (a) Am Montag um 9 Uhr. (b) Am Dienstag um 11 Uhr. (c) Am Montag um 11 Uhr. ____",
+    "8. Wo treffen sich Anna und Lukas? (a) Im Park. (b) Im Café. (c) In der Schule. ____"
+   ]
+  },
+  {
+   "prompt": "Hören Teil 2. Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal. — Artinya: pilih Richtig atau Falsch. Setiap teks diputar sekali.",
+   "tipe": "isian",
+   "pilihan": ["Richtig", "Falsch"],
+   "items": [
+    "4. Der Bus nach Potsdam fährt heute nicht. ____",
+    "5. Im Kaufhaus gibt es heute billige Fernseher. ____"
+   ]
+  },
+  {
+   "prompt": "Lesen Teil 1 (1–3) und Teil 3 (4–6). Kreuzen Sie an: Richtig oder Falsch. — Artinya: pilih Richtig atau Falsch.",
+   "tipe": "isian",
+   "pilihan": ["Richtig", "Falsch"],
+   "items": [
+    "1. Im Kurs sind Leute aus zwölf Ländern. ____",
+    "2. Lina hat am Nachmittag frei. ____",
+    "3. Lina fährt allein nach Salzburg. ____",
+    "4. Schild 1: Um 17.30 Uhr können Sie hier einen Brief abgeben. ____",
+    "5. Schild 2: In Wagen 9 dürfen Sie telefonieren. ____",
+    "6. Schild 3: Ab Oktober können Sie am Montag Bücher holen. ____"
+   ]
+  },
+  {
+   "prompt": "Lesen Teil 2. Wo finden Sie Informationen? Kreuzen Sie an: a oder b. — Artinya: di mana kamu menemukan informasinya? Pilih a atau b.",
+   "tipe": "isian",
+   "pilihan": ["a", "b"],
+   "items": [
+    "Situation 1: Sie möchten am Abend mit Freunden Pizza essen. ____",
+    "Situation 2: Sie suchen einen Job am Wochenende. ____",
+    "Situation 3: Sie möchten wissen, wann Züge nach Berlin fahren. ____"
+   ]
+  },
+  {
+   "prompt": "Schreiben Teil 1. Ergänzen Sie das Formular (1)–(3). Schreiben Sie Zahlen als Ziffern. — Artinya: lengkapi formulir (1)–(3). Tulis angka dengan angka.",
+   "tipe": "isian",
+   "items": [
+    "(1) Anzahl der Personen: ____",
+    "(2) Anzahl der Nächte: ____",
+    "(3) Frühstück (ja oder nein): ____"
+   ]
+  }
+ ],
+ "answers": [
+  "c — a — b — a — c — b",
+  "Falsch — Richtig",
+  "Falsch — Richtig — Falsch — Richtig — Falsch — Falsch",
+  "a — b — a",
+  "2 — 3 — ja"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["Hören 1", "c", "*Ach nein … Unser Film beginnt um halb neun* = 20.30. Jam delapan diralat; *halb acht* adalah jam bertemu untuk makan pizza."],
+     ["Hören 2", "a", "*Ich nehme den Rock.* Sepatu *zu teuer*; jaket ditolak karena *schon zwei Jacken*."],
+     ["Hören 3", "b", "*es gibt noch eine neben der Post*. Apotek Marktplatz *geschlossen*. Stasiun hanya penanda letak kantor pos — dan bukan pilihan yang benar."],
+     ["Hören 4", "Falsch", "Bus tetap berangkat, hanya jamnya berubah: *nicht um 9.10, sondern um 9.40*."],
+     ["Hören 5", "Richtig", "*alle Fernseher … zwanzig Prozent billiger*."],
+     ["Hören 6", "a", "*Kannst du bitte einkaufen?* Memasak dilakukan ibunya; menelepon nenek *morgen*, bukan hari ini."],
+     ["Hören 7", "c", "Jadwal jam 9 batal; usulan baru *am Montag um elf Uhr*. Hari Selasa tidak disebut."],
+     ["Hören 8", "b", "*Wir treffen uns lieber im Café Mozart.* Taman batal karena hujan; sekolah hanya penanda letak kafe."],
+     ["Lesen 1", "Falsch", "*zwölf Personen aus acht Ländern* — angka 12 milik jumlah orang, bukan negara."],
+     ["Lesen 2", "Richtig", "Kursus 9–13, *am Nachmittag sehe ich die Stadt an* = waktu bebas."],
+     ["Lesen 3", "Falsch", "*mit drei Freundinnen aus dem Kurs*."],
+     ["Lesen 4", "Richtig", "Paket hanya sampai 17, tapi *Briefe bis 18 Uhr*. 17.30 masih boleh untuk surat."],
+     ["Lesen 5", "Falsch", "*Ruhebereich. Bitte nicht telefonieren.*"],
+     ["Lesen 6", "Falsch", "*Ab 1. Oktober: Montag geschlossen.*"],
+     ["Lesen 2.1", "a", "Pizzeria buka sampai 23 Uhr. Toko roti tutup jam 14 dan tidak menjual pizza."],
+     ["Lesen 2.2", "b", "Kino mencari bantuan *nur Samstag und Sonntag*. Kafe hanya hari kerja."],
+     ["Lesen 2.3", "a", "Jadwal kereta (*Fahrpläne*). Situs hotel memang tentang Berlin, tapi bukan kereta."],
+     ["Schreiben 1", "2", "*mit ihrem Mann* — Siti dan suaminya = 2 orang."],
+     ["Schreiben 2", "3", "*bleibt drei Nächte*."],
+     ["Schreiben 3", "ja", "*Sie möchten jeden Morgen im Hotel frühstücken.*"]
+    ]},
+    {"type": "kotak", "title": "Model jawaban Schreiben Teil 2 (31 kata)", "items": [
+     "Lieber Herr Becker,",
+     "ich schreibe Ihnen, denn ich kann morgen leider nicht zum Training kommen. Ich bin krank und habe Fieber. Wann ist das nächste Training?",
+     "Viele Grüße, Rizky"
+    ]},
+    {"type": "kotak", "title": "Model Sprechen Teil 2 dan 3", "items": [
+     "*Arbeit · Kollegen*: Sind Ihre Kollegen nett? – Ja, meine Kollegen sind sehr nett. · *Arbeit · Pause*: Wann machen Sie Pause? – Ich mache um zwölf Uhr Pause.",
+     "*Reisen · Hotel*: Schlafen Sie im Urlaub im Hotel? – Nein, ich schlafe bei Freunden. · *Reisen · Koffer*: Haben Sie einen großen Koffer? – Ja, mein Koffer ist sehr groß.",
+     "*Regenschirm*: Es regnet. Können Sie mir bitte Ihren Regenschirm geben? – Ja, natürlich. Hier, bitte. · *Fahrkarte*: Ich möchte eine Fahrkarte nach Köln, bitte. – Tut mir leid, die Fahrkarten gibt es am Automaten."
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Hitung skormu per bagian, bukan hanya totalnya. Bagian terlemah menentukan unit yang diulang.",
+     "Lulus = 60 dari 100. Tertulis di bawah 35 = tidak mungkin lulus.",
+     "Skor tes mini adalah **perkiraan**. Ulangi tes mini dan latihan Unit 3–9 seminggu sebelum ujian untuk melihat kemajuan."
+    ]}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,576 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 情報検索",
+ "title": "Mencari informasi di poster, jadwal, dan daftar harga",
+ "title_target": "[情報検索|じょうほうけんさく] — [読解|どっかい] [問題|もんだい]6",
+ "goal": "Menjawab soal [情報検索|じょうほうけんさく] dengan cepat: membaca syarat di pertanyaan, mencocokkannya dengan baris tabel atau poster, memperhatikan catatan bertanda ※, dan menghitung harga atau jam tanpa salah — sambil menjaga waktu 40 menit sesi kedua.",
+ "bekal": [
+  "mengubah pertanyaan menjadi daftar syarat (hari, jam, harga, jenis)",
+  "menemukan catatan ※ yang mengubah jawaban (diskon, hari libur, jadwal khusus)",
+  "mengatur 40 menit sesi [文法|ぶんぽう]・[読解|どっかい] supaya soal terakhir tidak terlewat"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "[問題|もんだい]6 [情報検索|じょうほうけんさく] adalah soal terakhir di sesi kedua. Biasanya ada **satu** bahan informasi — poster kegiatan, jadwal kelas, daftar harga, pengumuman toko atau perpustakaan — dengan kira-kira **satu** pertanyaan. Bahasanya mudah. Yang diuji adalah ketelitian: memilih baris yang memenuhi SEMUA syarat orang di pertanyaan."
+    },
+    {
+     "type": "p",
+     "text": "Karena letaknya di akhir, soal ini paling sering terlewat oleh peserta yang kehabisan waktu. Padahal soal [情報検索|じょうほうけんさく] umumnya bisa diselesaikan dalam 3–4 menit — jauh lebih cepat daripada satu soal ★ yang membuatmu ragu. Unit ini melatihmu mengerjakannya cepat; di tes, sisakan waktunya."
+    },
+    {
+     "type": "kotak",
+     "title": "Rencana 40 menit sesi [文法|ぶんぽう]・[読解|どっかい]",
+     "items": [
+      "Menit 0–15: [文法|ぶんぽう] [問題|もんだい]1–3 (Unit 5). Tidak tahu → tebak, tandai, lanjut.",
+      "Menit 15–23: [読解|どっかい] [問題|もんだい]4 (teks pendek).",
+      "Menit 23–31: [読解|どっかい] [問題|もんだい]5 (teks sedang).",
+      "Menit 31–36: [読解|どっかい] [問題|もんだい]6 ([情報検索|じょうほうけんさく]).",
+      "Menit 36–40: periksa mark sheet, kembali ke soal bertanda."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Strategi: pertanyaan = daftar syarat",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "**Baca pertanyaan dulu dan pecah menjadi syarat.** *ワンさんは かいわを [習|なら]いたいです。[月曜日|げつようび]から [金曜日|きんようび]まで、[午後|ごご] [六時|ろくじ]まで [仕事|しごと]が あります。[土曜日|どようび]の [午後|ごご]は アルバイトが あります* → syarat: (1) kelas percakapan, (2) hari kerja setelah jam 6 sore, (3) bukan Sabtu sore.",
+      "**Coret baris yang gagal satu syarat.** Jangan mencari yang 'paling cocok'; cari yang TIDAK gagal.",
+      "**Baca semua catatan ※ dan kalimat kecil di bawah tabel.** Di sanalah diskon, hari libur, syarat pendaftaran, dan jadwal khusus akhir pekan disembunyikan.",
+      "**Kalau ada hitungan**, tulis angkanya di pinggir kertas. Kesalahan paling umum bukan bahasa, tapi lupa menambahkan atau mengurangkan diskon.",
+      "**Perhatikan jam**: [午前|ごぜん] (pagi) dan [午後|ごご] (siang/sore); jadwal Jepang juga memakai 24 jam (18:00 = [午後|ごご] [六時|ろくじ])."
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata kecil",
+      "Arti",
+      "Efeknya"
+     ],
+     "rows": [
+      [
+       "〜まで",
+       "sampai",
+       "batas akhir jam atau tanggal"
+      ],
+      [
+       "〜までに",
+       "paling lambat",
+       "tenggat — sebelum atau tepat pada waktu itu"
+      ],
+      [
+       "[休|やす]み",
+       "libur, tutup",
+       "hari itu tidak bisa"
+      ],
+      [
+       "〜だけ",
+       "hanya",
+       "satu-satunya pilihan pada kondisi itu"
+      ],
+      [
+       "[安|やす]く なります",
+       "menjadi lebih murah",
+       "ada potongan — kurangi"
+      ],
+      [
+       "ひとり 〜まで",
+       "per orang maksimal",
+       "batas jumlah"
+      ],
+      [
+       "はじめての [人|ひと]",
+       "orang yang baru pertama kali",
+       "biasanya ada syarat tambahan"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kosakata poster dan pengumuman",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bahan [情報検索|じょうほうけんさく] memakai kata-kata khas papan pengumuman yang jarang muncul di dialog. Kenali kata-kata ini supaya kamu tidak terhenti di kata pertama."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Kata",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[受付|うけつけ]",
+       "resepsionis, meja pendaftaran",
+       "[入口|いりぐち] · [出口|でぐち]",
+       "pintu masuk · pintu keluar"
+      ],
+      [
+       "お[知|し]らせ",
+       "pengumuman",
+       "[時間|じかん] · [曜日|ようび]",
+       "jam · hari"
+      ],
+      [
+       "[毎週|まいしゅう] · [毎月|まいつき]",
+       "setiap minggu · setiap bulan",
+       "[休|やす]み",
+       "libur, tutup"
+      ],
+      [
+       "おとな · こども",
+       "dewasa · anak",
+       "〜さいまで",
+       "sampai usia …"
+      ],
+      [
+       "ひとり 〜まで",
+       "per orang maksimal",
+       "〜までに",
+       "paling lambat"
+      ],
+      [
+       "はじめての [人|ひと]",
+       "orang yang pertama kali",
+       "[電話|でんわ]して ください",
+       "silakan menelepon"
+      ],
+      [
+       "[持|も]って [来|き]て ください",
+       "harap membawa",
+       "[持|も]って [来|こ]ないで ください",
+       "jangan membawa"
+      ],
+      [
+       "[安|やす]く なります",
+       "menjadi lebih murah",
+       "[午前|ごぜん] · [午後|ごご]",
+       "pagi · siang/sore"
+      ],
+      [
+       "かかります",
+       "memakan (waktu/biaya)",
+       "[着|つ]きます",
+       "tiba"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Kebiasaan menghitung",
+     "items": [
+      "Tulis angka di pinggir kertas dalam bentuk soal hitung: 700 + 250 = 950. Jangan menghitung di kepala sambil membaca pilihan.",
+      "Kalau ada diskon atau tarif khusus, tanyakan dua hal: **kapan** berlaku dan **untuk apa** berlaku. Hampir semua pengecoh [情報検索|じょうほうけんさく] adalah tarif yang benar untuk waktu atau barang yang salah.",
+      "Kalau pertanyaan menyebut hari, cocokkan dengan hari libur di catatan ※ SEBELUM menghitung apa pun."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bahan informasi A: kelas bahasa Jepang",
+   "blocks": [
+    {
+     "type": "tabel",
+     "head": [
+      "クラス",
+      "[曜日|ようび]",
+      "[時間|じかん]",
+      "お[金|かね]（1か[月|げつ]）"
+     ],
+     "rows": [
+      [
+       "A ひらがな",
+       "[月|げつ]・[水|すい]",
+       "[午前|ごぜん] 10:00〜11:30",
+       "1,000[円|えん]"
+      ],
+      [
+       "B かいわ",
+       "[火|か]・[木|もく]",
+       "[午後|ごご] 7:00〜8:30",
+       "2,000[円|えん]"
+      ],
+      [
+       "C かんじ",
+       "[土|ど]",
+       "[午前|ごぜん] 10:00〜12:00",
+       "1,500[円|えん]"
+      ],
+      [
+       "D かいわ",
+       "[土|ど]",
+       "[午後|ごご] 2:00〜4:00",
+       "2,000[円|えん]"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "みどり[市|し] [日本語|にほんご]クラス　※ はじめての [人|ひと]は、クラスの [前|まえ]の [日|ひ]までに [電話|でんわ]して ください。"
+    }
+   ]
+  },
+  {
+   "title": "Bahan informasi B: menu kafe",
+   "blocks": [
+    {
+     "type": "tabel",
+     "head": [
+      "のみもの",
+      "",
+      "たべもの",
+      ""
+     ],
+     "rows": [
+      [
+       "コーヒー",
+       "300[円|えん]",
+       "サンドイッチ",
+       "450[円|えん]"
+      ],
+      [
+       "[紅茶|こうちゃ]",
+       "300[円|えん]",
+       "ケーキ",
+       "400[円|えん]"
+      ],
+      [
+       "ジュース",
+       "250[円|えん]",
+       "カレー",
+       "700[円|えん]"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "カフェ さくら　※ ランチセット（[午前|ごぜん] 11[時|じ]〜[午後|ごご] 2[時|じ]）: カレーと のみもので 800[円|えん]。　※ ケーキと のみものを いっしょに たのむと、100[円|えん] [安|やす]く なります。"
+    }
+   ]
+  },
+  {
+   "title": "Bahan informasi C dan D: perpustakaan, bus",
+   "blocks": [
+    {
+     "type": "passage",
+     "title": "C · [図書館|としょかん]の お[知|し]らせ",
+     "paragraphs": [
+      "あいて いる [時間|じかん]：[火曜日|かようび]〜[金曜日|きんようび] [午前|ごぜん] 9[時|じ]〜[午後|ごご] 8[時|じ]　／　[土曜日|どようび]・[日曜日|にちようび] [午前|ごぜん] 9[時|じ]〜[午後|ごご] 5[時|じ]",
+      "[休|やす]み：[毎週|まいしゅう] [月曜日|げつようび]、[毎月|まいつき] さいごの [木曜日|もくようび]",
+      "[本|ほん]は ひとり 5さつまで [借|か]りて いいです。2[週間|しゅうかん]で [返|かえ]して ください。"
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "D · [駅|えき] → [大学|だいがく] バス",
+      "7:40",
+      "8:10",
+      "8:25",
+      "8:50",
+      "9:30"
+     ],
+     "rows": [
+      [
+       "[月|げつ]〜[金|きん]",
+       "○",
+       "○",
+       "○",
+       "○",
+       "○"
+      ],
+      [
+       "[土|ど]・[日|にち]",
+       "—",
+       "—",
+       "—",
+       "—",
+       "○"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "※ [駅|えき]から [大学|だいがく]まで バスで 20[分|ぷん] かかります。"
+    }
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {
+     "type": "tabel",
+     "head": [
+      "Langkah",
+      "Isi"
+     ],
+     "rows": [
+      [
+       "Pertanyaan",
+       "[月曜日|げつようび]に [大学|だいがく]に 9[時|じ]までに [着|つ]きたいです。いちばん おそい バスは [何時|なんじ]ですか。"
+      ],
+      [
+       "Syarat",
+       "(1) hari Senin → baris [月|げつ]〜[金|きん]; (2) tiba paling lambat 9.00; (3) yang PALING lambat berangkat"
+      ],
+      [
+       "Hitung",
+       "8:50 + 20 menit = 9:10 → terlambat. 8:25 + 20 = 8:45 → cukup."
+      ],
+      [
+       "Jawaban",
+       "8:25"
+      ],
+      [
+       "Pengecoh",
+       "8:50 (lupa menambah 20 menit); 9:30 (satu-satunya bus akhir pekan)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Menilai diri",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Berapa lama kamu mengerjakan satu bahan informasi (4 soal)? Target: di bawah 5 menit.",
+      "Untuk tiap soal yang salah, tulis syarat mana yang terlewat: hari, jam, jenis, catatan ※, atau hitungan.",
+      "Buat sendiri satu pertanyaan baru untuk bahan B (menu) dengan dua syarat, lalu jawab.",
+      "Target: 13 dari 15 soal benar."
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[問題|もんだい]6 Bahan A を [見|み]て、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。 — Artinya: lihat bahan A, lalu jawab pertanyaannya. Pilih satu yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "ワンさんは かいわを [習|なら]いたいです。[月曜日|げつようび]から [金曜日|きんようび]まで、[午後|ごご] [六時|ろくじ]まで [仕事|しごと]が あります。[土曜日|どようび]の [午後|ごご]は アルバイトが あります。どの クラスが いいですか。 ____ (1) A (2) B (3) C (4) D",
+    "ケンさんは [土曜日|どようび]の [午後|ごご]だけ [時間|じかん]が あります。1か[月|げつ] いくら はらいますか。 ____ (1) 1,000[円|えん] (2) 1,500[円|えん] (3) 3,000[円|えん] (4) 2,000[円|えん]",
+    "はじめて クラスに [行|い]く [人|ひと]は、[何|なに]を しますか。 ____ (1) クラスの [前|まえ]の [日|ひ]までに [電話|でんわ]します (2) クラスの [日|ひ]に [電話|でんわ]します (3) お[金|かね]を はらいません (4) ひらがなクラスに [行|い]きます",
+    "かんじを [勉強|べんきょう]したい [人|ひと]は [何曜日|なんようび]に [行|い]きますか。 ____ (1) [月曜日|げつようび]と [水曜日|すいようび] (2) [火曜日|かようび]と [木曜日|もくようび] (3) [土曜日|どようび] (4) [日曜日|にちようび]"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]6 Bahan B を [見|み]て、しつもんに こたえて ください。 — Artinya: lihat bahan B (menu kafe), lalu jawab. Berapa yang dibayar?",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[昼|ひる] 12[時|じ]に カレーと コーヒーを たのみます。いくらですか。 ____ (1) 1,000[円|えん] (2) 800[円|えん] (3) 700[円|えん] (4) 900[円|えん]",
+    "[午後|ごご] 3[時|じ]に カレーと ジュースを たのみます。いくらですか。 ____ (1) 800[円|えん] (2) 850[円|えん] (3) 950[円|えん] (4) 1,050[円|えん]",
+    "ケーキと [紅茶|こうちゃ]を いっしょに たのみます。いくらですか。 ____ (1) 700[円|えん] (2) 650[円|えん] (3) 500[円|えん] (4) 600[円|えん]",
+    "サンドイッチと ジュースを たのみます。いくらですか。 ____ (1) 700[円|えん] (2) 600[円|えん] (3) 800[円|えん] (4) 750[円|えん]"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]6 Bahan C を [見|み]て、しつもんに こたえて ください。 — Artinya: lihat bahan C (pengumuman perpustakaan), lalu jawab.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[土曜日|どようび]の [午後|ごご] [六時|ろくじ]に [図書館|としょかん]へ [行|い]きました。[図書館|としょかん]は どうでしたか。 ____ (1) あいて いました (2) しまって いました (3) [午後|ごご] 8[時|じ]まで あいて いました (4) [月曜日|げつようび]でした",
+    "[本|ほん]は ひとり [何|なん]さつまで [借|か]りて いいですか。 ____ (1) 2さつ (2) 3さつ (3) 5さつ (4) 7さつ",
+    "[図書館|としょかん]が [休|やす]みの [日|ひ]は いつですか。 ____ (1) [毎週|まいしゅう] [月曜日|げつようび]と [毎月|まいつき] さいごの [木曜日|もくようび] (2) [毎週|まいしゅう] [土曜日|どようび]と [日曜日|にちようび] (3) [毎週|まいしゅう] [火曜日|かようび] (4) [毎月|まいつき] さいごの [金曜日|きんようび]"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]6 Bahan D を [見|み]て、しつもんに こたえて ください。 — Artinya: lihat bahan D (jadwal bus), lalu jawab.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[水曜日|すいようび]、9[時|じ]までに [大学|だいがく]に [着|つ]きたいです。いちばん おそい バスは どれですか。 ____ (1) 7:40 (2) 8:10 (3) 8:25 (4) 8:50",
+    "[火曜日|かようび]、8:10の バスに [乗|の]りました。[何時|なんじ]に [大学|だいがく]に [着|つ]きますか。 ____ (1) 8:20 (2) 8:30 (3) 8:40 (4) 8:10",
+    "[土曜日|どようび]に [大学|だいがく]へ [行|い]きます。[何時|なんじ]の バスに [乗|の]りますか。 ____ (1) 7:40 (2) 8:10 (3) 8:50 (4) 9:30",
+    "[駅|えき]から [大学|だいがく]まで バスで [何分|なんぷん] かかりますか。 ____ (1) 10[分|ぷん] (2) 20[分|ぷん] (3) 30[分|ぷん] (4) 40[分|ぷん]"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 4 — 1 — 3",
+  "2 — 3 — 4 — 1",
+  "2 — 3 — 1",
+  "3 — 2 — 4 — 2"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Latihan 1 · kelas bahasa"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 B",
+       "Syarat: percakapan (B atau D) · hari kerja sesudah jam 6 sore · bukan Sabtu sore. B = Selasa/Kamis 19.00 → lolos semua. D gagal syarat ketiga — pengecoh yang lolos dua dari tiga syarat."
+      ],
+      [
+       "2",
+       "4 2,000[円|えん]",
+       "Sabtu sore = kelas D = 2.000 yen. 1.500 yen (kelas C) juga hari Sabtu, tapi pagi."
+      ],
+      [
+       "3",
+       "1",
+       "Catatan ※: *クラスの [前|まえ]の [日|ひ]までに [電話|でんわ]*. 2 salah waktu; 3 dan 4 tidak disebut."
+      ],
+      [
+       "4",
+       "3 [土曜日|どようび]",
+       "Kelas C (かんじ) hanya Sabtu. 1 jadwal kelas A."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 2 · menu kafe"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 800[円|えん]",
+       "Jam 12 = jam lunch set (11–14). Kari + minuman = 800. 1.000 = harga tanpa set (700 + 300)."
+      ],
+      [
+       "2",
+       "3 950[円|えん]",
+       "Jam 15 di luar jam set → harga biasa: 700 + 250 = 950. 800 = lupa jam berlaku."
+      ],
+      [
+       "3",
+       "4 600[円|えん]",
+       "400 + 300 = 700, dikurangi 100 → 600. 700 = lupa diskon ※."
+      ],
+      [
+       "4",
+       "1 700[円|えん]",
+       "450 + 250 = 700. Diskon hanya untuk kue + minuman, bukan sandwich."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 3 · perpustakaan"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2",
+       "Sabtu buka hanya sampai 17.00 → jam 18.00 sudah tutup. 3 adalah jam buka hari kerja."
+      ],
+      [
+       "2",
+       "3 5さつ",
+       "*ひとり 5さつまで*. 2 = angka minggu (2[週間|しゅうかん]) — pengecoh angka dari teks."
+      ],
+      [
+       "3",
+       "1",
+       "Dua hari libur: setiap Senin + Kamis terakhir tiap bulan."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 4 · bus"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "3 8:25",
+       "8:25 + 20 = 8:45 (tepat waktu); 8:50 + 20 = 9:10 (terlambat)."
+      ],
+      [
+       "2",
+       "2 8:30",
+       "8:10 + 20 menit = 8:30."
+      ],
+      [
+       "3",
+       "4 9:30",
+       "Sabtu–Minggu hanya bus 9:30."
+      ],
+      [
+       "4",
+       "2 20[分|ぷん]",
+       "Catatan ※ di bawah jadwal."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Pecah pertanyaan menjadi syarat; coret baris yang gagal SATU syarat.",
+      "Catatan ※ hampir selalu dipakai oleh satu soal. Baca semuanya sebelum menjawab.",
+      "Hitungan ditulis di kertas. Soal ini mudah — kehilangannya karena lupa diskon atau lupa waktu tempuh adalah kerugian besar."
+     ]
+    }
+   ]
+  }
+ ]
+}

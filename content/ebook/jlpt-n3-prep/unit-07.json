@@ -1,0 +1,188 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 内容理解（短文）",
+ "title": "内容理解（短文）: memo, email, pengumuman, dan esai pendek",
+ "title_target": "読解 問題4 — 短い文章を読む",
+ "goal": "Membaca teks 150–200 karakter (memo kantor, email, pengumuman, esai pendek) dan menjawab satu pertanyaan dengan tepat dalam kira-kira 2–3 menit per teks.",
+ "bekal": [
+  "membaca PERTANYAAN dulu untuk tahu jenis informasi yang dicari (tugas, alasan, pendapat, perubahan)",
+  "menemukan kalimat kunci di memo dan pengumuman: perubahan (変更), perintah (～てください), dan tambahan (なお、ただし)",
+  "menyingkirkan pilihan yang memakai kata dari teks tapi menukar detailnya"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Bagian 読解 dimulai di **問題4 内容理解（短文）**: kira-kira **4 teks pendek**, masing-masing ± 150–200 karakter, dengan **satu pertanyaan** per teks. Jenis teksnya macam-macam: memo atau email di kantor, pengumuman di apartemen atau sekolah, dan esai pendek tentang kehidupan sehari-hari."},
+    {"type": "p", "text": "Nilai 読解 dihitung sendiri (0–60) dan punya batas minimum 19. Banyak peserta Indonesia aman di 文字・語彙 tapi jatuh di 読解 karena kehabisan waktu. Teks pendek adalah tempat kamu MENABUNG waktu: targetkan 2–3 menit per teks, sehingga empat teks selesai dalam ± 10 menit."},
+    {"type": "tabel", "head": ["Jenis teks", "Pertanyaan khas", "Di mana jawabannya biasanya"], "rows": [
+     ["Memo / email kantor", "～さんがしなければならないことは何か", "kalimat perintah ～てください, ～ておいてください"],
+     ["Pengumuman (お知らせ)", "～から、どうすればいいか／正しいものはどれか", "kalimat perubahan (変わります, 変更します) dan pengecualian (ただし)"],
+     ["Esai pendek", "筆者が～理由は何か／筆者の考えに合うものは", "kalimat sesudah しかし, dan kalimat berakhir ～と思う, ～からだ"]
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: pertanyaan dulu, lalu berburu",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Baca pertanyaannya dulu**, termasuk subjeknya. 「山下さんがしなければならないこと」 berarti kamu mencari perintah yang ditujukan ke Yamashita, bukan semua informasi di memo.",
+     "**Baca teksnya sekali, utuh.** Teks pendek tidak perlu di-skim. Yang perlu: tandai kata kunci perubahan dan perintah.",
+     "**Waspadai kata penambah informasi**: なお (selain itu, perlu diketahui), ただし (namun, kecuali), また (juga). Jebakan sering ditaruh tepat sesudah kata-kata ini.",
+     "**Cocokkan pilihan per DETAIL**, bukan per kata. Pengecoh khas memakai kata dari teks tapi menukar satu detail: hari, siapa pelakunya, sebelum/sesudah.",
+     "**Di esai, cari pendapat penulis** sesudah しかし／でも dan di kalimat berakhir ～と思う、～のではないか、～からだ. Kalimat pembuka sering hanya latar belakang atau pendapat umum yang justru dibantah."
+    ]},
+    {"type": "kotak", "title": "Kata-kata kunci di memo dan pengumuman", "items": [
+     "**変更・変わる** (perubahan) · **中止** (batal) · **延期** (diundur) · **予定どおり／これまでどおり** (tetap seperti rencana/sebelumnya)",
+     "**～てください／～ておいてください** (perintah) · **～ないでください** (larangan) · **～ことになりました** (sudah diputuskan)",
+     "**なお** (informasi tambahan) · **ただし** (pengecualian) · **～場合は** (dalam hal…) · **～までに** (paling lambat)"
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "p", "text": "Teks A di bagian Bahan latihan adalah memo kantor. Pertanyaannya: 「山下さんがしなければならないことは何か」."},
+    {"type": "tabel", "head": ["Kalimat di teks", "Jenis", "Untuk Yamashita?"], "rows": [
+     ["会議室が使えなくなったため、場所を三階の小会議室に変更します。", "perubahan (dilakukan penulis memo)", "Tidak — 変更します, penulisnya yang mengubah"],
+     ["時間は予定どおり午後二時からです。", "informasi tetap", "Tidak"],
+     ["資料は人数分コピーして、会議の前に机の上に置いておいてください。", "perintah ～ておいてください", "**Ya** — inilah tugasnya"],
+     ["なお、田中部長は出張のため、今回は欠席されるそうです。", "informasi tambahan", "Tidak"]
+    ]},
+    {"type": "p", "text": "Pilihan 「会議の時間を変更すること」 memakai kata 変更 dari teks — tapi yang diubah adalah tempat, dan yang mengubah bukan Yamashita. Itulah pola pengecoh nomor satu di 短文: kata yang sama, detail ditukar."}
+   ]
+  },
+  {
+   "title": "Bahan latihan: enam teks pendek",
+   "blocks": [
+    {"type": "p", "text": "Kerjakan dengan stopwatch: maksimal 3 menit per teks termasuk menjawab Latihan 1. Latihan 2 dan 3 memakai teks yang sama untuk melatih detail dan kata tunjuk."},
+    {"type": "passage", "title": "A　メモ", "paragraphs": [
+     "山下さんへ",
+     "来週の月曜日の会議ですが、会議室が使えなくなったため、場所を三階の小会議室に変更します。時間は予定どおり午後二時からです。資料は人数分コピーして、会議の前に机の上に置いておいてください。なお、田中部長は出張のため、今回は[欠席|けっせき]されるそうです。",
+     "中村"
+    ]},
+    {"type": "passage", "title": "B　マンションのお知らせ", "paragraphs": [
+     "ごみの出し方についてのお知らせ",
+     "来月から、燃えるごみの日が月曜日と木曜日から、火曜日と金曜日に変わります。ペットボトルと缶は、これまでどおり水曜日に出してください。ごみは朝八時までに、決められた場所に出してください。前の日の夜に出すのはやめてください。"
+    ]},
+    {"type": "passage", "title": "C　作文", "paragraphs": [
+     "最近、駅や電車の中で、本を読んでいる人を見ることが少なくなった。多くの人はスマートフォンを見ている。しかし、私はスマートフォンで読むより、紙の本で読むほうが好きだ。ページをめくる音や紙のにおいが、読書の楽しさの一つだと思うからだ。それに、紙の本は電池がなくなる心配もない。"
+    ]},
+    {"type": "passage", "title": "D　日本語クラスへの連絡", "paragraphs": [
+     "日本語クラスのみなさんへ",
+     "明日の授業は、先生が病気のため休みになります。代わりの授業は来週の土曜日の午前十時から行います。宿題の作文は、明日までに出す予定でしたが、来週の土曜日の授業で出してください。なお、来週の土曜日に来られない人は、金曜日までに事務室にメールで連絡してください。"
+    ]},
+    {"type": "passage", "title": "E　エッセイ", "paragraphs": [
+     "私は毎朝、会社に行く前に三十分ぐらい近所を散歩している。始めたのは医者に運動不足だと言われたからだが、今では健康のためというより、一日の計画を考える時間になっている。歩いていると、不思議といいアイデアが[浮|う]かぶ。雨の日は少し面倒だが、それでもかさをさして出かける。"
+    ]},
+    {"type": "passage", "title": "F　図書館からのお知らせ", "paragraphs": [
+     "図書館では、本を借りる期間を二週間から三週間に延ばすことにしました。ただし、雑誌とCDはこれまでどおり一週間です。また、返す日を過ぎた本がある人は、新しい本を借りることができませんので、注意してください。"
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan tambahan: bentuk pertanyaan 短文",
+   "blocks": [
+    {"type": "p", "text": "Pertanyaan 短文 hanya punya beberapa bentuk. Kenali bentuknya, dan kamu tahu jenis kalimat yang harus dicari di teks."},
+    {"type": "tabel", "head": ["Bentuk pertanyaan", "Arti", "Yang dicari di teks"], "rows": [["～しなければならないことは何か", "apa yang harus dilakukan", "～てください, ～ておいてください, ～こと"], ["～はどうすればいいか", "harus bagaimana", "perintah + syarat (～場合は)"], ["このメール（お知らせ）で一番伝えたいことは何か", "pesan utama", "kalimat sesudah salam pembuka; perubahan atau permintaan"], ["筆者の考えに合うものはどれか", "pendapat penulis", "～と思う, ～のではないか, kalimat sesudah しかし"], ["～とあるが、なぜか", "kenapa (kalimat yang dikutip)", "～から, ～ので, ～ため, ～のだ di dekatnya"], ["～とは何か", "apa yang dimaksud", "kalimat tepat sebelum kata tunjuk"], ["正しいものはどれか", "pernyataan yang benar", "cocokkan satu per satu dengan teks; coret yang ditukar detailnya"]]},
+    {"type": "p", "text": "Kebiasaan yang berguna: sebelum membaca teks, terjemahkan bentuk pertanyaannya ke bahasa Indonesia dalam tiga kata (\"tugas Yamashita?\", \"alasan penulis?\"). Tiga kata itu adalah alat pencarianmu."}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Satu pengumuman per hari.** Cari お知らせ berbahasa Jepang sungguhan (situs kota, kampus, toko online Jepang). Tandai perubahan, perintah, dan ただし/なお. Lima menit sehari sudah cukup.",
+     "**Tulis ulang pertanyaan dalam bahasa Indonesia.** Sebelum membaca teks, terjemahkan pertanyaan dalam satu kalimat pendek. Ini memaksamu tahu apa yang dicari.",
+     "**Catat jenis kesalahanmu**: salah baca pertanyaan, tertipu detail tukar, atau tidak paham kata. Masing-masing butuh obat berbeda."
+    ]},
+    {"type": "kotak", "title": "Periksa dirimu", "items": [
+     "Apakah kamu membaca pertanyaan sebelum teks?",
+     "Apakah kamu menemukan kalimat bukti (bisa menunjuknya dengan jari) untuk setiap jawaban?",
+     "Apakah enam teks ini selesai dalam 18 menit? Di ujian, empat teks harus selesai dalam ± 10 menit."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題4 つぎの（A）から（F）の文章を読んで、質問に答えてください。答えは、１・２・３・４から最もよいものを一つえらんでください。 — Artinya: baca teks A–F di bagian Bahan latihan, lalu jawab pertanyaannya dengan memilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（A）山下さんがしなければならないことは何か。 (1) 会議の時間を変更すること (2) 会議室を予約すること (3) 資料をコピーして準備すること (4) 田中部長に連絡すること ____",
+    "（B）来月から、燃えるごみはいつ出せばいいか。 (1) 月曜日と木曜日の朝八時まで (2) 火曜日と金曜日の朝八時まで (3) 水曜日の朝八時まで (4) 月曜日と木曜日の前の日の夜 ____",
+    "（C）筆者が紙の本が好きな理由として合うものはどれか。 (1) ページをめくる音や紙のにおいも楽しめるから (2) 電車の中で読みやすいから (3) スマートフォンより安いから (4) 多くの人が紙の本を読んでいるから ____",
+    "（D）来週の土曜日の授業に出られない人は、どうしなければならないか。 (1) 先生に電話する (2) 明日までに作文を出す (3) 土曜日の午前十時に事務室に行く (4) 金曜日までに事務室にメールする ____",
+    "（E）筆者にとって、朝の散歩は今どんな時間か。 (1) 医者に言われてしかたなくする時間 (2) 一日の計画を考える時間 (3) 雨の日に休む時間 (4) 会社の人と話す時間 ____",
+    "（F）このお知らせから分かることは何か。 (1) 雑誌も三週間借りられるようになった (2) CDは借りられなくなった (3) 返す日を過ぎても新しい本を借りられる (4) 本は三週間借りられるようになった ____"
+   ]
+  },
+  {
+   "prompt": "Detail. 文章（A）～（F）について、正しいものを一つえらんでください。 — Artinya: untuk tiap teks A–F, pilih pernyataan yang benar.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（A）この会議について正しいものはどれか。 (1) 会議は午前中に行われる (2) 会議の場所が変わった (3) 田中部長も出席する (4) 会議は火曜日に変わった ____",
+    "（B）ペットボトルについて正しいものはどれか。 (1) 水曜日に出す (2) 来月から出す日が変わる (3) 前の日の夜に出してもいい (4) 燃えるごみと一緒に出す ____",
+    "（C）筆者によると、最近の駅や電車の中はどうか。 (1) 本を読む人が増えた (2) スマートフォンを見ている人が多い (3) 紙の本を売る店が増えた (4) 電池がなくなって困る人が多い ____",
+    "（D）宿題の作文はいつ出すことになったか。 (1) 明日 (2) 金曜日 (3) 来週の土曜日の授業で (4) 先生の病気が治ったら ____",
+    "（E）筆者が散歩を始めた理由は何か。 (1) いいアイデアを考えたかったから (2) 雨の日が好きだから (3) 医者に運動が足りないと言われたから (4) 会社が近いから ____",
+    "（F）返す日を過ぎた本がある人はどうなるか。 (1) 新しい本が借りられない (2) 雑誌だけ借りられる (3) 三週間借りられる (4) 図書館に入れない ____"
+   ]
+  },
+  {
+   "prompt": "Kata tunjuk dan kata penghubung. 文章（A）～（F）について、質問に答えてください。 — Artinya: jawab pertanyaan tentang makna kata/ungkapan tertentu di teks A–F.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（C）「読書の楽しさの一つ」とは何のことか。 (1) スマートフォンで読むこと (2) ページをめくる音や紙のにおい (3) 電池の心配がないこと (4) 駅で本を読むこと ____",
+    "（A）「なお」のあとに書かれているのは、どんな内容か。 (1) 会議の目的 (2) 会議の結論 (3) おわびの言葉 (4) 付け加えの連絡 ____",
+    "（E）「それでも」は、どんなことに対して言っているか。 (1) 雨の日は散歩が面倒なこと (2) 医者に運動不足だと言われたこと (3) いいアイデアが浮かぶこと (4) 会社に行く前であること ____",
+    "（F）「これまでどおり」の意味として最もよいものはどれか。 (1) 前より長く (2) 前より短く (3) 前と同じように (4) 新しく決めて ____"
+   ]
+  }
+ ],
+ "answers": [
+  "3 — 2 — 1 — 4 — 2 — 4",
+  "2 — 1 — 2 — 3 — 3 — 1",
+  "2 — 4 — 1 — 3"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["A", "3", "*資料は人数分コピーして…置いておいてください* — satu-satunya perintah untuk Yamashita. (1) memakai kata 変更, tapi yang berubah tempat dan pengubahnya penulis memo. (4) Direktur disebut, tapi tidak ada perintah menghubunginya."],
+     ["B", "2", "*火曜日と金曜日に変わります* + *朝八時までに*. (1) adalah hari LAMA — pengecoh \"sebelum perubahan\". (3) hari untuk botol dan kaleng. (4) justru dilarang."],
+     ["C", "1", "*ページをめくる音や紙のにおいが、読書の楽しさの一つだと思うからだ* — ～からだ menandai alasan. (4) bertentangan dengan kalimat pertama (yang membaca buku makin sedikit)."],
+     ["D", "4", "*来られない人は、金曜日までに事務室にメールで連絡してください*. (3) mencampur detail: 午前十時 adalah jam kelas, bukan jam ke kantor; dan caranya lewat email, bukan datang."],
+     ["E", "2", "*今では…一日の計画を考える時間になっている*. (1) adalah alasan AWAL (始めたのは…), bukan keadaan sekarang — perhatikan 今では."],
+     ["F", "4", "*二週間から三週間に延ばす*. (1) dibantah ただし: majalah tetap seminggu. (3) dibantah kalimat terakhir."]
+    ]},
+    {"type": "sub", "text": "Latihan 2"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["A", "2", "*場所を三階の小会議室に変更します*. (1) 午後二時 = siang; (3) direktur absen; (4) harinya tetap Senin."],
+     ["B", "1", "*ペットボトルと缶は、これまでどおり水曜日*. (2) yang berubah hanya sampah bakar."],
+     ["C", "2", "*多くの人はスマートフォンを見ている*. (1) kebalikannya."],
+     ["D", "3", "*来週の土曜日の授業で出してください*. (1) adalah rencana LAMA (出す予定でしたが)."],
+     ["E", "3", "*医者に運動不足だと言われたから*. (1) adalah hasil sampingan, bukan alasan memulai."],
+     ["F", "1", "*新しい本を借りることができません*. (4) terlalu jauh — tidak ada larangan masuk."]
+    ]},
+    {"type": "sub", "text": "Latihan 3"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["C", "2", "Kalimatnya: *ページをめくる音や紙のにおいが、読書の楽しさの一つ*. (3) adalah alasan tambahan sesudah それに — alasan lain, bukan \"kesenangan membaca\"."],
+     ["A", "4", "なお memperkenalkan informasi tambahan (付け加え). Isinya: direktur tidak hadir."],
+     ["E", "1", "それでも = meski begitu. Yang \"begitu\" adalah kalimat tepat sebelumnya: *雨の日は少し面倒だが*."],
+     ["F", "3", "これまでどおり = seperti selama ini, tidak berubah."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Pertanyaan dulu, teks kemudian. Subjek pertanyaan (山下さんが, 来られない人は) menentukan kalimat mana yang relevan.",
+     "Pengecoh terbanyak: kata dari teks, detail ditukar — hari lama vs hari baru, alasan awal vs keadaan sekarang, jam kelas vs jam kantor.",
+     "なお, ただし, それでも, 今では adalah \"rambu belok\". Baca kalimat sesudahnya dua kali."
+    ]}
+   ]
+  }
+ ]
+}

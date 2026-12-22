@@ -1,0 +1,338 @@
+{
+ "jenis": "testprep",
+ "skill": "듣기 · 1–6번",
+ "title": "Listening 1–6: jawaban yang tepat dan ungkapan lanjutan",
+ "title_target": "듣기 1~6번: 알맞은 대답과 이어지는 말 고르기",
+ "goal": "Mengamankan enam soal pembuka 듣기: memilih jawaban yang cocok untuk pertanyaan 네/아니요 dan pertanyaan kata tanya, serta memilih balasan yang wajar untuk salam, ucapan terima kasih, maaf, dan telepon.",
+ "bekal": [
+  "membaca empat opsi sebelum audio dan menebak jenis pertanyaan yang akan datang",
+  "mencocokkan 네/아니요 dengan isi kalimat sesudahnya, dan kata tanya (언제, 어디, 누구, 뭐, 몇, 얼마) dengan jenis jawabannya",
+  "menghafal pasangan ungkapan sehari-hari dan mengenali jebakan *ucapan yang diulang*"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal 1–6 dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Bagian 듣기 TOPIK I berisi **30 soal dalam 40 menit**, semuanya pilihan ganda ①②③④, dan tiap audio **diputar dua kali**. Enam soal pertama paling pendek: kamu hanya mendengar **satu kalimat** dari satu orang, lalu memilih kalimat yang pantas jadi jawabannya. Opsi tercetak di lembar soal, jadi sebetulnya kamu bisa membaca keempatnya sebelum audio dimulai."},
+    {"type": "tabel", "head": ["Nomor", "Yang kamu dengar", "Yang kamu pilih", "Pengecoh khas"], "rows": [
+     ["1–2", "pertanyaan 네/아니요: *학생이에요?* *동생이 있어요?*", "jawaban dengan 네 atau 아니요 + kalimat yang cocok", "네 diikuti isi negatif; 이다 tertukar dengan 있다; kata yang sama tapi predikat lain"],
+     ["3–4", "pertanyaan kata tanya: *언제 …?* *어디에서 …?* *누구하고 …?*", "jawaban yang mengisi kata tanya itu", "jawaban yang benar untuk kata tanya **lain** — waktu untuk *어디*, tempat untuk *누구*"],
+     ["5–6", "ungkapan sehari-hari: salam, terima kasih, maaf, telepon, pamit", "balasan yang wajar (이어지는 말)", "ungkapan yang **mengulang** kata si pembicara, atau ungkapan sopan yang salah situasi"]
+    ]},
+    {"type": "p", "text": "Bobot tiap soal tercetak di samping nomornya dan berbeda-beda, kira-kira 2–4 poin. Soal 1–6 termasuk yang paling mudah di seluruh tes, jadi target realistis untuk siapa pun yang mengincar Level 2 (140 poin dari 200) adalah **enam dari enam**. Tidak ada pengurangan nilai untuk jawaban salah: kalau ragu, tetap hitamkan satu bulatan di lembar OMR."}
+   ]
+  },
+  {
+   "title": "Strategi: baca opsi dulu, dengar dengan tujuan",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Pakai waktu instruksi untuk membaca opsi.** Sebelum soal 1, narator membacakan petunjuk dan contoh (보기). Kamu sudah tahu bentuknya — lewati contohnya dan baca opsi nomor 1 dan 2.",
+     "**Dari opsi, tebak pertanyaannya.** Kalau keempat opsi diawali 네/아니요 dan semuanya menyebut 우산, pertanyaannya pasti *우산이에요?* atau *우산이 있어요?*. Tinggal dengarkan predikatnya.",
+     "**Soal 1–2: cek dua lapis.** Lapis pertama: 네/아니요 harus cocok dengan isi kalimat (네 + 있어요, 아니요 + 없어요). Lapis kedua: predikat jawaban harus sama dengan predikat pertanyaan (이다 dijawab 이다, 있다 dijawab 있다).",
+     "**Soal 3–4: tangkap kata tanyanya saja dulu.** Satu kata itu menentukan jenis jawaban. Opsi pengecoh hampir selalu menjawab kata tanya yang lain.",
+     "**Soal 5–6: pikirkan situasinya, bukan katanya.** Siapa bicara kepada siapa, dan apa yang biasanya dijawab orang Korea di situasi itu?",
+     "**Putaran kedua untuk memastikan, bukan mencari.** Tandai jawaban di putaran pertama; pakai putaran kedua untuk mengecek, lalu langsung baca opsi soal berikutnya."
+    ]},
+    {"type": "tabel", "head": ["Kata tanya", "Arti", "Jawaban yang dicari", "Contoh jawaban"], "rows": [
+     ["언제", "kapan", "waktu", "작년에, 내일 오후에, 주말에"],
+     ["어디(에서)", "di mana, ke mana", "tempat", "학교 앞에서, 명동에"],
+     ["누구(하고)", "siapa (bersama siapa)", "orang", "회사 동료하고, 동생이"],
+     ["뭐 · 무엇", "apa", "benda, kegiatan", "비빔밥을, 등산을 해요"],
+     ["몇", "berapa (jumlah, dengan penggolong)", "angka + penggolong", "네 명, 세 시, 두 개"],
+     ["얼마", "berapa (harga)", "uang", "천 원, 만 오천 원"],
+     ["어떻게", "bagaimana, naik apa", "cara, alat", "지하철로, 걸어서"],
+     ["왜", "kenapa", "alasan", "-아서/어서, -(으)니까"],
+     ["어때요?", "bagaimana (pendapat)", "sifat, kesan", "맛있어요, 좀 비싸요"]
+    ]},
+    {"type": "kotak", "title": "Jebakan 이다 vs 있다 di soal 1–2", "items": [
+     "*우산이에요?* (apakah ini payung?) → 네, 우산이에요 · 아니요, 우산이 아니에요.",
+     "*우산이 있어요?* (punya payung?) → 네, 우산이 있어요 · 아니요, 우산이 없어요.",
+     "Pengecoh favorit menukar keduanya: pertanyaan *있어요?* dijawab *네, 우산이에요*. Kata 우산 sama, 네 cocok, tapi predikatnya salah."
+    ]}
+   ]
+  },
+  {
+   "title": "Ungkapan sehari-hari untuk soal 5–6",
+   "blocks": [
+    {"type": "p", "text": "Soal 5–6 menguji **pasangan ucapan** yang dihafal orang Korea sejak kecil. Kalau kamu tahu pasangannya, soal ini selesai dalam satu detik. Hafalkan tabel ini sebagai pasangan, bukan kata per kata."},
+    {"type": "tabel", "head": ["Yang didengar", "Situasi", "Balasan yang wajar"], "rows": [
+     ["처음 뵙겠습니다.", "berkenalan", "반갑습니다. 저는 ○○입니다."],
+     ["오랜만이에요.", "lama tak bertemu", "네, 정말 오랜만이에요. 잘 지냈어요?"],
+     ["고맙습니다. · 감사합니다.", "terima kasih", "아니에요. · 별말씀을요. · 천만에요."],
+     ["미안해요. · 죄송합니다.", "minta maaf", "괜찮아요."],
+     ["안녕히 계세요.", "diucapkan orang yang **pergi**", "안녕히 가세요."],
+     ["안녕히 가세요.", "diucapkan orang yang **tinggal**", "안녕히 계세요."],
+     ["잘 먹겠습니다.", "sebelum makan, ditraktir", "맛있게 드세요."],
+     ["잘 먹었습니다.", "sesudah makan", "뭘요. 다음에 또 오세요."],
+     ["생일 축하해요.", "ulang tahun", "고마워요."],
+     ["어서 오세요.", "masuk toko, tamu datang", "(손님) 네, 안녕하세요. 이거 얼마예요? …"],
+     ["여보세요. 거기 ○○이지요?", "telepon, memastikan tujuan", "네, 맞습니다. · 아니요, 잘못 거셨습니다."],
+     ["○○ 씨 좀 바꿔 주세요.", "telepon, minta disambungkan", "네, 잠깐만 기다리세요."],
+     ["다녀오겠습니다.", "pamit berangkat dari rumah", "잘 다녀오세요."],
+     ["실례합니다.", "permisi, menyela", "네, 말씀하세요."]
+    ]},
+    {"type": "kotak", "title": "Jebakan ucapan yang diulang", "items": [
+     "Jawaban yang **mengulang persis** ucapan si pembicara hampir selalu salah: *안녕히 계세요* tidak dijawab *안녕히 계세요*, *생일 축하해요* tidak dijawab *축하해요*, *미안해요* tidak dijawab *미안해요*.",
+     "Pengecoh jenis kedua adalah ungkapan sopan yang **salah situasi**: 잘 먹겠습니다 di telepon, 처음 뵙겠습니다 kepada teman lama. Semuanya bahasa Korea yang benar — hanya tidak di sini."
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "p", "text": "Dua cuplikan pendek, satu untuk soal 3–4 dan satu untuk 5–6. Baca opsinya dulu, baru cuplikannya — urutan yang sama dengan yang kamu lakukan di ruang ujian."},
+    {"type": "transkrip", "title": "Cuplikan: soal kata tanya dan soal ungkapan", "lines": [
+     {"text": "**A**"},
+     {"speaker": "Man", "text": "어떻게 회사에 가요?"},
+     {"text": "**B**"},
+     {"speaker": "Woman", "text": "늦어서 정말 죄송합니다."}
+    ]},
+    {"type": "tabel", "head": ["Cuplikan", "Opsi", "Kunci", "Kenapa opsi lain gugur"], "rows": [
+     ["A · *어떻게 회사에 가요?*", "① 아침에 가요. ② 혼자 가요. ③ 버스로 가요. ④ 회사가 멀어요.", "③", "*어떻게* + 가다 = naik apa. ① menjawab *언제*, ② menjawab *누구하고*, ④ benar sebagai kalimat tapi tidak menjawab caranya."],
+     ["B · *늦어서 정말 죄송합니다.*", "① 괜찮아요. ② 죄송합니다. ③ 천만에요. ④ 반갑습니다.", "①", "Permintaan maaf dibalas 괜찮아요. ② mengulang ucapan si pembicara; ③ 천만에요 balasan untuk terima kasih, bukan maaf; ④ untuk berkenalan."]
+    ]},
+    {"type": "p", "text": "Perhatikan bahwa di cuplikan A, tiga dari empat opsi adalah kalimat Korea yang sempurna. Yang diuji bukan *kalimat mana yang benar*, melainkan *kalimat mana yang menjawab pertanyaan ini*. Kebiasaan menangkap kata tanya lebih dulu adalah separuh kemenangan di soal 3–4."}
+   ]
+  },
+  {
+   "title": "Tugas terbuka dan cara menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Tanya-jawab cermin.** Ambil sepuluh pertanyaan dari naskah latihan, jawab dengan suara keras dalam dua versi: 네 dan 아니요. Contoh: *동생이 있어요?* → 네, 동생이 있어요. · 아니요, 동생이 없어요.",
+     "**Satu kata tanya, satu jawaban.** Buat satu pertanyaan untuk tiap kata tanya di tabel strategi (언제, 어디, 누구, 뭐, 몇, 얼마, 어떻게, 왜) tentang hidupmu sendiri, lalu jawab.",
+     "**Pasangan ungkapan.** Tutup kolom kanan tabel ungkapan; ucapkan balasannya begitu membaca kolom kiri. Targetnya di bawah dua detik per baris.",
+     "**Bayangan (shadowing).** Putar 듣기 연습 5 (pertanyaan + jawaban model), ulangi tiap kalimat sedetik di belakang penutur dengan intonasi yang sama — terutama naiknya nada di akhir pertanyaan."
+    ]},
+    {"type": "kotak", "title": "Menilai diri", "items": [
+     "Benar 19–21 dari 21: soal 1–6 sudah aman. Fokuskan latihan pada unit berikutnya.",
+     "Benar 15–18: lihat di kelompok mana salahnya. Salah di latihan 2 biasanya karena tidak menangkap kata tanya; salah di latihan 3 karena pasangan ungkapan belum hafal.",
+     "Benar di bawah 15: kembali ke unit 1 dan 2. Biasanya masalahnya bukan strategi, melainkan kosakata dan bentuk 이다·있다 yang belum otomatis."
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya. Di tes asli tiap audio diputar dua kali."},
+    {"type": "p", "text": "Blok terakhir, **듣기 연습 5**, berisi pertanyaan 1–17 beserta jawaban yang benar (untuk 1–5 dalam versi 네 dan 아니요) dan pasangan bunyi 18–21, dibacakan untuk ditirukan. Putar sesudah kamu selesai mencocokkan kunci — bukan sebelumnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/topik1-prep/unit-03.mp3", "title": "듣기 연습 1: 1~5번", "lines": [
+     {"speaker": "Narrator", "text": "1번부터 5번까지는 다음을 듣고 <보기>와 같이 물음에 맞는 대답을 고르십시오."},
+     {"text": "**보기**"},
+     {"speaker": "Man", "text": "공부를 해요?"},
+     {"speaker": "Woman", "text": "네, 공부를 해요."},
+     {"text": "**1번**"},
+     {"speaker": "Woman", "text": "이거 우산이에요?"},
+     {"text": "**2번**"},
+     {"speaker": "Man", "text": "동생이 있어요?"},
+     {"text": "**3번**"},
+     {"speaker": "Woman", "text": "주말에 영화를 봤어요?"},
+     {"text": "**4번**"},
+     {"speaker": "Man", "text": "한국 음식을 좋아해요?"},
+     {"text": "**5번**"},
+     {"speaker": "Woman", "text": "지금 밖에 비가 와요?"}
+    ]},
+    {"type": "transkrip", "title": "듣기 연습 2: 6~11번", "lines": [
+     {"speaker": "Narrator", "text": "6번부터 11번까지는 다음을 듣고 <보기>와 같이 물음에 맞는 대답을 고르십시오."},
+     {"text": "**보기**"},
+     {"speaker": "Woman", "text": "어디에 가요?"},
+     {"speaker": "Man", "text": "학교에 가요."},
+     {"text": "**6번**"},
+     {"speaker": "Man", "text": "언제 한국에 왔어요?"},
+     {"text": "**7번**"},
+     {"speaker": "Woman", "text": "아저씨, 이 사과 얼마예요?"},
+     {"text": "**8번**"},
+     {"speaker": "Man", "text": "내일 어디에서 친구를 만나요?"},
+     {"text": "**9번**"},
+     {"speaker": "Woman", "text": "오늘 누구하고 점심을 먹었어요?"},
+     {"text": "**10번**"},
+     {"speaker": "Man", "text": "가족이 몇 명이에요?"},
+     {"text": "**11번**"},
+     {"speaker": "Woman", "text": "주말에 보통 뭐 해요?"}
+    ]},
+    {"type": "transkrip", "title": "듣기 연습 3: 12~17번", "lines": [
+     {"speaker": "Narrator", "text": "12번부터 17번까지는 다음을 듣고 <보기>와 같이 이어지는 말을 고르십시오."},
+     {"text": "**보기**"},
+     {"speaker": "Man", "text": "잘 먹겠습니다."},
+     {"speaker": "Woman", "text": "맛있게 드세요."},
+     {"text": "**12번**"},
+     {"speaker": "Man", "text": "지영 씨, 생일 축하해요. 이거 작은 선물이에요."},
+     {"text": "**13번**"},
+     {"speaker": "Woman", "text": "늦어서 미안해요. 많이 기다렸어요?"},
+     {"text": "**14번**"},
+     {"speaker": "Man", "text": "여보세요. 거기 한국식당이지요?"},
+     {"text": "**15번**"},
+     {"speaker": "Woman", "text": "처음 뵙겠습니다. 김지영입니다."},
+     {"text": "**16번**"},
+     {"speaker": "Man", "text": "그럼 저는 먼저 가겠습니다. 안녕히 계세요."},
+     {"text": "**17번**"},
+     {"speaker": "Woman", "text": "민수 씨, 이 책 좀 빌려도 돼요?"}
+    ]},
+    {"type": "transkrip", "title": "듣기 연습 4: 18~21번", "lines": [
+     {"speaker": "Narrator", "text": "18번부터 21번까지는 문장을 잘 듣고 들은 단어를 고르십시오. 비슷한 소리에 주의하십시오."},
+     {"text": "**18번**"},
+     {"speaker": "Man", "text": "어제 시장에서 고기를 샀어요."},
+     {"text": "**19번**"},
+     {"speaker": "Woman", "text": "방이 너무 어두워요. 불 좀 켜 주세요."},
+     {"text": "**20번**"},
+     {"speaker": "Man", "text": "우리 딸이 내년에 학교에 가요."},
+     {"text": "**21번**"},
+     {"speaker": "Woman", "text": "이 국은 조금 짜요. 물을 더 넣으세요."}
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: 듣기 연습 5 — 따라 말하기 (모범 대답)", "lines": [
+     {"speaker": "Narrator", "text": "이제 질문과 모범 대답을 듣고 따라 말하십시오."},
+     {"text": "**1번**"},
+     {"speaker": "Woman", "text": "이거 우산이에요?"},
+     {"speaker": "Model", "text": "네, 우산이에요. 아니요, 우산이 아니에요."},
+     {"text": "**2번**"},
+     {"speaker": "Man", "text": "동생이 있어요?"},
+     {"speaker": "Model", "text": "네, 동생이 있어요. 아니요, 동생이 없어요."},
+     {"text": "**3번**"},
+     {"speaker": "Woman", "text": "주말에 영화를 봤어요?"},
+     {"speaker": "Model", "text": "네, 영화를 봤어요. 아니요, 영화를 안 봤어요."},
+     {"text": "**4번**"},
+     {"speaker": "Man", "text": "한국 음식을 좋아해요?"},
+     {"speaker": "Model", "text": "네, 아주 좋아해요. 아니요, 별로 안 좋아해요."},
+     {"text": "**5번**"},
+     {"speaker": "Woman", "text": "지금 밖에 비가 와요?"},
+     {"speaker": "Model", "text": "네, 비가 와요. 아니요, 비가 안 와요."},
+     {"text": "**6번**"},
+     {"speaker": "Man", "text": "언제 한국에 왔어요?"},
+     {"speaker": "Model", "text": "작년에 왔어요."},
+     {"text": "**7번**"},
+     {"speaker": "Woman", "text": "이 사과 얼마예요?"},
+     {"speaker": "Model", "text": "한 개에 천 원이에요."},
+     {"text": "**8번**"},
+     {"speaker": "Man", "text": "내일 어디에서 친구를 만나요?"},
+     {"speaker": "Model", "text": "학교 앞에서 만나요."},
+     {"text": "**9번**"},
+     {"speaker": "Woman", "text": "오늘 누구하고 점심을 먹었어요?"},
+     {"speaker": "Model", "text": "회사 동료하고 먹었어요."},
+     {"text": "**10번**"},
+     {"speaker": "Man", "text": "가족이 몇 명이에요?"},
+     {"speaker": "Model", "text": "모두 네 명이에요."},
+     {"text": "**11번**"},
+     {"speaker": "Woman", "text": "주말에 보통 뭐 해요?"},
+     {"speaker": "Model", "text": "친구하고 등산을 해요."},
+     {"text": "**12번**"},
+     {"speaker": "Man", "text": "지영 씨, 생일 축하해요. 이거 작은 선물이에요."},
+     {"speaker": "Model", "text": "고마워요."},
+     {"text": "**13번**"},
+     {"speaker": "Woman", "text": "늦어서 미안해요. 많이 기다렸어요?"},
+     {"speaker": "Model", "text": "아니요, 저도 방금 왔어요."},
+     {"text": "**14번**"},
+     {"speaker": "Man", "text": "여보세요. 거기 한국식당이지요?"},
+     {"speaker": "Model", "text": "네, 맞습니다."},
+     {"text": "**15번**"},
+     {"speaker": "Woman", "text": "처음 뵙겠습니다. 김지영입니다."},
+     {"speaker": "Model", "text": "반갑습니다. 저는 이민수입니다."},
+     {"text": "**16번**"},
+     {"speaker": "Man", "text": "그럼 저는 먼저 가겠습니다. 안녕히 계세요."},
+     {"speaker": "Model", "text": "네, 안녕히 가세요."},
+     {"text": "**17번**"},
+     {"speaker": "Woman", "text": "민수 씨, 이 책 좀 빌려도 돼요?"},
+     {"speaker": "Model", "text": "네, 여기 있어요."},
+     {"text": "**18번**"},
+     {"speaker": "Model", "text": "고기, 거기. 어제 시장에서 고기를 샀어요."},
+     {"text": "**19번**"},
+     {"speaker": "Model", "text": "불, 뿔, 풀. 방이 어두워요. 불 좀 켜 주세요."},
+     {"text": "**20번**"},
+     {"speaker": "Model", "text": "딸, 달, 탈. 우리 딸이 내년에 학교에 가요."},
+     {"text": "**21번**"},
+     {"speaker": "Model", "text": "짜요, 자요, 싸요. 이 국은 조금 짜요."}
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[1~5] 다음을 듣고 물음에 맞는 대답을 고르십시오. — Artinya: dengarkan, lalu pilih jawaban yang sesuai dengan pertanyaannya. (Pertanyaan 네/아니요, gaya soal 1–2.)",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "1번. ① 네, 우산이에요. ② 네, 우산이 없어요. ③ 아니요, 우산을 사요. ④ 아니요, 우산이 커요. ____",
+    "2번. ① 네, 동생이에요. ② 아니요, 동생이 아니에요. ③ 아니요, 동생이 많아요. ④ 네, 동생이 있어요. ____",
+    "3번. ① 네, 영화를 볼 거예요. ② 네, 영화를 봤어요. ③ 아니요, 영화예요. ④ 아니요, 영화가 재미있어요. ____",
+    "4번. ① 네, 한국 음식이 아니에요. ② 아니요, 한국 음식을 먹어요. ③ 아니요, 별로 안 좋아해요. ④ 네, 한국 음식을 만들어요. ____",
+    "5번. ① 아니요, 비가 안 와요. ② 네, 비가 좋아요. ③ 아니요, 비가 와요. ④ 네, 우산이 있어요. ____"
+   ]
+  },
+  {
+   "prompt": "[6~11] 다음을 듣고 물음에 맞는 대답을 고르십시오. — Artinya: dengarkan, lalu pilih jawaban yang sesuai dengan pertanyaannya. (Pertanyaan dengan kata tanya, gaya soal 3–4.)",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "6번. ① 친구하고 왔어요. ② 작년에 왔어요. ③ 비행기로 왔어요. ④ 서울에 왔어요. ____",
+    "7번. ① 세 개 있어요. ② 아주 맛있어요. ③ 시장에서 샀어요. ④ 한 개에 천 원이에요. ____",
+    "8번. ① 학교 앞에서 만나요. ② 오후 세 시에 만나요. ③ 고향 친구를 만나요. ④ 자주 만나요. ____",
+    "9번. ① 식당에서 먹었어요. ② 비빔밥을 먹었어요. ③ 회사 동료하고 먹었어요. ④ 열두 시에 먹었어요. ____",
+    "10번. ① 다섯 살이에요. ② 모두 네 명이에요. ③ 아버지가 회사원이에요. ④ 가족이 서울에 살아요. ____",
+    "11번. ① 토요일하고 일요일이에요. ② 주말이 좋아요. ③ 친구하고 등산을 해요. ④ 아침 열 시에 해요. ____"
+   ]
+  },
+  {
+   "prompt": "[12~17] 다음을 듣고 이어지는 말을 고르십시오. — Artinya: dengarkan, lalu pilih balasan yang tepat untuk melanjutkan percakapan. (Gaya soal 5–6.)",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "12번. ① 고마워요. ② 축하해요. ③ 미안해요. ④ 반가워요. ____",
+    "13번. ① 네, 미안해요. ② 잘 지냈어요. ③ 아니요, 저도 방금 왔어요. ④ 처음 뵙겠습니다. ____",
+    "14번. ① 네, 들어오세요. ② 안녕히 계세요. ③ 축하합니다. ④ 네, 맞습니다. ____",
+    "15번. ① 잘 먹겠습니다. ② 반갑습니다. 저는 이민수입니다. ③ 다녀오겠습니다. ④ 오랜만이에요. ____",
+    "16번. ① 어서 오세요. ② 처음 뵙겠습니다. ③ 네, 안녕히 계세요. ④ 네, 안녕히 가세요. ____",
+    "17번. ① 네, 여기 있어요. ② 아니요, 책이에요. ③ 네, 책을 읽어요. ④ 천만에요. ____"
+   ]
+  },
+  {
+   "prompt": "[18~21] 다음을 듣고 들은 단어를 고르십시오. — Artinya: dengarkan kalimatnya, lalu pilih kata yang benar-benar diucapkan. (Latihan bunyi, bukan tipe soal resmi.)",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "18번. ① 거기 ② 고기 ③ 고개 ④ 거지 ____",
+    "19번. ① 풀 ② 뿔 ③ 불 ④ 볼 ____",
+    "20번. ① 달 ② 탈 ③ 털 ④ 딸 ____",
+    "21번. ① 짜요 ② 자요 ③ 차요 ④ 싸요 ____"
+   ]
+  }
+ ],
+ "answers": [
+  "① — ④ — ② — ③ — ①",
+  "② — ④ — ① — ③ — ② — ③",
+  "① — ③ — ④ — ② — ④ — ①",
+  "② — ③ — ④ — ①"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1번", "①", "*이거 우산이에요?* — pertanyaan 이다 dijawab 이다: *네, 우산이에요*. ② memakai 있다·없다 dan bertentangan dengan 네; ③ dan ④ tidak menjawab apakah benda itu payung."],
+     ["2번", "④", "*동생이 있어요?* → *네, 동생이 있어요*. ① dan ② memakai 이다 (*adalah adik*), jebakan 이다 vs 있다; ③ 아니요 lalu *많아요* saling bertentangan."],
+     ["3번", "②", "Pertanyaan lampau *봤어요?* dijawab lampau *봤어요*. ① benar isinya tapi kalanya akan datang; ③ dan ④ tidak menjawab."],
+     ["4번", "③", "*좋아해요?* → *아니요, 별로 안 좋아해요* (tidak terlalu suka). ② 아니요 + *먹어요* tidak menjawab soal suka; ① salah predikat; ④ membuat ≠ menyukai."],
+     ["5번", "①", "*비가 와요?* → *아니요, 비가 안 와요*. ③ 아니요 + *비가 와요* bertentangan; ④ punya payung tidak menjawab apakah hujan; ② menyukai hujan juga tidak."],
+     ["6번", "②", "*언제* → waktu: *작년에*. ① menjawab *누구하고*, ③ menjawab *어떻게*, ④ menjawab *어디에*."],
+     ["7번", "④", "*얼마예요?* → harga: *한 개에 천 원이에요*. ① jumlah (몇 개), ② rasa (어때요), ③ tempat membeli."],
+     ["8번", "①", "*어디에서* → tempat: *학교 앞에서*. ② waktu, ③ siapa yang ditemui, ④ seberapa sering."],
+     ["9번", "③", "*누구하고* → orang: *회사 동료하고*. ① tempat, ② menu, ④ jam — semuanya jawaban yang sah untuk pertanyaan lain tentang makan siang."],
+     ["10번", "②", "*몇 명* → jumlah orang: *모두 네 명이에요*. ① memakai angka tapi penggolong umur (살); ③ dan ④ bercerita tentang keluarga tanpa menyebut jumlah."],
+     ["11번", "③", "*뭐 해요?* → kegiatan: *친구하고 등산을 해요*. ① menjelaskan apa itu akhir pekan; ④ menjawab *jam berapa*; ② kesan tentang akhir pekan."],
+     ["12번", "①", "Diberi ucapan selamat dan hadiah → *고마워요*. ② 축하해요 mengulang ucapan si pembicara; ③ dan ④ salah situasi."],
+     ["13번", "③", "*많이 기다렸어요?* → *아니요, 저도 방금 왔어요* (tidak, saya juga baru datang) — balasan sopan untuk orang yang minta maaf terlambat. ① mengulang *미안해요*; ② dan ④ salah situasi."],
+     ["14번", "④", "Telepon, memastikan nomor → *네, 맞습니다*. ① 들어오세요 untuk tamu di pintu; ② salam pamit; ③ ucapan selamat."],
+     ["15번", "②", "*처음 뵙겠습니다* → *반갑습니다* + memperkenalkan diri. ④ 오랜만이에요 untuk orang yang sudah lama dikenal — kebalikan situasinya."],
+     ["16번", "④", "Yang pergi bilang *안녕히 계세요*; yang tinggal menjawab *안녕히 가세요*. ③ mengulang ucapan si pembicara — jebakan paling klasik di soal 5–6."],
+     ["17번", "①", "Minta izin meminjam buku → *네, 여기 있어요* (silakan, ini). ③ memakai kata *책* tapi tidak memberi izin; ④ 천만에요 balasan terima kasih."],
+     ["18번", "②", "*시장에서 고기를 샀어요* — membeli daging di pasar. ① 거기 (ㅓ) adalah pasangan bunyi yang paling sering tertukar dengan 고기 (ㅗ)."],
+     ["19번", "③", "*불 좀 켜 주세요* — tolong nyalakan lampu. 불 (ㅂ lunak), 뿔 (ㅃ tegang), 풀 (ㅍ beraspirasi). Konteks *어두워요* (gelap) juga menunjuk 불."],
+     ["20번", "④", "*우리 딸이* — anak perempuan kami. ㄸ tegang tanpa embusan; ① 달 (bulan) lunak, ② 탈 beraspirasi."],
+     ["21번", "①", "*이 국은 조금 짜요* — supnya agak asin, makanya *물을 더 넣으세요*. ④ 싸요 (murah) dan ② 자요 (tidur) dibedakan oleh ㅆ·ㅈ dan ㅉ."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Soal 1–2 dijawab dengan dua pengecekan: 네/아니요 cocok dengan isi, dan predikatnya sama (이다–이다, 있다–있다/없다, lampau–lampau).",
+     "Soal 3–4: dari empat opsi, biasanya tiga adalah jawaban yang benar untuk kata tanya **lain**. Tangkap kata tanyanya, sisanya mudah.",
+     "Soal 5–6: opsi yang mengulang ucapan si pembicara hampir selalu salah. Pikirkan *siapa pergi, siapa tinggal*, *siapa berterima kasih, siapa minta maaf*."
+    ]}
+   ]
+  }
+ ]
+}

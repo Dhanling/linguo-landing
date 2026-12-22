@@ -1,0 +1,195 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 情報検索",
+ "title": "Mencari Informasi di Brosur dan Pengumuman (問題14)",
+ "title_target": "情報検索",
+ "goal": "Menjawab soal brosur dengan membaca SYARAT di soal lebih dulu, mencoret pilihan yang gugur oleh satu syarat, dan menghitung biaya atau tanggal tanpa melewatkan catatan kecil (※, ただし, なお).",
+ "bekal": [
+  "mengubah kalimat soal menjadi daftar syarat (siapa, umur, tempat tinggal, hari dan jam, anggaran) dalam 30 detik",
+  "membaca istilah khas pengumuman: 在住・在勤・在学, 先着順, 抽選, 必着, 消印有効, 〜を除く, 併用不可, 要予約",
+  "menghitung biaya dengan diskon, biaya tambahan, dan pengecualian tanpa salah langkah"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal & cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "問題14 adalah bagian terakhir buklet 言語知識・読解. Isinya satu brosur, pengumuman, atau halaman situs (± 700 huruf) — kursus, acara, lowongan kerja paruh waktu, tarif fasilitas — dengan **sekitar 2 soal**. Nilainya masuk bagian 読解 (0–60)."},
+    {"type": "p", "text": "Kabar baiknya: ini bagian yang paling bisa dipastikan benar. Jawabannya tidak bergantung pada tafsiran pendapat; semuanya tertulis. Kabar buruknya: bagian ini dikerjakan paling akhir, saat waktu tinggal sedikit dan konsentrasi sudah turun. Sisakan **± 7–8 menit**. Kalau waktumu tinggal 3 menit, tetap kerjakan soal ini sebelum kembali ke soal esai yang belum pasti — peluang benarnya lebih besar."},
+    {"type": "kotak", "title": "Bentuk soal yang paling sering", "items": [
+     "*〜さんが申し込める（参加できる）のはどれか* — memilih kursus atau acara yang memenuhi SEMUA syarat orang di soal.",
+     "*〜さんが払う金額はいくらか* — menghitung biaya: tarif dasar, diskon, biaya bahan, biaya tambahan untuk luar kota.",
+     "*〜さんがしなければならないことはどれか* — prosedur: kapan, ke mana, dengan cara apa mendaftar, apa yang dibawa."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: soal dulu, brosur kemudian",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Baca soalnya dan tulis syaratnya.** Contoh: 市外在住・40歳・会社員・平日夜か土曜. Setiap kata di soal yang menyebut umur, tempat tinggal, hari, jam, atau jumlah orang adalah syarat.",
+     "**Pindai brosur untuk kolom yang sesuai syarat.** Brosur JLPT hampir selalu punya tabel. Coret baris yang gugur satu per satu — satu syarat tidak cocok, baris itu gugur, tak perlu dibaca lagi.",
+     "**Baca catatan kecil.** Tanda ※, kata ただし, なお, 注意 — di sinilah pengecualian (biaya tambahan, diskon yang tidak berlaku untuk biaya bahan, hari libur yang dipindah). Hampir setiap soal JLPT menyimpan satu syarat penting di catatan ini.",
+     "**Hitung di buklet.** Tulis rumusnya: 6,000 × 1/2 + 2,000. Jangan menghitung di kepala saat lelah.",
+     "**Cek pilihan terakhir kali dengan syarat.** Pilihan pengecoh biasanya memenuhi tiga dari empat syarat."
+    ]},
+    {"type": "sub", "text": "Kosakata pengumuman yang wajib dikenal"},
+    {"type": "tabel", "head": ["Istilah", "Bacaan", "Arti & jebakan"], "rows": [
+     ["[在住|ざいじゅう]・[在勤|ざいきん]・[在学|ざいがく]", "ざいじゅう・ざいきん・ざいがく", "tinggal, bekerja, bersekolah di wilayah itu. 市内在勤 = orang luar kota yang kerja di dalam kota TETAP memenuhi syarat"],
+     ["[先着順|せんちゃくじゅん]", "せんちゃくじゅん", "siapa cepat dia dapat; biasanya ada jam mulai pendaftaran"],
+     ["[抽選|ちゅうせん]", "ちゅうせん", "diundi; biasanya ada batas akhir pendaftaran"],
+     ["[必着|ひっちゃく]", "ひっちゃく", "harus SAMPAI paling lambat tanggal itu"],
+     ["[当日消印有効|とうじつけしいんゆうこう]", "とうじつけしいんゆうこう", "cap pos tanggal itu masih sah walau suratnya tiba sesudahnya"],
+     ["〜を[除|のぞ]く", "のぞく", "kecuali"],
+     ["〜に[限|かぎ]り・〜に限る", "かぎり・かぎる", "hanya untuk"],
+     ["[併用不可|へいようふか]", "へいようふか", "diskon tidak bisa digabung"],
+     ["[要予約|ようよやく]", "ようよやく", "wajib reservasi"],
+     ["[前売|まえう]り券", "まえうりけん", "tiket yang dibeli sebelum hari H, biasanya lebih murah"],
+     ["[託児|たくじ]・[未就学児|みしゅうがくじ]", "たくじ・みしゅうがくじ", "penitipan anak; anak yang belum masuk SD"],
+     ["定員になり次第締め切り", "ていいんになりしだいしめきり", "pendaftaran ditutup begitu kuota penuh, walau belum tanggal akhir"]
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "p", "text": "Soal: *市内の大学に通う20歳のアンさんは、日曜日の午後に参加できるイベントを探している。アンさんが参加できるのはどれか。*"},
+    {"type": "tabel", "head": ["Langkah", "Isi"], "rows": [
+     ["Syarat", "在学 (bukan 在住) · 20 tahun · Minggu · siang"],
+     ["Coret 1", "Acara khusus 市内在住 → gugur, kecuali brosur menulis 在住・在勤・在学"],
+     ["Coret 2", "Acara khusus 65歳以上 atau 小学生とその保護者 → gugur"],
+     ["Coret 3", "Acara hari Sabtu, atau Minggu pagi → gugur"],
+     ["Catatan kecil", "※ jika ada 学生証の提示が必要 — tidak mengubah jawaban, tapi biasanya jadi bahan soal kedua"]
+    ]},
+    {"type": "p", "text": "Perhatikan: kamu tidak membaca brosur dari atas ke bawah. Kamu membawa empat syarat dan mencoret. Begitu tinggal satu baris yang lolos semua syarat, itulah jawabannya."}
+   ]
+  },
+  {
+   "title": "Bahan latihan: dua brosur",
+   "blocks": [
+    {"type": "p", "text": "Brosur 1 untuk Latihan 1, brosur 2 untuk Latihan 2. Target: 4 menit per brosur, termasuk menghitung."},
+    {"type": "passage", "title": "Brosur 1 — みどり市民文化センター　秋の講座のご案内", "words": 360, "paragraphs": [
+     "みどり市民文化センターでは、秋の講座の受講生を募集します。初めての方も、お気軽にご参加ください。",
+     "【受講できる方】みどり市内に住んでいる方、または市内に通勤・通学している方。ただし、B「話せる韓国語入門」とD「スマホ写真の撮り方」は、市外の方も受講できます（市外の方は受講料に1,000円加算）。",
+     "【割引】65歳以上の方は受講料が半額になります。材料費は割引の対象外です。",
+     "【申し込み方法】抽選の講座：10月10日（必着）までに、往復はがきまたはセンターのウェブサイトでお申し込みください。先着順の講座：10月1日午前9時から、ウェブサイトのみで受け付けます。定員になり次第、締め切ります。",
+     "【[託児|たくじ]】AとEの講座に限り、1歳以上の[未就学児|みしゅうがくじ]をお預かりします（無料）。ご希望の方は、受講日の1週間前までにセンターにご予約ください。"
+    ]},
+    {"type": "tabel", "head": ["講座", "日時", "回数", "対象", "受講料", "定員"], "rows": [
+     ["A はじめての水彩画", "毎週火曜 10:00〜12:00", "全8回", "18歳以上", "6,000円（別に材料費2,000円）", "15名（抽選）"],
+     ["B 話せる韓国語入門", "毎週木曜 19:00〜20:30", "全10回", "16歳以上", "8,000円", "20名（先着順）"],
+     ["C 親子で楽しむ料理教室", "第2・第4土曜 10:00〜13:00", "全4回", "小学生とその保護者（2人1組）", "1組5,000円（材料費込み）", "10組（抽選）"],
+     ["D スマホ写真の撮り方", "毎週土曜 14:00〜15:30", "全6回", "18歳以上", "4,500円", "20名（先着順）"],
+     ["E 朝のやさしいヨガ", "毎週水曜 9:30〜10:30", "全10回", "50歳以上", "7,000円", "25名（抽選）"]
+    ]},
+    {"type": "passage", "title": "Brosur 2 — みなと市立美術館　特別展「北の海と画家たち」", "words": 375, "paragraphs": [
+     "【会期】2027年1月9日（土）〜3月14日（日）",
+     "【開館時間】10:00〜18:00（金曜日は20:00まで）　※入館は閉館の30分前まで",
+     "【休館日】毎週月曜日（ただし、月曜日が祝日の場合は開館し、翌日の火曜日が休館）",
+     "【観覧料】下の表のとおり。前売り券は1月8日まで、美術館の受付とウェブサイトで販売します。大学生・専門学校生と65歳以上の方は、入館の際に学生証または年齢が分かるものをご提示ください。障害者手帳をお持ちの方とその付き添いの方1名は無料です。",
+     "【家族の日】毎月第3日曜日は「家族の日」です。高校生以下の子どもと一緒に来館した大人は、当日料金が一般料金から200円引きになります（ほかの割引との併用はできません）。",
+     "【ギャラリートーク】毎週土曜日14:00から、学芸員が展示を解説します（約30分）。予約は不要ですが、その日の観覧券が必要です。"
+    ]},
+    {"type": "tabel", "head": ["区分", "当日券", "前売り券・団体（20名以上）"], "rows": [
+     ["一般", "1,400円", "1,200円"],
+     ["大学生・専門学校生", "1,000円", "800円"],
+     ["65歳以上", "1,000円", "800円"],
+     ["高校生以下", "無料", "無料"]
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri & menilai diri",
+   "blocks": [
+    {"type": "p", "text": "Cari satu brosur nyata berbahasa Jepang di situs balai warga (公民館), perpustakaan kota, atau museum di Jepang. Tulis dua soal gaya 問題14 untuk temanmu: satu soal *申し込めるのはどれか* dengan tokoh yang punya tiga syarat, dan satu soal menghitung biaya yang memakai catatan kecil. Model ada di pembahasan."},
+    {"type": "kotak", "title": "Menilai diri", "items": [
+     "Latihan 1–2: kalau salah, cari syarat mana yang terlewat — hampir selalu yang ada di catatan ※ atau ただし.",
+     "Latihan 3: target 6 dari 6 dalam 4 menit. Istilah pengumuman ini muncul juga di 聴解 (pengumuman di stasiun, kampus, kantor).",
+     "Kalau kamu benar semua tapi lewat dari 8 menit untuk satu brosur, latih langkah 1: menulis syarat dulu, baru membuka brosur."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題14　Brosur 1（みどり市民文化センター）を読んで、下の質問に対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: baca brosur 1, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "隣の市に住み、隣の市の会社に勤めている山本さん（40歳）は、平日の夜か土曜日に受けられる講座を探している。山本さんが申し込める講座はどれか。 (1) BとD (2) Bだけ (3) Dだけ (4) B、C、D ____",
+    "みどり市内に住んでいる木村さん（70歳）は、A「はじめての水彩画」を受講したい。木村さんが払う金額は全部でいくらか。 (1) 3,000円 (2) 4,000円 (3) 5,000円 (4) 8,000円 ____",
+    "みどり市内に住む佐藤さん（35歳）は、2歳の子どもを預けて講座を受けたい。佐藤さんはどうすればよいか。 (1) Aに10月1日午前9時からウェブサイトで申し込む (2) Eに10月10日までに往復はがきで申し込み、託児も予約する (3) Aに申し込み、託児は受講日に受付で申し込む (4) Aに10月10日必着で往復はがきかウェブサイトで申し込み、託児は受講日の1週間前までに予約する ____",
+    "みどり市内の高校に通っている田中さん（17歳、市外在住）が受講できる講座はどれか。 (1) A (2) B (3) D (4) E ____"
+   ]
+  },
+  {
+   "prompt": "問題14　Brosur 2（みなと市立美術館）を読んで、下の質問に対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: baca brosur 2, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "大学生のリンさんは、1月15日（金）の午後6時半に、会社員の友人と二人で当日券を買って入館したい。二人の観覧料は合わせていくらか。 (1) 2,000円 (2) 2,800円 (3) 2,400円 (4) その時間には入館できない ____",
+    "2月21日（日）に、父（45歳）、母（43歳）、子ども（10歳）の三人で行き、当日券を買う。三人の観覧料は合わせていくらか。 (1) 2,400円 (2) 2,800円 (3) 2,600円 (4) 3,800円 ____",
+    "ギャラリートークについて、正しいものはどれか。 (1) 参加するには予約が必要だ (2) 毎週日曜日に行われる (3) 観覧券を持っていなくても参加できる (4) その日の観覧券があれば、予約なしで参加できる ____",
+    "次のうち、美術館に入館できるのはどれか。 (1) 1月11日（月・祝）午前11時 (2) 1月12日（火）午後2時 (3) 1月18日（月）午後3時 (4) 2月5日（金）午後7時45分 ____",
+    "会社の同僚25人（全員一般）で、事前に団体として申し込んで行く。観覧料は全部でいくらか。 (1) 35,000円 (2) 30,000円 (3) 25,000円 (4) 28,000円 ____"
+   ]
+  },
+  {
+   "prompt": "次のお知らせの一部を読んで、内容に合うものを、1・2・3・4から一つ選びなさい。 — Artinya: baca potongan pengumuman berikut, lalu pilih yang sesuai dengan isinya (drill istilah pengumuman).",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "「先着30名様に限り、記念品を差し上げます。」 (1) 来た人全員が記念品をもらえる (2) 抽選で30人が記念品をもらえる (3) 30人以上で来ると記念品がもらえる (4) 早く来た30人だけが記念品をもらえる ____",
+    "「受付は開始時刻の15分前までにお済ませください。」開始時刻が午後2時のとき、受付ができる最も遅い時刻はどれか。 (1) 午後1時45分 (2) 午後2時 (3) 午後2時15分 (4) 午後1時30分 ____",
+    "「駐車場は2時間まで無料です。2時間を超えると、30分ごとに200円かかります（30分未満は30分として計算）。」3時間10分とめた場合の料金はいくらか。 (1) 無料 (2) 600円 (3) 400円 (4) 800円 ____",
+    "「申込締切：5月31日（当日消印有効）」正しいものはどれか。 (1) 5月31日までに事務局に届いたものだけが有効だ (2) 5月31日の消印があれば、届くのが6月になっても有効だ (3) 5月30日までに出さなければならない (4) 5月31日にはがきを出しても無効だ ____",
+    "「定員になり次第、締め切ります。」正しいものはどれか。 (1) 締切日までは必ず受け付ける (2) 定員を超えたら抽選になる (3) 定員に達したら、締切日の前でも受付が終わる (4) 定員に達しなくても、受付が早く終わることがある ____",
+    "「雨天の場合は翌日に延期します。翌日も雨天の場合は中止です。」予定日の土曜日が雨で、日曜日が晴れだった。正しいものはどれか。 (1) 土曜日に予定どおり行われる (2) 中止になる (3) 翌週の土曜日に行われる (4) 日曜日に行われる ____"
+   ]
+  }
+ ],
+ "answers": [
+  "1 — 3 — 4 — 2",
+  "3 — 1 — 4 — 1 — 2",
+  "4 — 1 — 2 — 2 — 3 — 4"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 — brosur kursus"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1", "Syarat: luar kota (tinggal DAN kerja), 40 tahun, malam hari kerja atau Sabtu. *BとDは、市外の方も受講できます*. B = Kamis 19:00, D = Sabtu 14:00 → dua-duanya lolos. C memang Sabtu, tapi hanya untuk warga, pekerja, atau pelajar di kota DAN untuk 小学生とその保護者 → gugur. Pilihan 2 dan 3 melupakan salah satunya."],
+     ["2", "3", "Rumus: 6,000 × 1/2 + 2,000 = **5,000円**. *材料費は割引の対象外です*. Pilihan 1 lupa biaya bahan; pilihan 4 lupa diskon; pilihan 2 memotong biaya bahan juga (6,000 + 2,000) ÷ 2."],
+     ["3", "4", "Usia 35 → E (50歳以上) gugur, tinggal A. A = 抽選 → *10月10日（必着）までに、往復はがきまたは…ウェブサイト*. Penitipan: *受講日の1週間前までに…ご予約ください*. Pilihan 1 cara mendaftar kursus 先着順. Pilihan 3 melanggar aturan reservasi."],
+     ["4", "2", "Tinggal di luar kota tapi *市内に通学* → memenuhi syarat untuk semua kursus. Usia 17: A dan D (18歳以上) gugur, E (50歳以上) gugur. B = 16歳以上 → lolos. Jebakan: mengira murid luar kota hanya boleh B atau D karena kalimat *市外の方も* — padahal ia sudah lolos lewat 通学."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 — brosur museum"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3", "Jumat buka sampai 20:00, masuk paling lambat 19:30 → 18:30 bisa. 1,000 (大学生) + 1,400 (一般) = **2,400円**. Pilihan 1 memakai harga tiket pra-jual; pilihan 2 menghitung dua-duanya umum; pilihan 4 lupa bahwa Jumat buka lebih lama."],
+     ["2", "1", "21 Februari 2027 = Minggu ketiga → *家族の日*. Orang dewasa 1,400 − 200 = 1,200 × 2 = 2,400; anak (高校生以下) gratis. Total **2,400円**. Pilihan 2 lupa diskon; pilihan 3 memberi diskon ke satu orang saja; pilihan 4 menghitung dua orang dewasa tanpa diskon dan anak dengan tarif mahasiswa (1,400 × 2 + 1,000)."],
+     ["3", "4", "*予約は不要ですが、その日の観覧券が必要です*. Pilihan 1 dan 3 bertentangan; pilihan 2 salah hari — yang benar Sabtu."],
+     ["4", "1", "11 Januari 2027 = Senin, hari libur (成人の日) → buka; tutupnya pindah ke Selasa 12 Januari, jadi pilihan 2 gugur. Pilihan 3: Senin biasa → tutup. Pilihan 4: Jumat buka sampai 20:00, tapi *入館は閉館の30分前まで* = 19:30 → 19:45 tidak bisa masuk."],
+     ["5", "2", "25 orang ≥ 20 → tarif rombongan 1,200 × 25 = **30,000円**. Pilihan 1 = tarif harian (1,400 × 25). Pilihan 3 memakai tarif yang salah (1,000 × 25). Pilihan 4 mengira tarif rombongan hanya berlaku untuk 20 orang pertama — brosur tidak berkata begitu; semua anggota rombongan membayar 1,200円."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 — istilah pengumuman"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "4", "*先着30名様に限り* = hanya 30 orang pertama. Pilihan 2 = 抽選 (diundi), beda cara."],
+     ["2", "1", "*開始時刻の15分前まで* → 14:00 − 15 menit = 13:45. Pilihan 3 menambah alih-alih mengurangi."],
+     ["3", "2", "3 jam 10 menit − 2 jam gratis = 1 jam 10 menit → 30 + 30 + 10 (dibulatkan jadi 30) = 3 blok × 200 = **600円**. Pilihan 3 lupa pembulatan sisa 10 menit."],
+     ["4", "2", "*当日消印有効* = cap pos tanggal 31 Mei sah, walau tiba sesudahnya. Pilihan 1 adalah arti *必着* — jangan tertukar."],
+     ["5", "3", "*定員になり次第* = segera setelah kuota penuh. Pilihan 1 bertentangan; pilihan 2 mencampur dengan 抽選; pilihan 4 tidak dikatakan."],
+     ["6", "4", "Sabtu hujan → *翌日に延期* → Minggu cerah → acara jalan hari Minggu. Pilihan 2 baru terjadi kalau Minggu juga hujan."]
+    ]},
+    {"type": "kotak", "title": "Model jawaban tugas mandiri (dua soal buatan sendiri, memakai brosur 2)", "items": [
+     "Soal syarat: 専門学校生のケンさん（22歳）は、前売り券を買って、ギャラリートークにも参加したい。どうすればよいか。 (1) 1月8日までに前売り券を買い、土曜日の14時までに入館して、学生証を見せる (2) 当日券を買い、日曜日の14時に参加する (3) ギャラリートークを予約してから前売り券を買う (4) 1月9日に前売り券を買う. Kunci 1.",
+     "Soal biaya: 第3日曜日に、祖母（68歳）と孫（中学生）の二人で行く。観覧料は合わせていくらか。 Jawaban: 1,000円 — diskon 家族の日 tidak bisa digabung, jadi nenek membayar tarif 65歳以上 (1,000円) yang lebih murah dari 1,400 − 200 = 1,200; cucu gratis. Soal ini bagus karena memaksa pembaca memakai *併用はできません*."
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Tulis syarat dari soal dulu (umur, tempat tinggal atau kerja atau sekolah, hari, jam), lalu coret baris tabel yang gugur. Jangan membaca brosur dari atas tanpa tujuan.",
+     "Catatan ※, ただし, なお hampir selalu dipakai soal: biaya tambahan luar kota, diskon yang tidak berlaku untuk biaya bahan, hari libur yang memindahkan hari tutup.",
+     "Bedakan pasangan istilah yang sering tertukar: 必着 vs 当日消印有効, 先着順 vs 抽選, 在住 vs 在勤・在学."
+    ]}
+   ]
+  }
+ ]
+}

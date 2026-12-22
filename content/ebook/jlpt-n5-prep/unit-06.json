@@ -1,0 +1,413 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 内容理解",
+ "title": "Memahami teks pendek dan sedang",
+ "title_target": "[内容理解|ないようりかい]（[短文|たんぶん]・[中文|ちゅうぶん]）— [読解|どっかい] [問題|もんだい]4・[問題|もんだい]5",
+ "goal": "Menjawab soal bacaan [短文|たんぶん] (memo, email, pengumuman pendek) dan [中文|ちゅうぶん] (karangan pendek beberapa paragraf) dengan membaca pertanyaan dulu, menemukan kalimat yang menjawabnya, dan mengenali jebakan rencana yang berubah, waktu, dan negasi.",
+ "bekal": [
+  "membaca pertanyaan lebih dulu dan menandai kata kuncinya",
+  "menemukan jawaban yang ditulis dengan kata LAIN (parafrase) di teks",
+  "menghindari tiga jebakan: rencana yang berubah, kata waktu, dan kalimat negatif"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal",
+   "blocks": [
+    {
+     "type": "tabel",
+     "head": [
+      "Soal",
+      "Teks",
+      "Pertanyaan",
+      "Jumlah"
+     ],
+     "rows": [
+      [
+       "[問題|もんだい]4 [内容理解|ないようりかい]（[短文|たんぶん]）",
+       "teks pendek: memo, email, pesan, pengumuman, catatan harian",
+       "1 pertanyaan per teks, 4 pilihan",
+       "kira-kira 2 teks"
+      ],
+      [
+       "[問題|もんだい]5 [内容理解|ないようりかい]（[中文|ちゅうぶん]）",
+       "karangan pendek beberapa paragraf, biasanya tulisan pelajar asing",
+       "kira-kira 2 pertanyaan, 4 pilihan",
+       "kira-kira 1 teks"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Teks N5 ditulis dengan kosakata dan tata bahasa N5, dengan spasi antarkata dan furigana pada kanji yang di luar level. Yang membuatnya sulit bukan bahasanya, tapi **waktu**: [読解|どっかい] ada di sesi yang sama dengan [文法|ぶんぽう], dan peserta yang kehabisan waktu biasanya kehabisan di sini. Jatahnya kira-kira **3 menit per teks pendek** dan **7–8 menit untuk teks sedang**."
+    }
+   ]
+  },
+  {
+   "title": "Strategi: pertanyaan dulu, teks kemudian",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "**Baca pertanyaan lebih dulu** (bukan pilihannya). Tandai kata tanyanya: [何時|なんじ]? どこ? [何|なに]を? どうして? Kata tanya menentukan jenis informasi yang kamu cari.",
+      "**Baca teks satu kali dari awal**, pelan, dan berhenti di kalimat yang menjawab kata tanya itu.",
+      "**Bandingkan dengan pilihan.** Jawaban yang benar jarang memakai kata yang PERSIS sama dengan teks. Teks: *[昼|ひる]ごはんは [学校|がっこう]が [用意|ようい]します*; pilihan benar: *[昼|ひる]ごはんは [持|も]って [行|い]きません*.",
+      "**Curigai pilihan yang menyalin kata-kata teks.** Pengecoh sering mengambil kata dari teks lalu menaruhnya di kalimat yang salah.",
+      "Untuk [中文|ちゅうぶん], **pertanyaan pertama biasanya tentang paragraf awal**, pertanyaan berikutnya tentang paragraf berikutnya. Urutannya mengikuti teks."
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Jebakan",
+      "Bentuk di teks",
+      "Yang harus kamu lakukan"
+     ],
+     "rows": [
+      [
+       "Rencana yang berubah",
+       "[三時|さんじ]からでしたが、[四時|よじ]からに なりました",
+       "Ambil yang SESUDAH 〜に なりました"
+      ],
+      [
+       "Kata waktu",
+       "[先週|せんしゅう]は [海|うみ]、[来週|らいしゅう]は [山|やま]",
+       "Cocokkan waktu di pertanyaan dengan waktu di teks"
+      ],
+      [
+       "Negasi",
+       "[持|も]って [来|こ]ないで ください · まだ [食|た]べて いません",
+       "Tanda negatif (〜ない, 〜ません, まだ) membalik arti"
+      ],
+      [
+       "Syarat 'kalau tidak'",
+       "いなかったら、[机|つくえ]の [上|うえ]に [置|お]きます",
+       "Rencana B bukan rencana utama"
+      ],
+      [
+       "Siapa melakukan",
+       "キムさんに [借|か]りた [傘|かさ]",
+       "Siapa meminjam dari siapa — partikel に menunjukkan sumber"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {
+     "type": "passage",
+     "title": "Contoh · メモ",
+     "paragraphs": [
+      "ナナさんへ　[今日|きょう]の [夕方|ゆうがた]、[母|はは]が [来|き]ます。[私|わたし]は [仕事|しごと]で [七時|しちじ]まで [帰|かえ]りません。[母|はは]が [来|き]たら、[冷蔵庫|れいぞうこ]の ケーキを [出|だ]して ください。お[茶|ちゃ]も お[願|ねが]いします。　ユキ"
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Langkah",
+      "Isi"
+     ],
+     "rows": [
+      [
+       "Pertanyaan",
+       "ナナさんは [何|なに]を しますか。 → cari kalimat perintah untuk ナナ (〜て ください)"
+      ],
+      [
+       "Kalimat kunci",
+       "*ケーキを [出|だ]して ください。お[茶|ちゃ]も お[願|ねが]いします*"
+      ],
+      [
+       "Pilihan benar",
+       "ユキさんの お[母|かあ]さんに ケーキと お[茶|ちゃ]を [出|だ]します"
+      ],
+      [
+       "Pengecoh",
+       "*[七時|しちじ]に [帰|かえ]ります* (itu ユキ, bukan ナナ) · *ケーキを [買|か]います* (kata ケーキ dari teks, kata kerja lain) · *[母|はは]と [出|で]かけます* (tak disebut)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bacaan latihan",
+   "blocks": [
+    {
+     "type": "passage",
+     "title": "[短文|たんぶん] A · メモ",
+     "paragraphs": [
+      "マリアさんへ　[田中|たなか]です。[明日|あした]の [勉強会|べんきょうかい]は、[三時|さんじ]からでしたが、[四時|よじ]からに なりました。[場所|ばしょ]は [同|おな]じで、[図書館|としょかん]の [二階|にかい]です。[辞書|じしょ]を [持|も]って [来|き]て ください。"
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "[短文|たんぶん] B · メール",
+     "paragraphs": [
+      "キムさん　[昨日|きのう]は ありがとう ございました。キムさんに [借|か]りた [傘|かさ]を [返|かえ]したいです。[明日|あした]の [昼休|ひるやす]み、[食堂|しょくどう]に いますか。いなかったら、[教室|きょうしつ]の キムさんの [机|つくえ]の [上|うえ]に [置|お]きます。　ジョン"
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "[短文|たんぶん] C · お[知|し]らせ",
+     "paragraphs": [
+      "[留学生|りゅうがくせい]の みなさんへ　[来週|らいしゅう]の [金曜日|きんようび]は [学校|がっこう]の お[祭|まつ]りです。[授業|じゅぎょう]は ありません。[朝|あさ] [九時|くじ]に [学校|がっこう]の [前|まえ]に [来|き]て ください。[昼|ひる]ごはんは [学校|がっこう]が [用意|ようい]しますから、[持|も]って [来|こ]ないで ください。　さくら[日本語|にほんご][学校|がっこう]"
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "[短文|たんぶん] D · [私|わたし]の [町|まち]",
+     "paragraphs": [
+      "[私|わたし]の [家|いえ]の [近|ちか]くに [小|ちい]さい [公園|こうえん]が あります。[朝|あさ]は おじいさんや おばあさんが [散歩|さんぽ]を して います。[夕方|ゆうがた]は [子|こ]どもたちが サッカーを して、とても にぎやかです。[私|わたし]は [夜|よる]、[仕事|しごと]の あとで、そこで [少|すこ]し [走|はし]ります。"
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "[中文|ちゅうぶん] A · 「[私|わたし]の [週末|しゅうまつ]」 リン",
+     "paragraphs": [
+      "[私|わたし]は [毎週|まいしゅう] [土曜日|どようび]の [午前|ごぜん]、[駅|えき]の [前|まえ]の パン[屋|や]で アルバイトを して います。[仕事|しごと]は [朝|あさ] [六時|ろくじ]から [十一時|じゅういちじ]までです。[朝|あさ]が [早|はや]いですから、ちょっと たいへんです。でも、[店|みせ]の [人|ひと]は みんな やさしいです。そして、[仕事|しごと]の あとで、パンを [二|ふた]つ もらいます。",
+      "[土曜日|どようび]の [午後|ごご]は、[家|いえ]で [寝|ね]たり、[国|くに]の [家族|かぞく]に [電話|でんわ]を かけたり します。",
+      "[日曜日|にちようび]は [友|とも]だちと [出|で]かけます。[先週|せんしゅう]は [電車|でんしゃ]で [海|うみ]へ [行|い]きました。[天気|てんき]が よくて、[海|うみ]は とても きれいでした。[来週|らいしゅう]は [山|やま]へ [行|い]きたいです。"
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "[中文|ちゅうぶん] B · 「[日本|にほん]の [電車|でんしゃ]」 アフマド",
+     "paragraphs": [
+      "[私|わたし]は [三|さん]か[月|げつ] [前|まえ]に インドネシアから [来|き]ました。[日本|にほん]の [電車|でんしゃ]は とても [便利|べんり]です。[五分|ごふん]か [十分|じゅっぷん]に [一回|いっかい] [来|き]ますから、あまり [待|ま]ちません。",
+      "でも、[朝|あさ]の [電車|でんしゃ]は [人|ひと]が とても [多|おお]いです。[私|わたし]は [毎朝|まいあさ] [八時|はちじ]の [電車|でんしゃ]で [学校|がっこう]へ [行|い]きますが、いつも すわる ところが ありません。",
+      "それから、[電車|でんしゃ]の [中|なか]は とても [静|しず]かです。みんな [本|ほん]を [読|よ]んだり、スマホを [見|み]たり して います。[電話|でんわ]で [話|はな]す [人|ひと]は いません。[私|わたし]も [電車|でんしゃ]の [中|なか]では [話|はな]しません。"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Menilai diri",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Apakah kamu membaca pertanyaan SEBELUM teks di setiap soal? Kalau tidak, ulangi satu teks dengan cara itu dan bandingkan waktunya.",
+      "Hitung waktumu: empat teks pendek ≤ 12 menit, dua teks sedang ≤ 15 menit.",
+      "Untuk tiap soal yang salah, tulis jenis jebakannya (berubah, waktu, negasi, syarat, siapa). Jebakan yang sama akan muncul lagi di tes."
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[問題|もんだい]4 [短文|たんぶん] A–D を [読|よ]んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。 — Artinya: baca teks pendek A–D, lalu jawab pertanyaannya. Pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "A: マリアさんは [明日|あした] [何時|なんじ]に どこへ [行|い]きますか。 ____ (1) [三時|さんじ]に [図書館|としょかん]の [二階|にかい] (2) [四時|よじ]に [図書館|としょかん]の [二階|にかい] (3) [三時|さんじ]に [田中|たなか]さんの [家|いえ] (4) [四時|よじ]に [図書館|としょかん]の [一階|いっかい]",
+    "B: ジョンさんは [何|なに]を したいですか。 ____ (1) キムさんに [傘|かさ]を [借|か]りたい (2) キムさんと [昼|ひる]ごはんを [食|た]べたい (3) キムさんに [傘|かさ]を [返|かえ]したい (4) キムさんの [机|つくえ]を [使|つか]いたい",
+    "C: [学生|がくせい]は [金曜日|きんようび]に どう しますか。 ____ (1) [九時|くじ]に [教室|きょうしつ]へ [行|い]って、[授業|じゅぎょう]を [受|う]けます (2) [九時|くじ]に [学校|がっこう]の [前|まえ]へ [行|い]きます。[昼|ひる]ごはんは [持|も]って [行|い]きません (3) [九時|くじ]に [学校|がっこう]の [前|まえ]へ [行|い]きます。[昼|ひる]ごはんを [持|も]って [行|い]きます (4) [学校|がっこう]は [休|やす]みですから、[家|いえ]に います",
+    "D: [夕方|ゆうがた]、[公園|こうえん]は どうですか。 ____ (1) [静|しず]かです (2) おじいさんが [散歩|さんぽ]して います (3) [私|わたし]が [走|はし]って います (4) [子|こ]どもが たくさん いて、にぎやかです"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]5 [中文|ちゅうぶん] A 「[私|わたし]の [週末|しゅうまつ]」を [読|よ]んで、しつもんに こたえて ください。 — Artinya: baca teks sedang A 'Akhir pekanku', lalu jawab pertanyaannya.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "リンさんは [土曜日|どようび]の [朝|あさ]、[何|なに]を して いますか。 ____ (1) [家|いえ]で [寝|ね]て います (2) パン[屋|や]で [働|はたら]いて います (3) [家族|かぞく]に [電話|でんわ]を かけて います (4) [友|とも]だちと [出|で]かけて います",
+    "「ちょっと たいへんです」と ありますが、どうしてですか。 ____ (1) [仕事|しごと]が [多|おお]いから (2) [店|みせ]の [人|ひと]が やさしくないから (3) [仕事|しごと]が [朝|あさ] [早|はや]い [時間|じかん]に はじまるから (4) [駅|えき]が [遠|とお]いから",
+    "リンさんは [来週|らいしゅう]の [日曜日|にちようび]、どこへ [行|い]きたいですか。 ____ (1) [海|うみ] (2) パン[屋|や] (3) [国|くに] (4) [山|やま]"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]5 [中文|ちゅうぶん] B 「[日本|にほん]の [電車|でんしゃ]」を [読|よ]んで、しつもんに こたえて ください。 — Artinya: baca teks sedang B 'Kereta di Jepang', lalu jawab pertanyaannya.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "アフマドさんは [日本|にほん]の [電車|でんしゃ]に ついて、どう [思|おも]って いますか。 ____ (1) よく [来|く]るから、[便利|べんり]だ (2) あまり [来|こ]ないから、[便利|べんり]じゃない (3) [人|ひと]が [少|すく]ないから、いい (4) うるさいから、きらいだ",
+    "[朝|あさ]の [電車|でんしゃ]は どうですか。 ____ (1) [静|しず]かで、すいて います (2) [人|ひと]が [少|すく]ないです (3) [人|ひと]が [多|おお]くて、すわる ところが ありません (4) [八時|はちじ]には [来|き]ません",
+    "[電車|でんしゃ]の [中|なか]で [人|ひと]は [何|なに]を して いますか。 ____ (1) [電話|でんわ]で [話|はな]して います (2) [友|とも]だちと [話|はな]して います (3) [寝|ね]て います (4) [本|ほん]を [読|よ]んだり、スマホを [見|み]たり して います"
+   ]
+  },
+  {
+   "prompt": "Pilih ○ kalau kalimat sesuai dengan isi teks sedang A atau B, × kalau tidak sesuai atau tidak disebut.",
+   "tipe": "isian",
+   "pilihan": [
+    "○",
+    "×"
+   ],
+   "items": [
+    "リンさんの アルバイトは [午後|ごご]です。 ____",
+    "リンさんは [仕事|しごと]の あとで パンを もらいます。 ____",
+    "リンさんは [先週|せんしゅう] [海|うみ]へ [行|い]きました。 ____",
+    "アフマドさんは [電車|でんしゃ]の [中|なか]で [電話|でんわ]を かけます。 ____",
+    "アフマドさんは [毎朝|まいあさ] [八時|はちじ]の [電車|でんしゃ]に [乗|の]ります。 ____"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 3 — 2 — 4",
+  "2 — 3 — 4",
+  "1 — 3 — 4",
+  "× — ○ — ○ — × — ○"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Latihan 1 · [短文|たんぶん]"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "A",
+       "2",
+       "*[三時|さんじ]からでしたが、[四時|よじ]からに なりました* — rencana berubah, ambil yang baru. Tempatnya *[同|おな]じ* (sama): [図書館|としょかん]の [二階|にかい]. 1 jam lama; 4 lantai salah."
+      ],
+      [
+       "B",
+       "3",
+       "*[傘|かさ]を [返|かえ]したいです*. 1 membalik arah ([借|か]りる = meminjam; payungnya SUDAH dipinjam kemarin). 2 [昼休|ひるやす]み disebut sebagai waktu bertemu, bukan ajakan makan. 4 meja hanya rencana B."
+      ],
+      [
+       "C",
+       "2",
+       "Datang jam 9 ke depan sekolah, dan *[持|も]って [来|こ]ないで ください* → tidak membawa makan siang. 1 *[授業|じゅぎょう]は ありません*; 3 membalik negasi; 4 sekolah tidak libur — ada festival."
+      ],
+      [
+       "D",
+       "4",
+       "*[夕方|ゆうがた]は [子|こ]どもたちが サッカーを して、とても にぎやかです*. 2 itu pagi; 3 itu malam — jebakan kata waktu."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 2 · [中文|ちゅうぶん] A"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2",
+       "*[土曜日|どようび]の [午前|ごぜん]、パン[屋|や]で アルバイト* = bekerja ([働|はたら]く) — parafrase. 1 dan 3 adalah kegiatan [午後|ごご]; 4 hari Minggu."
+      ],
+      [
+       "2",
+       "3",
+       "*[朝|あさ]が [早|はや]いですから、ちょっと たいへんです* — 〜から tepat sebelum kalimat yang ditanya. 2 bertentangan (*みんな やさしい*); 1 dan 4 tidak disebut."
+      ],
+      [
+       "3",
+       "4",
+       "*[来週|らいしゅう]は [山|やま]へ [行|い]きたいです*. [海|うみ] adalah minggu LALU — jebakan kata waktu."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 3 · [中文|ちゅうぶん] B"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "1",
+       "*[便利|べんり]です。[五分|ごふん]か [十分|じゅっぷん]に [一回|いっかい] [来|き]ますから* = sering datang → praktis. 3 bertentangan dengan paragraf 2; 4 bertentangan dengan paragraf 3."
+      ],
+      [
+       "2",
+       "3",
+       "*[人|ひと]が とても [多|おお]い … すわる ところが ありません*. 1 adalah sifat suasana di dalam kereta (paragraf 3), bukan kepadatan pagi."
+      ],
+      [
+       "3",
+       "4",
+       "*[本|ほん]を [読|よ]んだり、スマホを [見|み]たり*. 1 bertentangan dengan *[電話|でんわ]で [話|はな]す [人|ひと]は いません*; 3 tidak disebut."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 4 · ○×"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "×",
+       "Kerja paruh waktunya di *[午前|ごぜん]* (6–11 pagi)."
+      ],
+      [
+       "2",
+       "○",
+       "*[仕事|しごと]の あとで、パンを [二|ふた]つ もらいます*."
+      ],
+      [
+       "3",
+       "○",
+       "*[先週|せんしゅう]は [電車|でんしゃ]で [海|うみ]へ [行|い]きました*."
+      ],
+      [
+       "4",
+       "×",
+       "*[私|わたし]も [電車|でんしゃ]の [中|なか]では [話|はな]しません*."
+      ],
+      [
+       "5",
+       "○",
+       "*[毎朝|まいあさ] [八時|はちじ]の [電車|でんしゃ]で [学校|がっこう]へ [行|い]きます*."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Jawaban benar hampir selalu **parafrase**; pilihan yang menyalin kata teks patut dicurigai.",
+      "Lima jebakan tetap: rencana berubah (〜に なりました), kata waktu, negasi, rencana B (〜たら), dan arah (siapa ke siapa).",
+      "Pertanyaan [中文|ちゅうぶん] mengikuti urutan paragraf — pakai itu untuk menemukan bagian teks dengan cepat."
+     ]
+    }
+   ]
+  }
+ ]
+}

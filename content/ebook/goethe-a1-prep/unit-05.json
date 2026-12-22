@@ -1,0 +1,238 @@
+{
+ "jenis": "testprep",
+ "skill": "LESEN · TEIL 1",
+ "title": "Lesen Teil 1: surat dan e-mail pendek, Richtig atau Falsch",
+ "title_target": "Lesen — kurze Briefe, E-Mails und Notizen",
+ "goal": "Menentukan benar-salahnya lima pernyataan tentang dua teks pendek dengan cepat dan tepat: menemukan kalimat sumber, mengenali parafrase, dan tidak terkecoh kata yang sama dengan makna yang berbeda.",
+ "bekal": [
+  "membagi 25 menit Lesen secara sadar dan menyelesaikan Teil 1 dalam sekitar delapan menit",
+  "menemukan kalimat sumber tiap pernyataan, yang urutannya mengikuti urutan teks",
+  "membedakan parafrase (Richtig) dari detail yang diganti (Falsch)"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Lesen berlangsung **25 menit** untuk tiga Teil dan 15 soal, masing-masing 1 poin. Lesen dan Schreiben dikerjakan sesudah Hören dalam urutan yang kamu pilih sendiri, dan di akhir kamu menyalin jawaban ke Antwortbogen — sisihkan sekitar lima menit untuk itu dari waktu yang ada. Kamus tidak boleh dipakai."},
+    {"type": "p", "text": "Teil 1 berisi **dua teks pendek** — biasanya e-mail atau surat pribadi, pesan singkat, atau pengumuman di papan rumah susun — masing-masing 60–90 kata. Ada **lima pernyataan** (soal 1–5) setelah satu contoh, dan kamu memilih **Richtig** atau **Falsch**. Tidak ada pilihan \"tidak disebut\" seperti di IELTS: kalau sesuatu tidak sesuai teks, jawabannya Falsch."},
+    {"type": "tabel", "head": ["Bagian Lesen", "Teks", "Soal", "Jatah waktu yang disarankan"], "rows": [
+     ["Teil 1", "2 surat/e-mail/catatan", "5 × Richtig/Falsch", "± 8 menit"],
+     ["Teil 2", "5 pasang iklan/halaman web", "5 × a/b", "± 7 menit"],
+     ["Teil 3", "5 papan/pengumuman", "5 × Richtig/Falsch", "± 6 menit"],
+     ["Salin ke Antwortbogen", "", "", "± 4 menit"]
+    ]},
+    {"type": "p", "text": "Jatah waktu di atas adalah saran kami, bukan aturan resmi — yang resmi hanya total 25 menit. Tujuannya supaya kamu tidak menghabiskan 15 menit di Teil 1 lalu terburu-buru di Teil 3, yang sebenarnya paling cepat dikerjakan."}
+   ]
+  },
+  {
+   "title": "Strategi: pernyataan dulu, teks kemudian",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Baca judul dan sapaan teks.** Siapa menulis ke siapa, dan kenapa? *Liebe Nora* + *ich bin nächste Woche in Weimar* langsung memberi tahu: surat pribadi, rencana bertemu.",
+     "**Baca pernyataan pertama dan garis bawahi kata intinya** — biasanya kata kerja, waktu, tempat, atau jumlah.",
+     "**Cari kalimat sumbernya.** Urutan pernyataan mengikuti urutan teks. Pernyataan untuk teks kedua baru mulai sesudah teks pertama habis.",
+     "**Bandingkan detail, bukan kata.** Pernyataan Richtig hampir selalu memakai kata lain (*nicht teuer* → *billig*). Pernyataan Falsch sering memakai kata yang sama persis dengan teks, tapi satu detail diganti: hari, orang, jumlah, atau tindakan.",
+     "**Putuskan dan pindah.** Jangan kembali ke soal yang sudah dijawab kecuali waktu tersisa."
+    ]},
+    {"type": "tabel", "head": ["Cara pernyataan menjadi Falsch", "Teks", "Pernyataan"], "rows": [
+     ["Waktu diganti", "*am Dienstag ab 18 Uhr habe ich Zeit*", "*Sie hat am Montag Zeit.*"],
+     ["Orang diganti", "*Getränke kauft Herr Okafor.*", "*Familie Brandt kauft die Getränke.*"],
+     ["Tindakan dibalik", "*Ich muss viel arbeiten.*", "*Sie macht dort Urlaub.*"],
+     ["Bagian jadi semua", "*Kinder unter 6 Jahren zahlen nichts.*", "*Kinder zahlen nichts.*"],
+     ["Kemungkinan jadi kewajiban", "*Sie können das Buch bei uns kaufen.*", "*Sie muss das Buch im Buchladen kaufen.*"]
+    ]},
+    {"type": "kotak", "title": "Kata kecil yang mengubah segalanya", "items": [
+     "*nicht, kein, nie, nur, schon, noch, erst, alle, jeden* — satu kata ini cukup untuk membuat pernyataan Falsch. Lingkari setiap kali muncul di pernyataan atau di teks.",
+     "*erst um acht* = baru jam delapan (terlambat); *schon um acht* = sudah jam delapan (lebih awal). *nur zwei* = hanya dua."
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "passage", "title": "Liebe Sophie", "paragraphs": [
+     "Liebe Sophie,",
+     "ich bin jetzt seit zwei Wochen in Leipzig. Meine Wohnung ist klein, aber sie hat einen schönen Balkon. Leider ist sie nicht im Zentrum. Ich fahre jeden Tag dreißig Minuten mit der Straßenbahn zur Arbeit. Kommst du mich im Mai besuchen? Ich habe ein Gästebett!",
+     "Viele Grüße, Paul"
+    ]},
+    {"type": "tabel", "head": ["Pernyataan", "Kalimat sumber", "Jawaban", "Kenapa"], "rows": [
+     ["*Paul wohnt im Zentrum von Leipzig.*", "*Leider ist sie nicht im Zentrum.*", "Falsch", "kata *Zentrum* sama persis — tapi ada *nicht*"],
+     ["*Paul braucht eine halbe Stunde zur Arbeit.*", "*dreißig Minuten mit der Straßenbahn*", "Richtig", "parafrase: 30 Minuten = eine halbe Stunde"],
+     ["*Sophie kann bei Paul schlafen.*", "*Ich habe ein Gästebett!*", "Richtig", "tidak ada kata *schlafen* di teks — maknanya disimpulkan dari tempat tidur tamu"]
+    ]},
+    {"type": "p", "text": "Perhatikan pola ini: dua pernyataan Richtig tidak memakai kata yang sama dengan teks, sedangkan pernyataan Falsch justru memakai kata yang sama (*Zentrum*). Kalau kamu memilih Richtig hanya karena melihat kata yang sama, kamu sedang masuk perangkap paling umum di Lesen."}
+   ]
+  },
+  {
+   "title": "Kosakata surat, e-mail, dan pesan",
+   "blocks": [
+    {"type": "p", "text": "Teks Lesen Teil 1 hampir selalu memakai ungkapan surat yang sama. Kalau ungkapan ini sudah kamu kenali, kamu bisa melompati kalimat basa-basi dan langsung ke informasi yang ditanyakan."},
+    {"type": "tabel", "head": ["Ungkapan", "Arti", "Biasanya berarti untuk soal"], "rows": [
+     ["Vielen Dank für deine Einladung / deine E-Mail.", "Terima kasih atas undangan/e-mailmu.", "pembuka — jarang ditanyakan"],
+     ["Leider kann ich nicht …", "Sayangnya aku tidak bisa …", "sering jadi sumber pernyataan Falsch yang memakai kata sama tanpa *nicht*"],
+     ["Ich habe … Zeit. · Hast du … Zeit?", "Aku punya waktu … · Kamu ada waktu …?", "jadwal — cek hari dan jam"],
+     ["Können wir uns … treffen?", "Bisakah kita bertemu …?", "tempat dan waktu pertemuan"],
+     ["Ich freue mich auf …", "Aku menantikan …", "penutup — jarang ditanyakan"],
+     ["Bitte bringen Sie … mit.", "Tolong bawa …", "permintaan — sering ditanyakan"],
+     ["Sie können … · Man kann …", "Anda bisa … · Orang bisa …", "kemungkinan, bukan kewajiban"],
+     ["Sie müssen … · Bitte …", "Anda harus … · Tolong …", "kewajiban/permintaan"],
+     ["Ich bin seit … in …", "Aku sudah … (waktu) di …", "durasi — cek angkanya"],
+     ["Ich komme am … zurück.", "Aku kembali pada …", "tanggal — cek angkanya"],
+     ["Liebe Grüße · Viele Grüße · Bis bald", "Salam · Salam · Sampai jumpa", "penutup — nama sesudahnya adalah penulis"],
+     ["Ich muss … · Ich habe viele Termine.", "Aku harus … · Aku punya banyak janji.", "alasan — sering dipakai untuk pernyataan tentang kerja vs liburan"]
+    ]},
+    {"type": "sub", "text": "Contoh dibedah kedua: pengumuman di rumah susun"},
+    {"type": "passage", "title": "Liebe Mieter", "paragraphs": [
+     "Liebe Mieter, am Dienstag, 8. April, kommt von 8 bis 12 Uhr kein Wasser. Bitte kaufen Sie am Montag Wasser im Supermarkt. Ab 12 Uhr ist alles wieder normal. Vielen Dank! Ihre Hausverwaltung"
+    ]},
+    {"type": "tabel", "head": ["Pernyataan", "Kalimat sumber", "Jawaban", "Kenapa"], "rows": [
+     ["*Am Dienstagnachmittag gibt es kein Wasser.*", "*von 8 bis 12 Uhr kein Wasser … Ab 12 Uhr ist alles wieder normal.*", "Falsch", "waktu diganti: tidak ada air pagi hari, bukan sore"],
+     ["*Die Mieter sollen vorher Wasser kaufen.*", "*Bitte kaufen Sie am Montag Wasser.*", "Richtig", "Senin = sebelum Selasa → *vorher*; *bitte* = *sollen*"]
+    ]},
+    {"type": "kotak", "title": "Kesalahan khas di Lesen Teil 1", "items": [
+     "**Membaca seluruh teks dua kali sebelum melihat soal.** Buang waktu; soal memberi tahu bagian mana yang penting.",
+     "**Menjawab dari pengetahuan umum.** Pernyataan bisa masuk akal di dunia nyata tapi tidak tertulis di teks — itu Falsch.",
+     "**Lupa bahwa pernyataan untuk teks kedua dimulai di tengah.** Lihat nomor soal: biasanya 1–3 untuk teks pertama, 4–5 untuk teks kedua (bisa juga sebaliknya — cek tokohnya)."
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan latihan",
+   "blocks": [
+    {"type": "p", "text": "Dua set, masing-masing dua teks — persis seperti satu Teil 1 di ujian. Pasang timer **8 menit** per set."},
+    {"type": "sub", "text": "Set A"},
+    {"type": "passage", "title": "Text 1 · E-Mail", "paragraphs": [
+     "Liebe Julia,",
+     "vielen Dank für deine Einladung! Leider kann ich am Freitag nicht zu deiner Party kommen. Meine Eltern kommen am Freitag aus Hamburg und bleiben bis Sonntag. Aber am Montagabend habe ich Zeit. Gehen wir dann zusammen essen? Ich kenne ein gutes italienisches Restaurant am Marktplatz. Es ist nicht teuer. Ich bezahle – das ist mein Geschenk für dich!",
+     "Liebe Grüße, Katrin"
+    ]},
+    {"type": "passage", "title": "Text 2 · Aushang im Treppenhaus", "paragraphs": [
+     "Hallo, liebe Nachbarn!",
+     "Am Samstag, 14. Juni, feiern wir unser Hausfest im Garten. Beginn: 15 Uhr. Wir grillen! Bitte bringen Sie einen Salat oder einen Kuchen mit. Die Getränke kauft Herr Okafor aus dem zweiten Stock. Kinder sind natürlich herzlich willkommen. Bei Regen feiern wir im Keller.",
+     "Familie Brandt, Erdgeschoss"
+    ]},
+    {"type": "sub", "text": "Set B"},
+    {"type": "passage", "title": "Text 3 · E-Mail von der Sprachschule", "paragraphs": [
+     "Sehr geehrte Frau Lorenz,",
+     "Ihr Deutschkurs A1 beginnt am Montag, 2. September, um 18 Uhr im Raum 104 im ersten Stock. Der Kurs dauert zehn Wochen, immer montags und mittwochs von 18 bis 20 Uhr. Bitte bringen Sie am ersten Tag Ihren Pass mit. Das Kursbuch können Sie bei uns im Sekretariat kaufen. Es kostet 25 Euro.",
+     "Mit freundlichen Grüßen, Thomas Wendt, Sprachschule Lingua"
+    ]},
+    {"type": "passage", "title": "Text 4 · Nachricht auf dem Handy", "paragraphs": [
+     "Hi Ben, mein Bus hat Verspätung. Ich komme zwanzig Minuten später. Kannst du schon die Kinokarten kaufen? Der Film beginnt um 20.15 Uhr. Ich bringe Popcorn mit. Bis gleich! Mia"
+    ]},
+    {"type": "sub", "text": "Teks tambahan"},
+    {"type": "passage", "title": "Text 5 · Zettel an der Tür", "paragraphs": [
+     "Liebe Frau Hoffmann,",
+     "ich bin heute bis 15 Uhr beim Arzt. Das Paket für Sie ist bei mir. Ich bringe es heute Abend um sieben Uhr zu Ihnen. Geht das nicht? Dann rufen Sie mich bitte an: 0171 2284490.",
+     "Viele Grüße, Ihr Nachbar Jan Kowalski"
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "p", "text": "Cara terbaik memahami cara kerja pernyataan Richtig/Falsch adalah membuatnya sendiri. Ambil satu e-mail pendek berbahasa Jerman — dari buku pelajaranmu, atau tulis sendiri 60 kata tentang rencana akhir pekanmu — lalu buat empat pernyataan: dua Richtig yang memakai kata **lain** dari teks (parafrase), dan dua Falsch yang memakai kata **sama** dengan teks tetapi satu detailnya diganti. Membuat soal sendiri memaksamu melihat teks dari sisi penyusun ujian — dan itu membuat jebakannya jauh lebih mudah dikenali."},
+    {"type": "list", "items": [
+     "Pernyataan Richtig: ganti *nicht teuer* dengan *billig*, *dreißig Minuten* dengan *eine halbe Stunde*, *Montag und Mittwoch* dengan *zweimal pro Woche*.",
+     "Pernyataan Falsch: pertahankan kata kunci, ganti hari, orang, jumlah, atau ubah *kann* menjadi *muss*.",
+     "Tukar dengan teman belajar, atau kerjakan sendiri besok tanpa melihat catatanmu."
+    ]},
+    {"type": "kotak", "title": "Daftar periksa sesudah latihan", "items": [
+     "Apakah aku menemukan kalimat sumber untuk setiap pernyataan, bukan menebak dari ingatan?",
+     "Apakah aku memeriksa kata kecil (*nicht, nur, erst, alle*) di sekitar kata kunci?",
+     "Apakah aku selesai dalam 8 menit? Kalau belum, latih lagi dengan timer sampai bisa."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "Set A. Lesen Sie die Texte 1 und 2 und die Aufgaben 1 bis 5. Kreuzen Sie an: Richtig oder Falsch. — Artinya: baca teks 1 dan 2 serta soal 1–5. Pilih Richtig atau Falsch.",
+   "tipe": "isian",
+   "pilihan": ["Richtig", "Falsch"],
+   "items": [
+    "1. Katrin geht am Freitag zu Julias Party. ____",
+    "2. Katrins Eltern besuchen Katrin am Wochenende. ____",
+    "3. Katrin möchte Julia zum Essen einladen. ____",
+    "4. Das Hausfest ist am Abend. ____",
+    "5. Die Nachbarn sollen etwas zum Essen mitbringen. ____"
+   ]
+  },
+  {
+   "prompt": "Set B. Lesen Sie die Texte 3 und 4 und die Aufgaben 6 bis 10. Kreuzen Sie an: Richtig oder Falsch. — Artinya: baca teks 3 dan 4 serta soal 6–10. Pilih Richtig atau Falsch.",
+   "tipe": "isian",
+   "pilihan": ["Richtig", "Falsch"],
+   "items": [
+    "6. Der Kurs ist zweimal pro Woche. ____",
+    "7. Frau Lorenz muss das Buch im Buchladen kaufen. ____",
+    "8. Am ersten Kurstag braucht Frau Lorenz ihren Pass. ____",
+    "9. Mia kommt pünktlich zum Kino. ____",
+    "10. Ben soll die Karten kaufen. ____"
+   ]
+  },
+  {
+   "prompt": "Welcher Satz bedeutet dasselbe? Kreuzen Sie an: a, b oder c. — Artinya: kalimat mana yang artinya sama? Pilih a, b, atau c.",
+   "tipe": "isian",
+   "pilihan": ["a", "b", "c"],
+   "items": [
+    "*Am Montagabend habe ich Zeit.* (a) Am Montagabend kann ich. (b) Am Montagabend arbeite ich. (c) Am Montagabend habe ich keine Zeit. ____",
+    "*Das Restaurant ist nicht teuer.* (a) Das Restaurant ist neu. (b) Das Restaurant ist billig. (c) Das Restaurant ist sehr teuer. ____",
+    "*Die Praxis ist heute geschlossen.* (a) Die Praxis ist heute offen. (b) Die Praxis ist heute voll. (c) Die Praxis ist heute zu. ____",
+    "*Kinder sind herzlich willkommen.* (a) Kinder dürfen nicht kommen. (b) Kinder können gern kommen. (c) Kinder müssen bezahlen. ____",
+    "*Ich komme zwanzig Minuten später.* (a) Ich bin zu spät. (b) Ich bin zu früh. (c) Ich komme nicht. ____",
+    "*Bei Regen feiern wir im Keller.* (a) Wir feiern immer im Keller. (b) Wenn es regnet, ist das Fest im Keller. (c) Im Keller regnet es. ____"
+   ]
+  },
+  {
+   "prompt": "Lesen Sie Text 5 und die Aufgaben 11 bis 13. Kreuzen Sie an: Richtig oder Falsch. — Artinya: baca teks 5 dan soal 11–13. Pilih Richtig atau Falsch.",
+   "tipe": "isian",
+   "pilihan": ["Richtig", "Falsch"],
+   "items": [
+    "11. Herr Kowalski ist am Vormittag nicht zu Hause. ____",
+    "12. Frau Hoffmann soll das Paket beim Arzt abholen. ____",
+    "13. Herr Kowalski bringt das Paket am Abend. ____"
+   ]
+  }
+ ],
+ "answers": [
+  "Falsch — Richtig — Richtig — Falsch — Richtig",
+  "Richtig — Falsch — Richtig — Falsch — Richtig",
+  "a — b — c — b — a — b",
+  "Richtig — Falsch — Richtig"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "Falsch", "*Leider kann ich am Freitag nicht zu deiner Party kommen.* Kata *Freitag* dan *Party* sama persis dengan pernyataan — dan itulah perangkapnya; kata *nicht* membaliknya."],
+     ["2", "Richtig", "*Meine Eltern kommen am Freitag … und bleiben bis Sonntag* — Jumat sampai Minggu = akhir pekan. Kata *besuchen* dan *Wochenende* tidak ada di teks; ini parafrase."],
+     ["3", "Richtig", "*Gehen wir dann zusammen essen? … Ich bezahle.* Mengajak dan membayar = mengundang makan (*einladen*)."],
+     ["4", "Falsch", "*Beginn: 15 Uhr* — sore hari (*Nachmittag*), bukan malam. Pernyataan ini mengganti waktu."],
+     ["5", "Richtig", "*Bitte bringen Sie einen Salat oder einen Kuchen mit.* Salad dan kue = *etwas zum Essen*. Pengecoh yang mungkin membuatmu ragu: minuman dibeli Herr Okafor — tapi pernyataan bicara tentang makanan."],
+     ["6", "Richtig", "*immer montags und mittwochs* = dua kali seminggu (*zweimal pro Woche*)."],
+     ["7", "Falsch", "*Das Kursbuch können Sie bei uns im Sekretariat kaufen.* Dua detail diganti: tempat (toko buku vs sekretariat) dan *können* jadi *muss*."],
+     ["8", "Richtig", "*Bitte bringen Sie am ersten Tag Ihren Pass mit.*"],
+     ["9", "Falsch", "*Mein Bus hat Verspätung. Ich komme zwanzig Minuten später.*"],
+     ["10", "Richtig", "*Kannst du schon die Kinokarten kaufen?* — permintaan Mia kepada Ben. *Soll* di pernyataan = diminta."],
+     ["11", "Richtig", "*bis 15 Uhr beim Arzt* — pagi sampai jam tiga ia di dokter, jadi tidak di rumah. Kata *Vormittag* tidak ada di teks; ini kesimpulan dari jamnya."],
+     ["12", "Falsch", "Paketnya *bei mir* (di rumah Jan), dan Jan yang mengantar. Kata *Arzt* ada di teks — tapi itu urusan Jan sendiri."],
+     ["13", "Richtig", "*Ich bringe es heute Abend um sieben Uhr zu Ihnen.*"]
+    ]},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan"], "rows": [
+     ["3.1", "a", "*Zeit haben* = bisa (*können*). (c) kebalikannya."],
+     ["3.2", "b", "*nicht teuer* = *billig*. (c) membuang *nicht*."],
+     ["3.3", "c", "*geschlossen* = *zu*. Kata ini sangat sering di papan pengumuman Lesen Teil 3. (a) *offen* = *geöffnet*, kebalikannya."],
+     ["3.4", "b", "*herzlich willkommen* = boleh datang, disambut. (a) kebalikan; (c) tidak disebut."],
+     ["3.5", "a", "*später kommen* = terlambat (*zu spät*)."],
+     ["3.6", "b", "*Bei Regen* = kalau hujan. (a) mengubah syarat jadi selalu — pola \"sebagian jadi semua\"."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Kata yang **sama persis** dengan teks bukan bukti Richtig — cek kata kecil di sekitarnya: *nicht, kein, nur, erst, alle*.",
+     "Pernyataan Richtig biasanya parafrase: *nicht teuer = billig, 30 Minuten = eine halbe Stunde, montags und mittwochs = zweimal pro Woche*.",
+     "*können* (boleh/bisa) dan *müssen* (harus) bukan hal yang sama — perubahan ini sering membuat pernyataan Falsch."
+    ]}
+   ]
+  }
+ ]
+}

@@ -1270,7 +1270,7 @@ export default function EbookReader({
     setTempoAudio(v);
     try { localStorage.setItem(KUNCI_TEMPO, String(v)); } catch { /* tak apa */ }
   }, []);
-  const modulTes = /\b(ielts|toefl|toeic|pte|test prep)\b/i.test(title ?? ""); // [ebook-pte-prep-v1] "PTE Academic Prep - Skor 65+" ikut dibuka satu halaman lebar
+  const modulTes = /\b(ielts|toefl|toeic|pte|test prep)\b|\bPrep\s*[-–—]\s*(Band|Skor|Score|Target)\b/i.test(title ?? ""); // [pustaka-testprep-v3] HSK/JLPT/TOPIK/Goethe/TOCFL/DELF Prep; // [ebook-pte-prep-v1] "PTE Academic Prep - Skor 65+" ikut dibuka satu halaman lebar
   /** null = ikut lebar layar; true/false = pilihan siswa dari bilah atas. */
   const [duaManual, setDuaManual] = useState<boolean | null>(() => (modulTes ? false : null));
   const [muatDua, setMuatDua] = useState(false);

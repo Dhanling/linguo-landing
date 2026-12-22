@@ -1,0 +1,235 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 情報検索",
+ "title": "情報検索: mencari syarat di brosur dan jadwal",
+ "title_target": "[情報検索|じょうほうけんさく] — ちらし・[時間表|じかんひょう]・[料金表|りょうきんひょう]から [必要|ひつよう]な [情報|じょうほう]を [探|さが]す",
+ "goal": "Menjawab soal [情報検索|じょうほうけんさく] dengan cepat dan tepat: membaca pertanyaannya dulu, menyaring syarat orang di soal (umur, hari, jam, tempat tinggal), lalu mencocokkannya ke tabel brosur dan menghitung harga atau tanggal tanpa salah.",
+ "bekal": [
+  "memecah pertanyaan [情報検索|じょうほうけんさく] menjadi daftar syarat sebelum melihat brosurnya",
+  "memahami kata-kata syarat yang selalu muncul: [以上|いじょう], [以下|いか], ～まで, [予約|よやく], [無料|むりょう], ～[前|まえ]まで",
+  "menghitung harga dan tanggal dari catatan kecil (※) di bawah tabel tanpa terjebak"
+ ],
+ "sections": [
+  {
+   "title": "Soal terakhir di sesi [読解|どっかい] — dan yang paling bisa dipastikan",
+   "blocks": [
+    {"type": "p", "text": "[情報検索|じょうほうけんさく] (*jōhō kensaku*, \"mencari informasi\") adalah [大問|だいもん] terakhir di sesi [言語知識|げんごちしき]（[文法|ぶんぽう]）・[読解|どっかい]. Bentuknya bukan cerita atau esai, melainkan **teks informasi**: brosur kelas, pengumuman perpustakaan, jadwal bus, daftar harga, formulir pendaftaran. Biasanya ada **satu** teks dengan kira-kira **2 soal**, masing-masing empat pilihan."},
+    {"type": "p", "text": "Tiap soal hampir selalu berbentuk sama: ada seseorang dengan **keadaan tertentu** — umurnya sekian, hanya bisa datang hari tertentu, tinggal di kota lain, membawa anak — lalu ditanya kelas mana yang cocok, berapa yang harus dibayar, atau apa yang harus dilakukan. Jawabannya **pasti ada di teks**; tidak ada tafsiran, tidak ada perasaan penulis. Kalau salah, hampir selalu karena satu syarat terlewat atau satu catatan kecil di bawah tabel tidak terbaca."},
+    {"type": "tabel", "head": ["Hal", "Keterangan"], "rows": [
+     ["Jumlah soal", "kira-kira 2 soal, satu teks"],
+     ["Pilihan", "4 pilihan (1–4), satu benar"],
+     ["Dinilai di", "bagian skor [言語知識|げんごちしき]（[文字|もじ]・[語彙|ごい]・[文法|ぶんぽう]）・[読解|どっかい] (0–120, batas minimum 38)"]
+    ]},
+    {"type": "kotak", "title": "Kenapa soal ini harus jadi \"poin aman\"", "items": [
+     "Karena letaknya paling akhir, banyak peserta tiba di sini dengan sisa waktu dua-tiga menit dan menebak. Padahal [情報検索|じょうほうけんさく] **tidak butuh membaca seluruh teks** — kamu hanya mencari baris yang cocok. Dengan cara kerja yang benar, dua soal ini selesai dalam 5–6 menit.",
+     "Saran urutan: kerjakan [情報検索|じょうほうけんさく] **sebelum** bacaan panjang ([内容理解|ないようりかい]・[中文|ちゅうぶん]) kalau kamu sering kehabisan waktu. Urutan mengerjakan bebas; yang penting nomor di lembar jawaban tidak tergeser."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: pertanyaan dulu, syarat dicoret satu per satu",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Baca pertanyaannya dulu, bukan brosurnya.** Pertanyaan [情報検索|じょうほうけんさく] biasanya dibuka dengan keterangan orangnya: 「リンさんは [小学|しょうがく]2[年生|ねんせい]の [娘|むすめ]と…」. Itulah daftar syaratmu.",
+     "**Tulis syaratnya di pinggir soal** sebagai catatan pendek: *SD kelas 2 · belum bisa renang · Senin/Rabu pagi*. Biasanya ada 3–4 syarat. Satu syarat terlewat = jawaban salah.",
+     "**Baca judul kolom tabel**, lalu cari baris yang memenuhi syarat pertama. Coret baris yang gugur. Lanjut ke syarat kedua hanya pada baris yang tersisa.",
+     "**Baca semua catatan ※ di bawah tabel.** Di sinilah tambahan biaya, potongan harga, tenggat pendaftaran, dan pengecualian disembunyikan. Pembuat soal hampir selalu memakai minimal satu catatan ※ untuk setiap soal.",
+     "**Hitung di kertas soal.** Harga dan tanggal sering perlu dijumlah: harga dasar + biaya tambahan, atau tanggal kelas − 3 hari. Jangan menghitung di kepala."
+    ]},
+    {"type": "sub", "text": "Kata-kata syarat yang wajib dikenali"},
+    {"type": "tabel", "head": ["Kata", "Arti", "Jebakan"], "rows": [
+     ["6[歳|さい][以上|いじょう]", "6 tahun ke atas (6 TERMASUK)", "banyak yang mengira 6 tidak termasuk"],
+     ["10[人|にん][以下|いか]", "10 orang atau kurang (10 TERMASUK)", "sama — angkanya ikut dihitung"],
+     ["[5日|いつか]まで", "sampai tanggal 5 (tanggal 5 masih boleh)", "～までに = paling lambat; ～まで = selama sampai"],
+     ["[3日|みっか][前|まえ]まで", "paling lambat 3 hari sebelum hari-H", "kelas tgl 20 → tgl 17, bukan 18"],
+     ["[予約|よやく]が いります", "harus memesan dulu", "lawannya: [予約|よやく]は いりません"],
+     ["[無料|むりょう]", "gratis", "beda dengan [自由|じゆう] (bebas)"],
+     ["[一人|ひとり]～まで", "maksimal ... per orang", "[一人|ひとり]10[冊|さつ]まで = paling banyak 10 buku"],
+     ["[定員|ていいん]", "kuota peserta", "sering disusul [多|おお]い[場合|ばあい]は [抽選|ちゅうせん] (diundi)"],
+     ["[受付|うけつけ]", "loket pendaftaran; juga waktu pendaftaran", "[受付|うけつけ][時間|じかん] ≠ jam kelas"],
+     ["[平日|へいじつ]", "Senin–Jumat (hari kerja)", "bukan termasuk Sabtu/Minggu/[祝日|しゅくじつ]"]
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "passage", "title": "Cuplikan: ひまわり[公民館|こうみんかん] [英会話|えいかいわ]クラス", "paragraphs": [
+     "【[初級|しょきゅう]】[火曜日|かようび] 19:00～20:30 · 2,000[円|えん]（1[回|かい]）",
+     "【[中級|ちゅうきゅう]】[木曜日|もくようび] 19:00～20:30 · 2,500[円|えん]（1[回|かい]）",
+     "【[週末|しゅうまつ]】[土曜日|どようび] 10:00～11:30 · 2,500[円|えん]（1[回|かい]）· [初級|しょきゅう]・[中級|ちゅうきゅう] いっしょ",
+     "※ はじめての [人|ひと]は、[教科書|きょうかしょ][代|だい] 1,000[円|えん]が いります。",
+     "※ [申|もう]し[込|こ]みは クラスの [前|まえ]の [日|ひ]までに、[電話|でんわ]で してください。"
+    ]},
+    {"type": "p", "text": "Soal: 「アリさんは はじめて クラスに [行|い]きます。[英語|えいご]は [少|すこ]し [話|はな]せる ので [中級|ちゅうきゅう]が いいです。[平日|へいじつ]は [仕事|しごと]が [夜|よる] 9[時|じ]まで あります。[一回目|いっかいめ]に いくら [払|はら]いますか。」"},
+    {"type": "tabel", "head": ["Langkah", "Yang dikerjakan", "Hasil"], "rows": [
+     ["1. Syarat", "pertama kali · level menengah · hari kerja sampai jam 9 malam", "3 syarat"],
+     ["2. Saring hari", "Selasa & Kamis malam gugur (masih bekerja)", "tinggal 【[週末|しゅうまつ]】"],
+     ["3. Cek level", "【[週末|しゅうまつ]】 untuk [初級|しょきゅう]・[中級|ちゅうきゅう] いっしょ", "cocok"],
+     ["4. Catatan ※", "pertama kali → + 1,000[円|えん] [教科書|きょうかしょ][代|だい]", "2,500 + 1,000"],
+     ["5. Jawaban", "", "**3,500[円|えん]**"]
+    ]},
+    {"type": "p", "text": "Perhatikan pengecoh yang pasti muncul di pilihan: **2,500[円|えん]** (lupa catatan ※), **3,000[円|えん]** (memakai harga 【[初級|しょきゅう]】 + buku), dan **2,000[円|えん]** (lupa syarat level dan catatan sekaligus). Setiap pengecoh = satu syarat yang terlewat. Kalau kamu bisa menyebut syarat mana yang dilupakan oleh tiap pengecoh, kamu sudah berpikir seperti pembuat soal."}
+   ]
+  },
+  {
+   "title": "Bahan latihan: tiga teks informasi",
+   "blocks": [
+    {"type": "p", "text": "Kerjakan dengan batas waktu: **4 menit per teks**. Baca soal di bagian Latihan dulu, tulis syaratnya, baru buka teksnya."},
+    {"type": "passage", "title": "テキストA　さくら[市|し]スポーツセンター「[夏休|なつやす]み [子|こ]どもの [水泳|すいえい][教室|きょうしつ]」", "paragraphs": [
+     "[夏休|なつやす]みに、[子|こ]どもの ための [水泳|すいえい][教室|きょうしつ]を [開|ひら]きます。いっしょに [泳|およ]ぎましょう！"
+    ]},
+    {"type": "tabel", "head": ["コース", "[対象|たいしょう]", "[曜日|ようび]・[時間|じかん]", "[回数|かいすう]", "[料金|りょうきん]"], "rows": [
+     ["A はじめてコース", "5[歳|さい]～[小学|しょうがく]2[年生|ねんせい]（まだ [泳|およ]げない [人|ひと]）", "[月|げつ]・[水|すい] 10:00～11:00", "8[回|かい]", "4,000[円|えん]"],
+     ["B 25メートルコース", "[小学|しょうがく]1[年生|ねんせい]～6[年生|ねんせい]（[顔|かお]を [水|みず]に [入|い]れられる [人|ひと]）", "[火|か]・[木|もく] 10:00～11:00", "8[回|かい]", "4,800[円|えん]"],
+     ["C [泳|およ]ぎかたコース", "[小学|しょうがく]3[年生|ねんせい]～[中学|ちゅうがく]3[年生|ねんせい]（25メートル [泳|およ]げる [人|ひと]）", "[火|か]・[木|もく] 14:00～15:30", "8[回|かい]", "6,000[円|えん]"],
+     ["D [土曜日|どようび]コース", "[小学|しょうがく]1[年生|ねんせい]～6[年生|ねんせい]（だれでも）", "[土|ど] 9:00～10:30", "4[回|かい]", "3,600[円|えん]"]
+    ]},
+    {"type": "list", "items": [
+     "※ さくら[市|し]に [住|す]んで いない [人|ひと]は、[料金|りょうきん]に 500[円|えん] たします。",
+     "※ [兄弟|きょうだい]で [同|おな]じ コースに [申|もう]し[込|こ]むと、[二人目|ふたりめ]は 1,000[円|えん] [安|やす]く なります。",
+     "※ [申|もう]し[込|こ]み：7[月|がつ][1日|ついたち]～7[月|がつ]15[日|にち]。スポーツセンターの [受付|うけつけ]（9:00～20:00）か [電話|でんわ]で。",
+     "※ [定員|ていいん]は [各|かく]コース 20[人|にん]です。[多|おお]い [場合|ばあい]は [抽選|ちゅうせん]に なります。",
+     "※ [持|も]ち[物|もの]：[水着|みずぎ]、[水泳|すいえい][帽|ぼう]、タオル"
+    ]},
+    {"type": "passage", "title": "テキストB　みどり[図書館|としょかん] 1[月|がつ]の お[知|し]らせ", "paragraphs": [
+     "【[休館日|きゅうかんび]】[毎週|まいしゅう] [月曜日|げつようび]、1[月|がつ][1日|ついたち]～[3日|みっか]、1[月|がつ]31[日|にち]（[日|にち]）[本|ほん]の [整理|せいり]の ため",
+     "【[開館|かいかん][時間|じかん]】[火|か]～[金|きん] 9:00～19:00 · [土|ど]・[日|にち]・[祝日|しゅくじつ] 9:00～17:00",
+     "【[借|か]りる とき】[本|ほん]は [一人|ひとり] 10[冊|さつ]まで、2[週間|しゅうかん]。CD・DVDは 3つまで、1[週間|しゅうかん]。"
+    ]},
+    {"type": "tabel", "head": ["イベント", "[日|ひ]・[時間|じかん]", "[対象|たいしょう]・[料金|りょうきん]", "[申|もう]し[込|こ]み"], "rows": [
+     ["① えほんの [読|よ]み[聞|き]かせ", "1[月|がつ][9日|ここのか]（[土|ど]）11:00～11:30", "3～6[歳|さい] · [無料|むりょう]", "[予約|よやく]は いりません"],
+     ["② [日本語|にほんご]で [話|はな]そう（[外国人|がいこくじん]の ための [会話|かいわ]の [会|かい]）", "[毎週|まいしゅう] [水曜日|すいようび] 18:00～19:00", "[大人|おとな] · [無料|むりょう]", "[前|まえ]の [日|ひ]までに [電話|でんわ]で [予約|よやく]"],
+     ["③ [古|ふる]い [本|ほん]の [市|いち]", "1[月|がつ]23[日|にち]（[土|ど]）・[24日|にじゅうよっか]（[日|にち]）10:00～15:00", "だれでも · 1[冊|さつ] 50[円|えん]", "[予約|よやく]は いりません（[本|ほん]が なく なったら おわり）"]
+    ]},
+    {"type": "passage", "title": "テキストC　ひかり[料理|りょうり][教室|きょうしつ] 2[月|がつ]の クラス", "paragraphs": [
+     "2[月|がつ]の クラスの ごあんないです。"
+    ]},
+    {"type": "tabel", "head": ["クラス", "[日|ひ]・[時間|じかん]", "[作|つく]る [料理|りょうり]", "[料金|りょうきん]", "[定員|ていいん]"], "rows": [
+     ["① [日本|にほん]の [家庭|かてい][料理|りょうり]", "2[月|がつ][6日|むいか]（[土|ど]）10:00～12:30", "てんぷら・みそしる", "3,500[円|えん]", "8[人|にん]"],
+     ["② かんたん おべんとう", "2[月|がつ][10日|とおか]（[水|すい]）18:30～20:30", "おにぎり・たまごやき", "2,500[円|えん]", "10[人|にん]"],
+     ["③ チョコレートケーキ", "2[月|がつ][14日|じゅうよっか]（[日|にち]）13:00～15:00", "チョコレートケーキ", "[大人|おとな] 2,500[円|えん] · [小学生|しょうがくせい] 1,000[円|えん]", "12[人|にん]"],
+     ["④ ラーメンを [作|つく]ろう", "2[月|がつ][20日|はつか]（[土|ど]）10:00～13:00", "ラーメン・ぎょうざ", "4,000[円|えん]", "6[人|にん]"]
+    ]},
+    {"type": "list", "items": [
+     "※ [初|はじ]めて [来|く]る [人|ひと]は、エプロン[代|だい] 500[円|えん]が いります（1[回|かい]だけ）。",
+     "※ [申|もう]し[込|こ]みは クラスの [3日|みっか][前|まえ]までに、ホームページか [電話|でんわ]で してください。",
+     "※ キャンセルは クラスの [前|まえ]の [日|ひ]までなら、お[金|かね]を [返|かえ]します。[当日|とうじつ]の キャンセルは お[金|かね]を [返|かえ]しません。",
+     "※ ③は [小学生|しょうがくせい][以上|いじょう]なら [子|こ]どもも [参加|さんか]できます。"
+    ]}
+   ]
+  },
+  {
+   "title": "Menilai diri & tugas tambahan",
+   "blocks": [
+    {"type": "p", "text": "Sesudah mencocokkan kunci, jangan hanya menghitung skor. Untuk setiap soal yang salah, tulis **syarat mana yang terlewat**. Dari pengalaman, kesalahan [情報検索|じょうほうけんさく] hampir selalu jatuh ke salah satu dari empat jenis ini:"},
+    {"type": "tabel", "head": ["Jenis kesalahan", "Contoh", "Obatnya"], "rows": [
+     ["Catatan ※ tidak dibaca", "lupa biaya tambahan 500[円|えん]", "baca SEMUA ※ sebelum menjawab soal mana pun"],
+     ["Batas angka salah tafsir", "[以上|いじょう], [以下|いか], ～まで dianggap tidak termasuk", "ingat: angkanya selalu termasuk"],
+     ["Hari & jam tidak dicek", "kelas jam 18:30, orangnya kerja sampai 19:00", "tulis jadwal orang di soal sebagai catatan"],
+     ["Salah hitung tanggal", "[3日|みっか][前|まえ] dari tgl 20 dijawab 18", "hitung mundur dengan jari: 19, 18, 17"]
+    ]},
+    {"type": "kotak", "title": "Tugas terbuka: buat soalmu sendiri", "items": [
+     "Ambil satu brosur sungguhan berbahasa Jepang (situs tempat les, kolam renang kota, perpustakaan, atau menu restoran). Tulis **dua soal** gaya [情報検索|じょうほうけんさく] untuk temanmu: satu tentang memilih kelas/menu yang cocok, satu tentang menghitung harga. Buat tiga pengecoh yang masing-masing \"lupa\" satu syarat."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "テキストA を [読|よ]んで、[質問|しつもん]に [答|こた]えて ください。1・2・3・4から いちばん いい ものを [一|ひと]つ えらんで ください。 — Artinya: Bacalah Teks A dan jawablah pertanyaannya. Pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "リンさんの [娘|むすめ]は [小学|しょうがく]2[年生|ねんせい]で、まだ [泳|およ]げません。[月曜日|げつようび]と [水曜日|すいようび]の [午前|ごぜん]なら [行|い]けます。どの コースが いいですか。____ (1) A (2) B (3) C (4) D",
+    "[田中|たなか]さんの [息子|むすこ]は [小学|しょうがく]5[年生|ねんせい]で、25メートル [泳|およ]げます。[平日|へいじつ]の [午後|ごご]しか [時間|じかん]が ありません。[田中|たなか]さんは となりの [市|し]に [住|す]んで います。いくら [払|はら]いますか。____ (1) 4,800[円|えん] (2) 5,500[円|えん] (3) 6,000[円|えん] (4) 6,500[円|えん]",
+    "キムさんは さくら[市|し]に [住|す]んで います。[小学|しょうがく]4[年生|ねんせい]の [息子|むすこ]と [小学|しょうがく]1[年生|ねんせい]の [娘|むすめ]を、[二人|ふたり]とも B コースに [申|もう]し[込|こ]みます。[全部|ぜんぶ]で いくらですか。____ (1) 9,600[円|えん] (2) 8,600[円|えん] (3) 7,600[円|えん] (4) 9,100[円|えん]",
+    "[申|もう]し[込|こ]みに ついて、[正|ただ]しい ものは どれですか。____ (1) 7[月|がつ]15[日|にち]の [夜|よる] 9[時|じ]に [受付|うけつけ]で [申|もう]し[込|こ]める。 (2) メールで [申|もう]し[込|こ]める。 (3) 7[月|がつ][10日|とおか]に [電話|でんわ]で [申|もう]し[込|こ]める。 (4) [申|もう]し[込|こ]んだ [人|ひと]は みんな [教室|きょうしつ]に [入|はい]れる。",
+    "D コースに [入|はい]ると、[全部|ぜんぶ]で [何時間|なんじかん] [泳|およ]ぎますか。____ (1) 4[時間|じかん] (2) 6[時間|じかん] (3) 8[時間|じかん] (4) 12[時間|じかん]"
+   ]
+  },
+  {
+   "prompt": "テキストB を [読|よ]んで、[質問|しつもん]に [答|こた]えて ください。1・2・3・4から いちばん いい ものを [一|ひと]つ えらんで ください。 — Artinya: Bacalah Teks B dan jawablah pertanyaannya. Pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "マリアさんは [水曜日|すいようび]の [会話|かいわ]の [会|かい]に [出|で]たいです。どう しなければ なりませんか。____ (1) [水曜日|すいようび]に [図書館|としょかん]へ [行|い]って [申|もう]し[込|こ]む。 (2) [火曜日|かようび]までに [電話|でんわ]で [予約|よやく]する。 (3) [水曜日|すいようび]の 18[時|じ]までに [受付|うけつけ]で お[金|かね]を [払|はら]う。 (4) [月曜日|げつようび]に [図書館|としょかん]へ [行|い]って [予約|よやく]する。",
+    "1[月|がつ]に [図書館|としょかん]が [開|あ]いて いる [日|ひ]は どれですか。____ (1) 1[月|がつ][2日|ふつか]（[土|ど]） (2) 1[月|がつ]18[日|にち]（[月|げつ]） (3) 1[月|がつ][20日|はつか]（[水|すい]） (4) 1[月|がつ]31[日|にち]（[日|にち]）",
+    "ヤンさんは 1[月|がつ]12[日|にち]（[火|か]）に [本|ほん]を 8[冊|さつ]と DVDを 2つ [借|か]りました。DVDは いつまでに [返|かえ]しますか。____ (1) 1[月|がつ]26[日|にち] (2) 1[月|がつ]15[日|にち] (3) 1[月|がつ]22[日|にち] (4) 1[月|がつ]19[日|にち]",
+    "ゆいちゃんは 4[歳|さい]です。お[母|かあ]さんは 1[月|がつ][9日|ここのか]の [読|よ]み[聞|き]かせに ゆいちゃんを [連|つ]れて [行|い]きたいです。どう しますか。____ (1) [予約|よやく]しないで、その [日|ひ]に [図書館|としょかん]へ [行|い]く。 (2) [前|まえ]の [日|ひ]までに [電話|でんわ]で [予約|よやく]する。 (3) [受付|うけつけ]で 50[円|えん] [払|はら]う。 (4) 6[歳|さい][以上|いじょう]では ないので、[行|い]けない。",
+    "[古|ふる]い [本|ほん]の [市|いち]で [本|ほん]を 6[冊|さつ] [買|か]うと、いくらですか。____ (1) 50[円|えん] (2) 250[円|えん] (3) 300[円|えん] (4) 600[円|えん]"
+   ]
+  },
+  {
+   "prompt": "テキストC を [読|よ]んで、[質問|しつもん]に [答|こた]えて ください。1・2・3・4から いちばん いい ものを [一|ひと]つ えらんで ください。 — Artinya: Bacalah Teks C dan jawablah pertanyaannya. Pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "ペトラさんは [平日|へいじつ]は [夜|よる] 7[時|じ]まで [仕事|しごと]を して います。[土曜日|どようび]も [一日|いちにち] [仕事|しごと]です。どの クラスに [行|い]けますか。____ (1) ① (2) ② (3) ③ (4) ④",
+    "ムハマドさんは はじめて この [教室|きょうしつ]に [来|き]ます。②に [申|もう]し[込|こ]みます。いくら [払|はら]いますか。____ (1) 3,000[円|えん] (2) 2,500[円|えん] (3) 3,500[円|えん] (4) 4,000[円|えん]",
+    "リーさんは [去年|きょねん]も この [教室|きょうしつ]に [来|き]ました。[今度|こんど]は [小学|しょうがく]3[年生|ねんせい]の [娘|むすめ]と [二人|ふたり]で ③に [行|い]きます。[娘|むすめ]も [去年|きょねん] [来|き]ました。[全部|ぜんぶ]で いくらですか。____ (1) 2,000[円|えん] (2) 3,000[円|えん] (3) 4,000[円|えん] (4) 3,500[円|えん]",
+    "④の クラスは いつまでに [申|もう]し[込|こ]まなければ なりませんか。____ (1) 2[月|がつ]13[日|にち] (2) 2[月|がつ]17[日|にち] (3) 2[月|がつ]18[日|にち] (4) 2[月|がつ]19[日|にち]",
+    "サラさんは ①に [申|もう]し[込|こ]みましたが、2[月|がつ][6日|むいか]の [朝|あさ]、[急|きゅう]に [行|い]けなく なって キャンセルしました。お[金|かね]は どう なりますか。____ (1) [返|かえ]って こない。 (2) [全部|ぜんぶ] [返|かえ]って くる。 (3) [半分|はんぶん] [返|かえ]って くる。 (4) つぎの クラスに [使|つか]える。"
+   ]
+  },
+  {
+   "prompt": "____の ところに [入|はい]る いちばん いい ものを 1・2・3・4から [一|ひと]つ えらんで ください。 — Artinya: Pilih satu yang paling tepat dari 1–4 untuk mengisi bagian ____.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "「6[歳|さい][以上|いじょう]」の [人|ひと]は ____ (1) 5[歳|さい]と 6[歳|さい]の [人|ひと]です。 (2) 6[歳|さい]と それより [上|うえ]の [人|ひと]です。 (3) 6[歳|さい]より [下|した]の [人|ひと]です。 (4) 7[歳|さい]より [上|うえ]の [人|ひと]だけです。",
+    "「[予約|よやく]は いりません」は、____ と いう [意味|いみ]です。 (1) [前|まえ]に [申|もう]し[込|こ]まなくても いい (2) お[金|かね]を [払|はら]わなくても いい (3) [行|い]かなくても いい (4) [名前|なまえ]を [書|か]かなければ ならない",
+    "「[無料|むりょう]」は、____ と いう [意味|いみ]です。 (1) [時間|じかん]が [自由|じゆう] (2) [人数|にんずう]が [決|き]まって いない (3) [予約|よやく]が いらない (4) お[金|かね]が いらない",
+    "[10日|とおか]の クラスに「[3日|みっか][前|まえ]までに [申|もう]し[込|こ]んで ください」と [書|か]いて あります。____までに [申|もう]し[込|こ]みます。 (1) [3日|みっか] (2) 13[日|にち] (3) [7日|なのか] (4) [10日|とおか]"
+   ]
+  }
+ ],
+ "answers": [
+  "1 — 4 — 2 — 3 — 2",
+  "2 — 3 — 4 — 1 — 3",
+  "3 — 1 — 4 — 2 — 1",
+  "2 — 1 — 4 — 3"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 · テキストA ([水泳|すいえい][教室|きょうしつ])"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1 (A)", "Syarat: kelas 2 SD, belum bisa renang, Senin/Rabu pagi. Hanya A yang [月|げつ]・[水|すい] 10:00 dan untuk *まだ [泳|およ]げない [人|ひと]*. D juga menerima kelas 2 (だれでも), tapi harinya Sabtu. B butuh *[顔|かお]を [水|みず]に [入|い]れられる*, dan harinya Selasa/Kamis."],
+     ["2", "4 (6,500[円|えん])", "Kelas 5 SD + bisa 25 m + hanya siang hari kerja → C ([火|か]・[木|もく] 14:00), 6,000[円|えん]. Ia tinggal di *となりの [市|し]* → catatan ※ pertama: + 500[円|えん]. Pengecoh 6,000[円|えん] = lupa ※; 4,800[円|えん] = memilih B (pagi); 5,500[円|えん] = salah arah (dikurangi, bukan ditambah)."],
+     ["3", "2 (8,600[円|えん])", "Dua anak di B: 4,800 + (4,800 − 1,000) = 8,600. Warga kota, jadi tak ada tambahan. 9,600[円|えん] = lupa potongan [兄弟|きょうだい]; 9,100[円|えん] = keliru menambah 500; 7,600[円|えん] = potongan dikira untuk dua anak."],
+     ["4", "3", "Pendaftaran 7/1–7/15 lewat [受付|うけつけ] *atau* [電話|でんわ] → tgl 10 lewat telepon sah. (1) salah: loket tutup 20:00. (2) salah: tidak ada メール. (4) salah: kuota 20 orang, kalau lebih diundi ([抽選|ちゅうせん])."],
+     ["5", "2 (6[時間|じかん])", "D: 9:00～10:30 = 1,5 jam × 4[回|かい] = 6 jam. 4[時間|じかん] = mengira tiap pertemuan 1 jam; 12[時間|じかん] = memakai 8[回|かい] dari kelas lain."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 · テキストB ([図書館|としょかん])"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "② harus *[前|まえ]の [日|ひ]までに [電話|でんわ]で [予約|よやく]*; acaranya hari Rabu, jadi paling lambat Selasa. (3) salah: [無料|むりょう]. (4) salah dua kali: Senin perpustakaan tutup, dan pemesanan lewat telepon."],
+     ["2", "3 (1[月|がつ][20日|はつか])", "Rabu tanggal 20 tidak termasuk hari tutup. Tgl 2 masuk *[1日|ついたち]～[3日|みっか]*, tgl 18 hari Senin ([毎週|まいしゅう] [月曜日|げつようび]), tgl 31 hari [整理|せいり]. Pengecoh tgl 31 menjebak yang hanya membaca hari mingguan."],
+     ["3", "4 (1[月|がつ]19[日|にち])", "CD・DVD dipinjam 1[週間|しゅうかん]: 12 + 7 = 19. 1[月|がつ]26[日|にち] = jatuh tempo BUKU (2[週間|しゅうかん]) — pengecoh untuk yang membaca aturan baris pertama saja."],
+     ["4", "1", "① *[予約|よやく]は いりません*, [無料|むりょう], untuk 3～6[歳|さい]. Umur 4 masuk. (4) memakai kata [以上|いじょう] yang tak ada di teks ini. (3) 50[円|えん] milik acara ③."],
+     ["5", "3 (300[円|えん])", "1[冊|さつ] 50[円|えん] × 6 = 300[円|えん]. 50[円|えん] = harga satu buku; 600[円|えん] = salah kali (100 × 6)."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 · テキストC ([料理|りょうり][教室|きょうしつ])"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3 (③)", "Hari kerja sampai 19:00 → ② (Rabu 18:30) gugur. Sabtu bekerja → ① dan ④ gugur. Tersisa ③ hari Minggu, dan ※ terakhir memastikan orang dewasa ikut (harga [大人|おとな] tercantum)."],
+     ["2", "1 (3,000[円|えん])", "② 2,500[円|えん] + エプロン[代|だい] 500[円|えん] karena *[初|はじ]めて [来|く]る [人|ひと]*. 2,500[円|えん] = lupa ※ pertama."],
+     ["3", "4 (3,500[円|えん])", "[大人|おとな] 2,500 + [小学生|しょうがくせい] 1,000 = 3,500. Keduanya pernah datang, jadi tanpa biaya celemek. 4,000[円|えん] = menambah 500 untuk satu orang; 2,000[円|えん] = memakai 1,000 untuk keduanya."],
+     ["4", "2 (2[月|がつ]17[日|にち])", "[3日|みっか][前|まえ]まで dari tgl 20 → 17. Tgl 18 = menghitung 20 − 2; tgl 19 = *[前|まえ]の [日|ひ]* (itu aturan pembatalan, bukan pendaftaran)."],
+     ["5", "1", "Pembatalan pada hari-H (*[当日|とうじつ]*) → uang tidak dikembalikan. (2) berlaku hanya kalau batal sampai [前|まえ]の [日|ひ]. (3) dan (4) tidak disebut sama sekali — pengecoh \"masuk akal di dunia nyata\"."]
+    ]},
+    {"type": "sub", "text": "Latihan 4 · kata syarat"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "[以上|いじょう] selalu TERMASUK angkanya: 6 tahun dan ke atas. (4) adalah tafsiran keliru yang paling umum."],
+     ["2", "1", "[予約|よやく] = memesan/mendaftar lebih dulu. Gratis itu [無料|むりょう] (2), bukan [予約|よやく]."],
+     ["3", "4", "[無料|むりょう] = お[金|かね]が いらない. (1) adalah [自由|じゆう]; (3) adalah [予約|よやく]は いりません — dua kata ini sering berdampingan di brosur, jadi mudah tertukar."],
+     ["4", "3 ([7日|なのか])", "10 − 3 = 7. (2) 13 = menghitung ke depan; (1) 3 = mengambil angkanya saja."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Hampir semua soal di atas memakai **catatan ※** sebagai kunci. Biasakan membaca semua ※ dulu dan menandai kata kerjanya: たします (tambah), [安|やす]く なります (potong), [返|かえ]します (kembalikan), いります (perlu).",
+     "Pengecoh [情報検索|じょうほうけんさく] = **jawaban untuk orang lain**: harga kelas lain, tenggat aturan lain (pinjam buku vs DVD; daftar vs batal). Kalau sebuah angka ADA di teks tapi untuk baris yang lain, curigai."
+    ]}
+   ]
+  }
+ ]
+}

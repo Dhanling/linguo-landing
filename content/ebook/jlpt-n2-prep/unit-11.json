@@ -1,0 +1,276 @@
+{
+ "jenis": "testprep",
+ "skill": "聴解 · 即時応答・統合理解",
+ "title": "聴解 問題4–5: tanggapan kilat & memilih dari banyak informasi",
+ "title_target": "即時応答・統合理解",
+ "goal": "Memilih tanggapan yang wajar untuk satu ucapan dalam hitungan detik (問題4), dan melacak beberapa pilihan beserta syarat tiap penutur dalam percakapan panjang (問題5).",
+ "bekal": [
+  "mengenali fungsi ucapan (permintaan, tawaran, permintaan maaf, keluhan, kejutan) dan arah keigo-nya",
+  "membedakan bentuk yang mirip: 〜ところだった vs 〜たところ, 〜ておいた vs 〜ている, 〜させてもらう vs 〜させる",
+  "mencatat memo tabel untuk 統合理解 dan mencoret pilihan berdasarkan syarat tiap orang"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal & cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Dua bagian terakhir 聴解 sangat berbeda wataknya. 問題4 adalah sprint: ucapan satu-dua kalimat, tiga tanggapan dibacakan, selesai dalam belasan detik, dan jumlahnya banyak. 問題5 adalah maraton kecil: percakapan panjang dengan banyak informasi yang harus kamu simpan sendiri."},
+    {"type": "tabel", "head": ["Bagian", "Jumlah soal", "Yang tercetak", "Urutan audio"], "rows": [
+     ["問題4 即時応答", "kira-kira 11–12", "tidak ada (hanya ruang memo)", "satu ucapan → tanggapan 1–3 dibacakan"],
+     ["問題5 統合理解 1番・2番", "bagian dari kira-kira 3–4", "tidak ada", "percakapan panjang → pertanyaan → pilihan 1–4 dibacakan"],
+     ["問題5 統合理解 3番", "dua pertanyaan", "pilihan untuk 質問1 dan 質問2", "penjelasan beberapa pilihan → percakapan dua orang → 質問1, 質問2"]
+    ]},
+    {"type": "p", "text": "問題4 hanya punya **tiga** pilihan dan banyak soalnya, jadi bagian ini sumber nilai yang besar untuk syarat minimal 19 di 聴解. Tidak ada pengurangan nilai; kalau ragu, pilih yang paling wajar lalu **lupakan** soal itu — soal berikutnya datang dalam hitungan detik."}
+   ]
+  },
+  {
+   "title": "Strategi 問題4: dengar fungsinya, bukan kata-katanya",
+   "blocks": [
+    {"type": "p", "text": "Sebelum tanggapan dibacakan, jawab dua pertanyaan di kepala: **ucapan ini fungsinya apa?** dan **siapa bicara kepada siapa?** Kalau fungsinya permintaan maaf, tanggapan yang wajar adalah memaafkan atau menenangkan; kalau tawaran, menerima atau menolak dengan sopan. Sisanya tinggal mencoret."},
+    {"type": "tabel", "head": ["Jebakan", "Contoh", "Cara lolos"], "rows": [
+     ["Kata yang diulang", "ucapan menyebut 引っ越し, pilihan salah juga menyebut 引っ越し", "pilihan yang mengulang kata kunci justru patut dicurigai"],
+     ["Arah keigo terbalik", "bawahan bertanya, pilihan memakai ご覧になりました untuk diri sendiri", "尊敬語 untuk orang lain, 謙譲語 untuk diri sendiri"],
+     ["Bentuk mirip", "乗り遅れるところだった (nyaris ketinggalan) dibaca sebagai sudah ketinggalan", "〜ところだった = tidak terjadi; 〜たところ = baru saja terjadi"],
+     ["Peran tertukar", "pilihan yang cocok kalau yang bicara adalah orang lain", "cek siapa yang meminta dan siapa yang diminta"]
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: 問題4 — pamit kepada atasan", "lines": [
+     {"speaker": "Woman", "text": "課長、今日はこれで失礼させていただいてもよろしいでしょうか。"},
+     {"speaker": "Man", "text": "1、はい、失礼いたします。"},
+     {"speaker": "Man", "text": "2、ああ、お疲れさま。"},
+     {"speaker": "Man", "text": "3、じゃあ、帰らせてあげるよ。"}
+    ]},
+    {"type": "p", "text": "Jawabannya **2**. Pilihan 1 adalah kalimat milik orang yang pamit, bukan atasan yang dipamiti — peran tertukar. Pilihan 3 memakai kata kerja yang \"nyambung\" dengan *させていただく*, tapi *〜させてあげる* terdengar merendahkan dan tidak dipakai atasan dalam situasi ini."},
+    {"type": "sub", "text": "Ungkapan khas yang sering muncul"},
+    {"type": "tabel", "head": ["Ungkapan", "Makna", "Tanggapan wajar"], "rows": [
+     ["〜ところだった", "nyaris terjadi, tapi tidak", "間に合ってよかったね"],
+     ["せっかく〜のに", "sayang, usahanya sia-sia", "menenangkan: 気にしないで"],
+     ["お言葉に甘えて", "menerima tawaran baik", "どうぞどうぞ"],
+     ["どうぞお構いなく", "tidak usah repot", "そうですか、では…"],
+     ["さすが〜", "memuji, sesuai harapan", "いえいえ、たまたまです"],
+     ["まさか〜なんて", "sangat terkejut", "本当に驚きましたね"],
+     ["〜かねる · 決めかねる", "sulit melakukan, belum bisa", "memberi waktu atau saran"]
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi 問題5: memo tabel dan syarat tiap orang",
+   "blocks": [
+    {"type": "p", "text": "Di 問題5 kamu tidak bisa mengandalkan ingatan. Begitu terdengar *〜が四つあります* atau *一つ目は*, buat **tabel memo** di kertas: satu baris untuk tiap pilihan, kolom untuk ciri penting (waktu, harga, kelebihan, kekurangan). Lalu dengarkan **syarat** tiap orang dan coret baris yang gugur."},
+    {"type": "tabel", "head": ["Pilihan", "Ciri", "Syarat orang A", "Syarat orang B"], "rows": [
+     ["① 朝プラン", "06.00–10.00, 5000円", "× tak bisa bangun pagi", "—"],
+     ["② 夜プラン", "18.00–23.00, 6000円", "○ pulang kerja jam 19.00", "× sering lembur"],
+     ["③ 週末プラン", "Sabtu–Minggu, 4000円", "—", "○ libur akhir pekan"],
+     ["④ フリー", "kapan saja, 9000円", "× anggaran maks 7000円", "× terlalu mahal"]
+    ]},
+    {"type": "p", "text": "Contoh memo di atas: dua orang memilih paket pusat kebugaran. Hasilnya, A memilih ② dan B memilih ③ — padahal ④ yang paling fleksibel. Perhatikan pola khas 3番: pilihan yang **paling diinginkan** seseorang sering gugur karena syarat waktu atau uang, dan pilihan akhirnya muncul belakangan, sering diusulkan oleh orang lain."},
+    {"type": "kotak", "title": "Jebakan khas 統合理解", "items": [
+     "Memilih pilihan yang pertama kali disukai (*〜がいいかなあ*), padahal kalimat berikutnya membatalkannya (*でも〜は無理かも*).",
+     "Tertukar orang: 質問1 dan 質問2 menanyakan orang yang berbeda. Beri tanda 男 dan 女 di memo, jangan hanya ○ ×."
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/jlpt-n2-prep/unit-11.mp3", "title": "問題4　即時応答", "lines": [
+     {"speaker": "Narrator", "text": "問題4。問題4では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、その返事を聞いて、1から3の中から最もよいものを一つ選んでください。"},
+     {"text": "**1番**"},
+     {"speaker": "Woman", "text": "部長、明日の会議の資料、目を通していただけましたか。"},
+     {"speaker": "Man", "text": "1、はい、ご覧になりました。"},
+     {"speaker": "Man", "text": "2、ああ、さっき見ておいたよ。"},
+     {"speaker": "Man", "text": "3、じゃあ、目を通しておいてくれる？"},
+     {"text": "**2番**"},
+     {"speaker": "Man", "text": "このあいだは、引っ越しの手伝いに来てもらっちゃって、悪かったね。"},
+     {"speaker": "Woman", "text": "1、ううん、困ったときはお互いさまだよ。"},
+     {"speaker": "Woman", "text": "2、うん、手伝ってもらって助かったよ。"},
+     {"speaker": "Woman", "text": "3、え、引っ越しするの？いつ？"},
+     {"text": "**3番**"},
+     {"speaker": "Woman", "text": "山田さん、さっきから同じところばかり読んでるけど、大丈夫？"},
+     {"speaker": "Man", "text": "1、うん、もう読み終わったよ。"},
+     {"speaker": "Man", "text": "2、じゃあ、次のところを読んでもらえる？"},
+     {"speaker": "Man", "text": "3、うん、どうも内容が頭に入ってこなくて。"},
+     {"text": "**4番**"},
+     {"speaker": "Man", "text": "今日中にこの量を全部入力するなんて、とても無理ですよ。"},
+     {"speaker": "Woman", "text": "1、それはよかった。助かるよ。"},
+     {"speaker": "Woman", "text": "2、えっ、もう全部終わったの？"},
+     {"speaker": "Woman", "text": "3、じゃあ、半分は明日に回してもいいよ。"},
+     {"text": "**5番**"},
+     {"speaker": "Woman", "text": "こちら、ご自宅用でしょうか。それとも、プレゼント用にお包みしましょうか。"},
+     {"speaker": "Man", "text": "1、あ、自分で使うので、そのままでいいです。"},
+     {"speaker": "Man", "text": "2、はい、プレゼントをお包みになります。"},
+     {"speaker": "Man", "text": "3、いえ、自宅まで届けてもらえますか。"},
+     {"text": "**6番**"},
+     {"speaker": "Man", "text": "危なかった。あと少しで、終電に乗り遅れるところだったよ。"},
+     {"speaker": "Woman", "text": "1、そう、乗れなくて大変だったね。"},
+     {"speaker": "Woman", "text": "2、間に合ってよかったね。"},
+     {"speaker": "Woman", "text": "3、じゃあ、タクシーで帰ったんだ。"},
+     {"text": "**7番**"},
+     {"speaker": "Woman", "text": "田中さんがあんなに怒るなんて、よっぽどのことがあったんじゃない？"},
+     {"speaker": "Man", "text": "1、うん、何があったのか、あとで聞いてみるよ。"},
+     {"speaker": "Man", "text": "2、うん、田中さんはいつも怒ってるからね。"},
+     {"speaker": "Man", "text": "3、そうだね、怒らなくてよかったよ。"},
+     {"text": "**8番**"},
+     {"speaker": "Man", "text": "せっかく作ってくれたのに、ほとんど残しちゃって、ごめんね。"},
+     {"speaker": "Woman", "text": "1、ほんと、全部食べてくれてうれしいよ。"},
+     {"speaker": "Woman", "text": "2、じゃあ、もっと作ろうか。"},
+     {"speaker": "Woman", "text": "3、ううん、気にしないで。量が多すぎたかな。"},
+     {"text": "**9番**"},
+     {"speaker": "Woman", "text": "先輩、来週の発表、もしよろしければ、一度練習を見ていただけないでしょうか。"},
+     {"speaker": "Man", "text": "1、うん、じゃあ見てもらおうか。"},
+     {"speaker": "Man", "text": "2、いいよ。木曜の午後なら空いてるよ。"},
+     {"speaker": "Man", "text": "3、そうか、見ていただけてよかったね。"},
+     {"text": "**10番**"},
+     {"speaker": "Man", "text": "来月の社員旅行、行くかどうか、まだ決めかねてるんだよね。"},
+     {"speaker": "Woman", "text": "1、もう決めたんだ。どこに行くの？"},
+     {"speaker": "Woman", "text": "2、申し込みは金曜までだから、それまでに決めればいいよ。"},
+     {"speaker": "Woman", "text": "3、行かないことにしたんだね。残念。"}
+    ]},
+    {"type": "transkrip", "title": "問題5　統合理解", "lines": [
+     {"speaker": "Narrator", "text": "問題5。問題5では、長めの話を聞きます。問題用紙にメモをとってもかまいません。"},
+     {"text": "**1番**"},
+     {"speaker": "Narrator", "text": "旅行会社で、女の人と係の人が話しています。"},
+     {"speaker": "Man", "text": "社員旅行のバスのプランですね。四つございます。Aプランは温泉旅館に一泊で、お一人一万八千円です。Bプランは日帰りで、果物狩りと昼食が付いて八千円。Cプランも日帰りで、工場見学と昼食付き、七千円です。Dプランは一泊で、夕食がバーベキューになります。こちらは一万五千円です。"},
+     {"speaker": "Woman", "text": "去年は日帰りだったんですが、移動ばかりで疲れたという声が多くて、今年は泊まりがいいかなと思っているんです。"},
+     {"speaker": "Man", "text": "でしたら、AかDですね。Aは料理も部屋もいちばん評判がいいですよ。"},
+     {"speaker": "Woman", "text": "そうですか。ただ、予算が一人一万六千円までなんです。"},
+     {"speaker": "Man", "text": "それですと、一つになりますね。"},
+     {"speaker": "Woman", "text": "ええ。夕食はみんなで外で、というのも楽しそうですし、こちらにします。"},
+     {"speaker": "Narrator", "text": "女の人はどのプランを選びましたか。"},
+     {"speaker": "Narrator", "text": "1、Aプラン。2、Bプラン。3、Cプラン。4、Dプラン。"},
+     {"text": "**2番**"},
+     {"speaker": "Narrator", "text": "大学で、男の学生と女の学生が、サークルの新入生歓迎会の場所について話しています。"},
+     {"speaker": "Man", "text": "歓迎会の店、候補が四つあるんだけど、どこがいいと思う？まず駅前のイタリア料理の店。料理はおいしいけど、二十人だと貸し切りにできないんだって。"},
+     {"speaker": "Woman", "text": "貸し切りじゃないと、自己紹介とかしにくいね。"},
+     {"speaker": "Man", "text": "次が大学の近くの居酒屋。安くて広いんだけど、新入生はまだ未成年が多いからなあ。"},
+     {"speaker": "Woman", "text": "お酒が中心の店は、ちょっと気をつかうよね。"},
+     {"speaker": "Man", "text": "三つ目は学生会館のホール。無料で使えるけど、食べ物は自分たちで用意しなきゃいけない。"},
+     {"speaker": "Woman", "text": "準備を誰がやるかで、もめそう。去年それで大変だったでしょう。"},
+     {"speaker": "Man", "text": "そうだった。四つ目は商店街のカフェ。貸し切りができて、ソフトドリンクの飲み放題もある。ただ、駅から歩いて十五分かかるんだ。"},
+     {"speaker": "Woman", "text": "十五分なら、みんなで歩いていけば、その間に話もできるし、いいんじゃない？"},
+     {"speaker": "Man", "text": "じゃあ、そこで決まりだね。"},
+     {"speaker": "Narrator", "text": "二人はどこで歓迎会をすることにしましたか。"},
+     {"speaker": "Narrator", "text": "1、商店街のカフェ。2、駅前のイタリア料理の店。3、大学の近くの居酒屋。4、学生会館のホール。"},
+     {"text": "**3番**"},
+     {"speaker": "Narrator", "text": "まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の1から4の中から、最もよいものを一つ選んでください。市民センターの講座の案内を聞いて、夫婦が話しています。"},
+     {"speaker": "Speaker", "text": "市民センターから、春の講座のご案内です。一つ目は、はじめてのスマホ写真。スマートフォンで上手に写真を撮るコツを学びます。土曜日の午前です。二つ目は、やさしいヨガ。体の硬い方でも大丈夫です。平日の夜七時からです。三つ目は、男の料理教室。包丁の使い方から始めますので、料理をしたことがない方も安心です。日曜日の午後です。四つ目は、家計の見直し講座。保険や貯金について、専門家がわかりやすく説明します。平日の午前です。"},
+     {"speaker": "Man", "text": "ねえ、何か一緒に行ってみない？"},
+     {"speaker": "Woman", "text": "いいね。私は体を動かしたいから、ヨガかなあ。でも平日の夜は残業が多いから、無理かも。"},
+     {"speaker": "Man", "text": "そうか。僕は定年後のことを考えると、家計の講座が気になるんだけど、平日の午前は会社だしね。"},
+     {"speaker": "Woman", "text": "あなた、料理は全然しないじゃない。料理教室はどう？日曜だし。"},
+     {"speaker": "Man", "text": "うーん、そうだな。いつも作ってもらってばかりだし、それにしようかな。"},
+     {"speaker": "Woman", "text": "じゃあ私は、土曜の午前のにしようかな。孫の写真、きれいに撮りたいし。"},
+     {"speaker": "Narrator", "text": "質問1。男の人はどの講座に参加しますか。"},
+     {"speaker": "Narrator", "text": "質問2。女の人はどの講座に参加しますか。"}
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri & menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "Untuk tiap soal 問題4 yang salah, tulis fungsi ucapannya dalam satu kata (minta maaf, permintaan, keluhan, terkejut…). Kalau kamu tak bisa menamai fungsinya, masalahnya ada di situ, bukan di kosakata.",
+     "Buat tanggapan yang wajar untuk tiga ucapan berikut, lalu bandingkan dengan model: (a) 「お先に失礼します。」 (b) 「せっかく来てくれたのに、留守にしててごめんね。」 (c) 「このケーキ、よかったら召し上がってください。」",
+     "Dengarkan ulang 問題5 3番 sambil membuat tabel memo seperti di bagian strategi, kali ini lengkap dengan tanda 男 dan 女."
+    ]},
+    {"type": "kotak", "title": "Model tanggapan untuk tugas kedua", "items": [
+     "(a) お疲れさまでした。 — jawaban baku untuk rekan atau bawahan yang pulang lebih dulu.",
+     "(b) ううん、連絡しないで行った私も悪かったから。 — menenangkan, tidak menyalahkan.",
+     "(c) ありがとうございます。では、遠慮なくいただきます。 — menerima tawaran; *いただきます* (謙譲語) untuk diri sendiri, bukan *召し上がります*."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題4　まず文を聞いてください。それから、その返事を聞いて、1から3の中から最もよいものを一つ選びなさい。 — Artinya: dengarkan satu ucapan, lalu tanggapannya, dan pilih satu tanggapan yang paling tepat dari 1–3.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3"],
+   "items": [
+    "1番：____",
+    "2番：____",
+    "3番：____",
+    "4番：____",
+    "5番：____",
+    "6番：____",
+    "7番：____",
+    "8番：____",
+    "9番：____",
+    "10番：____"
+   ]
+  },
+  {
+   "prompt": "問題5（1番・2番）　問題用紙に何も印刷されていません。話を聞いて、質問と選択肢を聞き、1から4の中から最もよいものを一つ選びなさい。 — Artinya: tidak ada yang tercetak. Dengarkan percakapannya, lalu pertanyaan dan pilihannya, dan pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "1番：____",
+    "2番：____"
+   ]
+  },
+  {
+   "prompt": "問題5（3番）　話を聞いて、二つの質問にそれぞれ答えなさい。 — Artinya: dengarkan penjelasan dan percakapannya, lalu jawab dua pertanyaan; pilihannya tercetak di bawah.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "質問1（男の人）　(1) はじめてのスマホ写真 (2) やさしいヨガ (3) 男の料理教室 (4) 家計の見直し講座 ____",
+    "質問2（女の人）　(1) はじめてのスマホ写真 (2) やさしいヨガ (3) 男の料理教室 (4) 家計の見直し講座 ____"
+   ]
+  },
+  {
+   "prompt": "次の表現は、どんな場面や気持ちで使われますか。最もよいものを一つ選びなさい。 — Artinya: ungkapan berikut dipakai dalam situasi atau dengan perasaan apa? Pilih satu yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "「お言葉に甘えて、お先に失礼します。」 (1) meminta maaf karena terlambat (2) menerima tawaran baik orang lain (3) menolak ajakan atasan (4) memuji hasil kerja orang ____",
+    "「どうぞ、お構いなく。」 (1) silakan ambil sebanyaknya (2) mohon diperhatikan baik-baik (3) tidak usah repot-repot (4) jangan ganggu saya ____",
+    "「さすが、田中さん。」 (1) mengeluh tentang Tanaka (2) memuji karena sesuai harapan (3) heran karena tak terduga (4) menyindir kegagalan ____",
+    "「まさか、山本さんが辞めるなんて。」 (1) sudah menduganya sejak lama (2) senang mendengarnya (3) menanyakan rencana Yamamoto (4) sangat terkejut karena tak terduga ____"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 1 — 3 — 3 — 1 — 2 — 1 — 3 — 2 — 2",
+  "4 — 1",
+  "3 — 1",
+  "2 — 3 — 2 — 4"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 · 問題4 即時応答"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1番", "2", "Bawahan bertanya apakah 部長 sudah membaca (*目を通していただけましたか*). (1) memakai 尊敬語 *ご覧になる* untuk diri sendiri — keigo terbalik; (3) peran tertukar, malah menyuruh."],
+     ["2番", "1", "Ucapan terima kasih bercampur maaf (*〜てもらっちゃって、悪かったね*) → *お互いさま*. (2) peran tertukar — yang dibantu bukan si wanita; (3) mengulang kata 引っ越し, padahal pindahannya sudah lewat."],
+     ["3番", "3", "Khawatir karena *同じところばかり読んでる* → menjelaskan kesulitan. (1) bertentangan dengan situasi; (2) tak menjawab kekhawatiran."],
+     ["4番", "3", "Keluhan *とても無理* → atasan memberi solusi. (1) dan (2) salah menangkap *無理* sebagai sudah beres."],
+     ["5番", "1", "Pegawai toko bertanya untuk dipakai sendiri atau dibungkus kado → *自分で使うので、そのままで*. (2) memakai 尊敬語 *お包みになる* untuk tindakan si pembeli — aneh; (3) menangkap kata 自宅 lalu salah arah."],
+     ["6番", "2", "*乗り遅れるところだった* = nyaris ketinggalan, jadi **sempat**. (1) dan (3) mengira ia ketinggalan."],
+     ["7番", "1", "*あんなに…なんて*, *よっぽどのこと* = jarang terjadi → akan menanyakan. (2) bertentangan (*いつも*); (3) tak nyambung — Tanaka memang marah."],
+     ["8番", "3", "Permintaan maaf karena menyisakan makanan → menenangkan. (1) terbalik (*全部食べて*); (2) tak peka."],
+     ["9番", "2", "Junior meminta dengan sangat sopan (*見ていただけないでしょうか*) → senior menerima dan memberi waktu. (1) peran tertukar; (3) mengulang *いただけて* dengan arah keliru."],
+     ["10番", "2", "*決めかねてる* = belum bisa memutuskan → memberi tenggat. (1) dan (3) mengira sudah diputuskan."]
+    ]},
+    {"type": "sub", "text": "Latihan 2–3 · 問題5 統合理解"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1番", "4", "Syarat menginap → A atau D; syarat *一万六千円まで* mencoret A (18.000), tinggal D (15.000), cocok dengan *夕食はみんなで外で* (barbekyu). (1) dipuji petugas tapi melewati anggaran; (2) dan (3) pulang hari."],
+     ["2番", "1", "*十五分なら…いいんじゃない？* → *そこで決まり*. (2) tak bisa disewa penuh; (3) banyak peserta belum cukup umur; (4) repot menyiapkan makanan."],
+     ["質問1", "3", "Pria menginginkan 家計, tapi *平日の午前は会社*; usul istri *料理教室はどう？日曜だし* diterima: *それにしようかな*. (4) pilihan yang diinginkan tapi gugur."],
+     ["質問2", "1", "Wanita ingin ヨガ, tapi *平日の夜は残業が多い*; akhirnya *土曜の午前のに…孫の写真*. (2) pilihan pertama yang dibatalkan."]
+    ]},
+    {"type": "sub", "text": "Latihan 4 · ungkapan khas"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "*お言葉に甘えて* = menerima kebaikan yang ditawarkan (misalnya disuruh pulang duluan)."],
+     ["2", "3", "*お構いなく* diucapkan tamu agar tuan rumah tidak repot menyuguhkan apa pun."],
+     ["3", "2", "*さすが* = memang hebat, seperti yang diharapkan. (3) itu makna *まさか*."],
+     ["4", "4", "*まさか〜なんて* = sama sekali tak terduga. (1) kebalikannya."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Di 問題4, tentukan **fungsi** ucapan dan **peran** penutur sebelum tanggapan dibacakan. Pilihan yang mengulang kata dari ucapan sering pengecoh.",
+     "Bentuk mirip adalah ladang jebakan: *〜ところだった* (nyaris), *〜かねる* (belum bisa), *〜てもらっちゃって悪かった* (terima kasih sambil minta maaf).",
+     "Di 問題5, pilihan yang pertama disukai sering gugur karena syarat waktu atau uang. Catat syarat tiap orang di memo tabel."
+    ]}
+   ]
+  }
+ ]
+}

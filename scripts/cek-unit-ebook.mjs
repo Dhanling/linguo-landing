@@ -76,7 +76,9 @@ for (const f of berkas) {
   if (vocabKunci.size > 1) lapor(f, `kosakata punya bentuk kunci campur: ${[...vocabKunci].join(" | ")}`);
 }
 
-const meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8"));
+// [cek-unit-tanpa-meta-v1] meta.json boleh belum ada saat unit masih ditulis — unitnya tetap dicek.
+const metaPath = path.join(dir, "meta.json");
+const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, "utf8")) : {};
 ["front", "back"].forEach((k) => (meta[k] ?? []).forEach((h, i) => cekBlok("meta.json", h.blocks, `${k}[${i}]`)));
 
 const naskahInfo = naskah ? ` • ${naskah} naskah listening (${naskahAudio} beraudio${naskah - naskahAudio ? `, ${naskah - naskahAudio} belum` : ""})` : "";

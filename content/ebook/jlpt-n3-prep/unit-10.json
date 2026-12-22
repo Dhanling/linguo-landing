@@ -1,0 +1,276 @@
+{
+ "jenis": "testprep",
+ "skill": "聴解 · 課題理解・ポイント理解",
+ "title": "課題理解 & ポイント理解: apa yang dilakukan, dan kenapa",
+ "title_target": "聴解 問題1・2 — 課題理解／ポイント理解",
+ "goal": "Menangkap tindakan yang harus dilakukan SESUDAH percakapan (課題理解) dan alasan atau hal pokok yang ditanyakan (ポイント理解), walaupun percakapannya penuh usulan yang ditolak, rencana yang berubah, dan alasan palsu.",
+ "bekal": [
+  "mendengar pertanyaan di awal dan memegangnya sepanjang percakapan",
+  "mengenali penanda urutan dan ralat: まず、その前に、～てから、それより、やっぱり、もう～しておいた",
+  "mengenali penanda alasan sebenarnya: 実は、ただ、何より、～んだけど…"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Sesi ketiga JLPT N3 adalah **聴解**, kira-kira 40 menit. Audio diputar **sekali**, tanpa tombol ulang. Nilainya dihitung sendiri (0–60) dengan batas minimum 19 — listening yang jatuh di bawah 19 menggagalkan seluruh ujian, berapa pun total skormu."},
+    {"type": "tabel", "head": ["Bagian", "Jumlah (patokan)", "Yang tercetak di buku soal", "Urutan audio"], "rows": [
+     ["問題1 課題理解", "± 6", "4 pilihan (teks atau gambar)", "situasi + pertanyaan → percakapan → pertanyaan diulang → ± 10 detik menjawab"],
+     ["問題2 ポイント理解", "± 6", "4 pilihan (teks)", "situasi + pertanyaan → waktu membaca pilihan → percakapan → pertanyaan diulang"]
+    ]},
+    {"type": "p", "text": "**課題理解** bertanya \"apa yang harus/akan dilakukan seseorang sesudah ini\" (このあと、まず何をしますか). **ポイント理解** bertanya hal pokok: alasan (どうして), perasaan, waktu, hal yang paling penting (何が一番～). Di ポイント理解 ada jeda untuk membaca pilihan sebelum percakapan dimulai — pakai sepenuhnya."}
+   ]
+  },
+  {
+   "title": "Strategi 課題理解: ikuti daftar tugas yang terus berubah",
+   "blocks": [
+    {"type": "p", "text": "Percakapan 課題理解 selalu berisi beberapa tugas. Sebagian sudah dikerjakan, sebagian dikerjakan orang lain, sebagian dibatalkan, dan urutannya diubah di tengah jalan. Tugasmu: mencoret dan menyusun ulang daftar itu sambil mendengar."},
+    {"type": "list", "items": [
+     "**Pegang dua hal dari pertanyaan: SIAPA dan KAPAN.** 「男の人は」「まず」 — tindakan pria, yang PERTAMA.",
+     "**Coret tugas yang sudah selesai**: もう～ました、～ておいた、～してある.",
+     "**Coret tugas orang lain**: それは私が～、～さんが～てくれるって.",
+     "**Coret tugas yang tidak perlu**: ～なくてもいい、～はいらない、大丈夫です.",
+     "**Perhatikan pengubah urutan**: その前に (sebelum itu), ～てから (sesudah), 先に (lebih dulu), それより (lebih penting dari itu).",
+     "**Tunggu sampai kalimat terakhir.** Keputusan akhir sering datang di dua baris terakhir (じゃあ、～ね)."
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: daftar tugas yang berubah", "lines": [
+     {"speaker": "Woman", "text": "資料、もうコピーした？"},
+     {"speaker": "Man", "text": "これからです。"},
+     {"speaker": "Woman", "text": "あ、その前に、部長に一度見てもらって。直すところがあるかもしれないから。"},
+     {"speaker": "Man", "text": "分かりました。会議室の予約は…"},
+     {"speaker": "Woman", "text": "それは私がしておいたから大丈夫。"}
+    ]},
+    {"type": "p", "text": "Daftar di kepala: コピー → (その前に) 部長に見てもらう → 会議室 (sudah, oleh wanita). Jadi yang PERTAMA: minta manajer memeriksa."}
+   ]
+  },
+  {
+   "title": "Strategi ポイント理解: alasan pertama hampir selalu salah",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Baca keempat pilihan di jeda membaca**, dan tandai kata kuncinya (駅、家賃、隣…). Saat kata itu terdengar, kamu tahu pilihan mana yang sedang dibicarakan.",
+     "**Lawan bicara sering menebak alasan, lalu dibantah.** 「家賃が上がったの？」「ううん、～」. Tebakan yang dibantah adalah pengecoh.",
+     "**Penanda alasan sebenarnya**: 実は (sebenarnya), ただ (hanya saja), でも (tapi), 何より (lebih dari apa pun), ～んだ／～の (penjelasan).",
+     "**Untuk soal angka/waktu**, tulis angkanya di pinggir kertas dan hitung. Angka pertama yang disebut jarang menjadi jawaban.",
+     "**Untuk 「何が一番～」**, tunggu kata 一番、何より、特に. Hal-hal yang disebut sebelumnya biasanya \"baik juga, tapi bukan yang paling\"."
+    ]},
+    {"type": "kotak", "title": "Ragam lisan yang harus kamu kenali di N3", "items": [
+     "～んだって (katanya) · ～ちゃう／～ちゃった (= ～てしまう) · ～てる (= ～ている) · ～とく (= ～ておく)",
+     "～なきゃ／～ないと (harus) · ～って (= と／という／は) · ～じゃん (kan) · うん／ううん (ya/tidak)",
+     "Kalimat yang dipotong: 「便利なのは便利なんだけどね…」 = memang praktis, tapi… → alasan yang sebenarnya akan menyusul."
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "tabel", "head": ["Soal", "Yang terdengar", "Pengecoh yang dibantah", "Jawaban"], "rows": [
+     ["Kenapa wanita pindah rumah? (ポイント理解 1番)", "*実は、隣の部屋の人が夜遅くまで音楽を聞いてて、全然眠れないの*", "jauh dari stasiun (dekat, katanya praktis); sewa naik (*ううん、家賃は変わらないよ*)", "隣の部屋がうるさいから"],
+     ["Apa yang dilakukan wanita sekarang? (課題理解 4番)", "*じゃあ、私は料理を始めるね。ケーキはそのあとで取りに行く*", "bunga (kakak yang beli), bersih-bersih (pria yang mengerjakan), kue (nanti)", "料理を作る"]
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/jlpt-n3-prep/unit-10.mp3", "title": "問題1 課題理解", "lines": [
+     {"text": "**1番**"},
+     {"speaker": "Narrator", "text": "会社で女の人と男の人が話しています。男の人はこのあと、まず何をしなければなりませんか。"},
+     {"speaker": "Woman", "text": "山田さん、明日のお客さんとの打ち合わせの準備、どうなってる？"},
+     {"speaker": "Man", "text": "はい、会議室はもう予約しました。これから資料をコピーしようと思っています。"},
+     {"speaker": "Woman", "text": "あ、資料なんだけど、昨日の夜、部長から少し直してほしいってメールが来てたの。見た？"},
+     {"speaker": "Man", "text": "いえ、まだです。"},
+     {"speaker": "Woman", "text": "じゃあ、コピーする前に、まずそれを確認して直してね。直したら部長にもう一度送って、オーケーをもらってからコピーして。"},
+     {"speaker": "Man", "text": "分かりました。お客さんへの確認の電話は……。"},
+     {"speaker": "Woman", "text": "それは私がもうしておいたから大丈夫。"},
+     {"speaker": "Narrator", "text": "男の人はこのあと、まず何をしなければなりませんか。"},
+     {"text": "**2番**"},
+     {"speaker": "Narrator", "text": "大学で先生と女の学生が話しています。女の学生は明日、何を持っていきますか。"},
+     {"speaker": "Man", "text": "明日の工場見学ですが、集合は駅の東口に八時半です。"},
+     {"speaker": "Woman", "text": "先生、お弁当は持っていったほうがいいですか。"},
+     {"speaker": "Man", "text": "昼ご飯は工場の食堂で食べられるので、いりません。ただ、工場の中ではメモを取ってもらいますから、ノートとペンは忘れないでください。"},
+     {"speaker": "Woman", "text": "カメラはどうですか。"},
+     {"speaker": "Man", "text": "工場の中は写真が禁止なんです。それから、帽子をかぶってきてください。あ、ヘルメットは工場で貸してくれますから、大丈夫ですよ。"},
+     {"speaker": "Narrator", "text": "女の学生は明日、何を持っていきますか。"},
+     {"text": "**3番**"},
+     {"speaker": "Narrator", "text": "店で男の人と店員が話しています。男の人は何を買いますか。"},
+     {"speaker": "Man", "text": "すみません、このシャツ、Mサイズはありますか。"},
+     {"speaker": "Woman", "text": "申し訳ございません。その白はLしかないんです。青ならMがございますが。"},
+     {"speaker": "Man", "text": "うーん、白がよかったんだけど……。じゃあ、青のMにします。あと、このネクタイも。"},
+     {"speaker": "Woman", "text": "ネクタイは、シャツと一緒にお買いになると、二割引きになりますよ。"},
+     {"speaker": "Man", "text": "そうですか。じゃあ、ネクタイは二本ください。あ、やっぱり一本でいいです。"},
+     {"speaker": "Narrator", "text": "男の人は何を買いますか。"},
+     {"text": "**4番**"},
+     {"speaker": "Narrator", "text": "家で男の人と女の人が話しています。女の人はこれから何をしますか。"},
+     {"speaker": "Man", "text": "今日、お母さんの誕生日パーティーだよね。ケーキ、もう買った？"},
+     {"speaker": "Woman", "text": "ううん。ケーキは駅前の店に予約してあるから、六時に取りに行けばいいの。"},
+     {"speaker": "Man", "text": "じゃあ、先に花を買いに行く？"},
+     {"speaker": "Woman", "text": "花はお兄ちゃんが買ってくるって。それより、部屋の掃除がまだなの。お母さんが帰ってくる前にやらないと。"},
+     {"speaker": "Man", "text": "掃除なら僕がやるよ。"},
+     {"speaker": "Woman", "text": "本当？じゃあ、私は料理を始めるね。ケーキはそのあとで取りに行く。"},
+     {"speaker": "Narrator", "text": "女の人はこれから何をしますか。"},
+     {"text": "**5番**"},
+     {"speaker": "Narrator", "text": "市役所で男の人と係の人が話しています。男の人はまず何をしますか。"},
+     {"speaker": "Man", "text": "すみません、引っ越してきたので、住所の変更をしたいんですが。"},
+     {"speaker": "Woman", "text": "はい。では、こちらの用紙に新しい住所を書いてください。それから、在留カードはお持ちですか。"},
+     {"speaker": "Man", "text": "はい、あります。"},
+     {"speaker": "Woman", "text": "では、用紙を書いたら、在留カードと一緒に三番の窓口に出してください。その前に、あちらの機械で番号札を取ってくださいね。"},
+     {"speaker": "Man", "text": "番号札は、用紙を書く前に取ったほうがいいですか。"},
+     {"speaker": "Woman", "text": "そうですね、今けっこう混んでいるので、先に取っておいたほうがいいですよ。"},
+     {"speaker": "Narrator", "text": "男の人はまず何をしますか。"},
+     {"text": "**6番**"},
+     {"speaker": "Narrator", "text": "大学で先生と男の学生が話しています。男の学生は金曜日までに何をしなければなりませんか。"},
+     {"speaker": "Woman", "text": "レポートのことですが、テーマはもう決めましたか。"},
+     {"speaker": "Man", "text": "はい、日本の食文化について書こうと思っています。"},
+     {"speaker": "Woman", "text": "いいですね。じゃあ、金曜日までに、まず書く内容を簡単にまとめて、メールで送ってください。レポートは来月の十日までで大丈夫です。"},
+     {"speaker": "Man", "text": "参考にする本のリストも必要ですか。"},
+     {"speaker": "Woman", "text": "それはレポートと一緒に出してくれればいいですよ。"},
+     {"speaker": "Narrator", "text": "男の学生は金曜日までに何をしなければなりませんか。"}
+    ]},
+    {"type": "transkrip", "title": "問題2 ポイント理解", "lines": [
+     {"text": "**1番**"},
+     {"speaker": "Narrator", "text": "男の人と女の人が話しています。女の人はどうして引っ越しますか。"},
+     {"speaker": "Man", "text": "引っ越すんだって？今のアパート、駅から近くて便利だって言ってたのに。"},
+     {"speaker": "Woman", "text": "うん、便利なのは便利なんだけどね。"},
+     {"speaker": "Man", "text": "家賃が上がったの？"},
+     {"speaker": "Woman", "text": "ううん、家賃は変わらないよ。実は、隣の部屋の人が夜遅くまで音楽を聞いてて、全然眠れないの。管理会社にも言ったんだけど、変わらなくて。"},
+     {"speaker": "Man", "text": "それは大変だね。"},
+     {"speaker": "Narrator", "text": "女の人はどうして引っ越しますか。"},
+     {"text": "**2番**"},
+     {"speaker": "Narrator", "text": "女の人と男の人が話しています。男の人は昨日のパーティーで何が一番よかったと言っていますか。"},
+     {"speaker": "Woman", "text": "昨日のパーティー、どうだった？"},
+     {"speaker": "Man", "text": "楽しかったよ。料理もおいしかったし、音楽も生演奏でよかった。"},
+     {"speaker": "Woman", "text": "へえ、いいね。"},
+     {"speaker": "Man", "text": "でも何より、大学のときの友だちに十年ぶりに会えたのがうれしかったな。"},
+     {"speaker": "Narrator", "text": "男の人は昨日のパーティーで何が一番よかったと言っていますか。"},
+     {"text": "**3番**"},
+     {"speaker": "Narrator", "text": "男の学生と女の学生が話しています。女の学生はどうしてアルバイトをやめましたか。"},
+     {"speaker": "Man", "text": "山本さん、本屋のアルバイト、やめたんだって？"},
+     {"speaker": "Woman", "text": "うん。仕事は楽しかったし、店の人もみんな優しかったんだけど。"},
+     {"speaker": "Man", "text": "時給が安かったとか？"},
+     {"speaker": "Woman", "text": "時給は悪くなかったよ。でも、来月から授業が増えて、夕方の時間が全然なくなっちゃうの。"},
+     {"speaker": "Man", "text": "そうか。"},
+     {"speaker": "Narrator", "text": "女の学生はどうしてアルバイトをやめましたか。"},
+     {"text": "**4番**"},
+     {"speaker": "Narrator", "text": "電話で女の人と男の人が話しています。男の人は何時ごろ駅に着きますか。"},
+     {"speaker": "Woman", "text": "もしもし、今どこ？約束、七時だよね。"},
+     {"speaker": "Man", "text": "ごめん、電車が事故で止まってて。今、やっと動き出したところ。"},
+     {"speaker": "Woman", "text": "そう。じゃあ、何時ごろになりそう？"},
+     {"speaker": "Man", "text": "いつもなら駅まで二十分なんだけど、遅れてるから、三十分ぐらいかかるかな。今、六時五十分だから……。"},
+     {"speaker": "Woman", "text": "じゃあ、お店に先に入ってるね。"},
+     {"speaker": "Narrator", "text": "男の人は何時ごろ駅に着きますか。"},
+     {"text": "**5番**"},
+     {"speaker": "Narrator", "text": "男の人と女の人が話しています。女の人はどうして新しいパソコンを買わないことにしましたか。"},
+     {"speaker": "Man", "text": "新しいパソコン、買うことにしたの？"},
+     {"speaker": "Woman", "text": "そのつもりだったんだけど、やめたの。"},
+     {"speaker": "Man", "text": "高かった？"},
+     {"speaker": "Woman", "text": "値段は思ったより安かったよ。でも、今のパソコンを修理に出したら、すぐ直るって言われて。まだ三年しか使ってないし、もったいないから。"},
+     {"speaker": "Narrator", "text": "女の人はどうして新しいパソコンを買わないことにしましたか。"},
+     {"text": "**6番**"},
+     {"speaker": "Narrator", "text": "女の人と男の人が話しています。男の人は旅行で何が大変だったと言っていますか。"},
+     {"speaker": "Woman", "text": "北海道旅行、どうだった？"},
+     {"speaker": "Man", "text": "景色はきれいだったし、食べ物もおいしかったよ。"},
+     {"speaker": "Woman", "text": "寒かったでしょう。"},
+     {"speaker": "Man", "text": "寒いのは準備してたから大丈夫だったんだ。ただ、ホテルを予約したと思ってたら、日にちを間違えてて、一日目の夜、泊まるところを探すのが大変だったよ。"},
+     {"speaker": "Narrator", "text": "男の人は旅行で何が大変だったと言っていますか。"}
+    ]}
+   ]
+  },
+  {
+   "title": "Menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Dengar sekali, jawab, baru baca naskah.** Untuk setiap soal yang salah, cari di naskah kalimat yang membantah pilihanmu, dan tulis penanda yang terlewat (その前に, もう～しておいた, 実は…).",
+     "**Dikte bayangan.** Putar ulang satu percakapan dan ucapkan kalimatnya bersamaan dengan audio (shadowing). Ragam lisan (～てる, ～ちゃう, ～って) jadi akrab di telinga.",
+     "**Daftar tugas di kertas.** Untuk 課題理解, latih menulis daftar tugas singkat (コピー ✗, 部長 ✓) sambil mendengar."
+    ]},
+    {"type": "kotak", "title": "Periksa dirimu", "items": [
+     "Apakah kamu ingat SIAPA dan KAPAN dari pertanyaan sampai akhir percakapan?",
+     "Di ポイント理解, apakah kamu mengenali tebakan yang dibantah (～の？—ううん)?",
+     "Target: 10 dari 12 soal benar sebelum lanjut ke Unit 11."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題1 まず質問を聞いてください。それから話を聞いて、１から４の中から最もよいものを一つえらんでください。 — Artinya: dengarkan dulu pertanyaannya, lalu dengarkan percakapannya, dan pilih jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "1番 (1) 会議室を予約する (2) 資料をコピーする (3) 部長のメールを見て資料を直す (4) お客さんに電話する ____",
+    "2番 (1) お弁当とノート (2) ノートとペンと帽子 (3) カメラと帽子 (4) ヘルメットとノート ____",
+    "3番 (1) 青いシャツのMとネクタイ一本 (2) 白いシャツのLとネクタイ一本 (3) 青いシャツのMとネクタイ二本 (4) 白いシャツのMとネクタイ二本 ____",
+    "4番 (1) ケーキを取りに行く (2) 花を買いに行く (3) 部屋を掃除する (4) 料理を作る ____",
+    "5番 (1) 用紙に住所を書く (2) 番号札を取る (3) 三番の窓口に行く (4) 在留カードを見せる ____",
+    "6番 (1) テーマを決める (2) レポートを書いて出す (3) 内容をまとめてメールで送る (4) 本のリストを出す ____"
+   ]
+  },
+  {
+   "prompt": "問題2 まず質問を聞いてください。そのあと、選択肢を読んでください。それから話を聞いて、最もよいものを一つえらんでください。 — Artinya: dengarkan pertanyaannya, baca pilihannya, lalu dengarkan percakapannya dan pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "1番 (1) 駅から遠いから (2) 家賃が上がったから (3) 隣の部屋がうるさいから (4) 会社が変わったから ____",
+    "2番 (1) 昔の友だちに会えたこと (2) 料理がおいしかったこと (3) 音楽が生演奏だったこと (4) 会場がきれいだったこと ____",
+    "3番 (1) 仕事がつまらなかったから (2) 店の人が厳しかったから (3) 時給が安かったから (4) 授業が増えて時間がなくなるから ____",
+    "4番 (1) 七時 (2) 七時十分 (3) 七時二十分 (4) 七時半 ____",
+    "5番 (1) 値段が高かったから (2) 今のパソコンが直ると分かったから (3) ほしい色がなかったから (4) 店が閉まっていたから ____",
+    "6番 (1) 寒かったこと (2) 泊まるところを探したこと (3) 食べ物が合わなかったこと (4) 道に迷ったこと ____"
+   ]
+  },
+  {
+   "prompt": "Penanda dalam percakapan. Pilih makna yang paling tepat untuk ungkapan yang sering muncul di 聴解 N3.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "「実は、～」 dalam percakapan ポイント理解 biasanya mengawali … (1) alasan yang sebenarnya (2) ralat angka (3) salam penutup (4) pertanyaan baru ____",
+    "「その前に、～てください」 berarti tindakan itu harus … (1) dilakukan sesudahnya (2) dilakukan lebih dulu (3) tidak perlu dilakukan (4) sudah dilakukan orang lain ____",
+    "「それは私がもうしておいたから大丈夫」 berarti tugas itu … (1) harus dikerjakan lawan bicara (2) dikerjakan besok (3) sudah selesai, tidak perlu dikerjakan lagi (4) dibatalkan atasan ____",
+    "「あ、やっぱり～」 biasanya menandai … (1) persetujuan (2) pertanyaan (3) salam (4) perubahan keputusan ____"
+   ]
+  }
+ ],
+ "answers": [
+  "3 — 2 — 1 — 4 — 2 — 3",
+  "3 — 1 — 4 — 3 — 2 — 2",
+  "1 — 2 — 3 — 4"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 (課題理解)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3", "*コピーする前に、まずそれを確認して直してね*. Ruang rapat sudah dipesan (もう予約しました); telepon ke klien sudah dilakukan wanita (*私がもうしておいた*). Fotokopi baru SESUDAH OK dari manajer."],
+     ["2", "2", "Bekal: *いりません*. Kamera: *写真が禁止*. Helm: *貸してくれます*. Yang wajib: *ノートとペンは忘れないで* + *帽子をかぶってきて*."],
+     ["3", "1", "Putih ukuran M tidak ada → *青のMにします*. Dasi: *二本ください。あ、やっぱり一本でいいです* — やっぱり mengubah keputusan."],
+     ["4", "4", "Kue diambil jam 6 (*そのあとで*); bunga dibeli kakak; bersih-bersih diambil alih pria (*僕がやるよ*). Wanita: *私は料理を始めるね*."],
+     ["5", "2", "Urutan resmi: isi formulir → loket 3. Tapi *その前に…番号札を取って* dan dikonfirmasi *先に取っておいたほうがいい*. (1) adalah langkah yang disebut PERTAMA, tapi bukan yang dilakukan pertama."],
+     ["6", "3", "*金曜日までに、まず書く内容を簡単にまとめて、メールで送って*. (2) tenggatnya bulan depan; (4) diserahkan bersama laporan; (1) sudah selesai."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 (ポイント理解)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3", "Penanda 実は → *隣の部屋の人が夜遅くまで音楽を聞いてて、全然眠れない*. Sewa dibantah (*ううん*); stasiun justru dekat."],
+     ["2", "1", "*でも何より…十年ぶりに会えたのがうれしかった*. Makanan dan musik disebut baik, tapi 何より menunjukkan yang paling."],
+     ["3", "4", "*来月から授業が増えて、夕方の時間が全然なくなっちゃう*. (3) tebakan pria, dibantah (*悪くなかったよ*); (1)(2) dibantah di kalimat pertama wanita."],
+     ["4", "3", "Sekarang 6:50 + ± 30 menit = sekitar 7:20. (1) jam janji; 二十分 adalah waktu normal — pengecoh angka."],
+     ["5", "2", "*修理に出したら、すぐ直るって言われて* + *もったいない*. (1) dibantah: *思ったより安かった*."],
+     ["6", "2", "*ただ…泊まるところを探すのが大変だった*. Dingin dibantah (*準備してたから大丈夫*). ただ menandai masalah yang sebenarnya."]
+    ]},
+    {"type": "sub", "text": "Latihan 3"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan"], "rows": [
+     ["1", "1", "実は membuka penjelasan yang sebenarnya, sesudah tebakan lawan bicara dibantah."],
+     ["2", "2", "その前に memindahkan tindakan ke urutan PERTAMA."],
+     ["3", "3", "もう～しておいた = sudah dikerjakan sebelumnya; coret dari daftar."],
+     ["4", "4", "やっぱり di tengah keputusan = berubah pikiran; keputusan sesudahnya yang berlaku."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "課題理解: tulis daftar tugas pendek dan coret yang sudah selesai, dikerjakan orang lain, atau tidak perlu. Jawaban = tugas yang tersisa di urutan yang ditanyakan.",
+     "ポイント理解: tebakan lawan bicara yang dibantah (～の？—ううん) adalah pengecoh. Alasan sebenarnya datang sesudah 実は、ただ、でも、何より.",
+     "Untuk angka, tulis dan hitung. Angka yang disebut pertama jarang menjadi jawaban."
+    ]}
+   ]
+  }
+ ]
+}

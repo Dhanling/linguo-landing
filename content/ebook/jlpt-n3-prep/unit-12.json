@@ -1,0 +1,225 @@
+{
+ "jenis": "testprep",
+ "skill": "模擬試験 · ミニ模試",
+ "title": "Tes latihan mini lengkap",
+ "title_target": "JLPT N3 ミニ模試 — 言語知識・読解・聴解",
+ "goal": "Mengerjakan semua bagian JLPT N3 dalam skala kecil (20 soal, ± 40 menit) dengan urutan dan aturan waktu ujian asli, lalu memperkirakan posisi skormu di tiap bagian penilaian.",
+ "bekal": [
+  "merasakan perpindahan antarsesi: kosakata → tata bahasa & membaca dalam satu timer → mendengar sekali",
+  "memperkirakan skor tiap bagian penilaian (言語知識・読解・聴解) dan membandingkannya dengan batas 19 dan total 95",
+  "menentukan unit mana yang harus diulang sebelum hari ujian"
+ ],
+ "sections": [
+  {
+   "title": "Petunjuk tes mini",
+   "blocks": [
+    {"type": "p", "text": "Tes ini memuat semua bagian JLPT N3 dengan jumlah soal yang diperkecil. Kerjakan dalam SATU duduk, dengan timer, di meja tanpa kamus dan tanpa ponsel. Pakai pensil dan kertas untuk mencatat — seperti di ruang ujian."},
+    {"type": "tabel", "head": ["Sesi (ujian asli)", "Di tes mini", "Waktu tes mini", "Latihan"], "rows": [
+     ["言語知識（文字・語彙）, 30 menit", "6 soal: 漢字読み 2, 表記 1, 文脈規定 2, 用法 1", "5 menit", "Latihan 1"],
+     ["言語知識（文法）・読解, 70 menit", "8 soal: 文法 4 (termasuk 1 soal ★), 読解 4", "20 menit — SATU timer untuk keduanya", "Latihan 2 dan 3"],
+     ["聴解, ± 40 menit", "6 soal: 課題理解, ポイント理解, 概要理解, 発話表現, 即時応答 ×2", "± 10 menit (sepanjang audio)", "Latihan 4 dan 5"]
+    ]},
+    {"type": "kotak", "title": "Aturan main", "items": [
+     "Untuk sesi kedua, mulai timer 20 menit SEKALI dan kerjakan tata bahasa dan membaca di dalamnya. Ini latihan terpenting tes mini: membagi waktu antara 文法 dan 読解.",
+     "Untuk 聴解, putar audionya sekali tanpa jeda dan jangan membaca naskahnya. Jawab tiap soal sebelum soal berikutnya dimulai.",
+     "Jangan melihat kunci sebelum ketiga sesi selesai. Hitung jumlah benar per sesi, lalu lihat tabel perkiraan skor di bagian terakhir."
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan sesi 2: 読解",
+   "blocks": [
+    {"type": "passage", "title": "読解 1　メモ", "paragraphs": [
+     "田中さんへ",
+     "さっき、ABC商事の木村様から電話がありました。明日の打ち合わせを、午後三時から四時に変えてほしいそうです。木村様は今日は会社にいらっしゃらないので、明日の朝十時までに木村様の携帯電話に連絡してください。番号は机の上のメモに書いておきました。",
+     "鈴木"
+    ]},
+    {"type": "passage", "title": "読解 2　作文「静かな電車」", "paragraphs": [
+     "日本で生活を始めたとき、一番驚いたのは電車の中が静かなことだった。私の国では、電車の中で電話をしたり、大きな声で話したりするのは普通のことだ。最初は、日本人は冷たいのかと思った。",
+     "しかし、しばらく住んでみて、考えが変わった。朝の電車には、疲れて少しでも休みたい人や、本を読んで集中したい人がたくさん乗っている。静かにするのは、冷たいからではなく、周りの人の時間を大切にしているからなのだと分かった。今では私も、電車の中では電話をしないようにしている。"
+    ]},
+    {"type": "sub", "text": "読解 3　さくら料理教室（体験レッスン）"},
+    {"type": "tabel", "head": ["コース", "曜日", "時間", "料金（1回）"], "rows": [
+     ["和食", "火曜日", "18:30～20:30", "3,000円"],
+     ["パン", "土曜日", "10:00～12:00", "2,500円"],
+     ["お菓子", "日曜日", "14:00～16:00", "2,800円"]
+    ]},
+    {"type": "list", "items": [
+     "初めての方は、1回目の料金が半額になります。",
+     "材料費は料金に含まれています。",
+     "エプロンをお持ちください。"
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/jlpt-n3-prep/unit-12.mp3", "title": "聴解 問題1・問題2・問題3", "lines": [
+     {"text": "**問題1**"},
+     {"speaker": "Narrator", "text": "大学で男の学生と女の学生が話しています。女の学生はこのあと、まず何をしますか。"},
+     {"speaker": "Man", "text": "明日の発表の準備、できた？"},
+     {"speaker": "Woman", "text": "スライドはできたんですけど、まだ練習していなくて。"},
+     {"speaker": "Man", "text": "じゃあ、今から一回練習してみたら？僕が聞くよ。"},
+     {"speaker": "Woman", "text": "ありがとうございます。あ、でもその前に、先生にスライドをメールで送らないといけないんです。今日の五時までなので。"},
+     {"speaker": "Man", "text": "今、四時半だよ。急いだほうがいいね。"},
+     {"speaker": "Woman", "text": "はい、すぐ送ります。練習はそのあとでお願いします。"},
+     {"speaker": "Narrator", "text": "女の学生はこのあと、まず何をしますか。"},
+     {"text": "**問題2**"},
+     {"speaker": "Narrator", "text": "女の人と男の人が話しています。男の人はどうして遅れましたか。"},
+     {"speaker": "Woman", "text": "遅かったね。道、混んでた？"},
+     {"speaker": "Man", "text": "ううん、道はすいてたんだけど、家を出てから、スマホを忘れたことに気がついて、取りに戻ったんだ。"},
+     {"speaker": "Woman", "text": "そうだったんだ。"},
+     {"speaker": "Narrator", "text": "男の人はどうして遅れましたか。"},
+     {"text": "**問題3**"},
+     {"speaker": "Narrator", "text": "テレビで男の人が話しています。"},
+     {"speaker": "Man", "text": "最近、自分の家で野菜を育てる人が増えています。広い庭がなくても大丈夫です。ベランダで小さなプランターを使えば、トマトやハーブなどを簡単に育てることができます。毎日水をやるだけで、一か月ほどで食べられるものもあります。自分で育てた野菜は、店で買ったものよりおいしく感じるという人も多いです。"},
+     {"speaker": "Narrator", "text": "男の人は何について話していますか。"},
+     {"speaker": "Narrator", "text": "1、庭の広い家の選び方。2、店で野菜を安く買う方法。3、トマトを使った料理の作り方。4、家で簡単に野菜を育てられること。"}
+    ]},
+    {"type": "transkrip", "title": "聴解 問題4・問題5", "lines": [
+     {"text": "**問題4**"},
+     {"speaker": "Narrator", "text": "友だちが重そうな荷物をたくさん持っています。何と言いますか。"},
+     {"speaker": "Woman", "text": "1、持ってもらえる？2、一つ持とうか。3、持ってくれてありがとう。"},
+     {"text": "**問題5　1番**"},
+     {"speaker": "Man", "text": "すみません、このいす、使ってもいいですか。"},
+     {"speaker": "Woman", "text": "1、はい、どうぞ。2、はい、使いました。3、いいえ、座ってください。"},
+     {"text": "**問題5　2番**"},
+     {"speaker": "Woman", "text": "昨日のテスト、もっと勉強しておけばよかった。"},
+     {"speaker": "Man", "text": "1、勉強してよかったね。2、次はがんばろうよ。3、テストはいつ？"}
+    ]}
+   ]
+  },
+  {
+   "title": "Perkiraan skor dan langkah sesudahnya",
+   "blocks": [
+    {"type": "p", "text": "JLPT memakai **skor berskala** (尺度得点), jadi jumlah benar tidak bisa diubah langsung menjadi skor resmi. Tabel di bawah adalah **perkiraan kasar** berdasarkan persentase benar, untuk memberi gambaran posisimu — bukan prediksi skor resmi, dan tes 20 soal jauh terlalu kecil untuk memberi angka pasti."},
+    {"type": "tabel", "head": ["Bagian penilaian", "Soal di tes mini", "Benar", "Perkiraan skor (0–60)"], "rows": [
+     ["言語知識（文字・語彙・文法）", "Latihan 1 + 2 = 10", "9–10 · 7–8 · 5–6 · 0–4", "± 50–60 · ± 38–49 · ± 26–37 · di bawah ± 25"],
+     ["読解", "Latihan 3 = 4", "4 · 3 · 2 · 0–1", "± 48–60 · ± 36–47 · ± 24–35 · di bawah ± 20"],
+     ["聴解", "Latihan 4 + 5 = 6", "6 · 5 · 4 · 3 · 0–2", "± 50–60 · ± 40–49 · ± 30–39 · ± 20–29 · di bawah ± 20"]
+    ]},
+    {"type": "kotak", "title": "Cara membaca hasilmu (perkiraan)", "items": [
+     "**Syarat lulus resmi**: total ≥ 95 dari 180 DAN tiap bagian ≥ 19. Sejak ujian Desember 2025, total ≥ 104 dicantumkan sebagai B1 di rapor; 95–103 sebagai A2.",
+     "**Bagian dengan perkiraan di bawah ± 25** adalah prioritas: satu bagian di bawah 19 menggagalkan ujian walau totalmu tinggi. Ulangi unitnya lebih dulu dari bagian lain.",
+     "**Targetkan cadangan.** Karena tes ini kecil, anggap dirimu aman hanya jika tiap bagian diperkirakan ± 35 ke atas dan totalnya ± 110 ke atas."
+    ]},
+    {"type": "tabel", "head": ["Kalau kamu salah di…", "Ulangi unit"], "rows": [
+     ["Latihan 1 (文字・語彙)", "Unit 1–4, dan tabel kosakata di lampiran"],
+     ["Latihan 2 (文法)", "Unit 5–6, dan daftar pola di lampiran"],
+     ["Latihan 3 (読解)", "Unit 7–9; latih membagi waktu 20/45 menit"],
+     ["Latihan 4–5 (聴解)", "Unit 10–11; shadowing naskah 15 menit per hari"]
+    ]},
+    {"type": "p", "text": "Kalau kamu ingin latihan dengan umpan balik langsung — terutama untuk mendengar dan ragam lisan — kelas Private Linguo bisa disesuaikan untuk persiapan JLPT N3."}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "言語知識（文字・語彙）　＿＿＿のことば・（　　）について、最もよいものを、１・２・３・４から一つえらんでください。 — Artinya: sesi kosakata; untuk tiap soal, pilih jawaban yang paling tepat dari 1–4 (kata yang digarisbawahi dicetak tebal, celah ditandai ____).",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "［漢字読み］この町の**人口**は少しずつ減っている。 (1) にんこう (2) じんこう (3) じんごう (4) ひとくち ____",
+    "［漢字読み］その話を聞いて、とても**驚いた**。 (1) おどろいた (2) おもいた (3) うなずいた (4) さわいた ____",
+    "［表記］この書類に名前を**きにゅう**してください。 (1) 記人 (2) 紀入 (3) 記入 (4) 起入 ____",
+    "［文脈規定］荷物が重かったので、駅員さんに運ぶのを____もらった。 (1) 片付けて (2) 届けて (3) 調べて (4) 手伝って",
+    "［文脈規定］先生の説明が早すぎて、____分からなかった。 (1) だんだん (2) よく (3) そろそろ (4) ずいぶん",
+    "［用法］**間に合う** — (1) この服はあなたによく間に合う。 (2) 駅で友だちと間に合った。 (3) 走ったので、電車に間に合った。 (4) 答えが間に合っているか確認した。 ____"
+   ]
+  },
+  {
+   "prompt": "言語知識（文法）　つぎの文の（　　）または ★ に入る最もよいものを、１・２・３・４から一つえらんでください。 — Artinya: sesi tata bahasa; pilih yang paling tepat untuk celah, atau nomor potongan yang jatuh di ★.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "日本に来た____は、納豆が食べられなかった。 (1) ばかりのころ (2) うちに (3) たびに (4) とおりに",
+    "このレポートは明日____出さなければならない。 (1) まで (2) までに (3) うちに (4) あいだ",
+    "雨が降りそうだから、かさを持って____。 (1) いるところだ (2) あるはずだ (3) もらうことだ (4) いったほうがいいよ",
+    "［★］駅前の ＿＿ ＿＿ ★ ＿＿ できるそうだ。 (1) 閉まった (2) あとに (3) 本屋が (4) 新しい店が ____"
+   ]
+  },
+  {
+   "prompt": "読解　「Bahan sesi 2」の文章（読解1～3）を読んで、質問に答えてください。 — Artinya: baca teks 読解 1–3 di bagian Bahan sesi 2, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（読解1）田中さんは何をしなければならないか。 (1) 今日中に木村様の会社に電話する (2) 明日の朝十時までに木村様の携帯電話に連絡する (3) 明日の午後三時に木村様に会う (4) 鈴木さんにメモを書く ____",
+    "（読解2）筆者は最初、日本の電車についてどう思ったか。 (1) 日本人は冷たいのかもしれない (2) 電車がとても便利だ (3) 電車で電話をしてもいい (4) 乗っている人が多すぎる ____",
+    "（読解2）筆者が分かったことは何か。 (1) 日本人は電車で話すのが嫌いだ (2) 朝の電車はすいている (3) 静かにするのは周りの人の時間を大切にするためだ (4) 筆者の国の電車のほうがいい ____",
+    "（読解3）アンさんは平日は夜七時まで仕事があるので、土曜日か日曜日に行きたい。初めて参加する。一番安いのはどのコースで、いくらか。 (1) 和食・1,500円 (2) パン・2,500円 (3) お菓子・1,400円 (4) パン・1,250円 ____"
+   ]
+  },
+  {
+   "prompt": "聴解　問題1～3　話を聞いて、１から４の中から最もよいものを一つえらんでください。 — Artinya: dengarkan audio (問題1–3), lalu pilih jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "問題1 (1) 発表の練習をする (2) 先生にスライドを送る (3) スライドを作る (4) 男の学生の発表を聞く ____",
+    "問題2 (1) 道が混んでいたから (2) 電車が遅れたから (3) スマホを取りに家に戻ったから (4) 寝坊したから ____",
+    "問題3（選択肢は音声のみ） ____"
+   ]
+  },
+  {
+   "prompt": "聴解　問題4・5　話を聞いて、１から３の中から最もよいものを一つえらんでください。 — Artinya: dengarkan audio (問題4–5), lalu pilih jawaban yang paling tepat dari 1–3.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3"],
+   "items": [
+    "問題4（友だちが重い荷物を持っている） ____",
+    "問題5　1番 ____",
+    "問題5　2番 ____"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 1 — 3 — 4 — 2 — 3",
+  "1 — 2 — 4 — 2",
+  "2 — 1 — 3 — 4",
+  "2 — 3 — 4",
+  "2 — 1 — 2"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 — 文字・語彙"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2 じんこう", "人 = じん, 口 = こう (on'yomi). (4) ひとくち adalah bacaan kun yang ada untuk 一口 — pengecoh \"kata sungguhan\". (3) menambah dakuten."],
+     ["2", "1 おどろいた", "驚く = terkejut. (3) うなずく = mengangguk; (4) さわぐ = ribut (bentuk lampaunya さわいだ, bukan さわいた)."],
+     ["3", "3 記入", "記 (言: menulis/mencatat) + 入. 紀, 起 hanya mirip bunyi/bentuk."],
+     ["4", "4 手伝って", "Membantu mengangkat barang → 運ぶのを手伝ってもらう. 届ける = mengantarkan; tidak berpasangan dengan 運ぶのを."],
+     ["5", "2 よく", "よく分からない = kurang paham. だんだん dan そろそろ tidak berpasangan dengan negatif seperti ini; ずいぶん butuh kata sifat."],
+     ["6", "3", "間に合う = sempat, keburu. (1) seharusnya 似合う; (2) 会った; (4) 合っている — tiga kata \"tetangga\"."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 — 文法"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1 ばかりのころ", "V-た + ばかりのころ = masa ketika baru saja. (2) うちに perlu keadaan yang akan berubah dan tidak menempel ke bentuk た di sini."],
+     ["2", "2 までに", "Tenggat satu titik waktu → までに. まで (sampai) untuk kegiatan yang berlangsung terus."],
+     ["3", "4 いったほうがいいよ", "Saran: sepertinya akan hujan → sebaiknya bawa payung. Pilihan lain tidak menempel wajar ke 持って atau maknanya tidak nyambung."],
+     ["4", "2 あとに", "本屋が 閉まった あとに 新しい店が (3-1-2-4) できるそうだ. ★ di kotak ketiga = あとに."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 — 読解"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "*明日の朝十時までに木村様の携帯電話に連絡してください*. (1) Kimura tidak di kantor hari ini; (3) 三時 adalah jam LAMA yang ingin diubah ke 四時."],
+     ["2", "1", "*最初は、日本人は冷たいのかと思った*."],
+     ["3", "3", "*冷たいからではなく、周りの人の時間を大切にしているから*. (1) terlalu jauh — tidak ditulis bahwa orang Jepang benci bicara."],
+     ["4", "4", "Akhir pekan: roti (Sabtu) 2.500 atau kue (Minggu) 2.800. Peserta pertama: setengah harga → roti 1.250. (1) masakan Jepang hari Selasa malam, bentrok kerja; (2) lupa potongan."]
+    ]},
+    {"type": "sub", "text": "Latihan 4–5 — 聴解"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["問題1", "2", "*その前に、先生にスライドをメールで送らないといけない* + *練習はそのあとで*. (1) usul pria, ditunda."],
+     ["問題2", "3", "Jalan macet dibantah (*ううん、道はすいてた*). Alasan: kembali mengambil ponsel."],
+     ["問題3", "4", "Tema yang diulang: menanam sayur di rumah dengan mudah. (3) tomat hanya contoh."],
+     ["問題4", "2", "Menawarkan bantuan → 持とうか. (1) meminta dibawakan — arah terbalik; (3) berterima kasih atas hal yang belum terjadi."],
+     ["問題5-1", "1", "Meminta izin memakai → はい、どうぞ."],
+     ["問題5-2", "2", "～ばよかった = menyesal; hibur dan beri semangat. (1) kebalikan situasinya."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Hitung benar per bagian penilaian, bukan total saja: satu bagian di bawah batas 19 menggagalkan ujian.",
+     "Soal yang salah di tes mini menunjuk unit yang harus diulang — lihat tabel \"Kalau kamu salah di…\".",
+     "Ulangi tes mini ini 1–2 minggu sebelum ujian dengan timer yang sama, lalu kerjakan contoh soal resmi dari situs JLPT sebagai pemanasan terakhir."
+    ]}
+   ]
+  }
+ ]
+}

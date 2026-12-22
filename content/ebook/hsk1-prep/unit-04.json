@@ -1,0 +1,534 @@
+{
+ "jenis": "testprep",
+ "skill": "LISTENING · 听力 第二部分",
+ "title": "Listening 第二部分: dengar pertanyaan, pilih jawaban",
+ "title_target": "听问题，选择正确回答 — soal 6–10",
+ "goal": "Menjawab pertanyaan pendek yang hanya terdengar (tanpa teks) dengan memilih tanggapan yang paling wajar, berpegang pada kata tanyanya — bukan pada kata yang kebetulan terdengar sama dengan pilihan jawaban.",
+ "bekal": [
+  "mengenali kata tanya dalam pertanyaan dan menentukan jenis jawaban yang diminta",
+  "membaca tiga pilihan jawaban (hanzi + pinyin) sebelum audio dan mengelompokkannya per jenis",
+  "menolak pilihan yang mengulang kata dari pertanyaan tapi tidak menjawabnya"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Instruksi audionya: **[听|tīng][问题|wèntí]，[选择|xuǎnzé][正确|zhèngquè][回答|huídá]。[每题|Měi tí][听|tīng][两|liǎng][次|cì]。** — dengarkan pertanyaan, pilih jawaban yang benar, tiap soal dua kali. Di HSK 3.0 bagian ini sama sekali baru: di format lama tidak ada soal berbentuk pertanyaan → jawaban di Listening HSK 1."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Yang kamu dengar: **satu pertanyaan pendek**, diucapkan seorang penutur lalu diulang (di contoh resmi, putaran kedua diucapkan penutur yang lain).",
+      "Yang tercetak: **tiga pilihan jawaban** A, B, C berupa kata atau frasa pendek, dengan pinyin di atas hanzi.",
+      "Tugasmu: memilih tanggapan yang **wajar dan menjawab** pertanyaan itu."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Jawaban yang benar tidak selalu langsung. Kalau seseorang bertanya *Kamu bisa menyetir?*, jawaban yang wajar bisa [会|huì], [不|bú][会|huì], atau [会|huì][一点儿|yìdiǎnr]. Kalau ditanya cara membaca sebuah aksara, jawaban *aku juga tidak tahu* tetap tanggapan yang sah. Pegang prinsip ini: **apakah kalimat ini masuk akal sebagai balasan?**"
+    }
+   ]
+  },
+  {
+   "title": "Strategi: pilihan dulu, lalu kata tanya",
+   "blocks": [
+    {
+     "type": "kotak",
+     "title": "Langkah untuk tiap soal",
+     "items": [
+      "**1. Baca tiga pilihan sebelum audio** dan beri label jenisnya: *waktu*, *tempat*, *orang*, *angka*, *ya/tidak*, *cara*, *penilaian*. Contoh: [十二|shí'èr][点|diǎn] → waktu; [在|zài][桌子|zhuōzi][上|shàng] → tempat; [很|hěn][便宜|piányi] → penilaian.",
+      "**2. Putaran pertama: cari kata tanya.** [几点|jǐ diǎn] → waktu. [哪儿|nǎr] → tempat. [怎么|zěnme] → cara. [怎么样|zěnmeyàng] → penilaian. [吗|ma] → ya/tidak (atau jawaban sejenis).",
+      "**3. Cocokkan jenisnya.** Biasanya hanya satu pilihan yang jenisnya cocok dengan kata tanya. Putaran kedua untuk memastikan."
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata tanya yang terdengar",
+      "Jenis jawaban",
+      "Contoh jawaban sah"
+     ],
+     "rows": [
+      [
+       "[什么|shénme]",
+       "benda atau kegiatan",
+       "[喝|hē][茶|chá] · [看|kàn][书|shū]"
+      ],
+      [
+       "[谁|shéi]",
+       "orang",
+       "[我|wǒ][妈妈|māma] · [王老师|Wáng lǎoshī]"
+      ],
+      [
+       "[哪儿|nǎr] · [哪里|nǎlǐ] · [在|zài][哪儿|nǎr]",
+       "tempat",
+       "[在|zài][学校|xuéxiào] · [前边|qiánbian]"
+      ],
+      [
+       "[几点|jǐ diǎn] · [什么|shénme][时候|shíhou]",
+       "waktu",
+       "[八|bā][点|diǎn][半|bàn] · [明天|míngtiān][上午|shàngwǔ]"
+      ],
+      [
+       "[几|jǐ] + kata bantu · [多少|duōshao]",
+       "angka/jumlah",
+       "[五|wǔ][口|kǒu][人|rén] · [二十|èrshí][块|kuài]"
+      ],
+      [
+       "[多大|duō dà]",
+       "umur",
+       "[十|shí][岁|suì] · [二十|èrshí][岁|suì]"
+      ],
+      [
+       "[怎么|zěnme]",
+       "cara",
+       "[坐|zuò][出租车|chūzūchē] · [开车|kāichē]"
+      ],
+      [
+       "[怎么样|zěnmeyàng]",
+       "penilaian/keadaan",
+       "[很|hěn][好|hǎo] · [非常|fēicháng][热|rè] · [太|tài][贵|guì][了|le]"
+      ],
+      [
+       "… [吗|ma]？",
+       "ya/tidak atau tanggapan sejenis",
+       "[是|shì] · [不|bú][是|shì] · [会|huì][一点儿|yìdiǎnr] · [不|bú][认识|rènshi]"
+      ],
+      [
+       "… [呢|ne]？ (tanpa konteks lain)",
+       "di mana benda/orang itu",
+       "[在|zài][桌子|zhuōzi][上|shàng] · [在|zài][家|jiā]"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Jebakan khas"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Pilihan yang mengulang kata dari pertanyaan.** Ditanya [你|nǐ][今天|jīntiān][去|qù][医院|yīyuàn][吗|ma]？, pilihan [医院|yīyuàn][很|hěn][大|dà] memakai kata [医院|yīyuàn] tapi tidak menjawab. Kata yang sama bukan petunjuk; jenis jawaban yang petunjuk.",
+      "**Jenis yang mirip:** [几点|jǐ diǎn] (jam) vs [星期|xīngqī][几|jǐ] (hari) vs [几|jǐ][个|gè][小时|xiǎoshí] (lama). Ketiganya bisa muncul sebagai pilihan sekaligus.",
+      "**Ya/tidak tidak harus [是|shì].** Untuk [你|nǐ][会|huì]…[吗|ma] jawabannya [会|huì]/[不|bú][会|huì]; untuk [你|nǐ][有|yǒu]…[吗|ma] jawabannya [有|yǒu]/[没有|méiyǒu]; untuk [你|nǐ][认识|rènshi]…[吗|ma] jawabannya [认识|rènshi]/[不|bú][认识|rènshi]."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "transkrip", "title": "Cuplikan: tiga pertanyaan contoh",
+     "lines": [
+      {
+       "speaker": "Woman",
+       "text": "你家在哪儿？"
+      },
+      {
+       "speaker": "Man",
+       "text": "你妈妈是老师吗？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "这件衣服怎么样？"
+      }
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Pertanyaan",
+      "Pilihan",
+      "Jawaban & alasan"
+     ],
+     "rows": [
+      [
+       "[你|Nǐ][家|jiā][在|zài][哪儿|nǎr]？",
+       "A [三|sān][口|kǒu][人|rén] · B [在|zài][医院|yīyuàn][后边|hòubian] · C [很|hěn][大|dà]",
+       "**B** — [哪儿|nǎr] meminta tempat. A menjawab *berapa orang* ([几|jǐ][口|kǒu][人|rén]), C menjawab *seperti apa* ([怎么样|zěnmeyàng]); keduanya memakai topik [家|jiā], tapi bukan jenis yang diminta."
+      ],
+      [
+       "[你|Nǐ][妈妈|māma][是|shì][老师|lǎoshī][吗|ma]？",
+       "A [不|bú][是|shì]，[她|tā][是|shì][医生|yīshēng] · B [她|tā][叫|jiào][王丽|Wáng Lì] · C [在|zài][学校|xuéxiào]",
+       "**A** — [是|shì]…[吗|ma] dijawab [是|shì]/[不|bú][是|shì]. C memakai kata [学校|xuéxiào] yang berhubungan dengan guru, tapi menjawab *di mana*."
+      ],
+      [
+       "[这|Zhè][件|jiàn][衣服|yīfu][怎么样|zěnmeyàng]？",
+       "A [一|yì][百|bǎi][块|kuài] · B [我|wǒ][很|hěn][喜欢|xǐhuan] · C [两|liǎng][件|jiàn]",
+       "**B** — [怎么样|zěnmeyàng] meminta penilaian. A menjawab harga ([多少|duōshao][钱|qián]), C jumlah ([几|jǐ][件|jiàn])."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tanggapan sehari-hari yang wajib hafal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sebagian soal bagian ini (dan Reading [第二|dì-èr][部分|bùfen]) menguji tanggapan sosial yang tetap. Pasangan ini harus otomatis."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Yang dikatakan",
+      "Tanggapan",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[谢谢|Xièxie]！",
+       "[不客气|Bú kèqi]。",
+       "Terima kasih! — Sama-sama."
+      ],
+      [
+       "[对不起|Duìbuqǐ]！",
+       "[没关系|Méi guānxi]。 · [没事|méishì]。",
+       "Maaf! — Tidak apa-apa."
+      ],
+      [
+       "[你好|Nǐ hǎo]！",
+       "[你好|Nǐ hǎo]！",
+       "Halo! — Halo!"
+      ],
+      [
+       "[再见|Zàijiàn]！",
+       "[再见|Zàijiàn]！ · [明天|míngtiān][见|jiàn]！",
+       "Sampai jumpa! — Sampai jumpa besok!"
+      ],
+      [
+       "[认识|Rènshi][你|nǐ][很|hěn][高兴|gāoxìng]。",
+       "[我|Wǒ][也|yě][很|hěn][高兴|gāoxìng]。",
+       "Senang kenal kamu. — Aku juga senang."
+      ],
+      [
+       "[喂|Wèi]，[你好|nǐ hǎo]！",
+       "[你好|Nǐ hǎo]，[请问|qǐngwèn][你|nǐ][找|zhǎo][谁|shéi]？",
+       "Halo (telepon)! — Halo, mau bicara dengan siapa?"
+      ],
+      [
+       "[你|Nǐ][怎么了|zěnme le]？",
+       "[我|Wǒ][生病|shēngbìng][了|le]。 · [我|wǒ][有点儿|yǒudiǎnr][冷|lěng]。",
+       "Kamu kenapa? — Aku sakit. Aku agak kedinginan."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Baca tiga pilihan soal 1 di Latihan 1, putar audionya, dan kerjakan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."
+    },
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/hsk1-prep/unit-04.mp3", "title": "Unit 4 · Listening 第二部分, soal 1 sampai 10",
+     "lines": [
+      {
+       "speaker": "Narrator",
+       "text": "听问题，选择正确回答。每题听两次。"
+      },
+      {
+       "text": "**第一题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你喜欢喝什么？"
+      },
+      {
+       "speaker": "Man",
+       "text": "你喜欢喝什么？"
+      },
+      {
+       "text": "**第二题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "你今年多大了？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你今年多大了？"
+      },
+      {
+       "text": "**第三题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你爸爸做什么工作？"
+      },
+      {
+       "speaker": "Man",
+       "text": "你爸爸做什么工作？"
+      },
+      {
+       "text": "**第四题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "明天天气怎么样？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "明天天气怎么样？"
+      },
+      {
+       "text": "**第五题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "我的手机呢？"
+      },
+      {
+       "speaker": "Man",
+       "text": "我的手机呢？"
+      },
+      {
+       "text": "**第六题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "你怎么去医院？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你怎么去医院？"
+      },
+      {
+       "text": "**第七题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "这个汉字你认识吗？"
+      },
+      {
+       "speaker": "Man",
+       "text": "这个汉字你认识吗？"
+      },
+      {
+       "text": "**第八题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "你们几点下课？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你们几点下课？"
+      },
+      {
+       "text": "**第九题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你会做饭吗？"
+      },
+      {
+       "speaker": "Man",
+       "text": "你会做饭吗？"
+      },
+      {
+       "text": "**第十题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "喂，请问王老师在吗？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "喂，请问王老师在吗？"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[听|Tīng][问题|wèntí]，[选择|xuǎnzé][正确|zhèngquè][回答|huídá]。 — Artinya: dengarkan pertanyaan, pilih jawaban yang benar (naskah: *Unit 4 · Listening [第二|dì-èr][部分|bùfen]*).",
+   "tipe": "isian",
+   "pilihan": [
+    "A",
+    "B",
+    "C"
+   ],
+   "items": [
+    "____ (A) [喝|hē][茶|chá] (B) [很多|hěn duō] (C) [在|zài][家|jiā]",
+    "____ (A) [三|sān][月|yuè] (B) [二十|èrshí][岁|suì] (C) [两个|liǎng gè][人|rén]",
+    "____ (A) [他|tā][很|hěn][忙|máng] (B) [在|zài][中国|Zhōngguó] (C) [他|tā][是|shì][医生|yīshēng]",
+    "____ (A) [星期四|xīngqīsì] (B) [会|huì][下雨|xià yǔ] (C) [坐|zuò][飞机|fēijī]",
+    "____ (A) [在|zài][桌子|zhuōzi][上|shàng] (B) [很|hěn][便宜|piányi] (C) [三|sān][百|bǎi][块|kuài]",
+    "____ (A) [我|wǒ][生病|shēngbìng][了|le] (B) [下午|xiàwǔ][去|qù] (C) [坐|zuò][出租车|chūzūchē]",
+    "____ (A) [是|shì][汉语|Hànyǔ] (B) [我|wǒ][是|shì][学生|xuéshēng] (C) [不|bú][认识|rènshi]",
+    "____ (A) [十二|shí'èr][点|diǎn] (B) [星期五|xīngqīwǔ] (C) [两个|liǎng gè][小时|xiǎoshí]",
+    "____ (A) [很|hěn][好吃|hǎochī] (B) [会|huì][一点儿|yìdiǎnr] (C) [在|zài][饭店|fàndiàn]",
+    "____ (A) [她|tā][在|zài][上课|shàngkè] (B) [老师|lǎoshī][很|hěn][好|hǎo] (C) [不客气|bú kèqi]"
+   ]
+  },
+  {
+   "prompt": "Pertanyaan berikut meminta jawaban jenis apa? (A) tempat (B) waktu (C) orang (D) penilaian",
+   "tipe": "isian",
+   "pilihan": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "items": [
+    "[你|Nǐ][住|zhù][哪儿|nǎr]？ ____",
+    "[这个|Zhège][电影|diànyǐng][怎么样|zěnmeyàng]？ ____",
+    "[你|Nǐ][什么|shénme][时候|shíhou][去|qù][北京|Běijīng]？ ____",
+    "[那个|Nàge][女士|nǚshì][是|shì][谁|shéi]？ ____",
+    "[你|Nǐ][的|de][书|shū][在|zài][哪里|nǎlǐ]？ ____"
+   ]
+  },
+  {
+   "prompt": "Pilih tanggapan yang paling wajar.",
+   "tipe": "isian",
+   "pilihan": [
+    "A",
+    "B",
+    "C"
+   ],
+   "items": [
+    "[对不起|Duìbuqǐ]，[我|wǒ][来|lái][晚|wǎn][了|le]。 ____ (A) [不客气|bú kèqi] (B) [没关系|méi guānxi] (C) [再见|zàijiàn]",
+    "[谢谢|Xièxie][你|nǐ][的|de][苹果|píngguǒ]！ ____ (A) [不客气|bú kèqi] (B) [对不起|duìbuqǐ] (C) [很|hěn][好吃|hǎochī]",
+    "[你|Nǐ][明天|míngtiān][来|lái][不|bu][来|lái]？ ____ (A) [明天|míngtiān][星期六|xīngqīliù] (B) [我|wǒ][很|hěn][高兴|gāoxìng] (C) [不|bù][来|lái]，[我|wǒ][很|hěn][忙|máng]",
+    "[你|Nǐ][认识|rènshi][他|tā][吗|ma]？ ____ (A) [他|tā][是|shì][中国人|Zhōngguó rén] (B) [认识|rènshi]，[他|tā][是|shì][我|wǒ][同学|tóngxué] (C) [我|wǒ][叫|jiào][大卫|Dàwèi]",
+    "[我们|Wǒmen][去|qù][看|kàn][电影|diànyǐng]，[怎么样|zěnmeyàng]？ ____ (A) [好的|hǎo de]，[几点|jǐ diǎn][去|qù]？ (B) [电影院|diànyǐngyuàn][很|hěn][大|dà] (C) [我|wǒ][看见|kànjiàn][了|le]"
+   ]
+  }
+ ],
+ "answers": [
+  "A — B — C — B — A — C — C — A — B — A",
+  "A — D — B — C — A",
+  "B — A — C — B — A"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1.1",
+       "A",
+       "*[你|nǐ][喜欢|xǐhuan][喝|hē][什么|shénme]？* — [什么|shénme] + [喝|hē] → minuman. B ([很多|hěn duō]) menjawab jumlah, C ([在|zài][家|jiā]) tempat."
+      ],
+      [
+       "1.2",
+       "B",
+       "*[多大|duō dà][了|le]* menanyakan umur → [二十|èrshí][岁|suì]. A bulan, C jumlah orang — dua-duanya angka, tapi bukan umur."
+      ],
+      [
+       "1.3",
+       "C",
+       "*[做|zuò][什么|shénme][工作|gōngzuò]* → pekerjaan → [他|tā][是|shì][医生|yīshēng]. A ([他|tā][很|hěn][忙|máng]) bercerita soal pekerjaan tapi tidak menyebut apa pekerjaannya; B tempat."
+      ],
+      [
+       "1.4",
+       "B",
+       "*[天气|tiānqì][怎么样|zěnmeyàng]* → keadaan cuaca → [会|huì][下雨|xià yǔ]. A hari, C kendaraan."
+      ],
+      [
+       "1.5",
+       "A",
+       "*[我|wǒ][的|de][手机|shǒujī][呢|ne]？* tanpa konteks lain = di mana ponselku → tempat. B dan C membicarakan ponsel (murah, harga), tapi tidak menjawab."
+      ],
+      [
+       "1.6",
+       "C",
+       "*[怎么|zěnme][去|qù]* → cara pergi → [坐|zuò][出租车|chūzūchē]. A alasan pergi, B waktu pergi; keduanya cocok dengan [去|qù][医院|yīyuàn] tapi bukan dengan [怎么|zěnme]."
+      ],
+      [
+       "1.7",
+       "C",
+       "*[你|nǐ][认识|rènshi][吗|ma]* → [认识|rènshi] / [不|bú][认识|rènshi]. A dan B memakai [是|shì] dan kata yang terdengar mirip konteksnya ([汉语|Hànyǔ], [学生|xuéshēng]) tapi tidak menjawab."
+      ],
+      [
+       "1.8",
+       "A",
+       "*[几点|jǐ diǎn]* → jam → [十二|shí'èr][点|diǎn]. B hari ([星期|xīngqī][几|jǐ]), C lama ([几|jǐ][个|gè][小时|xiǎoshí]) — tiga jenis waktu yang sengaja disandingkan."
+      ],
+      [
+       "1.9",
+       "B",
+       "*[你|nǐ][会|huì]…[吗|ma]* → [会|huì] / [不|bú][会|huì] / [会|huì][一点儿|yìdiǎnr]. A ([很|hěn][好吃|hǎochī]) menilai masakan, bukan kemampuan; C tempat."
+      ],
+      [
+       "1.10",
+       "A",
+       "Telepon: *[王老师|Wáng lǎoshī][在|zài][吗|ma]？* (Apakah Bu Wang ada?). [她|tā][在|zài][上课|shàngkè] = sedang mengajar, artinya tidak bisa dihubungi sekarang — jawaban tidak langsung yang wajar. B menilai guru, C tanggapan untuk terima kasih."
+      ],
+      [
+       "2.1",
+       "A",
+       "[哪儿|nǎr] → tempat."
+      ],
+      [
+       "2.2",
+       "D",
+       "[怎么样|zěnmeyàng] → penilaian."
+      ],
+      [
+       "2.3",
+       "B",
+       "[什么|shénme][时候|shíhou] → waktu."
+      ],
+      [
+       "2.4",
+       "C",
+       "[谁|shéi] → orang."
+      ],
+      [
+       "2.5",
+       "A",
+       "[在|zài][哪里|nǎlǐ] → tempat."
+      ],
+      [
+       "3.1",
+       "B",
+       "Permintaan maaf ([对不起|duìbuqǐ]) → [没关系|méi guānxi]. [不客气|bú kèqi] untuk terima kasih."
+      ],
+      [
+       "3.2",
+       "A",
+       "Terima kasih → [不客气|bú kèqi]. C menilai apelnya — mungkin diucapkan, tapi bukan tanggapan atas *terima kasih*."
+      ],
+      [
+       "3.3",
+       "C",
+       "[去|qù][不|bu][去|qù] → [去|qù] / [不|bú][去|qù] (+ alasan). A hanya menyebut hari, tidak menjawab."
+      ],
+      [
+       "3.4",
+       "B",
+       "[认识|rènshi][吗|ma] → [认识|rènshi] + keterangan. A menerangkan orangnya, tapi tidak menjawab apakah kenal."
+      ],
+      [
+       "3.5",
+       "A",
+       "Ajakan (…[怎么样|zěnmeyàng]？) → menerima atau menolak. [好的|hǎo de]，[几点|jǐ diǎn][去|qù]？ menerima sambil bertanya jam. B dan C hanya mengulang kata [电影|diànyǐng] / [看|kàn]."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Tiga pilihan hampir selalu bertopik sama dengan pertanyaan. Yang membedakan adalah **jenis jawaban** — tempat, waktu, orang, angka, penilaian, ya/tidak. Tentukan jenis itu dari kata tanyanya.",
+      "Jawaban yang benar boleh tidak langsung ([她|tā][在|zài][上课|shàngkè], [我|wǒ][也|yě][不|bú][认识|rènshi]). Tanyakan dirimu: *apakah ini balasan yang masuk akal?*"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,815 @@
+{
+ "brand": "LINGUO",
+ "title": "JLPT N5 Prep",
+ "subtitle": "Kosakata, kanji, tata bahasa, dan strategi semua bagian tes untuk lulus N5",
+ "level": "Target lulus N5",
+ "edition": "Edisi Bahasa Indonesia",
+ "ruby": true,
+ "testprep": true,
+ "font_size": "10.2pt",
+ "page_margin": "16mm 15mm 15mm",
+ "labels": {
+  "unit": "Unit",
+  "exercises": "Latihan",
+  "answers": "Kunci jawaban",
+  "bekal": "Di ujung unit ini kamu bisa:"
+ },
+ "product": {
+  "slug": "modul-jlpt-n5-prep-id",
+  "title": "JLPT N5 Prep - Target Lulus",
+  "type": "ebook",
+  "language": "Japanese",
+  "level": "N5",
+  "file": "jlpt-n5-prep-id.pdf",
+  "description": "Modul persiapan JLPT N5 berpengantar bahasa Indonesia, mengikuti format tes yang berlaku sekarang (sejak Desember 2020: 文字・語彙 20 menit, 文法・読解 40 menit, 聴解 30 menit; lulus 80/180 dengan batas minimum tiap bagian). Sepuluh unit berurutan seperti tes: kosakata inti per tema, kira-kira 100 kanji N5 untuk 漢字読み dan 表記, 文脈規定 dan 言い換え類義, partikel-bentuk kata-pola kalimat wajib, tiga jenis soal 文法 termasuk soal bintang ★, 読解 teks pendek-sedang dan 情報検索, 聴解 課題理解, ポイント理解, 発話表現, dan 即時応答 dengan naskah audio, lalu tes mini lengkap dengan perkiraan skor. Furigana di atas semua kanji; tiap unit berisi strategi, contoh dibedah, latihan yang dikoreksi otomatis di reader, dan pembahasan. Lampiran kosakata dan pola inti, rencana belajar 2/4/8 minggu, dan tips hari-H.",
+  "pages": 77
+ },
+ "cover_design": {
+  "bg": "#7A1426",
+  "accent": "#FFD8A8",
+  "label": "PERSIAPAN TES",
+  "judul": "JLPT",
+  "judul_size": "200px",
+  "cap": "N5",
+  "cap_size": "520px",
+  "pola_opacity": 0.35,
+  "pola": "background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 2px, transparent 2px 36px),repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 2px, transparent 2px 36px);",
+  "merek_sub": "MODUL PERSIAPAN TES · TARGET LULUS N5",
+  "angka": "Prep",
+  "ringkas": "Sepuluh unit yang membawamu melewati semua soal JLPT N5: kanji dan kosakata yang pasti keluar, partikel dan soal bintang ★, bacaan pendek dan poster, sampai percakapan yang hanya diputar sekali.",
+  "catatan": "Mengikuti format JLPT yang berlaku sekarang. Furigana di atas semua kanji, latihan dikoreksi otomatis di reader Lingbook, lengkap dengan naskah audio 聴解.",
+  "kaki_sub": "unit · 文字・語彙 · 文法 · 読解 · 聴解"
+ },
+ "front": [
+  {
+   "title": "Kata pengantar",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "JLPT N5 adalah pintu pertama ujian bahasa Jepang resmi. Ujiannya tidak meminta kamu menulis esai atau berbicara — semuanya pilihan ganda di lembar jawaban. Tapi justru karena itu banyak orang meremehkannya: mereka sudah bisa memperkenalkan diri dan membaca hiragana, lalu terkejut di ruang ujian karena 20 menit habis sebelum soal kosakata selesai, karena soal bintang ★ membuat mereka beku, atau karena percakapan [聴解|ちょうかい] lewat begitu cepat dan hanya sekali."
+    },
+    {
+     "type": "p",
+     "text": "Modul ini ditulis untuk penutur bahasa Indonesia yang sudah mulai belajar bahasa Jepang — sudah mengenal hiragana dan katakana, kira-kira setara 40–80 jam belajar — dan ingin **lulus N5** pada percobaan pertama. Isinya dua hal sekaligus: **bahan bahasanya** (kosakata, kanji, partikel, pola kalimat yang selalu muncul di N5) dan **cara mengerjakan tiap jenis soal** (urutan berpikir, jebakan yang dipasang pembuat soal, pembagian waktu)."
+    },
+    {
+     "type": "p",
+     "text": "Semua kanji di modul ini diberi **furigana** di atasnya, supaya kamu bisa membaca semua contoh sejak hari pertama. Pengecualiannya dua: kata yang sedang diuji cara bacanya atau tulisannya, dan naskah audio [聴解|ちょうかい] — keduanya dicetak tanpa furigana, seperti di tes asli."
+    },
+    {
+     "type": "kotak",
+     "title": "Pola tiap unit",
+     "items": [
+      "**Bentuk soal** — apa yang tercetak, berapa soal (kira-kira), berapa waktunya.",
+      "**Strategi** — urutan berpikir yang bisa diulang di setiap soal.",
+      "**Contoh dibedah** — kenapa jawaban benar itu benar dan pengecoh itu menipu.",
+      "**Latihan** — dikoreksi otomatis di reader Lingbook, lalu **pembahasan** per nomor dan kotak *Yang perlu dicatat*."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Semua soal dan bacaan di modul ini ditulis sendiri oleh tim Linguo dengan meniru bentuk dan tingkat kesulitan N5 — bukan salinan soal resmi. Setelah selesai, kerjakan juga contoh soal resmi yang dibagikan gratis di situs JLPT untuk merasakan panjang tes yang sebenarnya. Kalau kamu ingin dibimbing langsung — terutama untuk [聴解|ちょうかい] — kelas Private bahasa Jepang Linguo bisa disesuaikan dengan modul ini."
+    }
+   ]
+  },
+  {
+   "title": "Mengenal JLPT N5",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "JLPT (*Japanese-Language Proficiency Test*, [日本語能力試験|にほんごのうりょくしけん]) diselenggarakan Japan Foundation bersama JEES dan diakui luas sebagai bukti kemampuan bahasa Jepang. Ada lima level, N1 sampai N5; **N5 adalah level paling dasar**. Menurut deskripsi resminya, peserta N5 mampu memahami bahasa Jepang dasar sampai taraf tertentu: membaca ungkapan dan kalimat baku dalam hiragana, katakana, dan kanji dasar sehari-hari, serta menangkap informasi penting dari percakapan pendek yang diucapkan pelan."
+    },
+    {
+     "type": "p",
+     "text": "Di luar Jepang, JLPT umumnya diadakan dua kali setahun — **Juli dan Desember**, hari Minggu. Di Indonesia, tes digelar di beberapa kota; tidak semua kota mengadakan keduanya, jadi cek jadwal dan pendaftaran di panitia lokal jauh-jauh hari."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Sesi",
+      "Waktu",
+      "Jenis soal (urutan di buku soal)"
+     ],
+     "rows": [
+      [
+       "1 · [言語知識|げんごちしき]（[文字|もじ]・[語彙|ごい]）",
+       "20 menit",
+       "[問題|もんだい]1 [漢字読|かんじよ]み (± 7) → [問題|もんだい]2 [表記|ひょうき] (± 5) → [問題|もんだい]3 [文脈規定|ぶんみゃくきてい] (± 6) → [問題|もんだい]4 [言|い]い[換|か]え[類義|るいぎ] (± 3)"
+      ],
+      [
+       "2 · [言語知識|げんごちしき]（[文法|ぶんぽう]）・[読解|どっかい]",
+       "40 menit",
+       "[文法|ぶんぽう]: [問題|もんだい]1 [文法形式|ぶんぽうけいしき]の[判断|はんだん] (± 9) → [問題|もんだい]2 [文|ぶん]の[組|く]み[立|た]て ★ (± 4) → [問題|もんだい]3 [文章|ぶんしょう]の[文法|ぶんぽう] (± 4); [読解|どっかい]: [問題|もんだい]4 [短文|たんぶん] (± 2) → [問題|もんだい]5 [中文|ちゅうぶん] (± 2) → [問題|もんだい]6 [情報検索|じょうほうけんさく] (± 1)"
+      ],
+      [
+       "3 · [聴解|ちょうかい]",
+       "30 menit",
+       "[問題|もんだい]1 [課題理解|かだいりかい] (± 7) → [問題|もんだい]2 ポイント[理解|りかい] (± 6) → [問題|もんだい]3 [発話表現|はつわひょうげん] (± 5) → [問題|もんだい]4 [即時応答|そくじおうとう] (± 6)"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Angka dalam kurung adalah jumlah soal **kira-kira** menurut pedoman resmi ([目安|めやす]); jumlah di tes sebenarnya bisa bergeser sedikit. Waktu 20/40/30 menit berlaku sejak tes Desember 2020 — buku atau situs yang menyebut 25 dan 50 menit memakai format lama."
+    },
+    {
+     "type": "sub",
+     "text": "Skor dan syarat lulus"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Bagian skor",
+      "Rentang",
+      "Batas minimum"
+     ],
+     "rows": [
+      [
+       "[言語知識|げんごちしき]（[文字|もじ]・[語彙|ごい]・[文法|ぶんぽう]）・[読解|どっかい]",
+       "0–120",
+       "38"
+      ],
+      [
+       "[聴解|ちょうかい]",
+       "0–60",
+       "19"
+      ],
+      [
+       "Total",
+       "0–180",
+       "**80** untuk lulus"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Tiga hal yang sering tidak diketahui",
+     "items": [
+      "**Lulus butuh dua syarat sekaligus**: total minimal 80 DAN tiap bagian di atas batas minimumnya. Total 100 dengan [聴解|ちょうかい] 18 = tidak lulus. Absen di satu sesi juga berarti tidak lulus.",
+      "**Skornya skala, bukan jumlah benar.** JLPT memakai [尺度得点|しゃくどとくてん] supaya tes yang berbeda bisa dibandingkan. Karena itu tak ada rumus pasti 'sekian soal benar = lulus'; semua konversi di modul ini adalah perkiraan.",
+      "**Tidak ada daftar kosakata resmi.** Sejak 2010 JLPT tidak menerbitkan daftar kosakata, kanji, atau tata bahasa. Patokan yang lazim untuk N5: kira-kira **800 kata** dan kira-kira **100 kanji** — itulah yang dipakai modul ini."
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Hal teknis hari tes"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Jawaban dihitamkan di **mark sheet** dengan pensil (HB atau 2B) — bawa pensil dan penghapus sendiri; pulpen tidak boleh.",
+      "Audio [聴解|ちょうかい] diputar **sekali** lewat pengeras suara ruangan. Di [問題|もんだい]1 dan [問題|もんだい]2 pilihannya tercetak; di [問題|もんだい]3 dan [問題|もんだい]4 pilihannya hanya diucapkan.",
+      "Tidak ada nilai minus: jangan biarkan bulatan kosong.",
+      "Buku soal boleh dicoret-coret untuk catatan; yang dinilai hanya mark sheet."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "isi",
+   "title": "Daftar isi",
+   "intro": "Unit disusun mengikuti urutan soal di hari tes, dengan unit bahan bahasa (Unit 1 dan 4) tepat sebelum soal yang membutuhkannya."
+  }
+ ],
+ "back": [
+  {
+   "title": "Lampiran A · Kosakata inti N5 per tema",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lampiran ini melengkapi tabel di Unit 1. Bersama-sama, keduanya memuat inti kira-kira 800 kata yang lazim dianggap level N5. Cara memakai: satu tema per hari, tutup kolom arti, ucapkan keras-keras."
+    },
+    {
+     "type": "sub",
+     "text": "Makanan dan minuman"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Kata",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "ご[飯|はん]",
+       "nasi · makanan",
+       "[朝|あさ]ご[飯|はん] · [昼|ひる]ご[飯|はん] · [晩|ばん]ご[飯|はん]",
+       "sarapan · makan siang · makan malam"
+      ],
+      [
+       "[肉|にく] · [魚|さかな]",
+       "daging · ikan",
+       "[野菜|やさい] · [果物|くだもの]",
+       "sayur · buah"
+      ],
+      [
+       "[卵|たまご]",
+       "telur",
+       "[牛乳|ぎゅうにゅう]",
+       "susu"
+      ],
+      [
+       "[水|みず] · お[茶|ちゃ]",
+       "air · teh",
+       "お[酒|さけ]",
+       "minuman beralkohol"
+      ],
+      [
+       "お[菓子|かし]",
+       "kue, camilan",
+       "[塩|しお] · [砂糖|さとう]",
+       "garam · gula"
+      ],
+      [
+       "[甘|あま]い · [辛|から]い",
+       "manis · pedas",
+       "おいしい · まずい",
+       "enak · tidak enak"
+      ],
+      [
+       "[食堂|しょくどう]",
+       "kantin",
+       "[箸|はし] · [皿|さら] · コップ",
+       "sumpit · piring · gelas"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Tubuh, kesehatan, cuaca, alam"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Kata",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[頭|あたま] · [顔|かお]",
+       "kepala · wajah",
+       "[目|め] · [耳|みみ] · [口|くち] · [鼻|はな]",
+       "mata · telinga · mulut · hidung"
+      ],
+      [
+       "[手|て] · [足|あし] · [歯|は]",
+       "tangan · kaki · gigi",
+       "おなか · [体|からだ]",
+       "perut · badan"
+      ],
+      [
+       "[病気|びょうき] · かぜ",
+       "sakit · flu",
+       "[薬|くすり]",
+       "obat"
+      ],
+      [
+       "[天気|てんき] · [雨|あめ] · [雪|ゆき]",
+       "cuaca · hujan · salju",
+       "[晴|は]れ · くもり",
+       "cerah · mendung"
+      ],
+      [
+       "[春|はる] · [夏|なつ] · [秋|あき] · [冬|ふゆ]",
+       "musim semi · panas · gugur · dingin",
+       "[空|そら] · [海|うみ] · [山|やま]",
+       "langit · laut · gunung"
+      ],
+      [
+       "[花|はな] · [木|き]",
+       "bunga · pohon",
+       "[犬|いぬ] · [猫|ねこ] · [鳥|とり]",
+       "anjing · kucing · burung"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Sekolah, kerja, transportasi"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Kata",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[学校|がっこう] · [大学|だいがく]",
+       "sekolah · universitas",
+       "[教室|きょうしつ] · [授業|じゅぎょう]",
+       "ruang kelas · pelajaran"
+      ],
+      [
+       "[宿題|しゅくだい] · [試験|しけん]",
+       "PR · ujian",
+       "[留学生|りゅうがくせい]",
+       "pelajar asing"
+      ],
+      [
+       "[会社|かいしゃ] · [仕事|しごと]",
+       "perusahaan · pekerjaan",
+       "[会社員|かいしゃいん] · [医者|いしゃ]",
+       "karyawan · dokter"
+      ],
+      [
+       "[電車|でんしゃ] · [地下鉄|ちかてつ]",
+       "kereta · kereta bawah tanah",
+       "[自転車|じてんしゃ] · [車|くるま]",
+       "sepeda · mobil"
+      ],
+      [
+       "[飛行機|ひこうき] · [船|ふね]",
+       "pesawat · kapal",
+       "[切符|きっぷ]",
+       "tiket"
+      ],
+      [
+       "[道|みち] · [角|かど] · [信号|しんごう]",
+       "jalan · tikungan · lampu lalu lintas",
+       "[右|みぎ] · [左|ひだり] · まっすぐ",
+       "kanan · kiri · lurus"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Kata kerja yang sering keluar"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata kerja",
+      "Arti",
+      "Kata kerja",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[起|お]きる · [寝|ね]る",
+       "bangun · tidur",
+       "[始|はじ]まる · [終|お]わる",
+       "mulai · selesai"
+      ],
+      [
+       "[開|あ]ける · [閉|し]める",
+       "membuka · menutup",
+       "つける · [消|け]す",
+       "menyalakan · mematikan"
+      ],
+      [
+       "[入|はい]る · [出|で]る",
+       "masuk · keluar",
+       "[乗|の]る · [降|お]りる",
+       "naik · turun (kendaraan)"
+      ],
+      [
+       "[働|はたら]く · [休|やす]む",
+       "bekerja · beristirahat",
+       "[歩|ある]く · [走|はし]る",
+       "berjalan · berlari"
+      ],
+      [
+       "[泳|およ]ぐ · [遊|あそ]ぶ",
+       "berenang · bermain",
+       "[歌|うた]う · [弾|ひ]く",
+       "bernyanyi · memainkan (piano)"
+      ],
+      [
+       "[作|つく]る · [洗|あら]う",
+       "membuat · mencuci",
+       "[使|つか]う · [置|お]く",
+       "memakai · menaruh"
+      ],
+      [
+       "[忘|わす]れる · [覚|おぼ]える",
+       "lupa · mengingat",
+       "[分|わ]かる · [知|し]る",
+       "mengerti · tahu"
+      ],
+      [
+       "[呼|よ]ぶ · [答|こた]える",
+       "memanggil · menjawab",
+       "[並|なら]ぶ · [立|た]つ · [座|すわ]る",
+       "berbaris · berdiri · duduk"
+      ],
+      [
+       "[降|ふ]る · [吹|ふ]く",
+       "turun (hujan) · bertiup",
+       "[死|し]ぬ · [生|う]まれる",
+       "meninggal · lahir"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Kata tanya dan kata keterangan"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Kata",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[何|なに]・[何|なん]",
+       "apa",
+       "[誰|だれ] · どなた",
+       "siapa · siapa (sopan)"
+      ],
+      [
+       "どこ · どちら",
+       "di mana · ke arah mana",
+       "いつ",
+       "kapan"
+      ],
+      [
+       "いくら · いくつ",
+       "berapa (harga) · berapa (buah, usia)",
+       "どうして · どう",
+       "mengapa · bagaimana"
+      ],
+      [
+       "どのくらい",
+       "berapa lama/banyak",
+       "どれ · どの",
+       "yang mana"
+      ],
+      [
+       "とても · あまり〜ない",
+       "sangat · tidak begitu",
+       "よく · ときどき",
+       "sering · kadang-kadang"
+      ],
+      [
+       "いつも · もう · まだ",
+       "selalu · sudah · belum",
+       "すこし · たくさん",
+       "sedikit · banyak"
+      ],
+      [
+       "ちょっと · ゆっくり",
+       "sebentar, agak · pelan-pelan",
+       "いっしょに · ひとりで",
+       "bersama · sendirian"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Katakana yang sering keluar"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Kata",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "テレビ · ラジオ",
+       "televisi · radio",
+       "パソコン · カメラ",
+       "komputer · kamera"
+      ],
+      [
+       "コーヒー · ジュース",
+       "kopi · jus",
+       "パン · ケーキ",
+       "roti · kue"
+      ],
+      [
+       "シャツ · セーター · スカート",
+       "kemeja · sweter · rok",
+       "ネクタイ · ポケット",
+       "dasi · saku"
+      ],
+      [
+       "ホテル · デパート · スーパー",
+       "hotel · mal · supermarket",
+       "レストラン · トイレ",
+       "restoran · toilet"
+      ],
+      [
+       "バス · タクシー · エレベーター",
+       "bus · taksi · lift",
+       "テスト · ノート · ペン",
+       "tes · buku catatan · pulpen"
+      ],
+      [
+       "シャワー · ベッド · ドア",
+       "pancuran · ranjang · pintu",
+       "パーティー · アルバイト",
+       "pesta · kerja paruh waktu"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lampiran B · Pola kalimat dan partikel — ringkasan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ringkasan satu halaman dari Unit 4, untuk diulang di hari-hari terakhir."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Partikel",
+      "Ingat dengan",
+      "Contoh"
+     ],
+     "rows": [
+      [
+       "に",
+       "waktu · tempat BERADA · tujuan · orang sasaran",
+       "[七時|しちじ]に · [東京|とうきょう]に [住|す]む · [友|とも]だちに [会|あ]う"
+      ],
+      [
+       "で",
+       "tempat KEGIATAN · alat · total",
+       "[図書館|としょかん]で [読|よ]む · バスで · [三|みっ]つで"
+      ],
+      [
+       "を",
+       "objek · tempat dilewati/ditinggalkan",
+       "[道|みち]を [渡|わた]る · [家|いえ]を [出|で]る"
+      ],
+      [
+       "が",
+       "すき・ほしい・じょうず・ある・いる · kata tanya subjek",
+       "[誰|だれ]が [来|き]ましたか"
+      ],
+      [
+       "へ · と · や · も · の",
+       "arah · bersama · dll. · juga · milik",
+       "[日本|にほん]へ · [母|はは]と · [本|ほん]や ノート"
+      ]
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Sambungan",
+      "Menempel pada",
+      "Contoh"
+     ],
+     "rows": [
+      [
+       "〜ます · 〜たい · 〜ながら · 〜に [行|い]く",
+       "bentuk ます tanpa ます",
+       "[飲|の]みたい · [聞|き]きながら · [買|か]いに [行|い]く"
+      ],
+      [
+       "〜て ください · 〜て います · 〜ても いい · 〜ては いけない · 〜てから",
+       "bentuk て",
+       "[待|ま]って ください · [読|よ]んでから"
+      ],
+      [
+       "〜ないで ください",
+       "bentuk ない",
+       "[忘|わす]れないで ください"
+      ],
+      [
+       "〜まえに · 〜とき",
+       "bentuk kamus",
+       "[寝|ね]る まえに"
+      ],
+      [
+       "〜あとで · 〜たり〜たり",
+       "bentuk た",
+       "[食|た]べた あとで · [見|み]たり [聞|き]いたり"
+      ],
+      [
+       "〜く なる · 〜に なる",
+       "kata sifat い (〜く) · な dan kata benda (〜に)",
+       "[寒|さむ]く なる · [元気|げんき]に なる"
+      ]
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Fungsi",
+      "Bentuk",
+      "Jawaban wajar"
+     ],
+     "rows": [
+      [
+       "mengajak",
+       "〜ませんか",
+       "ええ、いいですね"
+      ],
+      [
+       "mengajak (sudah sepakat)",
+       "〜ましょう",
+       "ええ、〜ましょう"
+      ],
+      [
+       "menawarkan diri",
+       "〜ましょうか",
+       "ありがとう ございます。お[願|ねが]いします"
+      ],
+      [
+       "meminta",
+       "〜て ください",
+       "はい、どうぞ · はい、わかりました"
+      ],
+      [
+       "minta izin",
+       "〜ても いいですか",
+       "ええ、どうぞ · すみません、ちょっと…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lampiran C · Rencana belajar 2, 4, dan 8 minggu",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pilih jalur sesuai sisa waktumu sebelum tes. Semua jalur memakai dua kebiasaan harian yang sama: **15 menit kosakata/kanji** (tabel Unit 1, 2, Lampiran A) dan **10 menit mendengar** naskah [聴解|ちょうかい] (Unit 8–10) tanpa melihat teks."
+    },
+    {
+     "type": "sub",
+     "text": "Jalur 8 minggu (disarankan untuk yang baru selesai belajar dasar)"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Minggu",
+      "Unit",
+      "Fokus"
+     ],
+     "rows": [
+      [
+       "1",
+       "1",
+       "Kosakata inti, tanggal, penggolong — hafalkan tabel"
+      ],
+      [
+       "2",
+       "2",
+       "Kanji N5: 15 kanji per hari dengan kata contohnya"
+      ],
+      [
+       "3",
+       "3 + Lampiran A",
+       "[文脈規定|ぶんみゃくきてい], pasangan searti; kosakata tema baru"
+      ],
+      [
+       "4",
+       "4",
+       "Partikel dan bentuk て/ない/た sampai otomatis"
+      ],
+      [
+       "5",
+       "5",
+       "Soal ★ — 10 soal per hari; karangan [問題|もんだい]3"
+      ],
+      [
+       "6",
+       "6 + 7",
+       "[読解|どっかい] berwaktu; catatan ※ di [情報検索|じょうほうけんさく]"
+      ],
+      [
+       "7",
+       "8 + 9",
+       "[聴解|ちょうかい]: dengarkan tiap naskah 3 kali di hari berbeda; ungkapan situasi"
+      ],
+      [
+       "8",
+       "10 + contoh soal resmi",
+       "Tes mini, contoh soal resmi JLPT, ulangi unit yang 'rawan'"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Jalur 4 minggu"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Minggu",
+      "Unit",
+      "Fokus"
+     ],
+     "rows": [
+      [
+       "1",
+       "1, 2, 3",
+       "Kosakata dan kanji — sesi pertama tes"
+      ],
+      [
+       "2",
+       "4, 5",
+       "Tata bahasa — partikel, bentuk, soal ★"
+      ],
+      [
+       "3",
+       "6, 7, 8",
+       "[読解|どっかい] dan [聴解|ちょうかい] [問題|もんだい]1–2"
+      ],
+      [
+       "4",
+       "9, 10",
+       "[聴解|ちょうかい] [問題|もんだい]3–4, tes mini, ulangi bagian rawan"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Jalur kilat 2 minggu"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Hari 1–3: Unit 2 dan 4 — kanji dan partikel adalah sumber poin tercepat.",
+      "Hari 4–5: Unit 5 (soal ★) dan Unit 7 ([情報検索|じょうほうけんさく]) — dua jenis soal yang paling cepat naik dengan prosedur.",
+      "Hari 6–8: Unit 8 dan 9 — [聴解|ちょうかい] punya batas minimum sendiri; jangan biarkan bagian ini jatuh di bawah 19.",
+      "Hari 9–10: Unit 1, 3, 6 — sapu kosakata dan strategi baca.",
+      "Hari 11: Unit 10 (tes mini) dengan timer.",
+      "Hari 12–13: ulangi unit yang 'rawan', kerjakan contoh soal resmi.",
+      "Hari 14: istirahat; baca ulang Lampiran B dan tips hari-H saja."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lampiran D · Hari-H: tips dan daftar periksa",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Bawa"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Kartu ujian ([受験票|じゅけんひょう]) dan kartu identitas sesuai ketentuan panitia.",
+      "Pensil HB atau 2B (beberapa batang) dan penghapus. Pulpen tidak boleh dipakai di mark sheet.",
+      "Jam tangan analog biasa (jam pintar umumnya dilarang — ikuti aturan panitia).",
+      "Air minum dan camilan untuk jeda antarsesi."
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Selama tes"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Sesi",
+      "Ingat"
+     ],
+     "rows": [
+      [
+       "[文字|もじ]・[語彙|ごい] (20 menit)",
+       "20–30 detik per soal huruf; sisakan 3–4 menit untuk memeriksa mark sheet"
+      ],
+      [
+       "[文法|ぶんぽう]・[読解|どっかい] (40 menit)",
+       "[文法|ぶんぽう] maksimal 15 menit; jangan sampai [情報検索|じょうほうけんさく] di akhir terlewat"
+      ],
+      [
+       "[聴解|ちょうかい] (30 menit)",
+       "baca pilihan di setiap jeda; jawab segera; satu nomor lewat → lupakan, siapkan nomor berikutnya"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Lima kebiasaan yang menyelamatkan nilai",
+     "items": [
+      "**Tidak ada bulatan kosong.** Tidak ada nilai minus.",
+      "**Cek nomor baris mark sheet** tiap lima soal. Satu baris bergeser bisa menghapus banyak jawaban benar.",
+      "**Tandai soal ragu** di buku soal dengan lingkaran, kembali kalau ada sisa waktu — jangan menunggu di soal itu.",
+      "**Di [聴解|ちょうかい], keputusan akhir sering datang sesudah じゃあ**, dan usulan pertama sering dibatalkan.",
+      "**Tidur cukup malam sebelumnya.** Belajar materi baru semalam sebelum tes lebih banyak merugikan daripada menolong."
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Sesudah N5"
+    },
+    {
+     "type": "p",
+     "text": "Hasil biasanya diumumkan beberapa minggu sampai sekitar dua bulan sesudah tes, tergantung negara. Sambil menunggu, lanjutkan ke bahan N4: sebagian besar kosakata dan tata bahasa N5 dipakai lagi, ditambah bentuk kata kerja baru (bentuk potensial, bentuk perintah, bentuk 〜たら) dan kira-kira dua kali lipat kanji. Modul *JLPT N4 Prep* Linguo melanjutkan pola yang sama dengan modul ini."
+    }
+   ]
+  }
+ ]
+}

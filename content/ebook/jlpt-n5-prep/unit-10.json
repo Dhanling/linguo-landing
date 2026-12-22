@@ -1,0 +1,663 @@
+{
+ "jenis": "testprep",
+ "skill": "模擬試験 · ミニテスト",
+ "title": "Tes latihan mini lengkap",
+ "title_target": "ミニ[模擬試験|もぎしけん] — [文字|もじ]・[語彙|ごい]・[文法|ぶんぽう]・[読解|どっかい]・[聴解|ちょうかい]",
+ "goal": "Mengerjakan satu tes mini yang memuat semua jenis soal JLPT N5 dalam urutan aslinya, dengan waktu terbatas, lalu memperkirakan posisimu terhadap batas lulus dan menentukan unit mana yang perlu diulang.",
+ "bekal": [
+  "mengerjakan semua jenis soal N5 berurutan tanpa berhenti",
+  "menjaga waktu per bagian seperti di hari tes",
+  "membaca hasil tes mini untuk memilih unit yang perlu diulang"
+ ],
+ "sections": [
+  {
+   "title": "Cara mengerjakan tes mini",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tes mini ini memuat **22 soal** — kira-kira seperempat tes asli — dengan semua jenis soal dalam urutan yang sama seperti hari tes. Kerjakan dalam satu duduk, dengan timer, tanpa membuka unit lain. Setelah selesai, cocokkan dengan kunci di akhir unit dan baca tabel perkiraan skor."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Bagian",
+      "Soal",
+      "Waktu tes mini",
+      "Di tes asli"
+     ],
+     "rows": [
+      [
+       "[文字|もじ]・[語彙|ごい]",
+       "[漢字読|かんじよ]み 3 · [表記|ひょうき] 2 · [文脈規定|ぶんみゃくきてい] 2 · [言|い]い[換|か]え[類義|るいぎ] 2 (Latihan 1)",
+       "6 menit",
+       "20 menit"
+      ],
+      [
+       "[文法|ぶんぽう]",
+       "[文法形式|ぶんぽうけいしき] 3 · ★ 2 (Latihan 2)",
+       "4 menit",
+       "40 menit untuk [文法|ぶんぽう] + [読解|どっかい]"
+      ],
+      [
+       "[読解|どっかい]",
+       "[短文|たんぶん] 1 · [情報検索|じょうほうけんさく] 2 (Latihan 3)",
+       "6 menit",
+       "(termasuk di atas)"
+      ],
+      [
+       "[聴解|ちょうかい]",
+       "[課題理解|かだいりかい] 1 · ポイント[理解|りかい] 1 (Latihan 4) · [発話表現|はつわひょうげん] 1 · [即時応答|そくじおうとう] 2 (Latihan 5)",
+       "± 5 menit (panjang audio)",
+       "30 menit"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Aturan main",
+     "items": [
+      "Gunakan timer untuk tiap bagian. Kalau waktu habis, tebak sisanya — di tes asli tidak ada nilai minus.",
+      "Jangan membaca naskah audio sebelum mengerjakan Latihan 4 dan 5. Putar audionya sekali saja.",
+      "Catat soal yang kamu tebak. Soal tebakan yang kebetulan benar tetap tanda kelemahan."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bahan [読解|どっかい]",
+   "blocks": [
+    {
+     "type": "passage",
+     "title": "[短文|たんぶん] · お[知|し]らせ",
+     "paragraphs": [
+      "リーさんへ　[来週|らいしゅう]の [月曜日|げつようび]は [山田|やまだ][先生|せんせい]が [休|やす]みですから、[授業|じゅぎょう]は ありません。[火曜日|かようび]に [授業|じゅぎょう]を します。[火曜日|かようび]は いつもの [教室|きょうしつ]では なくて、[三階|さんがい]の 302[教室|きょうしつ]です。　[事務室|じむしつ]"
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "さくら [市民|しみん]プール",
+      "[午前|ごぜん] 9[時|じ]〜[午後|ごご] 5[時|じ]",
+      "[午後|ごご] 5[時|じ]〜8[時|じ]"
+     ],
+     "rows": [
+      [
+       "おとな",
+       "500[円|えん]",
+       "300[円|えん]"
+      ],
+      [
+       "こども（12さいまで）",
+       "200[円|えん]",
+       "200[円|えん]"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "※ [毎週|まいしゅう] [水曜日|すいようび]は [休|やす]みです。"
+    }
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."
+    },
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/jlpt-n5-prep/unit-10.mp3", "title": "聴解 ミニテスト",
+     "lines": [
+      {
+       "text": "**問題1 1ばん**"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "女の人と男の人が話しています。男の人はこれから、まずどこへ行きますか。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "山下さん、この手紙を出してきてください。"
+      },
+      {
+       "speaker": "Man",
+       "text": "はい。切手はありますか。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "あ、切手はありません。郵便局で買ってください。"
+      },
+      {
+       "speaker": "Man",
+       "text": "わかりました。じゃあ、行ってきます。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "男の人はこれから、まずどこへ行きますか。"
+      },
+      {
+       "text": "**問題2 1ばん**"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "男の人と女の人が話しています。女の人はきょう、何で学校へ来ましたか。"
+      },
+      {
+       "speaker": "Man",
+       "text": "森さんは毎朝、バスで来ますか。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "いいえ。前はバスでしたが、今は自転車で来ます。雨の日は歩いて来ます。"
+      },
+      {
+       "speaker": "Man",
+       "text": "きょうはいい天気ですね。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "ええ、とても。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "女の人はきょう、何で学校へ来ましたか。"
+      },
+      {
+       "text": "**問題3 1ばん**"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "レストランで、水がほしいです。店の人に何と言いますか。"
+      },
+      {
+       "speaker": "Man",
+       "text": "1 お水はいかがですか。"
+      },
+      {
+       "speaker": "Man",
+       "text": "2 お水をください。"
+      },
+      {
+       "speaker": "Man",
+       "text": "3 お水をどうぞ。"
+      },
+      {
+       "text": "**問題4 1ばん**"
+      },
+      {
+       "speaker": "Man",
+       "text": "これ、だれのかさですか。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "1 わたしのです。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "2 雨です。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "3 あそこです。"
+      },
+      {
+       "text": "**問題4 2ばん**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "あした、いっしょに図書館へ行きませんか。"
+      },
+      {
+       "speaker": "Man",
+       "text": "1 はい、行きました。"
+      },
+      {
+       "speaker": "Man",
+       "text": "2 いいえ、図書館です。"
+      },
+      {
+       "speaker": "Man",
+       "text": "3 いいですね。行きましょう。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Membaca hasil: perkiraan skor",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Skor JLPT adalah **skor skala** ([尺度得点|しゃくどとくてん]), bukan jumlah soal benar, jadi tak ada rumus pasti dari persentase ke skor. Tabel di bawah adalah **perkiraan** kasar untuk membaca hasil tes mini ini — anggap sebagai lampu lalu lintas, bukan ramalan."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Latihan 1–3 benar (dari 17)",
+      "Perkiraan [言語知識|げんごちしき]・[読解|どっかい] (0–120)",
+      "Status (perkiraan)"
+     ],
+     "rows": [
+      [
+       "15–17",
+       "± 100–120",
+       "aman"
+      ],
+      [
+       "12–14",
+       "± 80–100",
+       "aman, rapikan yang salah"
+      ],
+      [
+       "9–11",
+       "± 60–80",
+       "cukup, tapi total bisa kurang"
+      ],
+      [
+       "6–8",
+       "± 40–60",
+       "rawan — dekat batas minimum 38"
+      ],
+      [
+       "0–5",
+       "di bawah ± 40",
+       "bahaya — ulangi Unit 1–5"
+      ]
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Latihan 4–5 benar (dari 5)",
+      "Perkiraan [聴解|ちょうかい] (0–60)",
+      "Status (perkiraan)"
+     ],
+     "rows": [
+      [
+       "5",
+       "± 50–60",
+       "aman"
+      ],
+      [
+       "4",
+       "± 40–50",
+       "aman"
+      ],
+      [
+       "3",
+       "± 30–40",
+       "cukup"
+      ],
+      [
+       "2",
+       "± 20–30",
+       "rawan — dekat batas minimum 19"
+      ],
+      [
+       "0–1",
+       "di bawah ± 20",
+       "bahaya — ulangi Unit 8–9"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Ingat syarat lulus resmi N5",
+     "items": [
+      "Total **80 dari 180** ATAU lebih, DAN [言語知識|げんごちしき]・[読解|どっかい] **minimal 38 dari 120**, DAN [聴解|ちょうかい] **minimal 19 dari 60**.",
+      "Total tinggi tidak menolong kalau satu bagian di bawah minimumnya. Peserta yang kuat membaca tapi lemah mendengar paling sering gagal karena aturan ini.",
+      "Kalau hasilmu 'rawan' di satu bagian, jatah belajar minggu berikutnya untuk bagian itu — bukan untuk bagian yang sudah aman."
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Salah di",
+      "Ulangi"
+     ],
+     "rows": [
+      [
+       "Latihan 1 no. 1–5",
+       "Unit 2 (kanji) dan tabel kanji di lampiran"
+      ],
+      [
+       "Latihan 1 no. 6–9",
+       "Unit 1 dan 3 (kosakata, pasangan searti)"
+      ],
+      [
+       "Latihan 2",
+       "Unit 4 (partikel, bentuk) dan Unit 5 (soal ★)"
+      ],
+      [
+       "Latihan 3",
+       "Unit 6 dan 7 (strategi baca, catatan ※)"
+      ],
+      [
+       "Latihan 4–5",
+       "Unit 8 dan 9, plus dengarkan ulang semua naskah unit itu tiap hari"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Minggu terakhir sebelum tes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tes mini ini sebaiknya dikerjakan dua kali: sekali saat kamu selesai Unit 9, sekali lagi kira-kira seminggu sebelum tes. Di antara keduanya, pakai hasilnya untuk memilih apa yang diulang."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Hari",
+      "Kegiatan"
+     ],
+     "rows": [
+      [
+       "H-7",
+       "Tes mini kedua dengan timer. Bandingkan dengan hasil pertama."
+      ],
+      [
+       "H-6 sampai H-4",
+       "Ulangi unit untuk bagian berstatus 'rawan'. Kerjakan contoh soal resmi N5 dari situs JLPT."
+      ],
+      [
+       "H-3",
+       "Lampiran A dan B — kosakata dan pola, keras-keras."
+      ],
+      [
+       "H-2",
+       "Dengarkan semua naskah [聴解|ちょうかい] di Unit 8–10 sekali lagi tanpa teks."
+      ],
+      [
+       "H-1",
+       "Siapkan kartu ujian, pensil, penghapus, jam. Baca Lampiran D. Tidur cepat."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Kalau hasilmu belum aman",
+     "items": [
+      "Jangan mencoba mempelajari semua hal sekaligus. Pilih SATU bagian yang paling jauh dari batas minimumnya dan habiskan dua pertiga waktumu di sana.",
+      "Untuk [聴解|ちょうかい], yang paling cepat menolong adalah mendengar ulang naskah yang sama sampai semua katanya tertangkap, bukan mencari bahan baru.",
+      "Untuk [言語知識|げんごちしき], kanji dan partikel memberi poin paling cepat per jam belajar."
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[言語知識|げんごちしき]（[文字|もじ]・[語彙|ごい]）: いちばん いい ものを ひとつ えらんで ください。No. 1–3 [漢字読|かんじよ]み, No. 4–5 [表記|ひょうき], No. 6–7 [文脈規定|ぶんみゃくきてい], No. 8–9 [言|い]い[換|か]え[類義|るいぎ]. — Artinya: pilih satu yang paling tepat. No. 1–3 cara baca kanji, 4–5 tulisan kanji, 6–7 kata yang cocok, 8–9 kalimat searti.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[毎晩|まいばん] **九時**に [家|いえ]へ [帰|かえ]ります。 ____ (1) きゅうじ (2) くじ (3) くうじ (4) きゅじ",
+    "この **川**は きれいですね。 ____ (1) やま (2) うみ (3) かわ (4) いけ",
+    "**午後**から [雨|あめ]が [降|ふ]ります。 ____ (1) ごご (2) ごこ (3) こご (4) ごうご",
+    "**みみ**が [痛|いた]いです。 ____ (1) 目 (2) 口 (3) 手 (4) 耳",
+    "あの **みせ**は [安|やす]いです。 ____ (1) 店 (2) 広 (3) 庁 (4) 席",
+    "[暗|くら]く なりましたから、でんきを ____ 。 (1) けしましょう (2) つけましょう (3) しめましょう (4) あけましょう",
+    "のどが かわきました。____ を [飲|の]みたいです。 (1) パン (2) にく (3) みず (4) やさい",
+    "**この りょうりは まずいです。** ____ (1) この りょうりは おいしいです。 (2) この りょうりは おいしくないです。 (3) この りょうりは たかいです。 (4) この りょうりは からくないです。",
+    "**あしたは ひまです。** ____ (1) あしたは いそがしいです。 (2) あしたは やすみじゃないです。 (3) あしたは げんきです。 (4) あしたは いそがしくないです。"
+   ]
+  },
+  {
+   "prompt": "[言語知識|げんごちしき]（[文法|ぶんぽう]）: No. 1–3 （　）に [何|なに]を [入|い]れますか; No. 4–5 ★に [入|はい]る ものは どれですか。 — Artinya: no. 1–3 pilih isi kurung; no. 4–5 pilih kepingan di posisi ★.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[私|わたし]は [毎朝|まいあさ] パン ____ [食|た]べます。 (1) に (2) を (3) で (4) が",
+    "A「[誰|だれ] ____ [来|き]ましたか。」 B「[山田|やまだ]さんが [来|き]ました。」 (1) は (2) を (3) が (4) に",
+    "A「[暑|あつ]いですね。[窓|まど]を [開|あ]け ____ 。」 B「ええ、お[願|ねが]いします。」 (1) ましょうか (2) てください (3) ませんでした (4) たいです",
+    "あそこに ＿＿ ＿＿ ★ ＿＿ [田中|たなか]さんです。 Kepingan: (1) いる (2) [人|ひと] (3) が (4) [立|た]って ____",
+    "[私|わたし]は ＿＿ ＿＿ ＿＿ ★ りんごが いちばん [好|す]きです。 Kepingan: (1) なか (2) くだもの (3) で (4) の ____"
+   ]
+  },
+  {
+   "prompt": "[読解|どっかい]: Bahan [読解|どっかい] (お知らせ dan tabel プール) を [読|よ]んで、いちばん いい ものを えらんで ください。 — Artinya: baca bahan bacaan, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "リーさんは [来週|らいしゅう] いつ どこへ [行|い]きますか。 ____ (1) [月曜日|げつようび]に いつもの [教室|きょうしつ] (2) [月曜日|げつようび]に 302[教室|きょうしつ] (3) [火曜日|かようび]に いつもの [教室|きょうしつ] (4) [火曜日|かようび]に 302[教室|きょうしつ]",
+    "[金曜日|きんようび]の [午後|ごご] 6[時|じ]に、おとな ふたりと こども ひとりで プールへ [行|い]きます。いくらですか。 ____ (1) 1,200[円|えん] (2) 800[円|えん] (3) 700[円|えん] (4) 1,000[円|えん]",
+    "[土曜日|どようび]の [午前|ごぜん]に、おとな ひとりで [行|い]きます。いくらですか。 ____ (1) 300[円|えん] (2) 200[円|えん] (3) 500[円|えん] (4) 800[円|えん]"
+   ]
+  },
+  {
+   "prompt": "[聴解|ちょうかい] [問題|もんだい]1・[問題|もんだい]2: [話|はなし]を [聞|き]いて、いちばん いい ものを ひとつ えらんで ください。 — Artinya: dengarkan percakapannya dan pilih satu yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[問題|もんだい]1 1ばん ____ (1) ゆうびんきょくへ いく (2) てがみを かく (3) きってを はる (4) ぎんこうへ いく",
+    "[問題|もんだい]2 1ばん ____ (1) バス (2) あるいて (3) でんしゃ (4) じてんしゃ"
+   ]
+  },
+  {
+   "prompt": "[聴解|ちょうかい] [問題|もんだい]3・[問題|もんだい]4: [聞|き]いて、1から 3の [中|なか]から いちばん いい ものを ひとつ えらんで ください。 — Artinya: dengarkan, lalu pilih satu yang paling tepat dari 1–3. ([問題|もんだい]3 gambar: pelanggan di restoran mengangkat gelas kosong.)",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3"
+   ],
+   "items": [
+    "[問題|もんだい]3 1ばん ____",
+    "[問題|もんだい]4 1ばん ____",
+    "[問題|もんだい]4 2ばん ____"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 3 — 1 — 4 — 1 — 2 — 3 — 2 — 4",
+  "2 — 3 — 1 — 2 — 3",
+  "4 — 2 — 3",
+  "1 — 4",
+  "2 — 1 — 3"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Latihan 1 · [文字|もじ]・[語彙|ごい]"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 くじ",
+       "Jam 9 = くじ, bukan きゅうじ (bacaan angka biasa). 3 dan 4 permainan bunyi panjang."
+      ],
+      [
+       "2",
+       "3 かわ",
+       "川 = sungai. やま (山) mirip fungsi pemandangan; うみ dan いけ air, tapi kanji lain."
+      ],
+      [
+       "3",
+       "1 ごご",
+       "午後 = ごご (keduanya ご dengan ゛, tanpa bunyi panjang)."
+      ],
+      [
+       "4",
+       "4 耳",
+       "みみ = telinga. 目, 口, 手 sama-sama bagian tubuh — pengecoh satu kategori."
+      ],
+      [
+       "5",
+       "1 店",
+       "みせ = toko. 広 (luas), 庁, 席 berbagi atap 广 — pengecoh bentuk."
+      ],
+      [
+       "6",
+       "2 つけましょう",
+       "Gelap → nyalakan lampu. けしましょう kebalikannya."
+      ],
+      [
+       "7",
+       "3 みず",
+       "*のどが かわきました* (haus) + [飲|の]みたい → air. Tiga pilihan lain makanan."
+      ],
+      [
+       "8",
+       "2 おいしくないです",
+       "まずい = tidak enak. 1 lawan makna; 4 menyangkal sifat lain (pedas)."
+      ],
+      [
+       "9",
+       "4 いそがしくないです",
+       "ひま = senggang = tidak sibuk. 1 lawan makna; 2 'bukan hari libur' artinya justru tidak senggang."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 2 · [文法|ぶんぽう]"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 を",
+       "Objek [食|た]べる → を. で menandai tempat/alat."
+      ],
+      [
+       "2",
+       "3 が",
+       "Kata tanya sebagai subjek → が; jawabannya juga *[山田|やまだ]さんが*. は tidak dipakai sesudah kata tanya."
+      ],
+      [
+       "3",
+       "1 ましょうか",
+       "B menjawab *お[願|ねが]いします* → A menawarkan diri: 〜ましょうか. てください menyuruh B membuka."
+      ],
+      [
+       "4",
+       "2 [人|ひと]",
+       "あそこに [立|た]って いる [人|ひと] が [田中|たなか]さんです (4-1-2-3). ★ di garis ke-3."
+      ],
+      [
+       "5",
+       "3 で",
+       "[私|わたし]は くだもの の なか で りんごが いちばん [好|す]きです (2-4-1-3). ★ di garis ke-4."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 3 · [読解|どっかい]"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "4",
+       "Senin tidak ada kelas; Selasa di *302[教室|きょうしつ]*, *いつもの [教室|きょうしつ]では なくて*. 3 melewatkan negasi."
+      ],
+      [
+       "2",
+       "2 800[円|えん]",
+       "Jumat jam 18 → tarif sore: dewasa 300 × 2 = 600 + anak 200 = 800. 1.200 = tarif pagi (500 × 2 + 200)."
+      ],
+      [
+       "3",
+       "3 500[円|えん]",
+       "Sabtu pagi, dewasa = 500. Kolam libur hanya hari Rabu."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 4–5 · [聴解|ちょうかい]"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "4-1",
+       "1",
+       "Perangko tidak ada → beli di kantor pos lebih dulu, lalu mengirim surat. Menulis surat tidak perlu (suratnya sudah ada)."
+      ],
+      [
+       "4-2",
+       "4",
+       "Sekarang naik sepeda; jalan kaki hanya saat hujan; hari ini cuaca bagus. バス = dulu."
+      ],
+      [
+       "5-1",
+       "2",
+       "Pelanggan meminta → 〜を ください. 1 dan 3 ucapan pelayan."
+      ],
+      [
+       "5-2",
+       "1",
+       "Ditanya pemilik → わたしのです. 2 mengaitkan payung dengan hujan; 3 menjawab tempat."
+      ],
+      [
+       "5-3",
+       "3",
+       "Ajakan → いいですね。[行|い]きましょう. 1 bentuk lampau."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Hitung skor per bagian, bukan total saja — syarat lulus N5 memeriksa kedua bagian secara terpisah.",
+      "Ulangi tes mini ini seminggu sebelum hari tes tanpa melihat kunci. Kalau masih ada soal yang salah di tempat yang sama, itulah prioritas terakhirmu.",
+      "Sesudah tes mini, kerjakan contoh soal resmi N5 dari situs JLPT untuk merasakan panjang tes yang sebenarnya."
+     ]
+    }
+   ]
+  }
+ ]
+}

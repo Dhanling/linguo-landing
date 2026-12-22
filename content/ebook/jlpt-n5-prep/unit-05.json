@@ -1,0 +1,498 @@
+{
+ "jenis": "testprep",
+ "skill": "文法 · 文法形式・組み立て・文章",
+ "title": "Tiga jenis soal tata bahasa",
+ "title_target": "[文法形式|ぶんぽうけいしき]の[判断|はんだん]・[文|ぶん]の[組|く]み[立|た]て・[文章|ぶんしょう]の[文法|ぶんぽう]",
+ "goal": "Mengerjakan tiga jenis soal [文法|ぶんぽう] N5 dengan prosedur yang tetap: memilih bentuk yang tepat untuk kurung, menyusun empat kepingan kalimat bintang ★ tanpa salah urut, dan mengisi celah di karangan pendek — semuanya dalam kira-kira 15 menit.",
+ "bekal": [
+  "membaca dialog A–B sampai ujung untuk menemukan petunjuk bentuk",
+  "menyusun soal ★ dengan teknik 'pasangan pasti dulu'",
+  "memilih kata sambung (そして, それから, でも, だから) dari logika antar-kalimat"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan pembagian waktu",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sesi kedua JLPT N5 berlangsung **40 menit** untuk [文法|ぶんぽう] dan [読解|どっかい] sekaligus, dengan SATU batas waktu. Tak ada yang memberitahumu kapan harus pindah dari tata bahasa ke bacaan — kamu yang mengatur. Peserta yang terlalu lama di soal ★ sering kehabisan waktu di soal [情報検索|じょうほうけんさく] yang justru mudah."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Soal",
+      "Bentuk",
+      "Jumlah",
+      "Jatah waktu"
+     ],
+     "rows": [
+      [
+       "[問題|もんだい]1 [文法形式|ぶんぽうけいしき]の[判断|はんだん]",
+       "kalimat atau dialog pendek dengan （　）, 4 pilihan",
+       "kira-kira 9",
+       "± 5 menit"
+      ],
+      [
+       "[問題|もんだい]2 [文|ぶん]の[組|く]み[立|た]て",
+       "kalimat dengan 4 garis kosong, satu bertanda ★; 4 kepingan diacak; jawab kepingan di posisi ★",
+       "kira-kira 4",
+       "± 5 menit"
+      ],
+      [
+       "[問題|もんだい]3 [文章|ぶんしょう]の[文法|ぶんぽう]",
+       "karangan pendek (biasanya tulisan pelajar asing) dengan beberapa celah bernomor",
+       "kira-kira 4",
+       "± 5 menit"
+      ],
+      [
+       "[問題|もんだい]4–6 [読解|どっかい]",
+       "lihat Unit 6 dan 7",
+       "kira-kira 5",
+       "± 22 menit"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Aturan 15 menit",
+     "items": [
+      "Tulis jam selesai [文法|ぶんぽう] di pojok buku soal begitu sesi dimulai: jam mulai + 15 menit. Kalau jam itu lewat dan kamu masih di [文法|ぶんぽう], tebak sisanya dan pindah ke [読解|どっかい] — soal [読解|どっかい] bernilai lebih besar per soal karena lebih sedikit jumlahnya.",
+      "Tidak ada nilai minus. Jangan pernah membiarkan bulatan kosong."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "[問題|もんだい]1: baca dialog sampai titik terakhir",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Separuh soal [問題|もんだい]1 berbentuk dialog A「…」B「…」. Kurungnya bisa ada di kalimat A, tapi petunjuknya hampir selalu ada di kalimat B — atau sebaliknya. Contoh: kalau B menjawab *いいですね。[行|い]きましょう*, maka A pasti sedang **mengajak** (〜ませんか). Kalau B menjawab *いいえ、まだです*, maka A bertanya *もう〜ましたか*."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Tentukan jenis celahnya**: partikel? bentuk kata kerja? kata tanya? kata sambung? Keempat pilihan memberitahumu jenisnya.",
+      "**Untuk partikel**, lihat kata kerja di ujung kalimat (Unit 4: あります → に, kegiatan → で).",
+      "**Untuk bentuk kata kerja**, lihat apa yang menempel SESUDAH kurung: ください, います, まえに, あとで, たい.",
+      "**Untuk kata tanya**, lihat jawabannya: jawaban tempat → どこ; jawaban waktu → いつ/[何時|なんじ]; jawaban cara → どうやって; jawaban alasan → どうして."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pola [問題|もんだい]1 yang paling sering keluar",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Soal [文法形式|ぶんぽうけいしき]の[判断|はんだん] N5 berputar di sekitar sekumpulan bentuk yang sama. Kalau kamu melihat salah satu 'pemicu' di kalimat, kamu hampir bisa menebak jenis jawabannya sebelum melihat pilihan."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Pemicu di kalimat",
+      "Jawaban yang dicari",
+      "Contoh"
+     ],
+     "rows": [
+      [
+       "kata tanya + negatif (どこ … [行|い]きませんでした)",
+       "も sesudah kata tanya",
+       "どこへも · [何|なに]も · [誰|だれ]も"
+      ],
+      [
+       "kata tanya + positif (どこか, [何|なに]か)",
+       "か sesudah kata tanya",
+       "[何|なに]か [食|た]べましたか"
+      ],
+      [
+       "jawaban *[行|い]きましょう*",
+       "ajakan 〜ませんか",
+       "いっしょに [行|い]きませんか"
+      ],
+      [
+       "jawaban *お[願|ねが]いします*",
+       "tawaran 〜ましょうか",
+       "[手伝|てつだ]いましょうか"
+      ],
+      [
+       "*[今|いま]* + kata kerja aktif",
+       "〜て います",
+       "[今|いま] [食|た]べて います"
+      ],
+      [
+       "jumlah + harga total",
+       "で",
+       "[二|ふた]つで [五百円|ごひゃくえん]"
+      ],
+      [
+       "perbandingan dua hal",
+       "〜と 〜と どちらが · 〜の ほうが",
+       "[犬|いぬ]と [猫|ねこ]と どちらが [好|す]きですか"
+      ],
+      [
+       "kata waktu lampau ([昨日|きのう], [先週|せんしゅう])",
+       "bentuk 〜ました / 〜かったです / 〜でした",
+       "[昨日|きのう]は [寒|さむ]かったです"
+      ],
+      [
+       "*〜から* (alasan) + permintaan",
+       "〜て ください · 〜ましょう",
+       "[寒|さむ]いですから、[窓|まど]を [閉|し]めて ください"
+      ],
+      [
+       "perubahan ([春|はる]に なって)",
+       "〜く なりました · 〜に なりました",
+       "[暖|あたた]かく なりました"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Kesalahan khas di soal ★",
+     "items": [
+      "**Menjawab garis ke-3 karena kebiasaan.** ★ bisa di garis mana saja. Lingkari ★ sebelum mulai menyusun.",
+      "**Memasukkan partikel di depan kata benda.** Partikel selalu DI BELAKANG kata benda: ほん が, bukan が ほん.",
+      "**Lupa kata yang sudah tercetak.** Kata di luar garis ikut menentukan; kalau sudah ada です di akhir, jangan memasukkan です lagi dari kepingan — pasti ada kepingan lain yang lebih cocok."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "[問題|もんだい]2: soal bintang ★",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ini soal yang paling menakutkan pemula, padahal ada prosedurnya. Kalimatnya tercetak dengan empat garis kosong, salah satunya bertanda ★. Empat kepingan di bawahnya harus kamu susun; yang dijawab hanya **nomor kepingan yang jatuh di posisi ★**."
+    },
+    {
+     "type": "kotak",
+     "title": "Prosedur lima langkah",
+     "items": [
+      "**1. Baca kalimat di luar garis**: awal dan akhirnya. Akhir kalimat (*あります*, *[行|い]きます*, *です*) memberitahumu kerangka kalimatnya.",
+      "**2. Pasangkan yang pasti.** Partikel selalu menempel DI BELAKANG kata benda (*ほん が*). Kata sifat selalu DI DEPAN kata benda (*[大|おお]きい いえ*). 〜に [行|い]く menempel pada bentuk ます tanpa ます (*かいに*).",
+      "**3. Susun di pinggir kertas** memakai nomor kepingan, misalnya 2-1-3-4. Jangan menyusun di kepala saja.",
+      "**4. Baca ulang kalimat utuh** dengan susunanmu. Kalau terdengar janggal, tukar pasangan yang paling tidak pasti.",
+      "**5. Lihat posisi ★** — bisa di garis ke-1, 2, 3, atau 4 — lalu jawab nomor kepingan di situ. Kesalahan paling umum: susunannya benar, tapi menjawab kepingan di garis ke-3 karena terbiasa."
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Contoh dibedah"
+    },
+    {
+     "type": "p",
+     "text": "わたしは ＿＿ ＿＿ ★ ＿＿ [行|い]きます。 Kepingan: 1 くつを 2 デパートへ 3 かいに 4 あした"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Langkah",
+      "Pikiran",
+      "Hasil"
+     ],
+     "rows": [
+      [
+       "Akhir kalimat",
+       "*[行|い]きます* → sebelumnya tujuan (へ) dan/atau maksud (〜に)",
+       "… かいに [行|い]きます"
+      ],
+      [
+       "Pasangan pasti",
+       "*くつを* menempel pada *かいに* (membeli sepatu)",
+       "くつを かいに"
+      ],
+      [
+       "Sisa",
+       "*あした* (waktu) biasanya di depan; *デパートへ* sebelum objek",
+       "あした デパートへ くつを かいに"
+      ],
+      [
+       "Susunan",
+       "4-2-1-3",
+       "★ = garis ke-3 = kepingan 1 くつを"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "[問題|もんだい]3: karangan pendek dan kata sambung",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "[問題|もんだい]3 memuat satu atau dua karangan pendek — biasanya tulisan pelajar asing tentang kehidupannya di Jepang — dengan celah bernomor. Celah bisa berupa partikel, bentuk kata kerja, kata tunjuk, atau **kata sambung**. Untuk kata sambung, yang diuji adalah hubungan antara kalimat SEBELUM dan SESUDAH celah."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata sambung",
+      "Hubungan",
+      "Contoh"
+     ],
+     "rows": [
+      [
+       "そして",
+       "dan, lalu (menambah hal sejalan)",
+       "[部屋|へや]は [広|ひろ]いです。そして、[明|あか]るいです。"
+      ],
+      [
+       "それから",
+       "sesudah itu (urutan waktu)",
+       "[宿題|しゅくだい]を しました。それから、テレビを [見|み]ました。"
+      ],
+      [
+       "でも",
+       "tetapi (berlawanan)",
+       "ラーメンは [好|す]きです。でも、すしは [食|た]べません。"
+      ],
+      [
+       "だから",
+       "karena itu (akibat)",
+       "[熱|ねつ]が あります。だから、[学校|がっこう]を [休|やす]みます。"
+      ],
+      [
+       "じゃあ · では",
+       "kalau begitu",
+       "じゃあ、また [明日|あした]。"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Untuk bentuk kata kerja di karangan, perhatikan **waktu**: kata *[先週|せんしゅう]*, *[昨日|きのう]* → lampau; *[来週|らいしゅう]*, *これから* → sekarang/akan.",
+      "Untuk kata tunjuk (この, その, あの), その merujuk hal yang BARU disebut penulis.",
+      "Baca satu kalimat sebelum dan sesudah celah. Hampir tak pernah perlu membaca seluruh karangan untuk satu celah."
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "Bacaan latihan [問題|もんだい]3 · 「[日本|にほん]の [食|た]べ[物|もの]」 アンディ",
+     "paragraphs": [
+      "わたしは [先月|せんげつ] [日本|にほん]へ [来|き]ました。[日本|にほん]の [食|た]べ[物|もの]は おいしいです。[毎日|まいにち] [学校|がっこう]の [近|ちか]くの [店|みせ]（ 1 ）ラーメンを [食|た]べます。ラーメンは [安|やす]くて、とても おいしいです。",
+      "（ 2 ）、すしは まだ [食|た]べて いません。すしは ちょっと [高|たか]いです。[来週|らいしゅう]の [日曜日|にちようび]、クラスの [友|とも]だちと すしを [食|た]べに（ 3 ）。とても たのしみです。",
+      "みなさんは [日本|にほん]の [食|た]べ[物|もの]の [中|なか]で、[何|なに]が いちばん（ 4 ）か。"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Menilai diri",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Kerjakan ulang lima soal ★ di latihan tanpa melihat pembahasan, catat waktumu. Target: rata-rata di bawah 60 detik per soal.",
+      "Ambil tiga pemicu dari tabel [問題|もんだい]1 dan buat satu kalimat sendiri untuk masing-masing.",
+      "Ukur waktu total latihan unit ini. Kalau lebih dari 15 menit untuk 16 soal, ulangi Unit 4 lebih dulu — biasanya masalahnya ada di bentuk kata, bukan di strateginya.",
+      "Target: 13 dari 16 soal benar."
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[問題|もんだい]1 （　）に [何|なに]を [入|い]れますか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。 — Artinya: apa yang masuk ke dalam kurung? Pilih satu yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "A「[日曜日|にちようび]、どこかへ [行|い]きましたか。」 B「いいえ、どこ ____ [行|い]きませんでした。」 (1) へも (2) かへ (3) にか (4) でも",
+    "[暑|あつ]いです ____ 、[窓|まど]を [開|あ]けましょう。 (1) まで (2) より (3) から (4) でも",
+    "この りんごは ひとつ [百円|ひゃくえん]です。[三|みっ]つ ____ [三百円|さんびゃくえん]です。 (1) が (2) に (3) を (4) で",
+    "A「コーヒーと [紅茶|こうちゃ]と、どちらが いいですか。」 B「コーヒー ____ いいです。」 (1) を (2) が (3) の (4) に",
+    "[田中|たなか]さんは [今|いま]、[会議室|かいぎしつ]で [電話|でんわ]を かけて ____ 。 (1) います (2) あります (3) です (4) ません",
+    "[妹|いもうと]は [歌|うた]が ____ です。 (1) じょうずに (2) じょうずな (3) じょうずく (4) じょうず",
+    "[十一月|じゅういちがつ]に なって、[寒|さむ]く ____ ましたね。 (1) し (2) い (3) なり (4) で"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]2 ★に [入|はい]る ものは どれですか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。 — Artinya: kepingan mana yang masuk di posisi ★? Pilih satu yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[机|つくえ]の ＿＿ ＿＿ ★ ＿＿ あります。 Kepingan: (1) に (2) うえ (3) ほん (4) が ____",
+    "A「これは ＿＿ ＿＿ ★ ＿＿ か。」 B「[田中|たなか]さんのです。」 Kepingan: (1) かさ (2) だれ (3) の (4) です ____",
+    "わたしは ＿＿ ＿＿ ＿＿ ★ [行|い]きます。 Kepingan: (1) ほんを (2) かりに (3) としょかんへ (4) あした ____",
+    "[昨日|きのう] ＿＿ ★ ＿＿ ＿＿ [見|み]ました。 Kepingan: (1) ともだち (2) えいが (3) を (4) と ____",
+    "この [店|みせ]の ＿＿ ＿＿ ★ ＿＿ です。 Kepingan: (1) やすくて (2) ケーキ (3) は (4) おいしい ____"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]3 「[日本|にほん]の [食|た]べ[物|もの]」を [読|よ]んで、（1）から（4）に [何|なに]を [入|い]れますか。いちばん いい ものを えらんで ください。 — Artinya: baca karangan 'Makanan Jepang' di bagian sebelumnya, lalu pilih yang paling tepat untuk celah (1)–(4).",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "（1） ____ (1) を (2) で (3) へ (4) が",
+    "（2） ____ (1) それから (2) だから (3) でも (4) そして",
+    "（3） ____ (1) いきました (2) いきます (3) いって いました (4) いきませんでした",
+    "（4） ____ (1) すきです (2) すきでした (3) すきに なりました (4) すきじゃ ありませんでした"
+   ]
+  }
+ ],
+ "answers": [
+  "1 — 3 — 4 — 2 — 1 — 4 — 3",
+  "3 — 1 — 2 — 4 — 1",
+  "2 — 3 — 2 — 1"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Latihan 1 · [文法形式|ぶんぽうけいしき]の[判断|はんだん]"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "1 へも",
+       "Kata tanya + も + negatif = sama sekali tidak: どこへも [行|い]きませんでした. かへ ('ke suatu tempat') ada di pertanyaan A, bukan di jawaban negatif."
+      ],
+      [
+       "2",
+       "3 から",
+       "Alasan → akibat: [暑|あつ]いですから. でも (tetapi) membalik logikanya."
+      ],
+      [
+       "3",
+       "4 で",
+       "Jumlah + で = total: [三|みっ]つで [三百円|さんびゃくえん]. が/を tidak dipakai untuk harga total."
+      ],
+      [
+       "4",
+       "2 が",
+       "Menjawab pilihan: コーヒーが いいです. の butuh ほう (コーヒーの ほうが)."
+      ],
+      [
+       "5",
+       "1 います",
+       "*[今|いま]* + 〜て います = sedang …. あります tidak menempel pada bentuk て kata kerja aktif di N5."
+      ],
+      [
+       "6",
+       "4 じょうず",
+       "じょうず kata sifat な; sebelum です tanpa な: じょうずです. じょうずな hanya sebelum kata benda."
+      ],
+      [
+       "7",
+       "3 なり",
+       "〜く なります = menjadi …; lampau: [寒|さむ]く なりました. Kata *[十一月|じゅういちがつ]に なって* memberi petunjuk perubahan."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 2 · soal ★"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Susunan benar",
+      "★",
+      "Catatan"
+     ],
+     "rows": [
+      [
+       "1",
+       "[机|つくえ]の うえ に ほん が あります (2-1-3-4)",
+       "3 ほん",
+       "Pasangan pasti: *うえ に* (tempat) dan *ほん が* (yang ada)."
+      ],
+      [
+       "2",
+       "これは だれ の かさ です か (2-3-1-4)",
+       "1 かさ",
+       "*だれの かさ* = payung siapa; です menempel pada か di akhir."
+      ],
+      [
+       "3",
+       "わたしは あした としょかんへ ほんを かりに [行|い]きます (4-3-1-2)",
+       "2 かりに",
+       "★ di garis ke-4 — langsung sebelum [行|い]きます: 〜に [行|い]く (pergi untuk meminjam)."
+      ],
+      [
+       "4",
+       "[昨日|きのう] ともだち と えいが を [見|み]ました (1-4-2-3)",
+       "4 と",
+       "★ di garis ke-2. *ともだち と* (bersama teman), *えいが を* (objek [見|み]る)."
+      ],
+      [
+       "5",
+       "この [店|みせ]の ケーキ は やすくて おいしい です (2-3-1-4)",
+       "1 やすくて",
+       "Bentuk て kata sifat (やすくて) menyambung ke kata sifat berikutnya; おいしい harus terakhir sebelum です."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 3 · [文章|ぶんしょう]の[文法|ぶんぽう]"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 で",
+       "Makan = kegiatan → tempatnya *[店|みせ]で*. へ (arah) butuh kata kerja gerak."
+      ],
+      [
+       "2",
+       "3 でも",
+       "Kalimat sebelum memuji ラーメン; sesudahnya *すしは まだ [食|た]べて いません* — berlawanan → でも. それから menunjukkan urutan waktu, bukan pertentangan."
+      ],
+      [
+       "3",
+       "2 いきます",
+       "*[来週|らいしゅう]の [日曜日|にちようび]* = minggu depan → bentuk sekarang/akan. いきました dan いって いました lampau."
+      ],
+      [
+       "4",
+       "1 すきです",
+       "Pertanyaan umum kepada pembaca saat ini: [何|なに]が いちばん すきですか. Bentuk lampau janggal karena tidak ada keterangan waktu lampau."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Di dialog, petunjuk bentuk sering ada di kalimat lawan bicara. Baca A dan B sampai titik.",
+      "Soal ★: pasangkan yang pasti dulu, tulis urutan nomornya, dan **cek posisi ★ sebelum menjawab**.",
+      "Karangan [問題|もんだい]3: kata waktu (*[来週|らいしゅう]*, *[昨日|きのう]*) menentukan bentuk kata kerja; kata sambung ditentukan hubungan dua kalimat di sekitar celah."
+     ]
+    }
+   ]
+  }
+ ]
+}

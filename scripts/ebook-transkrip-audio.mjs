@@ -128,7 +128,7 @@ const SUARA_PTE = {
   model: "fable",           // model jawaban lisan yang ditiru siswa
   narrator: "alloy",
 };
-const SUARA_MODUL = /pte/i.test(slug) ? SUARA_PTE : {};
+const SUARA_MODUL = /pte/i.test(slug) ? SUARA_PTE : {}; // diisi untuk modul ujian non-Inggris di bawah [ebook-transkrip-audio-v4]
 /** Suara per penutur KHUSUS satu naskah — kunci `judul blok|penutur`, huruf kecil.
  *  Perlu karena label yang sama dipakai orang berbeda: "Student" di Conversation 1
  *  unit-03 laki-laki ("He missed…"), di Conversation 2 perempuan ("Why does the
@@ -169,7 +169,76 @@ const GAYA_PTE = {
   monolog: "Read as a speaker in a recorded PTE Academic test item (an academic lecture excerpt or a single test sentence). Clear, neutral international English accent, natural pace of a real exam recording, do not slow down, no extra pauses inside sentences. Do not dramatise.",
   narator: "Read as the neutral announcer of an English test recording. Clear and even, natural pace. Do not dramatise.",
 };
-const GAYA = /toefl/i.test(slug) ? GAYA_TOEFL : /pte/i.test(slug) ? GAYA_PTE : GAYA_IELTS;
+/** [ebook-transkrip-audio-v4] Modul persiapan ujian bahasa NON-Inggris (Des 2026):
+ *  HSK/TOCFL (Mandarin), JLPT (Jepang), TOPIK (Korea), Goethe (Jerman), DELF (Prancis).
+ *  Bahasanya disebut eksplisit di gaya — tanpa itu gaya IELTS meminta aksen British
+ *  dan model membaca hanzi/kana dengan logat Inggris. */
+const gayaUjian = (bahasa, ujian, tempo) => ({
+  dialog: `Speak ONLY in ${bahasa}, with a natural native ${bahasa} accent, as a real person in a recorded ${ujian} listening test conversation. ${tempo} Clear. Do not dramatise. Never switch to English.`,
+  monolog: `Speak ONLY in ${bahasa}, with a natural native ${bahasa} accent, as the speaker of a recorded ${ujian} listening item (announcement, short talk or test sentence). ${tempo} Clear. Do not dramatise. Never switch to English.`,
+  narator: `Speak ONLY in ${bahasa}, as the neutral announcer of an official ${ujian} listening recording. Clear and even. Never switch to English.`,
+});
+const PELAN = "Slightly slow, carefully articulated pace suitable for beginner-level exam recordings.";
+const WAJAR = "Natural pace of a real exam recording.";
+const GAYA_UJIAN_LAIN = [
+  [/^hsk[12]-/i, () => gayaUjian("Standard Mandarin Chinese (Putonghua)", "HSK", PELAN)],
+  [/^hsk/i, () => gayaUjian("Standard Mandarin Chinese (Putonghua)", "HSK", WAJAR)],
+  [/^tocfl-a/i, () => gayaUjian("Taiwanese Mandarin (Taiwan Guoyu accent)", "TOCFL", PELAN)],
+  [/^tocfl/i, () => gayaUjian("Taiwanese Mandarin (Taiwan Guoyu accent)", "TOCFL", WAJAR)],
+  [/^jlpt-n[45]/i, () => gayaUjian("standard Tokyo Japanese", "JLPT", PELAN)],
+  [/^jlpt/i, () => gayaUjian("standard Tokyo Japanese", "JLPT", WAJAR)],
+  [/^topik1/i, () => gayaUjian("standard Seoul Korean", "TOPIK I", PELAN)],
+  [/^topik/i, () => gayaUjian("standard Seoul Korean", "TOPIK II", WAJAR)],
+  [/^goethe-a/i, () => gayaUjian("standard High German", "Goethe-Zertifikat", PELAN)],
+  [/^goethe/i, () => gayaUjian("standard High German", "Goethe-Zertifikat", WAJAR)],
+  [/^delf/i, () => gayaUjian("standard metropolitan French", "DELF", WAJAR)],
+];
+const GAYA_LAIN = GAYA_UJIAN_LAIN.find(([pola]) => pola.test(slug))?.[1]();
+/* Penutur generik modul ujian non-Inggris (dikunci di brief: Man, Woman, Narrator,
+   Speaker, Model) — suaranya tetap supaya pria tak jatuh ke suara perempuan. */
+/* [ebook-transkrip-audio-google-v1] 22 Des 2026: kredit OpenAI (simulation-tts) HABIS,
+   jadi modul ujian non-Inggris dibunyikan langsung lewat Google Cloud TTS (Chirp 3 HD,
+   kunci ~/linguo-audio-gen/linguo-tts-key.json — sama dengan /api/tts). Nama suaranya
+   ditaruh langsung di peta penutur. Mandarin Taiwan tak punya Chirp → Wavenet cmn-TW. */
+const LOKAL_GOOGLE = [[/^(hsk)/i, "cmn-CN"], [/^tocfl/i, "cmn-TW"], [/^jlpt/i, "ja-JP"], [/^topik/i, "ko-KR"], [/^goethe/i, "de-DE"], [/^delf/i, "fr-FR"]]
+  .find(([pola]) => pola.test(slug))?.[1];
+const PELAN_GOOGLE = /^(hsk[12]|tocfl-a|jlpt-n[45]|topik1|goethe-a)/i.test(slug) ? 0.9 : 1.0;
+if (GAYA_LAIN && LOKAL_GOOGLE) {
+  const c = (n) => `${LOKAL_GOOGLE}-Chirp3-HD-${n}`;
+  Object.assign(SUARA_MODUL, LOKAL_GOOGLE === "cmn-TW"
+    ? { man: "cmn-TW-Wavenet-B", woman: "cmn-TW-Wavenet-A", speaker: "cmn-TW-Wavenet-A", model: "cmn-TW-Wavenet-C", narrator: "cmn-TW-Wavenet-C" }
+    : { man: c("Charon"), woman: c("Kore"), speaker: c("Aoede"), model: c("Puck"), narrator: c("Leda") });
+}
+let tokenGoogle = null;
+async function aksesGoogle() {
+  if (tokenGoogle && tokenGoogle.habis > Date.now()) return tokenGoogle.token;
+  const sa = JSON.parse(readFileSync(`${process.env.HOME}/linguo-audio-gen/linguo-tts-key.json`, "utf8"));
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const t = Math.floor(Date.now() / 1000);
+  const isi = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/cloud-platform", aud: sa.token_uri, iat: t, exp: t + 3600 })}`;
+  const tanda = (await import("node:crypto")).sign("RSA-SHA256", Buffer.from(isi), sa.private_key).toString("base64url");
+  const r = await fetch(sa.token_uri, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${isi}.${tanda}` }) });
+  const j = await r.json();
+  if (!j.access_token) throw new Error(`token Google gagal: ${JSON.stringify(j).slice(0, 200)}`);
+  tokenGoogle = { token: j.access_token, habis: Date.now() + 50 * 60 * 1000 };
+  return tokenGoogle.token;
+}
+/** Satu potongan → Buffer MP3 langsung dari Google (tanpa mampir bucket). */
+async function ttsGoogle(teks, voice, coba = 0) {
+  const res = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
+    method: "POST", headers: { Authorization: `Bearer ${await aksesGoogle()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ input: { text: teks }, voice: { languageCode: LOKAL_GOOGLE, name: voice },
+      audioConfig: { audioEncoding: "MP3", sampleRateHertz: 24000, speakingRate: PELAN_GOOGLE } }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.audioContent) {
+    if (coba < 6) { console.log(`\n    ↻ Google ${res.status} ${String(j.error?.message ?? "").slice(0, 120)} — ulang`); await new Promise((r) => setTimeout(r, 5000 * (coba + 1))); return ttsGoogle(teks, voice, coba + 1); }
+    throw new Error(`Google TTS ${res.status}: ${JSON.stringify(j.error ?? j).slice(0, 300)}`);
+  }
+  return Buffer.from(j.audioContent, "base64");
+}
+const GAYA = GAYA_LAIN ?? (/toefl/i.test(slug) ? GAYA_TOEFL : /pte/i.test(slug) ? GAYA_PTE : GAYA_IELTS);
 
 /* ── pembantu ──────────────────────────────────────────────────────────────── */
 
@@ -200,14 +269,17 @@ function giliran(lines) {
 /** Giliran yang lebih panjang dari batas dipecah di ujung kalimat. */
 function potong(teks, batas = BATAS_POTONG) {
   if (teks.length <= batas) return [teks];
-  const kalimat = teks.match(/[^.!?]+[.!?]*\s*/g) ?? [teks];
+  // [ebook-transkrip-audio-v4] tanda akhir kalimat CJK (。！？) ikut jadi titik potong
+  const kalimat = teks.match(/[^.!?。！？]+[.!?。！？]*\s*/g) ?? [teks];
   const out = [];
   let kini = "";
   for (const k of kalimat) {
     if (kini && (kini + k).length > batas) { out.push(kini.trim()); kini = ""; }
     // Satu kalimat yang sendirian sudah melewati batas dipotong keras per kata.
     if (k.length > batas) {
-      for (const kata of k.split(/\s+/)) {
+      // Aksara tanpa spasi (hanzi/kana) dipotong per koma CJK, lalu per huruf.
+      const satuan = /\s/.test(k) ? k.split(/\s+/) : (k.match(/[^，、；]+[，、；]?/g) ?? [k]).flatMap((x) => x.length > batas ? x.match(new RegExp(`[\\s\\S]{1,${batas}}`, "g")) : [x]);
+      for (const kata of satuan) {
         if ((kini + " " + kata).length > batas) { out.push(kini.trim()); kini = ""; }
         kini += (kini ? " " : "") + kata;
       }
@@ -349,6 +421,7 @@ for (const f of berkasUnit) {
 
   const bagian = [];
   for (const [i, p] of potongan.entries()) {
+    if (LOKAL_GOOGLE && GAYA_LAIN) { bagian.push(await ttsGoogle(p.teks, p.voice)); process.stdout.write(`\r  TTS ${i + 1}/${potongan.length}`); continue; }
     const url = await ttsPotong(p.teks, p.voice, p.gaya);
     const jalur = jalurBucket(url);
     if (jalur) sampah.push(jalur);

@@ -1,0 +1,709 @@
+{
+ "jenis": "testprep",
+ "skill": "MINI TEST · 模拟小测",
+ "title": "Tes mini lengkap HSK 3",
+ "title_target": "模拟小测 — A complete mini test",
+ "goal": "Mengerjakan tes mini dengan urutan dan bentuk soal persis seperti HSK 3.0 — Listening, Reading, Writing — dengan timer, lalu membaca hasilnya untuk menentukan bagian mana yang masih perlu diulang sebelum hari ujian.",
+ "bekal": [
+  "merasakan alur ujian dari [听力|tīnglì] sampai [书|shū][写|xiě] tanpa jeda",
+  "membagi waktu Reading dan Writing seperti di ujian sungguhan",
+  "membaca skor perkiraan dan memilih unit yang perlu diulang"
+ ],
+ "sections": [
+  {
+   "title": "Petunjuk tes mini",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tes ini adalah HSK 3.0 yang diperkecil: urutan bagian dan bentuk soalnya sama, jumlah soalnya sekitar sepertiga. Kerjakan **sekali duduk**, dengan timer, tanpa membuka unit lain. Jawaban pilihan ganda dan hanzi dimasukkan ke latihan di reader; dua kalimat [书|shū][写|xiě] [第|dì][二|èr][部分|bùfen] ditulis di kertas."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Bagian",
+      "Soal di tes mini",
+      "Bentuk",
+      "Waktu"
+     ],
+     "rows": [
+      [
+       "[听力|tīnglì] [第|dì][一|yī][部分|bùfen]",
+       "1–3",
+       "dialog → gambar (A–D)",
+       "audio ± 8 menit untuk 1–9"
+      ],
+      [
+       "[听力|tīnglì] [第|dì][二|èr][部分|bùfen]",
+       "4–6",
+       "dialog 2 dan 4 kalimat + pertanyaan",
+       ""
+      ],
+      [
+       "[听力|tīnglì] [第|dì][三|sān][部分|bùfen]",
+       "7–9",
+       "satu penutur + pertanyaan",
+       ""
+      ],
+      [
+       "[阅读|yuèdú] [第|dì][一|yī][部分|bùfen]",
+       "10–12",
+       "mencocokkan kalimat (A–D)",
+       "10 menit untuk 10–18"
+      ],
+      [
+       "[阅读|yuèdú] [第|dì][二|èr][部分|bùfen]",
+       "13–15",
+       "isi celah dari bank kata (A–D)",
+       ""
+      ],
+      [
+       "[阅读|yuèdú] [第|dì][三|sān][部分|bùfen]",
+       "16–18",
+       "memahami teks ★",
+       ""
+      ],
+      [
+       "[书|shū][写|xiě] [第|dì][一|yī][部分|bùfen]",
+       "19–22",
+       "tulis hanzi dari pinyin",
+       "8 menit untuk 19–22 + dua kalimat"
+      ],
+      [
+       "[书|shū][写|xiě] [第|dì][二|èr][部分|bùfen]",
+       "2 kalimat",
+       "gambar + kata → kalimat",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Aturan main",
+     "items": [
+      "Putar audio **sekali** saja. Baca gambar dan pilihan sebelum menekan tombol putar.",
+      "Jangan membuka naskah sebelum seluruh tes selesai.",
+      "Kalau waktu Reading habis, berhenti — tebak sisanya. Di ujian asli pun begitu."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "听力 Listening (1–9)",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Gambar untuk soal 1–3"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Gambar",
+      "Deskripsi"
+     ],
+     "rows": [
+      [
+       "A",
+       "Seorang perempuan mencuci piring di dapur."
+      ],
+      [
+       "B",
+       "Seorang laki-laki naik sepeda ke kantor sambil membawa tas."
+      ],
+      [
+       "C",
+       "Dua siswa duduk berdampingan membaca buku di perpustakaan."
+      ],
+      [
+       "D",
+       "Seorang laki-laki membayar di kasir supermarket dengan kartu."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Soal 4–9: pilihan jawabannya ada di latihan. Baca dulu sebelum audio diputar."
+    }
+   ]
+  },
+  {
+   "title": "阅读 Reading (10–18)",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Kalimat A–D untuk soal 10–12"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "",
+      "Kalimat"
+     ],
+     "rows": [
+      [
+       "A",
+       "[你|Nǐ][的|de][行李|xíngli][怎么|zěnme][这么|zhème][多|duō]？"
+      ],
+      [
+       "B",
+       "[请问|Qǐngwèn]，[这|zhè][附近|fùjìn][有|yǒu][银行|yínháng][吗|ma]？"
+      ],
+      [
+       "C",
+       "[这个|Zhège][周末|zhōumò][我们|wǒmen][一起|yìqǐ][去|qù][看|kàn][电影|diànyǐng]，[怎么样|zěnmeyàng]？"
+      ],
+      [
+       "D",
+       "[你|Nǐ][今天|jīntiān][怎么|zěnme][没|méi][去|qù][上课|shàngkè]？"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Bank kata untuk soal 13–15"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "rows": [
+      [
+       "[终于|zhōngyú]",
+       "[合适|héshì]",
+       "[关于|guānyú]",
+       "[双|shuāng]"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Teks untuk soal 16–18"
+    },
+    {
+     "type": "passage",
+     "title": "16",
+     "paragraphs": [
+      "[我们|Wǒmen][学校|xuéxiào][的|de][图书馆|túshūguǎn][星期|xīngqī][一|yí][到|dào][星期|xīngqī][五|wǔ][早上|zǎoshang][八|bā][点|diǎn][开|kāi][门|mén]，[晚上|wǎnshang][十|shí][点|diǎn][关|guān][门|mén]；[周末|zhōumò][只|zhǐ][开|kāi][到|dào][下午|xiàwǔ][五|wǔ][点|diǎn]。"
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "17",
+     "paragraphs": [
+      "[小林|Xiǎo Lín][以前|yǐqián][每|měi][天|tiān][喝|hē][三|sān][杯|bēi][咖啡|kāfēi]，[晚上|wǎnshang][常常|chángcháng][睡不着|shuì bu zháo]。[后来|Hòulái][她|tā][只|zhǐ][在|zài][早上|zǎoshang][喝|hē][一杯|yì bēi]，[现在|xiànzài][睡|shuì][得|de][好多|hǎoduō][了|le]。"
+     ]
+    },
+    {
+     "type": "passage",
+     "title": "18",
+     "paragraphs": [
+      "[我|Wǒ][爱人|àiren][特别|tèbié][喜欢|xǐhuan][做饭|zuò fàn]，[他|tā][做|zuò][的|de][鱼|yú][比|bǐ][饭馆|fànguǎn][做|zuò][的|de][还|hái][好吃|hǎochī]。[每个|Měi ge][周末|zhōumò]，[他|tā][都|dōu][会|huì][做|zuò][几个|jǐ ge][菜|cài]，[请|qǐng][朋友|péngyou][来|lái][家|jiā][里|lǐ][做客|zuòkè]。"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "书写 Writing (19–22 dan dua kalimat)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Soal 19–22 ada di latihan. Sesudah itu, tulis satu kalimat untuk tiap gambar di bawah, memakai kata yang diberikan. Nilai sendiri dengan daftar periksa Unit 8 (kata dipakai · cocok dengan gambar · kalimat lengkap · tata bahasa aman): 2 poin kalau keempatnya terpenuhi, 1 poin kalau satu meleset, 0 kalau lebih."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "",
+      "Gambar",
+      "Kata"
+     ],
+     "rows": [
+      [
+       "Kalimat 1",
+       "Seorang kakek membaca koran di bangku taman.",
+       "[报纸|bàozhǐ]"
+      ],
+      [
+       "Kalimat 2",
+       "Seorang perempuan berlari di taman pada pagi hari.",
+       "[锻炼|duànliàn]"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."
+    },
+    {
+     "type": "transkrip",
+     "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/hsk3-prep/unit-12.mp3",
+     "title": "模拟小测 · 听力 第1–9题",
+     "lines": [
+      {
+       "text": "**第一题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "图书馆里太安静了，我们说话小点儿声。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "好，那我们先看书，有问题一会儿出去再说。"
+      },
+      {
+       "text": "**第二题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你每天怎么去公司？"
+      },
+      {
+       "speaker": "Man",
+       "text": "骑自行车，又能锻炼身体，又不怕路上车多。"
+      },
+      {
+       "text": "**第三题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "先生，一共九十八块。"
+      },
+      {
+       "speaker": "Man",
+       "text": "好，我用银行卡吧。"
+      },
+      {
+       "text": "**第四题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "你怎么又迟到了？"
+      },
+      {
+       "speaker": "Man",
+       "text": "对不起，我的手机没电了，早上没听到声音。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "问：男的为什么迟到？"
+      },
+      {
+       "text": "**第五题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "你下个星期还要去上海吗？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "不去了，经理让小李去，我留在北京准备会议。"
+      },
+      {
+       "speaker": "Man",
+       "text": "那你这个周末有空吗？"
+      },
+      {
+       "speaker": "Woman",
+       "text": "有，周末我不用工作。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "问：下个星期谁去上海？"
+      },
+      {
+       "text": "**第六题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "这个西瓜真甜，在哪儿买的？"
+      },
+      {
+       "speaker": "Man",
+       "text": "小区门口新开的水果店，比超市便宜多了。"
+      },
+      {
+       "speaker": "Woman",
+       "text": "那明天我也去买几斤。"
+      },
+      {
+       "speaker": "Man",
+       "text": "去早点儿，晚了就卖完了。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "问：关于那家水果店，可以知道什么？"
+      },
+      {
+       "text": "**第七题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "我叫王丽，是一个医生。我每天工作很忙，很少有时间锻炼。上个月我开始走路去医院，四十分钟就到了，现在身体比以前好多了。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "问：王丽现在怎么去上班？"
+      },
+      {
+       "text": "**第八题**"
+      },
+      {
+       "speaker": "Man",
+       "text": "同学们，下午的考试改到明天上午九点了，地点还是在三层的教室。请大家带好铅笔和学生卡。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "问：考试什么时候开始？"
+      },
+      {
+       "text": "**第九题**"
+      },
+      {
+       "speaker": "Woman",
+       "text": "很多人觉得养花很难。其实，只要放在有太阳的地方，每个星期给它喝一次水，花就能长得很好。"
+      },
+      {
+       "speaker": "Narrator",
+       "text": "问：说话人认为养花怎么样？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Membaca hasilmu",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Hitung jawaban benar per bagian, lalu cari baris yang cocok. Tabel ini adalah **perkiraan kasar** dari sampel soal yang kecil, bukan konversi resmi — gunakan hanya untuk melihat arah. Patokan lulus yang dipakai buku ini adalah **180 dari 300** (aturan HSK selama ini; periksa situs resmi untuk format 3.0)."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Benar (Listening 9 · Reading 9)",
+      "Perkiraan skor bagian (dari 100)"
+     ],
+     "rows": [
+      [
+       "9",
+       "± 95–100"
+      ],
+      [
+       "8",
+       "± 85–90"
+      ],
+      [
+       "7",
+       "± 75–80"
+      ],
+      [
+       "6",
+       "± 65–70"
+      ],
+      [
+       "5",
+       "± 55–60"
+      ],
+      [
+       "4",
+       "± 45–50"
+      ],
+      [
+       "3 atau kurang",
+       "di bawah 40"
+      ]
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Poin Writing (hanzi 4 + kalimat 2×2 = 8)",
+      "Perkiraan skor bagian (dari 100)"
+     ],
+     "rows": [
+      [
+       "8",
+       "± 90–100"
+      ],
+      [
+       "7",
+       "± 80–85"
+      ],
+      [
+       "6",
+       "± 70–75"
+      ],
+      [
+       "5",
+       "± 60–65"
+      ],
+      [
+       "4",
+       "± 50–55"
+      ],
+      [
+       "3 atau kurang",
+       "di bawah 45"
+      ]
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Gejala",
+      "Unit yang diulang"
+     ],
+     "rows": [
+      [
+       "Listening 1–3 salah",
+       "Unit 1 — namai gambar sebelum audio"
+      ],
+      [
+       "Listening 4–9 salah karena pengecoh \"kata yang terdengar\"",
+       "Unit 2 dan 3 — penanda [但是|dànshì]、[其实|qíshí], parafrase"
+      ],
+      [
+       "Reading 13–15 salah",
+       "Unit 5 dan 9 — jenis kata, kolokasi, adverbia"
+      ],
+      [
+       "Reading 16–18 salah atau tidak sempat",
+       "Unit 6 — pertanyaan dulu, lalu teks"
+      ],
+      [
+       "Hanzi 19–22 salah",
+       "Unit 7 — daftar 150 aksara tulis"
+      ],
+      [
+       "Kalimat Writing kurang dari 2 poin",
+       "Unit 8, 10, 11 — pola aman, [把|bǎ]/[被|bèi], [比|bǐ]"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Kalau totalmu (tiga skor bagian dijumlah) sudah di atas **200**, kamu punya ruang aman di atas patokan 180. Kalau di antara 170 dan 200, ulangi dua unit terlemahmu dan kerjakan tes ini lagi seminggu kemudian (urutan soal di kepala sudah hilang). Kalau di bawah 170, ikuti *Rencana belajar 4 minggu* di lampiran belakang — atau pertimbangkan belajar bersama pengajar, misalnya di kelas Private Linguo, untuk bagian yang paling tertinggal."
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[第|Dì]1–3[题|tí]：[听|tīng][对话|duìhuà]，[选择|xuǎnzé][对应|duìyìng][的|de][图片|túpiàn]（A–D）。 — Artinya: dengarkan dialog, pilih gambar yang sesuai.",
+   "tipe": "isian",
+   "pilihan": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "items": [
+    "[第|dì]1[题|tí] ____",
+    "[第|dì]2[题|tí] ____",
+    "[第|dì]3[题|tí] ____"
+   ]
+  },
+  {
+   "prompt": "[第|Dì]4–9[题|tí]：[听|tīng][对话|duìhuà][或|huò][一段|yí duàn][话|huà]，[选择|xuǎnzé][正确|zhèngquè][答案|dá’àn]。 — Artinya: dengarkan dialog atau penggal ucapan, pilih jawaban yang benar.",
+   "tipe": "isian",
+   "pilihan": [
+    "A",
+    "B",
+    "C"
+   ],
+   "items": [
+    "[第|dì]4[题|tí] (A) [路上|lùshang][车|chē][多|duō] (B) [手机|shǒujī][没电|méidiàn][了|le] (C) [生病|shēngbìng][了|le] ____",
+    "[第|dì]5[题|tí] (A) [小李|Xiǎo Lǐ] (B) [女|nǚ][的|de] (C) [经理|jīnglǐ] ____",
+    "[第|dì]6[题|tí] (A) [在|zài][超市|chāoshì][里|lǐ] (B) [很|hěn][晚|wǎn][才|cái][开|kāi][门|mén] (C) [比|bǐ][超市|chāoshì][便宜|piányi] ____",
+    "[第|dì]7[题|tí] (A) [坐|zuò][地铁|dìtiě] (B) [开车|kāichē] (C) [走路|zǒulù] ____",
+    "[第|dì]8[题|tí] (A) [今天|jīntiān][下午|xiàwǔ] (B) [明天|míngtiān][上午|shàngwǔ] (C) [明天|míngtiān][下午|xiàwǔ] ____",
+    "[第|dì]9[题|tí] (A) [不|bù][难|nán] (B) [很|hěn][难|nán] (C) [每|měi][天|tiān][都|dōu][要|yào][给|gěi][水|shuǐ] ____"
+   ]
+  },
+  {
+   "prompt": "[第|Dì]10–15[题|tí]：10–12 [选|xuǎn][出|chū][有|yǒu][关系|guānxì][的|de][句子|jùzi]（A–D）；13–15 [选|xuǎn][词|cí][填|tián][空|kòng]（A [终于|zhōngyú] B [合适|héshì] C [关于|guānyú] D [双|shuāng]）。 — Artinya: 10–12 cocokkan kalimat; 13–15 isi celah dari bank kata.",
+   "tipe": "isian",
+   "pilihan": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "items": [
+    "[第|Dì]10[题|tí] [我|wǒ][感冒|gǎnmào][了|le]，[向|xiàng][老师|lǎoshī][请|qǐng][了|le][一天|yì tiān][假|jià]。 ____",
+    "[第|Dì]11[题|tí] [不行|bùxíng]，[周末|zhōumò][我|wǒ][得|děi][在|zài][家|jiā][复习|fùxí]，[下个|xià ge][星期|xīngqī][就|jiù][考试|kǎoshì][了|le]。 ____",
+    "[第|Dì]12[题|tí] [我|wǒ][要|yào][在|zài][中国|Zhōngguó][住|zhù][一年|yì nián]，[所以|suǒyǐ][带|dài][了|le][很|hěn][多|duō][东西|dōngxi]。 ____",
+    "[第|Dì]13[题|tí] [这|zhè][件|jiàn][衬衫|chènshān][大小|dàxiǎo][很|hěn]（____），[颜色|yánsè][也|yě][好看|hǎokàn]。",
+    "[第|Dì]14[题|tí] [我|wǒ][找|zhǎo][了|le][一个|yí ge][上午|shàngwǔ]，（____）[找|zhǎo][到|dào][了|le][我|wǒ][的|de][护照|hùzhào]。",
+    "[第|Dì]15[题|tí] A：[这|zhè][本|běn][书|shū][是|shì]（____）[什么|shénme][的|de]？ B：[是|shì][介绍|jièshào][中国|Zhōngguó][菜|cài][的|de]。"
+   ]
+  },
+  {
+   "prompt": "[第|Dì]16–18[题|tí]：[请|qǐng][选|xuǎn][出|chū][正确|zhèngquè][答案|dá’àn]。 — Artinya: pilih jawaban yang benar (teks 16–18 di bagian Reading).",
+   "tipe": "isian",
+   "pilihan": [
+    "A",
+    "B",
+    "C"
+   ],
+   "items": [
+    "[第|Dì]16[题|tí] ★ [星期|xīngqī][六|liù][图书馆|túshūguǎn][几|jǐ][点|diǎn][关|guān][门|mén]？ (A) [晚上|wǎnshang][十|shí][点|diǎn] (B) [下午|xiàwǔ][五|wǔ][点|diǎn] (C) [早上|zǎoshang][八|bā][点|diǎn] ____",
+    "[第|Dì]17[题|tí] ★ [小林|Xiǎo Lín][现在|xiànzài][怎么样|zěnmeyàng]？ (A) [晚上|wǎnshang][睡|shuì][得|de][好|hǎo][了|le] (B) [每|měi][天|tiān][喝|hē][三|sān][杯|bēi][咖啡|kāfēi] (C) [不|bù][喝|hē][咖啡|kāfēi][了|le] ____",
+    "[第|Dì]18[题|tí] ★ [关于|guānyú][说话|shuōhuà][人|rén][的|de][爱人|àiren]，[可以|kěyǐ][知道|zhīdào][什么|shénme]？ (A) [不会|bú huì][做|zuò][鱼|yú] (B) [常|cháng][去|qù][饭馆|fànguǎn] (C) [周末|zhōumò][常|cháng][请|qǐng][朋友|péngyou][来|lái][家|jiā][里|lǐ] ____"
+   ]
+  },
+  {
+   "prompt": "[第|Dì]19–22[题|tí]：[看|kàn][拼音|pīnyīn][写|xiě][汉字|Hànzì]。 — Artinya: tulis hanzi sesuai pinyin (satu hanzi).",
+   "tipe": "isian",
+   "items": [
+    "第19题 这个周末（zán ____）们去爬山吧。",
+    "第20题 我很（pà ____）狗，看见狗就跑。",
+    "第21题 秋天到了，天气越来越（liáng ____）快了。",
+    "第22题 我（jiè ____）了三本书，下个星期还。"
+   ]
+  }
+ ],
+ "answers": [
+  "C — B — D",
+  "B — A — C — C — B — A",
+  "D — C — A — B — A — C",
+  "B — A — C",
+  "咱 — 怕 — 凉 — 借"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "C",
+       "*[图书馆|túshūguǎn]*, *[先|xiān][看|kàn][书|shū]* → dua siswa membaca di perpustakaan. A (dapur) tidak dipakai."
+      ],
+      [
+       "2",
+       "B",
+       "*[骑|qí][自行车|zìxíngchē]* → laki-laki bersepeda ke kantor. *[路上|lùshang][车|chē][多|duō]* bukan gambar mobil."
+      ],
+      [
+       "3",
+       "D",
+       "*[一共|yígòng][九|jiǔ][十|shí][八|bā][块|kuài]*, *[用|yòng][银行卡|yínhángkǎ]* → membayar dengan kartu di kasir."
+      ],
+      [
+       "4",
+       "B",
+       "*[手机|shǒujī][没电|méidiàn][了|le]，[早上|zǎoshang][没|méi][听|tīng][到|dào][声音|shēngyīn]*. *[又|yòu][迟到|chídào][了|le]* hanya pembuka; A dan C tidak disebut."
+      ],
+      [
+       "5",
+       "A",
+       "*[经理|jīnglǐ][让|ràng][小李|Xiǎo Lǐ][去|qù]*. B: perempuan *[不去|bú qù][了|le]*. C: manajer hanya yang menyuruh."
+      ],
+      [
+       "6",
+       "C",
+       "*[比|bǐ][超市|chāoshì][便宜|piányi][多|duō][了|le]*. A: tokonya di depan kompleks, bukan di supermarket. B bertentangan dengan *[晚|wǎn][了|le][就|jiù][卖|mài][完|wán][了|le]* (justru harus datang pagi)."
+      ],
+      [
+       "7",
+       "C",
+       "Sesudah perubahan (*[上个|shàng ge][月|yuè][我|wǒ][开始|kāishǐ]*): *[走路|zǒulù][去|qù][医院|yīyuàn]*. A dan B tidak disebut."
+      ],
+      [
+       "8",
+       "B",
+       "*[改|gǎi][到|dào][明天|míngtiān][上午|shàngwǔ][九|jiǔ][点|diǎn]*. A adalah jadwal lama (sebelum *[改|gǎi][到|dào]*)."
+      ],
+      [
+       "9",
+       "A",
+       "Sesudah *[其实|qíshí]*: cukup ditaruh di tempat bermatahari dan disiram seminggu sekali → tidak sulit. B pendapat yang dibantah; C bertentangan (*[每个|měi ge][星期|xīngqī]*)."
+      ],
+      [
+       "10",
+       "D",
+       "*[感冒|gǎnmào][了|le]……[请|qǐng][了|le][一天|yì tiān][假|jià]* menjawab *[怎么|zěnme][没|méi][去|qù][上课|shàngkè]*."
+      ],
+      [
+       "11",
+       "C",
+       "*[不行|bùxíng]* menolak ajakan *[一起|yìqǐ][去|qù][看|kàn][电影|diànyǐng]*; *[周末|zhōumò]* menghubungkan."
+      ],
+      [
+       "12",
+       "A",
+       "*[带|dài][了|le][很|hěn][多|duō][东西|dōngxi]* menjawab *[行李|xíngli][怎么|zěnme][这么|zhème][多|duō]*. B tidak dipakai."
+      ],
+      [
+       "13",
+       "B [合适|héshì]",
+       "Sesudah *[很|hěn]* → Adj; *[大小|dàxiǎo][很|hěn][合适|héshì]* = ukurannya pas."
+      ],
+      [
+       "14",
+       "A [终于|zhōngyú]",
+       "*[找|zhǎo][了|le][一个|yí ge][上午|shàngwǔ]* → akhirnya ketemu. *[双|shuāng]* (D) tidak dipakai."
+      ],
+      [
+       "15",
+       "C [关于|guānyú]",
+       "*[是|shì][关于|guānyú]……[的|de]* = tentang."
+      ],
+      [
+       "16",
+       "B",
+       "*[周末|zhōumò][只|zhǐ][开|kāi][到|dào][下午|xiàwǔ][五|wǔ][点|diǎn]*; Sabtu = akhir pekan. A adalah jam hari kerja."
+      ],
+      [
+       "17",
+       "A",
+       "*[现在|xiànzài][睡|shuì][得|de][好多|hǎoduō][了|le]*. B adalah kebiasaan lama; C berlebihan (*[只|zhǐ][在|zài][早上|zǎoshang][喝|hē][一杯|yì bēi]*)."
+      ],
+      [
+       "18",
+       "C",
+       "*[每个|měi ge][周末|zhōumò]……[请|qǐng][朋友|péngyou][来|lái][家|jiā][里|lǐ][做客|zuòkè]*. A bertentangan (*[做|zuò][的|de][鱼|yú]……[还|hái][好吃|hǎochī]*); B memakai *[饭馆|fànguǎn]* dari kalimat perbandingan."
+      ],
+      [
+       "19–22",
+       "[咱|zán] · [怕|pà] · [凉|liáng] · [借|jiè]",
+       "*[咱们|zánmen]* (kita — termasuk lawan bicara); *[怕|pà][狗|gǒu]* ([忄|xīn] = perasaan); *[凉快|liángkuai]* ([冫|bīng] dua titik — bukan [氵|shuǐ]); *[借|jiè][书|shū]*. Keempatnya ada di daftar [书|shū][写|xiě][字|zì] HSK 3."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Model kalimat 书写 第二部分",
+     "items": [
+      "[报纸|Bàozhǐ]：[爷爷|yéye][每|měi][天|tiān][早上|zǎoshang][都|dōu][在|zài][公园|gōngyuán][里|lǐ][看|kàn][报纸|bàozhǐ]。",
+      "[锻炼|Duànliàn]：[她|tā][每|měi][天|tiān][早上|zǎoshang][都|dōu][去|qù][公园|gōngyuán][锻炼|duànliàn][身体|shēntǐ]。"
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Tiga pola pengecoh muncul lagi di tes ini: **jadwal lama sebelum [改|gǎi][到|dào]** (8, 16), **pendapat sebelum [其实|qíshí]** (9), dan **kata dari teks yang dipakai di tempat lain** (6, 18). Kalau kamu salah di soal-soal itu, ulangi Unit 3 dan 6.",
+      "Di ujian asli soalnya tiga kali lebih banyak. Stamina adalah bagian dari persiapan: kerjakan satu tes latihan resmi berukuran penuh (contoh soal HSK 3.0 dari Chinese Testing International) minimal sekali sebelum hari ujian.",
+      "Skor perkiraan di unit ini hanya arah. Yang lebih penting adalah **jenis kesalahanmu** — itulah yang menentukan unit mana yang diulang."
+     ]
+    }
+   ]
+  }
+ ]
+}

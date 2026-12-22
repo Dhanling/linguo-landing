@@ -1,0 +1,668 @@
+{
+ "jenis": "testprep",
+ "skill": "文字・語彙 · 漢字読み・表記",
+ "title": "Membaca dan menulis kanji N5",
+ "title_target": "[漢字読み|かんじよみ]・[表記|ひょうき] — [問題|もんだい]1・[問題|もんだい]2",
+ "goal": "Menjawab soal [漢字読|かんじよ]み (memilih bacaan hiragana sebuah kata kanji) dan [表記|ひょうき] (memilih tulisan kanji atau katakana sebuah kata hiragana) dengan cepat, tanpa terjebak tanda ゛, bunyi panjang, っ kecil, dan kanji yang bentuknya mirip.",
+ "bekal": [
+  "mengenali lima perangkap bunyi yang dipasang di pilihan [漢字読|かんじよ]み",
+  "membedakan pasangan kanji mirip: [休|やす] dan 体, [右|みぎ] dan 石, [白|しろ] dan 百",
+  "membaca kira-kira 100 kanji N5 dalam kata-kata yang paling sering diuji"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sesi pertama JLPT N5 ([言語知識|げんごちしき]・[文字|もじ]・[語彙|ごい], **20 menit**) dibuka dengan dua jenis soal tentang huruf:"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Soal",
+      "Yang tercetak",
+      "Yang kamu pilih",
+      "Jumlah"
+     ],
+     "rows": [
+      [
+       "[問題|もんだい]1 [漢字読|かんじよ]み",
+       "kalimat pendek; satu kata ditulis **kanji** dan digarisbawahi",
+       "cara baca kata itu dalam hiragana (4 pilihan)",
+       "kira-kira 7 soal"
+      ],
+      [
+       "[問題|もんだい]2 [表記|ひょうき]",
+       "kalimat pendek; satu kata ditulis **hiragana** dan digarisbawahi",
+       "tulisan yang benar: kanji atau katakana (4 pilihan)",
+       "kira-kira 5 soal"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Keduanya soal **cepat**. Dengan 20 menit untuk kira-kira 21 soal kosakata, targetkan 20–30 detik per soal [漢字読|かんじよ]み dan [表記|ひょうき], supaya sisa waktu bisa dipakai untuk [文脈規定|ぶんみゃくきてい] yang butuh membaca kalimat. Kata yang diuji di sini tidak diberi furigana; kanji lain di kalimat yang sama kadang diberi, kadang tidak."
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu kamu tahu",
+     "items": [
+      "Kamu tidak perlu menulis kanji dengan tangan di JLPT. Yang diuji **mengenali**: membaca dan memilih bentuk yang benar. Jadi latihannya juga mengenali — bukan menyalin seribu kali.",
+      "Pilihan jawaban hampir selalu dibuat dari bacaan yang benar lalu diubah SEDIKIT. Kalau dua pilihan terlihat sama, cari bedanya huruf demi huruf."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lima perangkap di pilihan [漢字読|かんじよ]み",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pembuat soal tidak mengarang pengecoh secara acak. Mereka mengambil bacaan benar dan memainkan salah satu dari lima hal ini. Kenali polanya, dan separuh pilihan langsung gugur."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Perangkap",
+      "Contoh benar",
+      "Pengecoh khas"
+     ],
+     "rows": [
+      [
+       "1. Tanda ゛ (dakuten)",
+       "[大学|だいがく]",
+       "たいがく · だいかく"
+      ],
+      [
+       "2. Bunyi panjang",
+       "[学校|がっこう] · [先週|せんしゅう]",
+       "がっこ · せんしゅ"
+      ],
+      [
+       "3. っ kecil",
+       "[学校|がっこう] · [一本|いっぽん]",
+       "がこう · いちほん"
+      ],
+      [
+       "4. ゃ ゅ ょ kecil vs besar",
+       "[会社|かいしゃ] · [病院|びょういん]",
+       "かいしや · びよういん"
+      ],
+      [
+       "5. Bacaan on vs kun",
+       "[外国|がいこく] · [北口|きたぐち]",
+       "そとくに · ほくぐち"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Baca dulu kata itu dalam kepala**, baru lihat pilihan. Kalau kamu melihat pilihan dulu, mata akan 'setuju' dengan pengecoh yang mirip.",
+      "**Perhatikan perubahan bunyi** saat dua kanji bergabung: く+こう → がっこう (っ muncul), [北|きた] + [口|くち] → きたぐち (く jadi ぐ). Perubahan ini disebut rendaku dan sokuon — namanya tak perlu dihafal, polanya iya.",
+      "**Kata gabungan dua kanji** biasanya dibaca on (bacaan Cina): [外国|がいこく], [電車|でんしゃ]. **Kanji tunggal + okurigana** biasanya kun (bacaan Jepang): [外|そと], [高|たか]い. Pengecoh sering mencampur keduanya.",
+      "Kalau ragu di antara dua, **ucapkan pelan** kedua-duanya. Telinga sering lebih jujur daripada mata."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Strategi [表記|ひょうき]: kanji yang mirip bentuk",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Di [表記|ひょうき] kamu sudah tahu bunyinya — yang diuji adalah bentuk hurufnya. Pengecohnya hampir selalu kanji yang **mirip bentuk** atau kanji yang **sama bacaannya** tapi lain arti. Untuk katakana, pengecohnya huruf yang mirip (シ/ツ, ソ/ン) atau tanda ゛゜ yang tertukar."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kanji benar",
+      "Pengecoh mirip",
+      "Cara membedakan"
+     ],
+     "rows": [
+      [
+       "[休|やす]む (istirahat)",
+       "体 (badan)",
+       "休 = orang (亻) bersandar di pohon (木) — istirahat"
+      ],
+      [
+       "[右|みぎ] (kanan)",
+       "石 (batu) · [左|ひだり]",
+       "右 berisi 口; 左 berisi 工"
+      ],
+      [
+       "[白|しろ]い (putih)",
+       "百 (seratus) · 自 (diri)",
+       "白 + garis di atas = 百; 自 punya dua garis di dalam"
+      ],
+      [
+       "[午|ご][後|ご] (siang)",
+       "牛 (sapi)",
+       "牛 tanduknya menembus ke atas; 午 tidak"
+      ],
+      [
+       "[天気|てんき] (cuaca)",
+       "夫 (suami)",
+       "夫 garis tegaknya menembus ke atas"
+      ],
+      [
+       "[土|ど][曜日|ようび]",
+       "士 (ksatria)",
+       "土 garis bawah lebih panjang"
+      ],
+      [
+       "[入|はい]る (masuk)",
+       "人 (orang) · 八 (delapan)",
+       "入: kaki kanan lebih tinggi; 人: kaki kiri; 八: tidak bersentuhan"
+      ],
+      [
+       "[目|め] (mata)",
+       "日 (hari)",
+       "目 dua garis di dalam; 日 satu"
+      ],
+      [
+       "[車|くるま] (mobil)",
+       "東 (timur) · 軍",
+       "車 tanpa coretan miring di bawah"
+      ],
+      [
+       "パン · コーヒー",
+       "バン · コーヒイ",
+       "゜ vs ゛; bunyi panjang katakana = ー"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kira-kira 100 kanji N5",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tabel ini memuat kanji yang lazim dianggap level N5 beserta kata yang paling sering keluar. Ingat: JLPT tidak menerbitkan daftar kanji resmi, jadi daftar ini adalah patokan, bukan janji. Pelajari **katanya**, bukan kanjinya sendirian — yang diuji selalu kata dalam kalimat."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kanji",
+      "Kata contoh",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "一 二 三 四 五",
+       "[一|ひと]つ · [二人|ふたり] · [三日|みっか] · [四時|よじ] · [五分|ごふん]",
+       "1–5"
+      ],
+      [
+       "六 七 八 九 十",
+       "[六|ろっ][本|ぽん] · [七時|しちじ] · [八日|ようか] · [九時|くじ] · [十日|とおか]",
+       "6–10"
+      ],
+      [
+       "百 千 万 円",
+       "[三百|さんびゃく] · [八千|はっせん] · [一万|いちまん] · [百円|ひゃくえん]",
+       "100 · 1000 · 10.000 · yen"
+      ],
+      [
+       "日 月 年",
+       "[毎日|まいにち] · [日本|にほん] · [四月|しがつ] · [今年|ことし] · [去年|きょねん]",
+       "hari · bulan · tahun"
+      ],
+      [
+       "火 水 木 金 土",
+       "[火曜日|かようび] · [水|みず] · [木|き] · お[金|かね] · [土曜日|どようび]",
+       "api · air · pohon · uang · tanah"
+      ],
+      [
+       "時 分 半 週",
+       "[時間|じかん] · [半分|はんぶん] · [毎週|まいしゅう] · [先週|せんしゅう]",
+       "jam · menit · setengah · minggu"
+      ],
+      [
+       "今 毎 何",
+       "[今|いま] · [今朝|けさ] · [毎朝|まいあさ] · [何|なに] · [何人|なんにん]",
+       "sekarang · tiap · apa"
+      ],
+      [
+       "午 前 後",
+       "[午前|ごぜん] · [午後|ごご] · [前|まえ] · [後|うし]ろ",
+       "tengah hari · depan · belakang"
+      ],
+      [
+       "上 下 中",
+       "[上|うえ] · [下|した] · [中|なか] · [上手|じょうず] · [下手|へた]",
+       "atas · bawah · dalam"
+      ],
+      [
+       "左 右 外",
+       "[左|ひだり] · [右|みぎ] · [外|そと] · [外国|がいこく]",
+       "kiri · kanan · luar"
+      ],
+      [
+       "東 西 南 北",
+       "[東|ひがし] · [西|にし] · [南|みなみ] · [北|きた] · [東京|とうきょう]",
+       "timur · barat · selatan · utara"
+      ],
+      [
+       "山 川 天 気 雨",
+       "[山|やま] · [川|かわ] · [天気|てんき] · [元気|げんき] · [雨|あめ]",
+       "gunung · sungai · langit · semangat · hujan"
+      ],
+      [
+       "人 男 女 子",
+       "[一人|ひとり] · [日本人|にほんじん] · [男|おとこ]の[人|ひと] · [女|おんな]の[子|こ] · [子|こ]ども",
+       "orang · laki-laki · perempuan · anak"
+      ],
+      [
+       "父 母 友 名",
+       "[父|ちち] · [母|はは] · [友|とも]だち · [名前|なまえ]",
+       "ayah · ibu · teman · nama"
+      ],
+      [
+       "学 校 生 先",
+       "[学生|がくせい] · [学校|がっこう] · [先生|せんせい] · [大学|だいがく]",
+       "belajar · sekolah · hidup · dulu"
+      ],
+      [
+       "大 小 高 安",
+       "[大|おお]きい · [小|ちい]さい · [高|たか]い · [安|やす]い",
+       "besar · kecil · tinggi/mahal · murah"
+      ],
+      [
+       "長 新 古 白",
+       "[長|なが]い · [新|あたら]しい · [新聞|しんぶん] · [古|ふる]い · [白|しろ]い",
+       "panjang · baru · lama · putih"
+      ],
+      [
+       "多 少",
+       "[多|おお]い · [少|すく]ない · [少|すこ]し",
+       "banyak · sedikit"
+      ],
+      [
+       "本 見 聞",
+       "[本|ほん] · [見|み]る · [聞|き]く",
+       "buku · melihat · mendengar"
+      ],
+      [
+       "読 書 話 言 語",
+       "[読|よ]む · [書|か]く · [話|はな]す · [電話|でんわ] · [言|い]う · [日本語|にほんご]",
+       "membaca · menulis · bicara · berkata · bahasa"
+      ],
+      [
+       "食 飲 買",
+       "[食|た]べる · [飲|の]む · [飲|の]み[物|もの] · [買|か]う",
+       "makan · minum · membeli"
+      ],
+      [
+       "行 来",
+       "[行|い]く · [銀行|ぎんこう] · [来|く]る · [来週|らいしゅう] · [来年|らいねん]",
+       "pergi · datang"
+      ],
+      [
+       "出 入",
+       "[出|で]る · [出口|でぐち] · [入|はい]る · [入口|いりぐち]",
+       "keluar · masuk"
+      ],
+      [
+       "休 立 会",
+       "[休|やす]む · [休|やす]み · [立|た]つ · [会|あ]う · [会社|かいしゃ]",
+       "istirahat · berdiri · bertemu"
+      ],
+      [
+       "国 電 車",
+       "[国|くに] · [中国|ちゅうごく] · [電車|でんしゃ] · [電気|でんき] · [車|くるま]",
+       "negara · listrik · mobil"
+      ],
+      [
+       "駅 道 店 社 間",
+       "[駅|えき] · [道|みち] · [店|みせ] · [会社|かいしゃ] · [時間|じかん]",
+       "stasiun · jalan · toko · perusahaan · antara"
+      ],
+      [
+       "口 目 耳 手 足",
+       "[口|くち] · [北口|きたぐち] · [目|め] · [耳|みみ] · [手|て] · [足|あし]",
+       "mulut · mata · telinga · tangan · kaki"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {
+     "type": "tabel",
+     "head": [
+      "Soal",
+      "Pilihan",
+      "Jawaban",
+      "Kenapa yang lain gugur"
+     ],
+     "rows": [
+      [
+       "[毎朝|まいあさ] **新聞**を [読|よ]みます。([漢字読|かんじよ]み)",
+       "1 しんぶん 2 しんぷん 3 しぶん 4 しいぶん",
+       "1",
+       "2 tanda ゜ salah; 3 kehilangan ん; 4 bunyi panjang yang tidak ada"
+      ],
+      [
+       "**ひがし**の そらが あかるいです。([表記|ひょうき])",
+       "1 車 2 東 3 西 4 束",
+       "2",
+       "1 dan 4 mirip bentuk tapi bukan arah; 3 arah lain (barat)"
+      ],
+      [
+       "[駅|えき]の **入口**で [待|ま]って います。([漢字読|かんじよ]み)",
+       "1 はいりぐち 2 いりくち 3 いりぐち 4 にゅうぐち",
+       "3",
+       "1 dari [入|はい]る — bacaan lain kanji yang sama; 2 tanpa ゛; 4 campuran on-kun"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Kebiasaan 20 detik",
+     "items": [
+      "Detik 0–5: baca kata yang digarisbawahi, ucapkan dalam kepala.",
+      "Detik 5–15: coret pilihan yang beda ゛, っ, ゃ atau panjang bunyinya dari yang kamu ucapkan.",
+      "Detik 15–20: pilih, hitamkan bulatan, LANJUT. Jangan kembali kecuali ada sisa waktu di akhir sesi."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kanji dengan banyak bacaan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Satu kanji bisa punya beberapa bacaan, dan pengecoh [漢字読|かんじよ]み suka menukar bacaan yang benar untuk kata lain. Pelajari kanji di bawah sebagai kumpulan KATA, bukan satu bacaan."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kanji",
+      "Bacaan dalam kata",
+      "Catatan"
+     ],
+     "rows": [
+      [
+       "日",
+       "[日曜日|にちようび] · [日|ひ] · [三日|みっか] · [日本|にほん]",
+       "にち, ひ, か, に — empat bacaan di N5"
+      ],
+      [
+       "人",
+       "[人|ひと] · [日本人|にほんじん] · [三人|さんにん] · [一人|ひとり] · [二人|ふたり]",
+       "1 dan 2 orang dibaca khusus"
+      ],
+      [
+       "上 · 下",
+       "[上|うえ] · [上手|じょうず] · [下|した] · [下手|へた]",
+       "[上手|じょうず] dan [下手|へた] bacaannya tak beraturan"
+      ],
+      [
+       "中",
+       "[中|なか] · [中国|ちゅうごく] · [一日中|いちにちじゅう]",
+       "じゅう sesudah kata waktu = sepanjang"
+      ],
+      [
+       "大",
+       "[大|おお]きい · [大学|だいがく] · [大丈夫|だいじょうぶ]",
+       "おお (kun) vs だい (on)"
+      ],
+      [
+       "行",
+       "[行|い]く · [銀行|ぎんこう] · [旅行|りょこう]",
+       "い (kun) vs こう (on)"
+      ],
+      [
+       "生",
+       "[学生|がくせい] · [先生|せんせい] · [誕生日|たんじょうび]",
+       "せい · じょう"
+      ],
+      [
+       "先",
+       "[先生|せんせい] · [先週|せんしゅう] · お[先|さき]に",
+       "せん vs さき"
+      ],
+      [
+       "今",
+       "[今|いま] · [今週|こんしゅう] · [今日|きょう] · [今年|ことし]",
+       "[今日|きょう] dan [今年|ことし] bacaan khusus"
+      ],
+      [
+       "一",
+       "[一|ひと]つ · [一日|ついたち] · [一日|いちにち] · [一人|ひとり]",
+       "kata yang sama bisa dua bacaan — lihat konteks"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Menilai diri",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Tutup kolom kata contoh di tabel 100 kanji. Bisakah kamu menyebut satu kata untuk setiap kanji dalam 10 menit?",
+      "Ambil lima pasangan kanji mirip dari tabel [表記|ひょうき]. Tulis keduanya dan jelaskan bedanya dengan kata-katamu sendiri.",
+      "Target: 15 dari 18 soal latihan benar, dan rata-rata di bawah 25 detik per soal."
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[問題|もんだい]1 ＿＿の ことばは ひらがなで どう かきますか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。 — Artinya: kata yang ditebalkan ditulis bagaimana dalam hiragana? Pilih satu yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "**先週**、[友|とも]だちと えいがを [見|み]ました。 ____ (1) せんしゅ (2) せんしゅう (3) ぜんしゅう (4) せんしょう",
+    "**三日**に [国|くに]へ [帰|かえ]ります。 ____ (1) みっか (2) さんにち (3) みつか (4) みか",
+    "この **学校**は [大|おお]きいですね。 ____ (1) がこう (2) がっこ (3) がっこう (4) かっこう",
+    "[駅|えき]の **北口**で [会|あ]いましょう。 ____ (1) きたくち (2) ほくぐち (3) みなみぐち (4) きたぐち",
+    "**右**の [手|て]を [上|あ]げて ください。 ____ (1) ひだり (2) みぎ (3) みき (4) うえ",
+    "この みせの パンは **安い**です。 ____ (1) たかい (2) やさい (3) やすみ (4) やすい",
+    "**外国**へ [行|い]きたいです。 ____ (1) がいこく (2) かいこく (3) がいごく (4) そとくに",
+    "[来年|らいねん] **大学**に [入|はい]ります。 ____ (1) たいがく (2) だいかく (3) だいがく (4) おおがく"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]2 ＿＿の ことばは どう かきますか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。 — Artinya: kata yang ditebalkan ditulis bagaimana (kanji)? Pilih satu yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "**やま**に のぼりました。 ____ (1) 川 (2) 山 (3) 出 (4) 上",
+    "[今日|きょう]は **てんき**が いいですね。 ____ (1) 天気 (2) 夫気 (3) 天汽 (4) 大気",
+    "**ちいさい** いぬが います。 ____ (1) 少さい (2) 下さい (3) 子さい (4) 小さい",
+    "[毎日|まいにち] **くるま**で [会社|かいしゃ]へ [行|い]きます。 ____ (1) 東 (2) 軍 (3) 車 (4) 束",
+    "[駅|えき]の **まえ**で [待|ま]って います。 ____ (1) 後 (2) 先 (3) 午 (4) 前",
+    "**しろい** シャツを [買|か]いました。 ____ (1) 白い (2) 百い (3) 自い (4) 日い"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]2 ＿＿の ことばは どう かきますか。いちばん いい ものを えらんで ください。 — Artinya: kata yang ditebalkan ditulis bagaimana (katakana)? Pilih yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "**ぱん**を [食|た]べます。 ____ (1) バン (2) パソ (3) パン (4) ハン",
+    "**こーひー**を [飲|の]みます。 ____ (1) コーヒイ (2) コーヒー (3) コヒー (4) ユーヒー",
+    "**てれび**を [見|み]ます。 ____ (1) テルビ (2) デレビ (3) テレピ (4) テレビ",
+    "**ほてる**は [駅|えき]の [近|ちか]くです。 ____ (1) ホテル (2) ホラル (3) ボテル (4) ホテノレ"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 1 — 3 — 4 — 2 — 4 — 1 — 3",
+  "2 — 1 — 4 — 3 — 4 — 1",
+  "3 — 2 — 4 — 1"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Latihan 1 · [漢字読|かんじよ]み"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 せんしゅう",
+       "週 dibaca しゅう (panjang). 1 memendekkan bunyi; 3 menambah ゛; 4 mengganti ゅう jadi ょう — perangkap 2 dan 4."
+      ],
+      [
+       "2",
+       "1 みっか",
+       "Tanggal 3 = みっか dengan っ kecil. さんにち bukan bacaan tanggal; みつか tanpa っ kecil; みか kehilangan bunyi."
+      ],
+      [
+       "3",
+       "3 がっこう",
+       "学 (がく) + 校 (こう) → がっこう: く melebur jadi っ. 1 tanpa っ; 2 tanpa bunyi panjang; 4 tanpa ゛ dan artinya lain (*keren*)."
+      ],
+      [
+       "4",
+       "4 きたぐち",
+       "[北|きた] (kun) + [口|くち] → くち berubah jadi ぐち. 1 lupa ゛; 2 mencampur on (ほく) dengan kun; 3 arah lain (selatan)."
+      ],
+      [
+       "5",
+       "2 みぎ",
+       "右 = kanan. ひだり (kiri) adalah lawannya — pengecoh lawan makna; みき kehilangan ゛; うえ = atas."
+      ],
+      [
+       "6",
+       "4 やすい",
+       "安い = murah. たかい (mahal) lawan maknanya; やさい = sayur, beda satu huruf; やすみ = libur (dari 休)."
+      ],
+      [
+       "7",
+       "1 がいこく",
+       "外国 dibaca on: がい + こく. かいこく tanpa ゛; がいごく ゛ yang berlebihan; そとくに memakai bacaan kun keduanya."
+      ],
+      [
+       "8",
+       "3 だいがく",
+       "大学 = だい + がく. たいがく dan だいかく masing-masing kehilangan satu ゛; おおがく memakai bacaan kun [大|おお]."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 2 · [表記|ひょうき] kanji"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 山",
+       "山 = gunung. 川 = sungai (arti lain); 出 terlihat seperti dua 山 bertumpuk; 上 = atas."
+      ],
+      [
+       "2",
+       "1 天気",
+       "天 + 気. 夫 garis tegaknya menembus ke atas; 汽 (uap) mirip 気 tapi berpinggir air; 大気 bacaannya たいき (udara)."
+      ],
+      [
+       "3",
+       "4 小さい",
+       "小 = kecil. 少 (sedikit) bentuknya sangat mirip dan bacaannya juga mengandung *すこ/すく* — pengecoh terkuat."
+      ],
+      [
+       "4",
+       "3 車",
+       "車 = mobil. 東 (timur) dan 束 (ikat) punya coretan miring di bawah; 軍 punya atap."
+      ],
+      [
+       "5",
+       "4 前",
+       "前 = depan. 後 = belakang (lawan); 午 dibaca ご, bukan まえ; 先 = dulu."
+      ],
+      [
+       "6",
+       "1 白い",
+       "白 = putih. 百 = seratus (garis di atas); 自 = diri (dua garis dalam); 日 = hari."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 3 · [表記|ひょうき] katakana"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "3 パン",
+       "ぱ = パ dengan ゜. バン memakai ゛; パソ — ソ tertukar dengan ン; ハン tanpa tanda."
+      ],
+      [
+       "2",
+       "2 コーヒー",
+       "Bunyi panjang katakana ditulis ー, bukan イ. コヒー kehilangan bunyi panjang pertama; ユ mirip コ."
+      ],
+      [
+       "3",
+       "4 テレビ",
+       "ビ (゛). テレピ memakai ゜; テルビ salah huruf; デレビ ゛ di tempat yang salah."
+      ],
+      [
+       "4",
+       "1 ホテル",
+       "ホ-テ-ル. ボ memakai ゛; ラ salah; ノレ adalah ル yang terpisah dua — trik visual khas."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Semua pengecoh [漢字読|かんじよ]み di atas dibuat dari lima perangkap yang sama: ゛, bunyi panjang, っ, ゃゅょ, on-kun. Saat ragu, periksa kelimanya satu per satu.",
+      "Di [表記|ひょうき], pengecoh terkuat adalah kanji yang **mirip bentuk DAN mirip arti** (小/少). Hafalkan pasangan seperti ini sebagai satu paket.",
+      "Katakana: perhatikan ゛ vs ゜, ー untuk bunyi panjang, dan pasangan シ/ツ, ソ/ン."
+     ]
+    }
+   ]
+  }
+ ]
+}

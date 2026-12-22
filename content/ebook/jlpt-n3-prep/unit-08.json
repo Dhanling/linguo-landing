@@ -1,0 +1,175 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 内容理解（中文・長文）",
+ "title": "内容理解（中文・長文）: esai, pengalaman, dan pendapat penulis",
+ "title_target": "読解 問題5・6 — 中くらいの文章／長い文章を読む",
+ "goal": "Membaca esai ± 350 karakter dan teks ± 550 karakter, lalu menjawab pertanyaan tentang alasan, kata tunjuk, maksud sebuah kalimat, dan pendapat utama penulis — tanpa terjebak pilihan yang \"terlalu jauh\".",
+ "bekal": [
+  "memetakan esai Jepang: latar belakang → kejadian → perubahan pikiran → kesimpulan",
+  "menjawab pertanyaan kalimat bergaris bawah dengan membaca kalimat sebelum dan sesudahnya",
+  "membedakan pendapat penulis dari pendapat umum yang ia bantah, dan menolak pilihan yang terlalu mutlak"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "tabel", "head": ["Bagian", "Teks (kira-kira)", "Pertanyaan (patokan)", "Target waktu"], "rows": [
+     ["問題5 内容理解（中文）", "2 teks × ± 350 karakter", "3 per teks, total ± 6", "± 6 menit per teks"],
+     ["問題6 内容理解（長文）", "1 teks × ± 550 karakter", "± 4", "± 10 menit"]
+    ]},
+    {"type": "p", "text": "Teksnya biasanya esai pengalaman pribadi atau tulisan pendapat ringan: bekerja paruh waktu, kebiasaan, perubahan cara pikir. Pertanyaannya mengikuti **urutan teks**: pertanyaan pertama tentang paragraf awal, pertanyaan terakhir hampir selalu tentang **pendapat utama penulis** (筆者の考え／筆者が一番言いたいこと)."},
+    {"type": "p", "text": "Beberapa pertanyaan menunjuk kalimat bergaris bawah: 「～とあるが、どういうことか」 atau 「～とあるが、なぜか」. Di buku ini kalimat itu dikutip dalam 「　」 di pertanyaannya."}
+   ]
+  },
+  {
+   "title": "Strategi: peta esai dan tiga jenis pertanyaan",
+   "blocks": [
+    {"type": "sub", "text": "Peta esai Jepang"},
+    {"type": "tabel", "head": ["Bagian", "Penanda khas", "Isi"], "rows": [
+     ["Latar belakang", "～ころ、～のが当たり前だと思っていた", "keadaan atau anggapan awal penulis"],
+     ["Kejadian", "ある日、～とき、ところが", "peristiwa yang mengubah sesuatu"],
+     ["Perubahan pikiran", "それ以来、～ようになった、そのとき初めて", "pelajaran yang didapat"],
+     ["Kesimpulan", "～と思う、～のではないだろうか、～のだ", "pendapat utama — jawaban pertanyaan terakhir"]
+    ]},
+    {"type": "sub", "text": "Tiga jenis pertanyaan"},
+    {"type": "list", "items": [
+     "**Alasan (なぜか／理由は何か).** Cari ～から、～ので、～ため、～のだ di sekitar kalimat yang ditunjuk. Jawabannya sering di kalimat SESUDAH kalimat bergaris bawah.",
+     "**Kata tunjuk & kalimat bergaris bawah (どういうことか／「その～」とは).** Baca satu kalimat sebelum. こ・そ menunjuk ke belakang (hal yang baru saja disebut). Ganti kata tunjuk dengan pilihan jawabanmu dan baca ulang — maknanya harus utuh.",
+     "**Pendapat penulis (筆者の考えに合うもの).** Cari di paragraf terakhir. Tolak pilihan yang: (a) hanya benar untuk paragraf awal (anggapan lama penulis); (b) terlalu mutlak — すぐに、いつも、必ず、～べきだ, padahal penulis menulis dengan hati-hati; (c) benar di dunia nyata tapi tidak ditulis."
+    ]},
+    {"type": "kotak", "title": "Urutan kerja", "items": [
+     "Lirik semua pertanyaan dulu (15 detik). Tandai kalimat yang dikutip di teks.",
+     "Baca teks dari awal sampai akhir sekali. Saat tiba di kalimat yang dikutip, berhenti dan jawab pertanyaannya — selagi konteksnya segar.",
+     "Pertanyaan pendapat utama dijawab paling akhir, sesudah paragraf terakhir dibaca."
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "p", "text": "Dari teks 長文 di bawah, pertanyaan terakhir: 「筆者の考えに合うものはどれか」."},
+    {"type": "tabel", "head": ["Pilihan", "Penilaian", "Alasan"], "rows": [
+     ["分からないことはすぐに人に聞くべきだ", "✗ terlalu mutlak", "Penulis justru menulis *何でもすぐに聞くのはよくない*. Kata すぐに + べきだ adalah tanda bahaya."],
+     ["人に頼らず自分で解決するほうがいい", "✗ anggapan lama", "Ini cara pikir penulis di paragraf PERTAMA, yang kemudian ia ubah."],
+     ["自分で考えたうえで人に聞くことが大切だ", "✓", "Paragraf terakhir: *自分で考えてから聞くことで…頼ることと、自分で考えることは、どちらか一つを選ぶものではない*."],
+     ["先輩に聞くのは恥ずかしいことだ", "✗ anggapan lama", "Perasaan malu ada di paragraf pertama, dan dibantah: *聞くことは、弱さではなく…*."]
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan latihan: dua teks 中文 dan satu teks 長文",
+   "blocks": [
+    {"type": "passage", "title": "中文 A　コンビニのアルバイト", "paragraphs": [
+     "私は日本に来て半年ぐらいたったころ、コンビニでアルバイトを始めた。最初の一週間は、レジの使い方より、お客さんへの言葉づかいのほうが難しかった。学校で習った敬語は知っていたが、実際に使おうとすると、口から出てこないのだ。",
+     "ある日、年配のお客さんに「袋はいりますか」と聞いたら、店長に「『袋はご利用ですか』のほうがいいよ」と教えられた。そのときは、どちらでも意味は同じなのに、と思った。しかし、店長によると、言い方を少し変えるだけで、お客さんが受ける[印象|いんしょう]はずいぶん違うそうだ。",
+     "それから私は、店長やほかのアルバイトの人が使う言葉を聞いて、メモするようにした。三か月たった今では、ほとんど迷わずに話せるようになった。教科書だけでは分からないことを、この仕事から学んだと思う。"
+    ]},
+    {"type": "passage", "title": "中文 B　修理カフェ", "paragraphs": [
+     "私の町では、月に一度、公民館で「修理カフェ」が開かれている。壊れたおもちゃや電気製品、穴があいた服などを持っていくと、ボランティアの人が一緒に直してくれる。お金はかからないが、直すのは持ってきた人自身で、ボランティアは手伝うだけだ。",
+     "先月、私も動かなくなったラジオを持っていった。新しいのを買えば三千円ぐらいだし、直すのは面倒だと思っていた。ところが、ボランティアの男性に教えてもらいながら中を開けてみると、線が一本外れているだけだった。三十分で直り、ラジオはまた鳴り始めた。",
+     "物を直す経験は、思っていたよりずっと楽しかった。何より、自分で直した物には[愛着|あいちゃく]がわく。すぐに捨てて新しい物を買う前に、一度直せないか考えてみる。それだけで、ごみも減らせるのではないだろうか。"
+    ]},
+    {"type": "passage", "title": "長文　人に頼るということ", "paragraphs": [
+     "私は子どものころから、人に頼るのが苦手だった。分からないことがあっても、自分で調べて、自分で解決するのが当たり前だと思っていた。人に聞くのは、自分の力が足りないことを認めるようで、[恥|は]ずかしかったのだ。",
+     "会社に入ってからも、その考えは変わらなかった。一年目の秋、大きな資料を一人で作ることになった。[締|し]め切りまで二週間あったので、だれにも相談せずに進めた。ところが、締め切りの三日前になって、使っていたデータが古いことに気づいた。結局、先輩たちに手伝ってもらい、なんとか間に合わせることができたが、先輩には「もっと早く聞いてくれたら、半日で終わったのに」と言われた。",
+     "その言葉は、今でも忘れられない。私が一人で悩んでいた時間は、先輩に五分聞けば必要なかったのだ。しかも、私が黙っていたせいで、結局、先輩たちの時間をもっと使わせてしまった。",
+     "それ以来、私は「十五分考えても分からなければ、人に聞く」と決めている。聞くことは、弱さではなく、チーム全体の時間を大切にすることだと思うようになったからだ。もちろん、何でもすぐに聞くのはよくない。自分で考えてから聞くことで、質問の内容もはっきりする。頼ることと、自分で考えることは、どちらか一つを選ぶものではないのだ。"
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Peta satu baris.** Untuk setiap esai yang kamu baca, tulis empat kata Indonesia: latar → kejadian → perubahan → kesimpulan. Kalau kamu bisa menulis peta ini, pertanyaan pendapat utama hampir selalu terjawab.",
+     "**Ringkasan 50 karakter.** Ringkas teks 長文 di atas dalam 50 karakter bahasa Jepang. Bandingkan dengan pilihan jawaban nomor 4 Latihan 2.",
+     "**Baca esai Jepang sungguhan.** Kolom pembaca di koran berbahasa Jepang mudah (やさしい日本語) atau blog pribadi berbahasa Jepang cocok untuk level ini. Dua esai per minggu."
+    ]},
+    {"type": "kotak", "title": "Periksa dirimu", "items": [
+     "Apakah kamu menjawab pertanyaan kalimat bergaris bawah begitu tiba di kalimat itu, bukan setelah membaca seluruh teks?",
+     "Apakah kamu menolak pilihan yang memakai すぐに／必ず／～べきだ kalau penulisnya tidak setegas itu?",
+     "Apakah tiga teks ini selesai dalam 22 menit?"
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題5 中文A・Bを読んで、質問に答えてください。答えは、１・２・３・４から最もよいものを一つえらんでください。 — Artinya: baca teks 中文 A dan B, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（A）アルバイトを始めたころ、筆者にとって一番難しかったことは何か。 (1) レジの使い方 (2) お客さんへの言葉づかい (3) 店長と話すこと (4) 学校の勉強と両立すること ____",
+    "（A）「そのときは、どちらでも意味は同じなのに、と思った」とあるが、筆者はどう思ったのか。 (1) 自分の敬語は間違っていた (2) 店長の言い方は失礼だ (3) 言い方を変える必要はない (4) お客さんに悪いことをした ____",
+    "（A）筆者がこの仕事から学んだことは何か。 (1) 教科書の敬語は役に立たない (2) コンビニの仕事は思ったより簡単だ (3) メモをとると仕事が早く終わる (4) 言い方を少し変えるだけで相手の印象が変わる ____",
+    "（B）修理カフェについて正しいものはどれか。 (1) ボランティアが全部直してくれる (2) 直すのにお金がかかる (3) 持ってきた人が自分で直す (4) 毎週開かれている ____",
+    "（B）「ところが」のあとで、筆者が気づいたことは何か。 (1) 故障の原因は簡単なものだった (2) ラジオは新しいのを買ったほうが安い (3) 直すのに一日かかる (4) ボランティアは修理ができなかった ____",
+    "（B）筆者が一番言いたいことは何か。 (1) 修理カフェにもっとボランティアが必要だ (2) 新しい物を買うのはよくない (3) 物を捨てる前に直せないか考えてみるとよい (4) 古いラジオは音がいい ____"
+   ]
+  },
+  {
+   "prompt": "問題6 長文「人に頼るということ」を読んで、質問に答えてください。 — Artinya: baca teks panjang \"Tentang mengandalkan orang lain\", lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "筆者が子どものころ人に頼るのが苦手だった理由は何か。 (1) 周りに聞ける人がいなかったから (2) 人に聞くのは力が足りないと認めるようで恥ずかしかったから (3) 自分で調べるのが好きだったから (4) 親に一人でやるように言われたから ____",
+    "「その言葉」とはどんな言葉か。 (1) 早く聞けばすぐに終わったという先輩の言葉 (2) データが古いという上司の言葉 (3) 締め切りに間に合わないという筆者の言葉 (4) 手伝ってほしいという筆者の言葉 ____",
+    "筆者が一人で黙っていたことで、どうなったか。 (1) 資料が締め切りに間に合わなかった (2) 先輩に資料を全部作ってもらった (3) 古いデータのまま資料を出した (4) 先輩たちの時間をかえって多く使わせた ____",
+    "筆者の考えに合うものはどれか。 (1) 分からないことはすぐに人に聞くべきだ (2) 人に頼らず自分で解決するほうがいい (3) 自分で考えたうえで人に聞くことが大切だ (4) 先輩に聞くのは恥ずかしいことだ ____"
+   ]
+  },
+  {
+   "prompt": "Detail dan kata tunjuk. 中文A・B、長文について、質問に答えてください。 — Artinya: jawab pertanyaan detail dan makna ungkapan dari ketiga teks.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（A）筆者は、どうやって仕事の言葉を覚えたか。 (1) 教科書を何度も読んだ (2) 店長やほかの人の言葉を聞いてメモした (3) お客さんに質問した (4) 敬語の学校に通った ____",
+    "（B）筆者は、ラジオを直す前はどう考えていたか。 (1) 直すのは面倒だ (2) 修理はとても楽しい (3) ボランティアに全部任せたい (4) ラジオはもういらない ____",
+    "（長文）筆者が今、決めていることは何か。 (1) 何でもすぐ先輩に聞く (2) 十五分考えて分からなければ聞く (3) 一日に一回は上司に相談する (4) 締め切りの三日前に必ず確認する ____",
+    "（長文）「どちらか一つを選ぶものではない」の「どちら」とは何と何か。 (1) 会社と家庭 (2) 先輩と後輩 (3) 人に頼ることと自分で考えること (4) 速さと正確さ ____",
+    "（B）「愛着がわく」の意味として最もよいものはどれか。 (1) すぐに壊れる (2) 値段が高くなる (3) 捨てたくなる (4) 大切に思う気持ちが生まれる ____"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 3 — 4 — 3 — 1 — 3",
+  "2 — 1 — 4 — 3",
+  "2 — 1 — 2 — 3 — 4"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 (中文)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["A-1", "2", "*レジの使い方より、お客さんへの言葉づかいのほうが難しかった*. Pola AよりBのほうが — B yang lebih. (1) disebut, tapi sebagai pembanding yang KALAH sulit."],
+     ["A-2", "3", "～のに di ujung pikiran = \"padahal sama saja\" → penulis merasa tidak perlu mengubah. (1) adalah kesimpulan yang baru datang KEMUDIAN; pada saat itu ia belum berpikir begitu."],
+     ["A-3", "4", "Kalimat sebelumnya merangkum pelajaran dari manajer: *言い方を少し変えるだけで…印象はずいぶん違う*. (1) terlalu jauh — teks bilang \"tidak cukup HANYA buku teks\", bukan buku teks tak berguna."],
+     ["B-1", "3", "*直すのは持ってきた人自身で、ボランティアは手伝うだけだ*. (1) bertentangan; (2) *お金はかからない*; (4) *月に一度*."],
+     ["B-2", "1", "*線が一本外れているだけだった* — ternyata cuma kabel lepas. (2) adalah pikiran SEBELUM ところが. (3) bertentangan dengan 三十分."],
+     ["B-3", "3", "Paragraf terakhir: *捨てて新しい物を買う前に、一度直せないか考えてみる*. (2) terlalu mutlak — penulis tidak melarang membeli."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 (長文)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "*人に聞くのは、自分の力が足りないことを認めるようで、恥ずかしかったのだ* — ～のだ menandai penjelasan. (3) mendekati tapi teks berkata 当たり前 (sewajarnya), bukan suka."],
+     ["2", "1", "その言葉 menunjuk kutipan tepat sebelumnya: *もっと早く聞いてくれたら、半日で終わったのに*."],
+     ["3", "4", "*私が黙っていたせいで、結局、先輩たちの時間をもっと使わせてしまった*. (1) dibantah: *なんとか間に合わせる*. (2) dan (3) tidak ditulis."],
+     ["4", "3", "Lihat Contoh dibedah: (1) terlalu mutlak, (2)(4) anggapan lama yang dibantah."]
+    ]},
+    {"type": "sub", "text": "Latihan 3"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["A", "2", "*店長やほかのアルバイトの人が使う言葉を聞いて、メモするようにした*."],
+     ["B", "1", "*直すのは面倒だと思っていた*. (2) adalah perasaan SESUDAH memperbaiki."],
+     ["長文", "2", "*十五分考えても分からなければ、人に聞く*. (1) dibantah kalimat *何でもすぐに聞くのはよくない*."],
+     ["長文", "3", "Kalimat terakhir menyebut keduanya: *頼ることと、自分で考えること*."],
+     ["B", "4", "愛着 = rasa sayang/keterikatan pada benda; わく = muncul. Konteks: barang yang diperbaiki sendiri terasa berharga."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Esai N3 hampir selalu berpola: anggapan lama → kejadian (ところが／ある日) → pikiran baru → kesimpulan. Pilihan yang memuat anggapan lama adalah pengecoh untuk pertanyaan pendapat.",
+     "Tolak pilihan yang lebih tegas dari teksnya: すぐに、必ず、～べきだ、役に立たない.",
+     "Kata tunjuk (その言葉, それ以来) dijawab oleh kalimat TEPAT sebelumnya."
+    ]}
+   ]
+  }
+ ]
+}

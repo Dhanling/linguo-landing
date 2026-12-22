@@ -1,0 +1,810 @@
+{
+ "jenis": "testprep",
+ "skill": "語彙 · 基本語彙",
+ "title": "Kosakata inti N5 per tema",
+ "title_target": "[基本語彙|きほんごい] — kata yang pasti muncul di N5",
+ "goal": "Menguasai kira-kira 300 kata inti yang paling sering muncul di seluruh bagian N5 — waktu, tanggal, keluarga, tempat, benda, kata kerja dan kata sifat berpasangan — dan menghindari jebakan kosakata yang khas penutur Indonesia.",
+ "bekal": [
+  "menyebut tanggal 1–10, 14, 20 dan 24 dengan bacaan khususnya tanpa ragu",
+  "memilih kata kerja 'memakai' yang tepat: きる, はく, かぶる, かける",
+  "menghafal kata sifat sebagai PASANGAN lawan kata, termasuk [高|たか]い yang punya dua lawan"
+ ],
+ "sections": [
+  {
+   "title": "Kenapa modul ini dibuka dengan kosakata",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Di JLPT N5 tidak ada satu bagian pun yang bisa dikerjakan tanpa kosakata. Sesi pertama ([言語知識|げんごちしき]・[文字|もじ]・[語彙|ごい], 20 menit) jelas-jelas menguji kata. Tapi sesi kedua ([文法|ぶんぽう]・[読解|どっかい]) dan sesi ketiga ([聴解|ちょうかい]) juga runtuh kalau kamu tidak kenal kata-kata dasarnya: soal tata bahasa yang sebenarnya mudah jadi tampak sulit hanya karena satu kata benda di dalamnya asing, dan di [聴解|ちょうかい] kamu tidak punya waktu untuk menebak arti."
+    },
+    {
+     "type": "p",
+     "text": "JLPT sejak 2010 **tidak menerbitkan daftar kosakata resmi**. Patokan yang dipakai pengajar di mana-mana berasal dari pedoman lama dan dari soal-soal resmi: N5 kira-kira **800 kata** dan kira-kira **100 kanji**. Kabar baiknya, kata-kata itu sangat sehari-hari: waktu, keluarga, makanan, sekolah, belanja, cuaca. Unit ini memuat inti yang paling sering keluar; daftar yang lebih panjang ada di lampiran belakang."
+    },
+    {
+     "type": "kotak",
+     "title": "Cara memakai unit ini",
+     "items": [
+      "Jangan menghafal dari atas ke bawah. Tutup kolom **Arti**, baca kata Jepangnya keras-keras, sebutkan artinya, lalu buka. Yang salah diberi tanda, besok diulang duluan.",
+      "Furigana (huruf kecil di atas kanji) sengaja dicetak di **semua** kanji supaya kamu bisa membaca semuanya sejak hari pertama. Di tes asli N5, kanji pun kadang diberi furigana — tetapi kata yang diuji di soal [漢字読|かんじよ]み tentu saja tidak.",
+      "Kerjakan latihan di akhir unit TANPA melihat tabel. Latihan ini sengaja memakai bentuk soal yang sama dengan [問題|もんだい]3 [文脈規定|ぶんみゃくきてい]."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Waktu dan tanggal: hafalkan bacaan khususnya",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Angka Jepang mudah — sampai kamu bertemu tanggal. Tanggal 1–10 punya bacaan asli Jepang yang tidak mengikuti pola なな, はち, dan seterusnya. Inilah sumber soal klasik di [漢字読|かんじよ]み dan [聴解|ちょうかい]: kamu mendengar *ようか* dan harus tahu itu tanggal 8, bukan 4."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Tanggal",
+      "Arti",
+      "Jangan tertukar dengan"
+     ],
+     "rows": [
+      [
+       "[一日|ついたち]",
+       "tanggal 1",
+       "[一日|いちにち] = satu hari (lamanya)"
+      ],
+      [
+       "[二日|ふつか]",
+       "tanggal 2 · dua hari",
+       "—"
+      ],
+      [
+       "[三日|みっか]",
+       "tanggal 3 · tiga hari",
+       "[三|みっ]つ = tiga buah"
+      ],
+      [
+       "[四日|よっか]",
+       "tanggal 4 · empat hari",
+       "[八日|ようか] (tanggal 8) — bunyinya mirip"
+      ],
+      [
+       "[五日|いつか]",
+       "tanggal 5",
+       "いつか = suatu saat (kata lain)"
+      ],
+      [
+       "[六日|むいか]",
+       "tanggal 6",
+       "—"
+      ],
+      [
+       "[七日|なのか]",
+       "tanggal 7",
+       "—"
+      ],
+      [
+       "[八日|ようか]",
+       "tanggal 8",
+       "[四日|よっか]"
+      ],
+      [
+       "[九日|ここのか]",
+       "tanggal 9",
+       "[九|ここの]つ = sembilan buah"
+      ],
+      [
+       "[十日|とおか]",
+       "tanggal 10",
+       "—"
+      ],
+      [
+       "[十四日|じゅうよっか]",
+       "tanggal 14",
+       "bukan じゅうよんにち"
+      ],
+      [
+       "[二十日|はつか]",
+       "tanggal 20",
+       "bukan にじゅうにち"
+      ],
+      [
+       "[二十四日|にじゅうよっか]",
+       "tanggal 24",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Contoh"
+     ],
+     "rows": [
+      [
+       "[今日|きょう] · [明日|あした] · [昨日|きのう]",
+       "hari ini · besok · kemarin",
+       "[明日|あした]は [休|やす]みです。"
+      ],
+      [
+       "おととい · あさって",
+       "kemarin lusa · lusa",
+       "おとといは [雨|あめ]でした。"
+      ],
+      [
+       "[今朝|けさ] · [今晩|こんばん]",
+       "tadi pagi · malam ini",
+       "[今朝|けさ] [七時|しちじ]に [起|お]きました。"
+      ],
+      [
+       "[毎朝|まいあさ] · [毎日|まいにち] · [毎晩|まいばん]",
+       "tiap pagi · tiap hari · tiap malam",
+       "[毎晩|まいばん] [本|ほん]を [読|よ]みます。"
+      ],
+      [
+       "[先週|せんしゅう] · [今週|こんしゅう] · [来週|らいしゅう]",
+       "minggu lalu · minggu ini · minggu depan",
+       "[来週|らいしゅう] [国|くに]へ [帰|かえ]ります。"
+      ],
+      [
+       "[先月|せんげつ] · [来月|らいげつ] · [去年|きょねん] · [今年|ことし]",
+       "bulan lalu · bulan depan · tahun lalu · tahun ini",
+       "[去年|きょねん] [日本|にほん]へ [行|い]きました。"
+      ],
+      [
+       "[午前|ごぜん] · [午後|ごご]",
+       "pagi (a.m.) · siang/sore (p.m.)",
+       "[午後|ごご] [三時|さんじ][半|はん]"
+      ],
+      [
+       "[四時|よじ] · [七時|しちじ] · [九時|くじ]",
+       "jam 4 · jam 7 · jam 9",
+       "bukan よんじ, なないじ, きゅうじ"
+      ],
+      [
+       "[一分|いっぷん] · [三分|さんぷん] · [十分|じゅっぷん]",
+       "1 · 3 · 10 menit",
+       "ふん/ぷん berubah sesuai angka"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keluarga, tempat, benda",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bahasa Jepang membedakan keluarga **sendiri** (diceritakan ke orang lain, polos) dan keluarga **orang lain** (sopan, pakai お〜さん). Di [聴解|ちょうかい], kata ini sering jadi petunjuk siapa yang sedang dibicarakan."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Keluarga sendiri",
+      "Keluarga orang lain",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[父|ちち]",
+       "お[父|とう]さん",
+       "ayah"
+      ],
+      [
+       "[母|はは]",
+       "お[母|かあ]さん",
+       "ibu"
+      ],
+      [
+       "[兄|あに]",
+       "お[兄|にい]さん",
+       "kakak laki-laki"
+      ],
+      [
+       "[姉|あね]",
+       "お[姉|ねえ]さん",
+       "kakak perempuan"
+      ],
+      [
+       "[弟|おとうと]",
+       "[弟|おとうと]さん",
+       "adik laki-laki"
+      ],
+      [
+       "[妹|いもうと]",
+       "[妹|いもうと]さん",
+       "adik perempuan"
+      ],
+      [
+       "[祖父|そふ] · [祖母|そぼ]",
+       "おじいさん · おばあさん",
+       "kakek · nenek"
+      ],
+      [
+       "[家族|かぞく] · [両親|りょうしん] · [兄弟|きょうだい]",
+       "ご[家族|かぞく] · ご[両親|りょうしん]",
+       "keluarga · orang tua · saudara kandung"
+      ]
+     ]
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata",
+      "Arti",
+      "Kata",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "[駅|えき]",
+       "stasiun",
+       "[部屋|へや]",
+       "kamar"
+      ],
+      [
+       "[銀行|ぎんこう]",
+       "bank",
+       "[台所|だいどころ]",
+       "dapur"
+      ],
+      [
+       "[病院|びょういん]",
+       "rumah sakit",
+       "[机|つくえ]",
+       "meja belajar"
+      ],
+      [
+       "[郵便局|ゆうびんきょく]",
+       "kantor pos",
+       "[切手|きって]",
+       "perangko"
+      ],
+      [
+       "[図書館|としょかん]",
+       "perpustakaan",
+       "[財布|さいふ]",
+       "dompet"
+      ],
+      [
+       "[喫茶店|きっさてん]",
+       "kedai kopi",
+       "[傘|かさ]",
+       "payung"
+      ],
+      [
+       "[大使館|たいしかん]",
+       "kedutaan",
+       "[時計|とけい]",
+       "jam (benda)"
+      ],
+      [
+       "[交番|こうばん]",
+       "pos polisi",
+       "[辞書|じしょ]",
+       "kamus"
+      ],
+      [
+       "[公園|こうえん]",
+       "taman",
+       "[写真|しゃしん]",
+       "foto"
+      ],
+      [
+       "[八百屋|やおや]",
+       "toko sayur",
+       "[冷蔵庫|れいぞうこ]",
+       "kulkas"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kata kerja dan kata sifat: hafalkan berpasangan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Kata kerja di N5 hampir selalu muncul dalam bentuk **ます** (sopan). Hafalkan bentuk kamus dan bentuk ます bersamaan; bentuk て dibahas di Unit 4. Lebih penting lagi, hafalkan kata kerja bersama **partikel dan bendanya**: *[写真|しゃしん]を とる*, *[電話|でんわ]を かける*, *[道|みち]を わたる*. Soal [文脈規定|ぶんみゃくきてい] hampir selalu menguji pasangan seperti ini."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Bentuk kamus",
+      "Bentuk ます",
+      "Arti",
+      "Pasangan khas"
+     ],
+     "rows": [
+      [
+       "[会|あ]う",
+       "[会|あ]います",
+       "bertemu",
+       "[友|とも]だちに [会|あ]う"
+      ],
+      [
+       "[待|ま]つ",
+       "[待|ま]ちます",
+       "menunggu",
+       "バスを [待|ま]つ"
+      ],
+      [
+       "[取|と]る · とる",
+       "とります",
+       "mengambil · memotret",
+       "[写真|しゃしん]を とる"
+      ],
+      [
+       "かける",
+       "かけます",
+       "menelepon · memakai (kacamata)",
+       "[電話|でんわ]を かける"
+      ],
+      [
+       "[浴|あ]びる",
+       "[浴|あ]びます",
+       "mandi (shower)",
+       "シャワーを [浴|あ]びる"
+      ],
+      [
+       "[渡|わた]る",
+       "[渡|わた]ります",
+       "menyeberang",
+       "[橋|はし]を [渡|わた]る"
+      ],
+      [
+       "[住|す]む",
+       "[住|す]んでいます",
+       "tinggal",
+       "[東京|とうきょう]に [住|す]んでいます"
+      ],
+      [
+       "[貸|か]す · [借|か]りる",
+       "[貸|か]します · [借|か]ります",
+       "meminjamkan · meminjam",
+       "[本|ほん]を [借|か]りる"
+      ],
+      [
+       "[教|おし]える · [習|なら]う",
+       "[教|おし]えます · [習|なら]います",
+       "mengajar · belajar (dari orang)",
+       "ピアノを [習|なら]う"
+      ],
+      [
+       "[出|で]かける · [帰|かえ]る",
+       "[出|で]かけます · [帰|かえ]ります",
+       "pergi keluar · pulang",
+       "[家|うち]へ [帰|かえ]る"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Kata kerja 'memakai' — jebakan nomor satu"
+    },
+    {
+     "type": "p",
+     "text": "Bahasa Indonesia cukup satu kata, *memakai*. Bahasa Jepang memilih kata kerja menurut **bagian tubuh**. Soal [文脈規定|ぶんみゃくきてい] suka sekali menguji ini karena hampir semua pemula salah."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata kerja",
+      "Untuk",
+      "Contoh"
+     ],
+     "rows": [
+      [
+       "きる",
+       "badan atas: baju, kemeja, jaket, sweter",
+       "シャツを きます。"
+      ],
+      [
+       "はく",
+       "badan bawah & kaki: celana, rok, sepatu, kaus kaki",
+       "くつを はきます。"
+      ],
+      [
+       "かぶる",
+       "kepala: topi",
+       "ぼうしを かぶります。"
+      ],
+      [
+       "かける",
+       "kacamata",
+       "めがねを かけます。"
+      ],
+      [
+       "する",
+       "aksesori: dasi, jam tangan",
+       "ネクタイを します。"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Kata sifat berpasangan"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Kata sifat",
+      "Lawannya",
+      "Catatan"
+     ],
+     "rows": [
+      [
+       "[大|おお]きい besar",
+       "[小|ちい]さい kecil",
+       "—"
+      ],
+      [
+       "[高|たか]い mahal",
+       "[安|やす]い murah",
+       "[高|たか]い punya DUA lawan"
+      ],
+      [
+       "[高|たか]い tinggi",
+       "[低|ひく]い rendah/pendek (tinggi badan)",
+       "せが [高|たか]い ↔ せが [低|ひく]い"
+      ],
+      [
+       "[長|なが]い panjang",
+       "[短|みじか]い pendek (ukuran)",
+       "bukan untuk tinggi badan"
+      ],
+      [
+       "[多|おお]い banyak",
+       "[少|すく]ない sedikit",
+       "—"
+      ],
+      [
+       "[新|あたら]しい baru",
+       "[古|ふる]い lama/tua (benda)",
+       "orang tua: [年|とし]を とった, bukan [古|ふる]い"
+      ],
+      [
+       "[暑|あつ]い panas (cuaca)",
+       "[寒|さむ]い dingin (cuaca)",
+       "minuman: [熱|あつ]い ↔ [冷|つめ]たい"
+      ],
+      [
+       "[広|ひろ]い luas",
+       "[狭|せま]い sempit",
+       "—"
+      ],
+      [
+       "[重|おも]い berat",
+       "[軽|かる]い ringan",
+       "—"
+      ],
+      [
+       "[近|ちか]い dekat",
+       "[遠|とお]い jauh",
+       "—"
+      ],
+      [
+       "[静|しず]かな tenang",
+       "にぎやかな ramai",
+       "kata sifat な"
+      ],
+      [
+       "[上手|じょうず]な pandai",
+       "[下手|へた]な tidak pandai",
+       "kata sifat な"
+      ],
+      [
+       "おもしろい menarik",
+       "つまらない membosankan",
+       "—"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tiga soal model [文脈規定|ぶんみゃくきてい]. Lihat bagaimana kata di sekitar kurung adalah kuncinya — bukan arti kata pilihannya saja."
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "Soal",
+      "Petunjuk",
+      "Jawaban",
+      "Pengecoh"
+     ],
+     "rows": [
+      [
+       "[雨|あめ]ですから、（　）を [持|も]って いきます。 1 かさ 2 さいふ 3 とけい 4 きって",
+       "[雨|あめ] = hujan",
+       "1 かさ",
+       "さいふ (dompet) juga sering dibawa — masuk akal di dunia nyata, tapi tak berhubungan dengan hujan"
+      ],
+      [
+       "[兄|あに]は せが（　）です。 1 ながい 2 たかい 3 おおきい 4 おもい",
+       "せが = tinggi badan",
+       "2 たかい",
+       "ながい = 'panjang' — orang Indonesia sering berpikir 'tinggi = panjang'"
+      ],
+      [
+       "わたしの [誕生日|たんじょうび]は [五月|ごがつ]（　）です。 1 よっか 2 よじ 3 よにん 4 よんさつ",
+       "[誕生日|たんじょうび] (ulang tahun) + [五月|ごがつ] → yang dicari tanggal",
+       "1 よっか",
+       "よじ (jam 4), よにん (4 orang), よんさつ (4 buku) semuanya 'empat' — yang membedakan penggolongnya"
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Kesalahan khas penutur Indonesia",
+     "items": [
+      "**[高|たか]い untuk tinggi badan** benar, tapi lawannya [低|ひく]い, bukan [短|みじか]い.",
+      "**[暑|あつ]い vs [熱|あつ]い**: bunyinya sama, kanjinya beda. Cuaca panas = [暑|あつ]い; teh panas = [熱|あつ]い. Lawannya juga beda: [寒|さむ]い vs [冷|つめ]たい.",
+      "**[一日|ついたち] vs [一日|いちにち]**: kanjinya sama persis. Konteks yang menentukan — '[一日|いちにち]に [三回|さんかい]' (tiga kali sehari) vs '[四月|しがつ][一日|ついたち]' (1 April)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Menilai diri",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Tutup tabel tanggal. Bisakah kamu menyebut tanggal 1–10, 14, 20, 24 dalam 30 detik tanpa salah?",
+      "Sebutkan lima pasang kata sifat lawan kata tanpa melihat. Sudahkah [高|たか]い kamu pasangkan dengan DUA lawan?",
+      "Buat satu kalimat untuk tiap kata kerja 'memakai' tentang pakaianmu hari ini (mis. [今日|きょう]は くろい くつを はいています).",
+      "Target sebelum lanjut ke Unit 2: 15 dari 19 soal latihan benar."
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "（　）に なにを いれますか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。 — Artinya: apa yang masuk ke dalam kurung? Pilih satu yang paling tepat dari 1–4. (Kata kerja 'memakai' dan sejenisnya.)",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[寒|さむ]いですから、セーターを ____ 。 (1) きます (2) はきます (3) かぶります (4) かけます",
+    "[新|あたら]しい くつを ____ 。 (1) きます (2) かけます (3) はきます (4) します",
+    "めがねを ____ 、[新聞|しんぶん]を [読|よ]みます。 (1) かぶって (2) かけて (3) はいて (4) きて",
+    "[外|そと]は [暑|あつ]いですから、ぼうしを ____ ください。 (1) はいて (2) きて (3) して (4) かぶって",
+    "[暗|くら]いですね。でんきを ____ ください。 (1) つけて (2) けして (3) しめて (4) かけて",
+    "[寒|さむ]いですから、まどを ____ ください。 (1) あけて (2) しめて (3) つけて (4) はいて"
+   ]
+  },
+  {
+   "prompt": "（　）に なにを いれますか。いちばん いい ものを えらんで ください。 — Artinya: pilih yang paling tepat. (Kata penggolong/hitungan.)",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "りんごを ____ [買|か]いました。 (1) みっつ (2) さんまい (3) さんぼん (4) さんだい",
+    "きってを ____ ください。 (1) ごほん (2) ごまい (3) ごひき (4) ごさつ",
+    "えんぴつが ____ あります。 (1) ろくだい (2) ろくまい (3) ろっぽん (4) ろくにん",
+    "[家|いえ]に ねこが ____ います。 (1) にほん (2) にだい (3) にまい (4) にひき",
+    "[図書館|としょかん]で [本|ほん]を ____ [借|か]りました。 (1) よんさつ (2) よんひき (3) よんほん (4) よんまい"
+   ]
+  },
+  {
+   "prompt": "（　）に なにを いれますか。いちばん いい ものを えらんで ください。 — Artinya: pilih yang paling tepat. (Waktu, tanggal, keluarga.)",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "[今日|きょう]は [水曜日|すいようび]です。[明日|あした]は ____ です。 (1) [火曜日|かようび] (2) [木曜日|もくようび] (3) [金曜日|きんようび] (4) [月曜日|げつようび]",
+    "[今日|きょう]は [三日|みっか]です。おとといは ____ でした。 (1) ついたち (2) ふつか (3) よっか (4) いつか",
+    "いま [九時|くじ]です。[三十分|さんじゅっぷん] まえは ____ でした。 (1) [十時|じゅうじ] (2) [九時|くじ][半|はん] (3) [八時|はちじ][半|はん] (4) [八時|はちじ]",
+    "[父|ちち]の お[父|とう]さんは わたしの ____ です。 (1) おじさん (2) おばあさん (3) おにいさん (4) おじいさん"
+   ]
+  },
+  {
+   "prompt": "（　）に なにを いれますか。いちばん いい ものを えらんで ください。 — Artinya: pilih yang paling tepat. (Kata sifat berpasangan.)",
+   "tipe": "isian",
+   "pilihan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "items": [
+    "この かばんは [高|たか]いです。あの かばんは ____ です。 (1) ひくい (2) やすい (3) ちいさい (4) みじかい",
+    "この へやは [広|ひろ]いですが、あの へやは ____ です。 (1) せまい (2) ほそい (3) うすい (4) すくない",
+    "[兄|あに]は せが [高|たか]いですが、わたしは ____ です。 (1) やすい (2) みじかい (3) ひくい (4) ちいさい",
+    "この [本|ほん]は おもしろくないです。____ です。 (1) たのしい (2) つまらない (3) むずかしい (4) いそがしい"
+   ]
+  }
+ ],
+ "answers": [
+  "1 — 3 — 2 — 4 — 1 — 2",
+  "1 — 2 — 3 — 4 — 1",
+  "2 — 1 — 3 — 4",
+  "2 — 1 — 3 — 2"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Latihan 1 · kata kerja 'memakai' dan pasangannya"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "1 きます",
+       "Sweter dipakai di badan atas → きる. はく untuk celana/sepatu; かぶる untuk topi; かける untuk kacamata."
+      ],
+      [
+       "2",
+       "3 はきます",
+       "Sepatu = kaki → はく. *します* dipakai untuk dasi atau jam tangan, bukan sepatu."
+      ],
+      [
+       "3",
+       "2 かけて",
+       "めがねを かける. Pengecoh かぶって menggoda karena kacamata ada di kepala — tapi かぶる hanya untuk benda yang menutupi kepala (topi)."
+      ],
+      [
+       "4",
+       "4 かぶって",
+       "ぼうしを かぶる. *して* terdengar masuk akal karena serbaguna, tapi untuk topi kata kerjanya tetap かぶる."
+      ],
+      [
+       "5",
+       "1 つけて",
+       "*[暗|くら]い* (gelap) → nyalakan lampu: でんきを つける. けして = mematikan, kebalikannya — pengecoh lawan makna."
+      ],
+      [
+       "6",
+       "2 しめて",
+       "*[寒|さむ]い* → tutup jendela: まどを しめる. あけて = membuka, kebalikannya."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 2 · kata penggolong"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "1 みっつ",
+       "Buah apel = benda kecil umum → 〜つ. まい untuk benda tipis (kertas), ほん untuk benda panjang, だい untuk mesin/kendaraan."
+      ],
+      [
+       "2",
+       "2 ごまい",
+       "Perangko tipis → 〜まい. ごさつ (buku) dan ごひき (hewan kecil) tidak cocok."
+      ],
+      [
+       "3",
+       "3 ろっぽん",
+       "Pensil panjang → 〜ほん, dan 6 + ほん berubah bunyi jadi **ろっぽん**. ろくだい (mesin) dan ろくにん (orang) salah golongan."
+      ],
+      [
+       "4",
+       "4 にひき",
+       "Kucing = hewan kecil → 〜ひき. にだい untuk mobil."
+      ],
+      [
+       "5",
+       "1 よんさつ",
+       "Buku → 〜さつ. Perhatikan 4 dibaca よん, bukan し."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 3 · waktu dan keluarga"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 [木曜日|もくようび]",
+       "Sesudah Rabu adalah Kamis. [火曜日|かようび] = Selasa (sehari SEBELUM)."
+      ],
+      [
+       "2",
+       "1 ついたち",
+       "Hari ini tanggal 3, おととい (kemarin lusa) = tanggal 1 → ついたち. ふつか = kemarin (tanggal 2)."
+      ],
+      [
+       "3",
+       "3 [八時|はちじ][半|はん]",
+       "[九時|くじ] dikurangi 30 menit = 8.30. [九時|くじ][半|はん] = 30 menit SESUDAH, kebalikannya."
+      ],
+      [
+       "4",
+       "4 おじいさん",
+       "Ayahnya ayah = kakek. おじさん (paman) bunyinya mirip — perhatikan vokal panjang: おじいさん kakek, おじさん paman."
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Latihan 4 · kata sifat berpasangan"
+    },
+    {
+     "type": "tabel",
+     "head": [
+      "No",
+      "Jawaban",
+      "Alasan & pengecoh"
+     ],
+     "rows": [
+      [
+       "1",
+       "2 やすい",
+       "*かばん* + [高|たか]い = mahal → lawannya やすい. ひくい adalah lawan [高|たか]い yang 'tinggi', bukan 'mahal' — pengecoh terkuat."
+      ],
+      [
+       "2",
+       "1 せまい",
+       "[広|ひろ]い ↔ せまい. ほそい = ramping (benda panjang), うすい = tipis."
+      ],
+      [
+       "3",
+       "3 ひくい",
+       "*せが [高|たか]い* = tinggi badan → lawannya せが ひくい. みじかい adalah kesalahan khas penutur Indonesia."
+      ],
+      [
+       "4",
+       "2 つまらない",
+       "おもしろくない ≈ つまらない (membosankan). むずかしい (sulit) dan いそがしい (sibuk) tak berhubungan."
+      ]
+     ]
+    },
+    {
+     "type": "kotak",
+     "title": "Yang perlu dicatat",
+     "items": [
+      "Hafalkan kata **bersama pasangannya**: kata kerja + benda, kata sifat + lawan. Soal N5 hampir tidak pernah menanyakan arti kata lepas.",
+      "Bunyi panjang mengubah arti: おじさん/おじいさん, おばさん/おばあさん. Biasakan memperhatikannya sejak sekarang — di [聴解|ちょうかい] ini jebakan favorit.",
+      "Tanggal dan penggolong (ろっぽん, はっぴき, じゅっぷん) berubah bunyi. Ulangi tabelnya tiap pagi selama seminggu."
+     ]
+    }
+   ]
+  }
+ ]
+}

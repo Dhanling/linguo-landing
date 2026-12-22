@@ -237,7 +237,7 @@ const barisIsi = () => {
       nomorBagian += 1;
       baris.push({ bagian: `${LABEL.bagian} ${nomorBagian} — ${bagian}` });
     }
-    baris.push({ kunci: `unit:${i + 1}`, label: `${LABEL.unit} ${i + 1} — ${u.title}`, sub: u.title_target });
+    baris.push({ kunci: `unit:${i + 1}`, label: `${LABEL.unit} ${i + 1} — ${String(u.title ?? "").replace(RUBY, "$1")}` /* [ebook-judul-ruby-v1] daftar isi: aksara saja */, sub: u.title_target });
   });
   for (const h of meta.back ?? []) baris.push({ kunci: `judul:${h.title}`, label: h.title });
   return baris;
@@ -285,7 +285,7 @@ const passage = (b) => `
     const isi = typeof par === "string" ? par : par.text;
     return `<p class="passage-par">${label ? `<span class="passage-label">${esc(label)}</span>` : ""}${teks(isi)}</p>`;
   }).join("")}
-  ${b.words ? `<p class="passage-kata">${esc(b.words)} words</p>` : ""}
+  ${b.words ? `<p class="passage-kata">${esc(b.words)} ${esc(meta.labels?.words ?? "words")}</p> <!-- [ebook-judul-ruby-v1] label kata ikut meta.labels.words -->` : ""}
 </div>`;
 const transkrip = (b) => `
 <div class="transkrip">
@@ -378,7 +378,7 @@ const unitHal = (u, i) => `
 <section class="hal unit">
   <div class="unit-kepala">
     <span class="unit-no">${esc(LABEL.unit)} ${i + 1}${u.skill ? ` &middot; ${esc(u.skill)}` : ""}</span>
-    <h2>${esc(u.title)}<span class="unit-asing">${teks(u.title_target ?? "")}</span></h2>
+    <h2>${teks(u.title)} <!-- [ebook-judul-ruby-v1] judul unit boleh beruby --><span class="unit-asing">${teks(u.title_target ?? "")}</span></h2>
     ${u.goal ? `<p class="unit-tujuan">${teks(u.goal)}</p>` : ""}
     ${u.bekal?.length ? `<p class="unit-bekal"><b>${esc(LABEL.bekal)}</b> ${u.bekal.map(teks).join(" &middot; ")}</p>` : ""}
   </div>
@@ -859,7 +859,7 @@ function tulisLatihan({ halaman, mulai, latihanHal, transkripHal, judul }) {
     const bagian = bagianUnit(u);
     return {
       no,
-      judul: u.title,
+      judul: String(u.title ?? "").replace(RUBY, "$1"), // [ebook-judul-ruby-v1]
       ...(u.skill ? { skill: u.skill } : {}),
       ...(bagian ? { bagian } : {}),
       hal,

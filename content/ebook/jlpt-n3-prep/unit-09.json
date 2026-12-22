@@ -1,0 +1,224 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 情報検索",
+ "title": "情報検索: brosur, lowongan, dan tabel harga",
+ "title_target": "読解 問題7 — 情報を探す",
+ "goal": "Menemukan informasi yang dicari di brosur atau pengumuman ± 600 karakter dengan memeriksa SEMUA syarat orang di pertanyaan — usia, hari, jam, cara mendaftar, dan catatan kecil di bawah tabel.",
+ "bekal": [
+  "mengubah pertanyaan menjadi daftar syarat sebelum membuka brosur",
+  "membaca catatan ※ dan ・ di bawah tabel, tempat jawaban dan jebakan disembunyikan",
+  "menghitung harga dengan potongan (団体, きょうだい, 学生) tanpa salah langkah"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "**問題7 情報検索** adalah soal terakhir sesi 言語知識（文法）・読解: satu dokumen informasi (brosur kursus, lowongan kerja paruh waktu, jadwal fasilitas, daftar harga) dengan kira-kira **2 pertanyaan**. Dokumennya ± 600 karakter, tapi kamu TIDAK perlu membaca semuanya — yang diuji adalah kemampuan **mencari**."},
+    {"type": "p", "text": "Karena posisinya di ujung sesi, 情報検索 sering dikerjakan terburu-buru. Padahal dua soal ini termasuk yang paling pasti benar kalau dikerjakan dengan cara yang tepat. Sisakan **8–10 menit**. Kalau waktumu mepet, kerjakan 情報検索 SEBELUM teks 長文 — urutan mengerjakan di dalam satu sesi bebas."},
+    {"type": "tabel", "head": ["Ciri pertanyaan", "Contoh", "Yang harus kamu lakukan"], "rows": [
+     ["Profil orang + syarat", "小学4年生のケンさんは…参加できるコースはどれか", "daftar SEMUA syarat orang itu, cocokkan baris demi baris"],
+     ["Hitungan biaya", "料金は全部でいくらか", "cari harga dasar, lalu catatan potongan/tambahan"],
+     ["Prosedur", "申し込みの方法として正しいものは", "cari kata 申し込み・応募・方法 dan tenggat ～までに"]
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: pertanyaan → daftar syarat → tabel → catatan",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Baca pertanyaannya dulu dan tulis syaratnya.** 「小学4年生・顔を水につけられる・25メートル泳げない」 = tiga syarat. Setiap syarat menyaring baris tabel.",
+     "**Saring tabel kolom demi kolom.** Mulai dari syarat yang paling banyak menyingkirkan (biasanya usia/kelas atau hari).",
+     "**Baca SEMUA catatan di bawah tabel.** Catatan (・ atau ※) berisi pengecualian: siapa yang tidak boleh ikut, potongan harga, cara mendaftar, barang yang wajib dibawa. Dua dari tiga jebakan 情報検索 ada di sini.",
+     "**Hitung dengan pensil.** Untuk soal harga, tulis: harga dasar × jumlah orang, lalu potongan. Jangan menghitung di kepala.",
+     "**Periksa pilihan sekali lagi terhadap catatan.** Pilihan yang cocok dengan tabel tapi melanggar catatan adalah pengecoh klasik."
+    ]},
+    {"type": "kotak", "title": "Kata-kata yang wajib dikenali di brosur", "items": [
+     "**対象** (sasaran peserta) · **定員** (kuota) · **抽選** (diundi) · **申し込み／応募** (pendaftaran) · **締め切り** (tenggat) · **受付** (meja pendaftaran)",
+     "**料金・時給・交通費** (biaya, upah per jam, ongkos transport) · **～円引き** (potongan) · **無料** (gratis) · **一般** (umum/dewasa) · **団体** (rombongan)",
+     "**休館日** (hari tutup) · **入館は～まで** (masuk terakhir) · **不可** (tidak boleh) · **歓迎** (diutamakan, dipersilakan) · **以上・以下・未満** (≥, ≤, <)"
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "p", "text": "Pertanyaan dari dokumen 1 (kursus renang): 「小学2年生の妹（泳げない）と小学5年生の兄（25メートル泳げる）が申し込む。料金は全部でいくらか。」"},
+    {"type": "tabel", "head": ["Langkah", "Isi", "Hasil"], "rows": [
+     ["1. Syarat adik", "kelas 2, belum bisa berenang → kursus A (kelas 1–2, belum bisa)", "4.000円"],
+     ["2. Syarat kakak", "kelas 5, bisa 25 m → kursus C (kelas 3–6, bisa 25 m)", "5.000円"],
+     ["3. Catatan", "・きょうだいで申し込む場合、二人目から料金が500円安くなります", "−500円"],
+     ["4. Total", "4.000 + 5.000 − 500", "**8.500円**"]
+    ]},
+    {"type": "p", "text": "Pilihan 9.000円 adalah jawaban orang yang lupa membaca catatan; 8.000円 adalah jawaban orang yang memotong 500円 dari KEDUA anak. Pembuat soal sudah menyiapkan pilihan untuk setiap kesalahan yang mungkin."}
+   ]
+  },
+  {
+   "title": "Bahan latihan: tiga dokumen",
+   "blocks": [
+    {"type": "sub", "text": "Dokumen 1　みどり市スポーツセンター「夏休みこども水泳教室」"},
+    {"type": "tabel", "head": ["コース", "対象", "日程", "時間", "料金"], "rows": [
+     ["A　はじめてコース", "小学1～2年生（泳げない人）", "7月22日～26日（5日間）", "9:00～10:00", "4,000円"],
+     ["B　25メートルコース", "小学1～6年生（顔を水につけられる人）", "7月29日～8月2日（5日間）", "10:30～11:30", "4,000円"],
+     ["C　上級コース", "小学3～6年生（25メートル泳げる人）", "8月5日～9日（5日間）", "13:00～14:30", "5,000円"]
+    ]},
+    {"type": "list", "items": [
+     "申し込み：7月10日（水）までに、スポーツセンターの受付か、ホームページで。電話での申し込みはできません。",
+     "みどり市に住んでいる人、または市内の学校に通っている人が対象です。",
+     "きょうだいで申し込む場合、二人目から料金が500円安くなります。",
+     "水着、水泳帽、タオルを持ってきてください。ゴーグルは使ってもかまいません。",
+     "定員は各コース20人です。申し込みが多い場合は、[抽選|ちゅうせん]になります。"
+    ]},
+    {"type": "sub", "text": "Dokumen 2　ABCカフェ「アルバイト募集」"},
+    {"type": "tabel", "head": ["仕事", "曜日", "時間", "時給"], "rows": [
+     ["①　ホール（注文・料理を運ぶ）", "土・日", "10:00～16:00", "1,100円"],
+     ["②　キッチン（料理の準備・皿洗い）", "月～金", "17:00～22:00", "1,150円"],
+     ["③　朝の準備（そうじ・開店の準備）", "月～金", "7:00～9:00", "1,200円"]
+    ]},
+    {"type": "list", "items": [
+     "週2日以上働ける人。高校生は[不可|ふか]（大学生・留学生[歓迎|かんげい]）。",
+     "②は日本語の会話が少なくても大丈夫です。①は日本語で注文が取れる人。",
+     "交通費は一日500円まで出します。",
+     "応募：[履歴書|りれきしょ]を店に持ってくるか、メールで送ってください。面接は応募から一週間以内に行います。",
+     "まかない（食事）あり：一日4時間以上働く人。"
+    ]},
+    {"type": "sub", "text": "Dokumen 3　さくら美術館　特別展「日本の着物100年」"},
+    {"type": "list", "items": [
+     "期間：10月1日～11月30日　開館時間：9:30～17:00（入館は16:30まで）",
+     "休館日：毎週月曜日（月曜日が祝日の場合は、次の日）",
+     "毎週金曜日は20:00まで開館します（入館は19:30まで）。"
+    ]},
+    {"type": "tabel", "head": ["区分", "料金"], "rows": [
+     ["一般", "1,200円"],
+     ["大学生・高校生", "800円"],
+     ["中学生以下", "無料"],
+     ["65歳以上", "1,000円"]
+    ]},
+    {"type": "list", "items": [
+     "20人以上の団体は、一人200円引きになります。",
+     "大学生・高校生の方は、学生証を見せてください。",
+     "着物の展示室では、写真を[撮影|さつえい]することはできません。ロビーでは自由に撮影できます。"
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan tambahan: kosakata brosur dan pengumuman",
+   "blocks": [
+    {"type": "tabel", "head": ["Kata", "Arti", "Kata", "Arti"], "rows": [["[対象|たいしょう]", "sasaran peserta", "[定員|ていいん]", "kuota"], ["[抽選|ちゅうせん]", "undian", "[先着順|せんちゃくじゅん]", "siapa cepat dia dapat"], ["[締|し]め[切|き]り", "tenggat", "[受付|うけつけ]", "meja pendaftaran"], ["[応募|おうぼ]", "lamaran, pendaftaran", "[申込書|もうしこみしょ]", "formulir pendaftaran"], ["[料金|りょうきん]", "biaya", "[無料|むりょう]", "gratis"], ["[時給|じきゅう]", "upah per jam", "[交通費|こうつうひ]", "ongkos transport"], ["[割引|わりびき]", "potongan harga", "[～円引|えんび]き", "potongan ~ yen"], ["[一般|いっぱん]", "umum (dewasa)", "[団体|だんたい]", "rombongan"], ["[休館日|きゅうかんび]", "hari tutup", "[祝日|しゅくじつ]", "hari libur nasional"], ["[以上|いじょう]", "≥ (termasuk)", "[以下|いか]", "≤ (termasuk)"], ["[未満|みまん]", "< (tidak termasuk)", "[～歳以上|さいいじょう]", "usia ~ ke atas"], ["[不可|ふか]", "tidak boleh", "[可|か]", "boleh"], ["[持参|じさん]", "bawa sendiri", "[含|ふく]まれる", "sudah termasuk"], ["[詳|くわ]しくは", "info lengkap", "[お問|と]い[合|あ]わせ", "pertanyaan, kontak"]]},
+    {"type": "kotak", "title": "Jebakan angka", "items": ["**以上/以下 termasuk angkanya; 未満 tidak.** 20人以上 = 20 orang sudah dapat potongan; 6歳未満 = umur 6 TIDAK termasuk.", "**半額** = setengah harga; **2割引** = potongan 20% (bayar 80%); **2割** saja = 20%.", "**～から～まで** untuk tanggal dan jam termasuk kedua ujungnya kecuali ada catatan."]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Brosur sungguhan.** Buka situs fasilitas umum di Jepang (perpustakaan kota, kolam renang kota, museum). Buat sendiri dua pertanyaan dengan profil orang, lalu jawab.",
+     "**Daftar syarat tertulis.** Untuk setiap soal latihan, tulis syarat orangnya dalam bentuk poin sebelum melihat dokumen. Lakukan sampai menjadi kebiasaan.",
+     "**Kosakata brosur.** Hafalkan kotak kata kunci di atas. Kata seperti 対象, 不可, 以上/未満 menentukan jawaban."
+    ]},
+    {"type": "kotak", "title": "Periksa dirimu", "items": [
+     "Apakah kamu membaca SEMUA catatan di bawah tabel?",
+     "Di soal harga, apakah kamu menulis hitungannya?",
+     "Apakah tiap dokumen selesai dalam ± 5 menit?"
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題7 ドキュメント1「夏休みこども水泳教室」を見て、質問に答えてください。 — Artinya: lihat dokumen 1 (kursus renang anak), lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "小学4年生のケンさんは、顔を水につけることはできるが、まだ25メートル泳げない。ケンさんが参加できるコースはどれか。 (1) Bだけ (2) Aだけ (3) BとC (4) Cだけ ____",
+    "小学2年生の妹（泳げない）と小学5年生の兄（25メートル泳げる）が申し込む。料金は全部でいくらか。 (1) 8,000円 (2) 8,500円 (3) 9,000円 (4) 9,500円 ____",
+    "申し込みの方法として正しいものはどれか。 (1) 7月10日までに電話で申し込む (2) 教室の初日に受付で申し込む (3) 7月22日までにホームページで申し込む (4) 7月10日までに受付かホームページで申し込む ____",
+    "この教室に参加できない人はだれか。 (1) みどり市に住んでいる小学3年生 (2) となりの市に住んでいて、みどり市の小学校に通っている小学1年生 (3) となりの市に住んでいて、となりの市の小学校に通っている小学5年生 (4) みどり市に住んでいる小学6年生 ____",
+    "必ず持っていかなくてもいいものはどれか。 (1) 水着 (2) 水泳帽 (3) タオル (4) ゴーグル ____"
+   ]
+  },
+  {
+   "prompt": "ドキュメント2「アルバイト募集」を見て、質問に答えてください。 — Artinya: lihat dokumen 2 (lowongan kerja paruh waktu), lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "留学生のリンさんは、平日の授業が毎日16時に終わり、週末は用事がある。日本語の会話にはまだ自信がない。リンさんに合う仕事はどれか。 (1) ① (2) ② (3) ③ (4) ①と③ ____",
+    "時給が一番高い仕事はどれか。 (1) ① (2) ② (3) ③ (4) 全部同じ ____",
+    "まかないが食べられるのはどの仕事か。 (1) ①だけ (2) ②と③ (3) 全部 (4) ①と② ____",
+    "応募の方法として正しいものはどれか。 (1) 履歴書をメールで送る (2) 電話で応募する (3) 面接の日に店で履歴書を書く (4) 高校の先生に紹介してもらう ____",
+    "このお知らせの内容と合っているものはどれか。 (1) 高校生も応募できる (2) 週1日だけでも働ける (3) 交通費は一日500円までもらえる (4) ③は土曜日と日曜日も働ける ____"
+   ]
+  },
+  {
+   "prompt": "ドキュメント3「さくら美術館」を見て、質問に答えてください。 — Artinya: lihat dokumen 3 (museum), lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "大学生2人と中学生1人で行く。料金は全部でいくらか。 (1) 1,600円 (2) 2,400円 (3) 2,800円 (4) 3,200円 ____",
+    "会社員のキムさんは、平日の仕事が18時に終わる。平日の仕事のあとで行きたい。何曜日に行けばいいか。 (1) 月曜日 (2) 水曜日 (3) 金曜日 (4) 土曜日 ____",
+    "11月のある月曜日が祝日だった。その週の休館日はいつか。 (1) その月曜日 (2) 次の日の火曜日 (3) 前の日の日曜日 (4) 休館日はない ____",
+    "一般の人25人の団体で行く場合、一人の料金はいくらか。 (1) 800円 (2) 1,200円 (3) 1,400円 (4) 1,000円 ____",
+    "写真について正しいものはどれか。 (1) 館内ではどこでも撮影できる (2) 着物の展示室では撮影できない (3) ロビーでも撮影できない (4) 金曜日だけ撮影できる ____"
+   ]
+  },
+  {
+   "prompt": "Jebakan angka di brosur. Pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "Brosur: 「6歳未満は無料」. Anak berumur tepat 6 tahun … (1) gratis (2) tidak gratis (3) setengah harga (4) tidak boleh masuk ____",
+    "Brosur: 「20人以上の団体は一人200円引き」. Rombongan 20 orang … (1) mendapat potongan (2) tidak mendapat potongan (3) baru dapat potongan mulai 21 orang (4) wajib memesan dulu ____",
+    "Brosur: 「3,000円の商品が2割引」. Yang dibayar … (1) 600円 (2) 2,000円 (3) 2,400円 (4) 2,800円 ____",
+    "Brosur: 「料金1,800円・初めての方は半額」. Peserta pertama kali membayar … (1) 1,800円 (2) 1,500円 (3) 360円 (4) 900円 ____"
+   ]
+  }
+ ],
+ "answers": [
+  "1 — 2 — 4 — 3 — 4",
+  "2 — 3 — 4 — 1 — 3",
+  "1 — 3 — 2 — 4 — 2",
+  "2 — 1 — 3 — 4"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 (Dokumen 1)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1 Bだけ", "Syarat: kelas 4, bisa memasukkan wajah, belum 25 m. A hanya kelas 1–2; C butuh 25 m. Tinggal B. (3) adalah jebakan untuk yang hanya melihat kolom kelas."],
+     ["2", "2 8,500円", "A 4.000 + C 5.000 − 500 (anak kedua). Lihat Contoh dibedah."],
+     ["3", "4", "*7月10日（水）までに、スポーツセンターの受付か、ホームページで*. (1) dilarang tegas: *電話での申し込みはできません*. (3) 7月22日 adalah hari mulai kursus A."],
+     ["4", "3", "Catatan kedua: tinggal di kota ATAU sekolah di kota. (2) tinggal di luar tapi sekolah di dalam → boleh. (3) dua-duanya di luar → tidak boleh."],
+     ["5", "4 ゴーグル", "*ゴーグルは使ってもかまいません* = boleh dipakai (tidak wajib). Tiga lainnya ～てください (wajib)."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 (Dokumen 2)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2 ②", "Hari kerja setelah jam 16 → ② (17:00–22:00). ③ pagi bentrok dengan kuliah; ① akhir pekan dan butuh bahasa Jepang lancar. Catatan: ② boleh dengan bahasa Jepang terbatas."],
+     ["2", "3 ③", "1.200円 adalah angka tertinggi di kolom 時給."],
+     ["3", "4 ①と②", "Makan disediakan untuk yang bekerja ≥ 4 jam: ① 6 jam, ② 5 jam, ③ hanya 2 jam."],
+     ["4", "1", "*履歴書を店に持ってくるか、メールで送ってください*. (2) telepon tidak disebut; (4) siswa SMA justru tidak boleh."],
+     ["5", "3", "*交通費は一日500円まで出します*. (1) *高校生は不可*; (2) *週2日以上*; (4) ③ hanya Senin–Jumat."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 (Dokumen 3)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1 1,600円", "Mahasiswa 800 × 2 = 1.600; SMP ke bawah gratis. (2) 2.400 = menghitung siswa SMP 800 juga."],
+     ["2", "3 金曜日", "Hari biasa tutup 17:00 (masuk terakhir 16:30). Hanya Jumat buka sampai 20:00 (masuk 19:30). (1) Senin = hari tutup; (4) Sabtu bukan hari kerja."],
+     ["3", "2", "*月曜日が祝日の場合は、次の日* → Selasa tutup, Senin buka."],
+     ["4", "4 1,000円", "Umum 1.200 − 200 (rombongan ≥ 20 orang) = 1.000. (2) lupa potongan; (1) harga mahasiswa."],
+     ["5", "2", "*着物の展示室では…撮影することはできません。ロビーでは自由に撮影できます*."]
+    ]},
+    {"type": "sub", "text": "Latihan 4 (jebakan angka)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "未満 = kurang dari, TIDAK termasuk angkanya. Umur 6 sudah tidak gratis."],
+     ["2", "1", "以上 = termasuk angkanya. 20 orang sudah memenuhi syarat."],
+     ["3", "3", "2割引 = potongan 20%: 3.000 × 0,8 = 2.400. (1) 600 adalah besarnya potongan, bukan yang dibayar."],
+     ["4", "4", "半額 = setengah harga: 900. (3) 360 = salah membaca 半額 sebagai potongan 20%."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Ubah pertanyaan menjadi daftar syarat tertulis sebelum melihat dokumen.",
+     "Catatan di bawah tabel (potongan, larangan, \"atau\") adalah tempat jawaban DAN jebakan. Selalu baca semuanya.",
+     "Bedakan ～てください (wajib), ～てもかまいません (boleh), ～できません／不可 (tidak boleh)."
+    ]}
+   ]
+  }
+ ]
+}

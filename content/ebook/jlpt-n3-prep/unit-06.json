@@ -1,0 +1,202 @@
+{
+ "jenis": "testprep",
+ "skill": "文法 · 文の組み立て・文章の文法",
+ "title": "文の組み立て & 文章の文法: menyusun ★ dan tata bahasa wacana",
+ "title_target": "文法 問題2・3 — 文の組み立て／文章の文法",
+ "goal": "Menyusun empat potongan menjadi kalimat yang benar dan menjawab bagian ★ tanpa salah urut; lalu mengisi celah di sebuah teks dengan kata sambung, bentuk kata kerja, dan ungkapan yang sesuai alur paragraf.",
+ "bekal": [
+  "menyusun potongan ★ dengan dua kunci: kata yang wajib menempel (partikel, bentuk kata kerja) dan akhir kalimat",
+  "memilih kata sambung (しかし, それに, それで, ところで, つまり) dari hubungan dua kalimat",
+  "membaca celah 文章の文法 sebagai bagian paragraf, bukan kalimat lepas"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "tabel", "head": ["Bagian", "Jumlah (patokan)", "Bentuk"], "rows": [
+     ["文法 問題2 文の組み立て", "± 5", "Kalimat dengan empat kotak kosong ＿＿ ＿＿ ★ ＿＿. Empat potongan diberikan; susun, lalu jawab nomor potongan yang jatuh di ★."],
+     ["文法 問題3 文章の文法", "± 5", "Satu teks pendek (esai siswa, surat, artikel) dengan celah bernomor. Tiap celah punya empat pilihan."]
+    ]},
+    {"type": "p", "text": "Keduanya masih di sesi 言語知識（文法）・読解 yang 70 menit. Yang dinilai hanya jawaban akhir: di 文の組み立て, kamu bisa menyusun tiga potongan dengan benar tapi mendapat nol kalau potongan di ★ salah. Sebaliknya, kamu tidak perlu yakin dengan SELURUH urutan — cukup yakin dengan posisi ★."},
+    {"type": "kotak", "title": "Cara membaca soal ★ di buku ini", "items": [
+     "Kotak kosong ditulis ＿＿ dan posisi yang ditanyakan ditandai ★. Jawabanmu adalah NOMOR potongan (1–4) yang menempati posisi ★.",
+     "Tulis urutan lengkapnya di pinggir kertas (mis. 2-4-1-3) sebelum menjawab. Di ujian asli, ini juga yang dianjurkan: menyusun di kepala saja mudah meleset satu posisi."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi 文の組み立て: dari belakang dan dari yang menempel",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Mulai dari ujung kotak terakhir.** Lihat kata yang tercetak sesudah kotak keempat. Potongan apa yang harus tepat di depannya? Kalau sesudahnya ada 、雨が降り出した, potongan terakhir kemungkinan klausa waktu (～うちに, ～とき).",
+     "**Cari pasangan wajib.** Partikel harus menempel di belakang kata benda (値段が). Kata sifat bentuk kamus menempel di depan kata benda atau pola (安い＋だけでなく). Bentuk て menuntut kata kerja bantu sesudahnya (書かれて＋いる).",
+     "**Susun potongan menjadi dua kelompok dulu**, lalu gabungkan. Biasanya dua potongan jelas berpasangan dan dua lainnya juga.",
+     "**Baca kalimat lengkap sekali.** Jika terdengar janggal, tukar dua kelompok, bukan potongan satu per satu.",
+     "**Hitung posisi ★ dengan jari.** Kesalahan terbanyak bukan salah susun, tapi salah menghitung — ★ di kotak ketiga, kamu menjawab potongan di kotak kedua."
+    ]},
+    {"type": "sub", "text": "Contoh dibedah"},
+    {"type": "p", "text": "この店は ＿＿ ＿＿ ★ ＿＿ いいので、人気がある。 (1) だけでなく (2) 安い (3) 味も (4) 値段が"},
+    {"type": "tabel", "head": ["Langkah", "Pikiran", "Hasil"], "rows": [
+     ["1. Ujung kalimat", "Sesudah kotak terakhir: いいので. Siapa yang \"baik\"? 味も いい — potongan terakhir 味も.", "… … … 味も"],
+     ["2. Pasangan wajib", "値段が menempel ke kata sifat: 値段が安い. 安い menempel ke だけでなく.", "値段が 安い だけでなく"],
+     ["3. Gabungkan", "値段が 安い だけでなく 味も いいので", "4-2-1-3"],
+     ["4. Hitung ★", "★ di kotak ketiga → だけでなく", "Jawaban: 1"]
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi 文章の文法: baca sebagai paragraf",
+   "blocks": [
+    {"type": "p", "text": "Di 文章の文法, celahnya tidak bisa dijawab dari satu kalimat saja. Pilihan untuk satu celah sering semuanya benar secara tata bahasa di kalimat itu sendiri — yang membedakan adalah **kalimat sebelum dan sesudahnya**."},
+    {"type": "list", "items": [
+     "**Baca seluruh teks sekali dengan cepat** sebelum menjawab celah pertama. Kamu perlu tahu arah ceritanya.",
+     "**Kata sambung**: tentukan hubungan kalimat sebelum dan sesudah celah. Bertentangan → しかし／ところが／それでも. Menambah → それに／そのうえ／また. Akibat → それで／だから. Ganti topik → ところで. Merangkum/menjelaskan ulang → つまり.",
+     "**Bentuk kata kerja**: siapa yang melakukan untuk siapa? (～てくれる/～てもらう/～てあげる). Tulisan esai siswa biasanya memakai sudut pandang \"aku\", jadi kebaikan orang lain → ～てくれる.",
+     "**Kata tunjuk (こ・そ・あ)**: この/その di esai merujuk ke hal yang baru saja disebut. そんな私 = aku yang seperti barusan diceritakan.",
+     "**Penutup paragraf**: pola harapan/tujuan (～ように、～たいと思う) sering muncul di celah terakhir."
+    ]},
+    {"type": "tabel", "head": ["Kata sambung", "Hubungan", "Contoh"], "rows": [
+     ["しかし・ところが", "bertentangan (ところが: hasil tak terduga)", "電話をかけた。ところが、だれも出なかった。"],
+     ["それでも", "meskipun begitu", "雨だった。それでも、試合は行われた。"],
+     ["それに・そのうえ", "menambah", "安い。それに、おいしい。"],
+     ["それで・だから", "akibat", "お金がなかった。それで、旅行をやめた。"],
+     ["ところで", "ganti topik", "ところで、週末はどうでしたか。"],
+     ["つまり", "dengan kata lain", "駅から五分。つまり、便利な場所だ。"],
+     ["たとえば", "memberi contoh", "たとえば、すしやてんぷらです。"]
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan latihan: teks untuk 文章の文法",
+   "blocks": [
+    {"type": "p", "text": "Teks berikut dipakai untuk Latihan 2. Bacalah seluruhnya sekali, baru kerjakan celah （1）–（5）."},
+    {"type": "passage", "title": "留学生の作文「大学の近くの図書館」", "paragraphs": [
+     "私は去年の四月から、日本の大学で勉強しています。日本に来たばかりのころは、分からないことが多くて、毎日とても大変でした。（ 1 ）、そんな私を助けてくれたのが、大学の近くにある小さな図書館です。",
+     "その図書館には、日本語を勉強している外国人のための本がたくさんあります。（ 2 ）、毎週土曜日には、地域のボランティアの人たちが日本語の会話を教えてくれます。私も初めて参加したとき、とても[緊張|きんちょう]しましたが、みなさんが優しく話しかけて（ 3 ）、すぐに楽しくなりました。",
+     "今では、図書館は私にとって勉強する場所（ 4 ）、友だちに会える大切な場所になっています。来年は、私も新しく来た留学生の役に立てる（ 5 ）、もっと日本語を頑張りたいと思っています。"
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan tambahan: pasangan wajib untuk soal ★",
+   "blocks": [
+    {"type": "p", "text": "Soal ★ menjadi mudah kalau kamu langsung melihat potongan mana yang **wajib menempel**. Tabel ini merangkum pasangan yang paling sering dipakai pembuat soal."},
+    {"type": "tabel", "head": ["Potongan", "Harus didahului/diikuti", "Contoh susunan"], "rows": [["～だけでなく", "kata sifat/kata kerja/N di depan; ～も di belakang", "値段が 安い だけでなく 味も"], ["～うちに", "V-ない/V-る/A/N の di depan", "暗く ならない うちに 帰る"], ["～ために", "V-kamus berkehendak / N の di depan", "日本で 働く ために 勉強する"], ["～ように", "V potensial / V-ない di depan", "忘れない ように メモする"], ["～ことにした", "V-kamus/V-ない di depan", "毎日 歩く ことにした"], ["～てくれた／～てもらった", "V-て di depan; pemberi が／に", "先輩が 教えて くれた"], ["～ばかり", "V-た di depan (baru saja)", "日本に 来た ばかり"], ["～によって", "N di depan; 違う／変わる di belakang", "国 によって 違う"], ["～とおりに", "V-た / N の di depan", "言われた とおりに する"], ["～かどうか", "bentuk biasa di depan; 分からない／聞く di belakang", "来る かどうか 分からない"], ["～ながら", "V-ます (tanpa ます) di depan", "音楽を 聞き ながら 勉強する"], ["～ほど", "N／V-kamus di depan; sering negatif di belakang", "去年 ほど 寒くない"]]},
+    {"type": "kotak", "title": "Contoh dibedah kedua", "items": ["今日は ＿＿ ＿＿ ★ ＿＿。 (1) ほど (2) 昨日 (3) 寒く (4) ない", "Ujung kalimat kosong, jadi kotak terakhir harus penutup: ない. Pola ～ほど～ない (tidak se-… seperti): N + ほど di depan, kata sifat bentuk く + ない di belakang.", "Susunan: 昨日 ほど 寒く ない (2-1-3-4). ★ di kotak ketiga = 寒く → jawaban 3.", "Keempat potongan SELALU terpakai semua. Kalau ada potongan yang tersisa, susunanmu yang keliru."]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Pecah kalimat sendiri.** Ambil lima kalimat dari bacaan Unit 7–9, potong masing-masing jadi empat bagian, acak, dan susun lagi besoknya.",
+     "**Tandai kata sambung.** Saat membaca teks Jepang apa pun, lingkari setiap kata sambung dan tulis hubungannya (bertentangan/menambah/akibat).",
+     "**Tulis esai 300 karakter** tentang tempat favoritmu, memakai minimal tiga kata sambung dan satu ～てくれる. Ini membuatmu melihat celah 文章の文法 dari sisi penulis."
+    ]},
+    {"type": "kotak", "title": "Periksa dirimu", "items": [
+     "Di soal ★, apakah kamu menulis urutan lengkap dan menghitung posisi dengan jari?",
+     "Di 文章の文法, apakah kamu membaca kalimat SESUDAH celah sebelum memilih kata sambung?",
+     "Apakah 文法 問題1–3 selesai dalam 20–25 menit?"
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題2 つぎの文の ★ に入る最もよいものを、１・２・３・４から一つえらんでください。 — Artinya: susun keempat potongan menjadi kalimat yang benar, lalu pilih nomor potongan yang jatuh di posisi ★.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "この本は ＿＿ ＿＿ ＿＿ ★ 読みやすい。 (1) 書かれて (2) 子ども (3) いるので (4) 向けに ____",
+    "＿＿ ★ ＿＿ ＿＿ 、雨が降り出した。 (1) 着かない (2) 駅に (3) うちに (4) まだ ____",
+    "母が ＿＿ ＿＿ ＿＿ ★ おいしかった。 (1) 作って (2) カレーは (3) くれた (4) いつもより ____",
+    "日本に来て ＿＿ ★ ＿＿ ＿＿ 日本語が話せるようになった。 (1) やっと (2) たって (3) 一年 (4) 少し ____",
+    "この店は ＿＿ ＿＿ ★ ＿＿ いいので、人気がある。 (1) だけでなく (2) 安い (3) 味も (4) 値段が ____"
+   ]
+  },
+  {
+   "prompt": "問題3 文章「大学の近くの図書館」を読んで、（1）から（5）の中に入る最もよいものを、１・２・３・４から一つえらんでください。 — Artinya: baca teks \"Perpustakaan di dekat kampus\" di bagian Bahan latihan, lalu pilih yang paling tepat untuk celah (1)–(5).",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（1） (1) しかし (2) それで (3) つまり (4) たとえば ____",
+    "（2） (1) ところが (2) だから (3) それに (4) すると ____",
+    "（3） (1) あげたので (2) くれたので (3) もらったので (4) しまったので ____",
+    "（4） (1) ばかりで (2) しかなく (3) までに (4) だけでなく ____",
+    "（5） (1) ように (2) ために (3) ことに (4) そうに ____"
+   ]
+  },
+  {
+   "prompt": "Kata sambung. つぎの文の（　　）に入れるのに最もよいものを一つえらんでください。 — Artinya: pilih kata sambung yang paling tepat untuk menghubungkan dua kalimat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "朝から雨が降っていた。____、試合は予定どおり行われた。 (1) それでも (2) だから (3) そこで (4) つまり",
+    "この部屋は駅から歩いて五分だ。____、通勤にとても便利な場所だ。 (1) しかし (2) つまり (3) ところで (4) または",
+    "友だちに何度も電話をかけた。____、だれも出なかった。 (1) それに (2) そのうえ (3) だから (4) ところが",
+    "会議の話はこれで終わりです。____、来週の旅行はどうなりましたか。 (1) それで (2) だから (3) ところで (4) すると",
+    "財布にお金があまりなかった。____、旅行に行くのをやめた。 (1) ところが (2) それで (3) ところで (4) それとも"
+   ]
+  },
+  {
+   "prompt": "文の組み立て（追加練習）。★ に入る最もよいものを一つえらんでください。 — Artinya: latihan tambahan; susun potongan dan pilih nomor potongan di posisi ★.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "私は ＿＿ ＿＿ ★ ＿＿ 勉強している。 (1) 働く (2) ために (3) 日本で (4) 日本語を ____",
+    "明日 ＿＿ ★ ＿＿ ＿＿ 分からない。 (1) 雨が (2) 降る (3) かどうか (4) は ____",
+    "音楽を ＿＿ ＿＿ ★ ＿＿ よくない。 (1) 聞き (2) ながら (3) 勉強するのは (4) あまり ____",
+    "忘れない ＿＿ ＿＿ ＿＿ ★ おいた。 (1) ように (2) 手帳に (3) 予定を (4) 書いて ____"
+   ]
+  }
+ ],
+ "answers": [
+  "3 — 2 — 4 — 2 — 1",
+  "1 — 3 — 2 — 4 — 1",
+  "1 — 2 — 4 — 3 — 2",
+  "2 — 1 — 3 — 4"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 (文の組み立て)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Urutan & alasan"], "rows": [
+     ["1", "3 いるので", "子ども 向けに 書かれて いるので (2-4-1-3) 読みやすい. 向けに menempel ke kata benda (子ども向け = untuk anak), 書かれて butuh いる. ★ di kotak keempat = いるので."],
+     ["2", "2 駅に", "まだ 駅に 着かない うちに (4-2-1-3)、雨が降り出した. ～ないうちに = sebelum (sempat). ★ di kotak kedua = 駅に. Kesalahan khas: menaruh まだ sesudah 駅に."],
+     ["3", "4 いつもより", "作って くれた カレーは いつもより (1-3-2-4) おいしかった. Perbandingan いつもより harus tepat di depan kata sifat おいしかった."],
+     ["4", "2 たって", "一年 たって やっと 少し (3-2-1-4) 日本語が話せるようになった. Jangka waktu + たって = setelah lewat setahun."],
+     ["5", "1 だけでなく", "値段が 安い だけでなく 味も (4-2-1-3) いいので. Lihat contoh dibedah."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 (文章の文法)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1 しかし", "Kalimat sebelumnya: hari-hari yang berat. Sesudahnya: yang menolongku. Ada pembalikan dari susah ke tertolong → しかし. (2) それで membuat \"karena berat, maka perpustakaan menolong\" — hubungannya tidak sebab-akibat."],
+     ["2", "3 それに", "Menambah keunggulan perpustakaan kedua (buku → kelas percakapan). ところが menandai hal tak terduga, padahal ini tambahan positif."],
+     ["3", "2 くれたので", "Orang lain (みなさん) berbuat baik kepada aku → ～てくれる. ～てもらう memerlukan partikel に untuk pemberi (みなさんに), padahal di sini みなさんが."],
+     ["4", "4 だけでなく", "Bukan hanya tempat belajar, tapi juga tempat bertemu teman. (1) ばかりで bernuansa mengeluh."],
+     ["5", "1 ように", "役に立てる adalah bentuk potensial (tidak berkehendak) → ～ように untuk tujuan. ～ために butuh kata kerja berkehendak (役に立つために)."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 (kata sambung)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1 それでも", "Hujan, tapi pertandingan tetap jalan. (2) だから membuat hubungan sebab yang tidak logis."],
+     ["2", "2 つまり", "Lima menit dari stasiun → dengan kata lain, tempatnya praktis. Merangkum."],
+     ["3", "4 ところが", "Hasil tak terduga: sudah menelepon berkali-kali, tidak ada yang menjawab. それに/そのうえ menambah, bukan membalik."],
+     ["4", "3 ところで", "Ganti topik dari rapat ke rencana jalan-jalan."],
+     ["5", "2 それで", "Akibat: uang sedikit → batal pergi. (4) それとも hanya untuk pertanyaan pilihan."]
+    ]},
+    {"type": "sub", "text": "Latihan 4 (★ tambahan)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2 ために", "日本で 働く ために 日本語を (3-1-2-4). Kata kerja berkehendak (働く) + ために."],
+     ["2", "1 雨が", "は 雨が 降る かどうか (4-1-2-3). ～かどうか berpasangan dengan 分からない."],
+     ["3", "3 勉強するのは", "聞き ながら 勉強するのは あまり (1-2-3-4) よくない. あまり + negatif di ujung."],
+     ["4", "4 書いて", "ように 予定を 手帳に 書いて (1-3-2-4) おいた. ～ておく butuh bentuk て tepat sebelum おいた."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "文の組み立て: mulai dari kata sesudah kotak terakhir, cari pasangan wajib, tulis urutannya, hitung ★ dengan jari.",
+     "文章の文法: celahnya dijawab oleh kalimat SEBELUM dan SESUDAH-nya. Baca seluruh teks sekali sebelum menjawab.",
+     "Di esai sudut pandang \"aku\", kebaikan orang lain hampir selalu ～てくれる; tujuan dengan kata kerja potensial memakai ～ように."
+    ]}
+   ]
+  }
+ ]
+}

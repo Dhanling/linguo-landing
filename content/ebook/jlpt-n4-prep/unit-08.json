@@ -1,0 +1,265 @@
+{
+ "jenis": "testprep",
+ "skill": "聴解 · 課題理解・ポイント理解",
+ "title": "課題理解 & ポイント理解: apa yang dilakukan, dan kenapa",
+ "title_target": "[課題理解|かだいりかい]・ポイント[理解|りかい] — [話|はなし]を [最後|さいご]まで [聞|き]いて [答|こた]える",
+ "goal": "Menjawab [問題|もんだい]1 ([課題理解|かだいりかい]) dan [問題|もんだい]2 (ポイント[理解|りかい]) dengan memanfaatkan pertanyaan yang dibacakan SEBELUM percakapan: tahu apa yang dicari, mendengar sampai keputusan terakhir, dan tidak tertipu hal yang disebut lalu dibatalkan.",
+ "bekal": [
+  "menangkap kata tanya di pertanyaan pembuka (まず [何|なに]を, どうして, [何時|なんじ]に) dan menyiapkan telinga untuk itu",
+  "mengenali bunyi pembatalan dan perubahan: ～の[前|まえ]に, もう ～て おいた, ～で いい, ～だけで いい, [実|じつ]は",
+  "memilih jawaban dari keputusan TERAKHIR percakapan, bukan dari hal yang pertama terdengar"
+ ],
+ "sections": [
+  {
+   "title": "Dua bagian pertama sesi [聴解|ちょうかい]",
+   "blocks": [
+    {"type": "p", "text": "Sesi [聴解|ちょうかい] N4 berlangsung **35 menit** dan dinilai sebagai bagian skor tersendiri: **0–60**, dengan batas minimum **19**. Artinya, sebagus apa pun skor kosakata, tata bahasa, dan bacaanmu, kalau [聴解|ちょうかい] di bawah 19 kamu tidak lulus. Unit ini membahas dua [大問|だいもん] pertama, yang bersama-sama memuat kira-kira separuh soal [聴解|ちょうかい]."},
+    {"type": "tabel", "head": ["", "[問題|もんだい]1 [課題理解|かだいりかい]", "[問題|もんだい]2 ポイント[理解|りかい]"], "rows": [
+     ["Jumlah soal", "kira-kira 8", "kira-kira 7"],
+     ["Yang ditanya", "apa yang akan dilakukan seseorang (sering: **まず** [何|なに]を しますか)", "satu titik informasi: alasan (どうして), waktu, tempat, benda, perasaan"],
+     ["Pilihan", "4 pilihan, sering berupa **gambar** atau teks pendek di buku soal", "4 pilihan berupa teks di buku soal"],
+     ["Urutan audio", "situasi + pertanyaan → percakapan → pertanyaan diulang", "situasi + pertanyaan → **waktu membaca pilihan** → percakapan → pertanyaan diulang"],
+     ["Diputar", "sekali", "sekali"]
+    ]},
+    {"type": "p", "text": "Keduanya punya satu keuntungan besar: **pertanyaannya dibacakan sebelum percakapan**. Kamu tahu apa yang dicari sebelum kalimat pertama terdengar. Peserta yang gagal di sini biasanya bukan karena tidak mengerti kata-katanya, tapi karena mendengar percakapan \"secara umum\" lalu memilih hal pertama yang mereka kenali."},
+    {"type": "kotak", "title": "Cara memakai unit ini", "items": [
+     "Naskah latihan di unit ini punya audio. Putar audionya, kerjakan Latihan 1 dan 2 **tanpa melihat naskah**, satu kali dengar, persis seperti di ruang ujian. Baru sesudah itu buka naskah dan pembahasan."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi [課題理解|かだいりかい]: dengar sampai keputusan terakhir",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Tangkap kata tanya di pertanyaan pembuka.** Kalimat pembuka hampir selalu berbentuk: 「[会社|かいしゃ]で [男|おとこ]の [人|ひと]と [女|おんな]の [人|ひと]が [話|はな]して います。[男|おとこ]の [人|ひと]は この あと **まず** [何|なに]を しますか。」 Tiga hal dicatat: **siapa** ([男|おとこ] atau [女|おんな]), **kapan** (この あと, [明日|あした]), **apa** (まず [何|なに]を / [何|なに]を [買|か]いますか).",
+     "**Lihat keempat pilihan selagi narator bicara.** Biasanya keempatnya akan disebut di percakapan — tiga untuk dicoret, satu untuk dipilih.",
+     "**Coret pilihan saat dibatalkan.** Tandai di buku soal: × untuk yang \"sudah dilakukan\", × untuk yang \"tidak perlu\", ↓ untuk yang \"nanti\".",
+     "**まず = yang PERTAMA dilakukan sesudah percakapan**, bukan yang pertama disebut. Pembuat soal hampir selalu menyebut tugas lain lebih dulu, lalu memindahkannya ke belakang dengan ～の[前|まえ]に atau ～てから.",
+     "**Jangan berhenti mendengar saat merasa sudah tahu jawabannya.** Kalimat terakhir sering membalik semuanya: 「あ、それは もう いいよ。」"
+    ]},
+    {"type": "sub", "text": "Bunyi yang mengubah jawaban"},
+    {"type": "tabel", "head": ["Ungkapan", "Artinya", "Akibatnya pada jawaban"], "rows": [
+     ["Aの [前|まえ]に B", "sebelum A, (lakukan) B", "B dulu, A belakangan → まず = B"],
+     ["Aてから B", "sesudah A, baru B", "A dulu → まず = A"],
+     ["それは もう [私|わたし]が して おいた", "itu sudah saya kerjakan", "tugas itu dicoret"],
+     ["～は [明日|あした]で いい", "~ besok saja cukup", "tidak dilakukan sekarang"],
+     ["～だけで いい", "~ saja cukup", "yang lain dicoret"],
+     ["～なくても いい", "tidak perlu ~", "dicoret"],
+     ["やっぱり ～に する", "akhirnya pilih ~ saja", "keputusan berubah ke yang baru"],
+     ["[先|さき]に ～て ください", "tolong ~ dulu", "itu yang まず"]
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: 課題理解", "lines": [
+     {"speaker": "Narrator", "text": "家で女の人と男の人が話しています。男の人はこのあとまず何をしますか。"},
+     {"speaker": "Woman", "text": "ねえ、出かける前に、洗濯物を入れてくれない？雨が降りそうだから。"},
+     {"speaker": "Man", "text": "いいよ。あ、でも先にゴミを出してくるね。ゴミの車がもうすぐ来るから。"},
+     {"speaker": "Woman", "text": "そうだね。じゃ、お願い。"},
+     {"speaker": "Narrator", "text": "男の人はこのあとまず何をしますか。"}
+    ]},
+    {"type": "p", "text": "Tugas yang pertama disebut adalah [洗濯物|せんたくもの] (jemuran), tapi laki-laki itu berkata **[先|さき]に** ゴミを [出|だ]して くる, dan perempuan setuju. Jawaban: membuang sampah. Pilihan \"memasukkan jemuran\" pasti ada di buku soal — itu tugas kedua, bukan まず."}
+   ]
+  },
+  {
+   "title": "Strategi ポイント[理解|りかい]: satu titik, banyak pengecoh",
+   "blocks": [
+    {"type": "p", "text": "Di ポイント[理解|りかい] kamu diberi waktu kira-kira sepuluh-dua puluh detik untuk **membaca empat pilihan** sesudah pertanyaan dibacakan. Pakai waktu itu untuk menebak *jenis* pengecohnya. Kalau pertanyaannya どうして (kenapa), empat pilihan itu biasanya empat alasan yang semuanya akan disebut — tapi tiga di antaranya disangkal atau bukan alasan utama."},
+    {"type": "list", "items": [
+     "**どうして・なぜ** → cari ～から, ～ので, dan terutama **[実|じつ]は** (sebenarnya). Alasan yang disebut sesudah [実|じつ]は hampir selalu alasan yang benar.",
+     "**[何時|なんじ]・いつ** → siapkan kertas untuk menghitung. Jam yang disebut biasanya jam *acara*, lalu jawabannya harus dihitung (− 1 jam perjalanan, − 30 menit cadangan).",
+     "**[何|なに]を しましたか** → hati-hati dengan rencana yang batal: ～つもりだった けど, ～と [思|おも]った けど.",
+     "**Penyangkalan pendek**: 「ううん」「いや」「そうじゃなくて」 membatalkan apa yang baru saja ditanyakan lawan bicara. Pengecoh sering diambil dari pertanyaan lawan bicara yang dijawab ううん.",
+     "**Perubahan aturan**: 「[今月|こんげつ]から [変|か]わった」「[前|まえ]は ～だった けど」 — kalau pertanyaan memakai [今|いま] atau [今月|こんげつ]から, keadaan lama adalah pengecoh."
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: ポイント理解", "lines": [
+     {"speaker": "Narrator", "text": "男の人と女の人が話しています。女の人はどうして遅れましたか。"},
+     {"speaker": "Man", "text": "どうしたの？電車が止まったの？"},
+     {"speaker": "Woman", "text": "ううん、電車は大丈夫だった。実は、家を出たあとで、財布を忘れたことに気がついて、取りに帰ったの。"},
+     {"speaker": "Narrator", "text": "女の人はどうして遅れましたか。"}
+    ]},
+    {"type": "p", "text": "Pengecoh \"kereta berhenti\" diambil dari pertanyaan laki-laki, lalu dibatalkan dengan ううん. Alasan sebenarnya datang sesudah **[実|じつ]は**: ia kembali ke rumah mengambil dompet ([財布|さいふ]を [取|と]りに [帰|かえ]った)."}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/jlpt-n4-prep/unit-08.mp3", "title": "問題1 課題理解", "lines": [
+     {"text": "**1番**"},
+     {"speaker": "Narrator", "text": "会社で女の人と男の人が話しています。男の人はこのあとまず何をしますか。"},
+     {"speaker": "Woman", "text": "山田さん、明日の会議の資料、もうコピーしましたか。"},
+     {"speaker": "Man", "text": "いえ、まだです。今からします。"},
+     {"speaker": "Woman", "text": "あ、コピーの前に、部長にもう一度見てもらってください。数字が少し変わったかもしれませんから。"},
+     {"speaker": "Man", "text": "わかりました。それから、会議室の予約は…。"},
+     {"speaker": "Woman", "text": "それはもう私がしておきました。"},
+     {"speaker": "Man", "text": "ありがとうございます。じゃ、すぐ部長のところに行きます。"},
+     {"speaker": "Narrator", "text": "男の人はこのあとまず何をしますか。"},
+     {"text": "**2番**"},
+     {"speaker": "Narrator", "text": "家で女の人と男の人が話しています。男の人は何を買いますか。"},
+     {"speaker": "Woman", "text": "今晩カレーを作るから、スーパーで買い物してきてくれる？"},
+     {"speaker": "Man", "text": "いいよ。何がいる？"},
+     {"speaker": "Woman", "text": "じゃがいもと、にんじんと…あ、にんじんはまだ冷蔵庫にあったわ。"},
+     {"speaker": "Man", "text": "肉は？"},
+     {"speaker": "Woman", "text": "肉は昨日買ったから大丈夫。じゃがいもと、それから牛乳もお願い。"},
+     {"speaker": "Man", "text": "卵は？もうないよ。"},
+     {"speaker": "Woman", "text": "卵はあしたでいいわ。"},
+     {"speaker": "Narrator", "text": "男の人は何を買いますか。"},
+     {"text": "**3番**"},
+     {"speaker": "Narrator", "text": "駅で女の人と駅の人が話しています。女の人はどうやって美術館へ行きますか。"},
+     {"speaker": "Woman", "text": "すみません、さくら美術館へ行きたいんですが、バスで行けますか。"},
+     {"speaker": "Man", "text": "はい、3番のバスで行けます。でも、今日は日曜日なので、道がとてもこんでいますよ。電車のほうが速いです。"},
+     {"speaker": "Woman", "text": "電車ですか。"},
+     {"speaker": "Man", "text": "ええ、2番線の電車に乗って、二つ目の駅で降りてください。三つ目まで行くと遠くなりますから、気をつけてください。駅から美術館までは歩いて5分です。"},
+     {"speaker": "Woman", "text": "わかりました。じゃ、電車で行きます。"},
+     {"speaker": "Narrator", "text": "女の人はどうやって美術館へ行きますか。"},
+     {"text": "**4番**"},
+     {"speaker": "Narrator", "text": "病院の受付で女の人と男の人が話しています。男の人はこのあとまず何をしますか。"},
+     {"speaker": "Woman", "text": "初めてですか。では、この紙に名前と住所を書いてください。"},
+     {"speaker": "Man", "text": "はい。保険証は今出しますか。"},
+     {"speaker": "Woman", "text": "保険証は、紙を書いたあとで、いっしょに出してください。それから、熱も測ってくださいね。"},
+     {"speaker": "Man", "text": "熱は先に測ったほうがいいですか。"},
+     {"speaker": "Woman", "text": "いいえ、紙を書いてからで大丈夫ですよ。"},
+     {"speaker": "Narrator", "text": "男の人はこのあとまず何をしますか。"},
+     {"text": "**5番**"},
+     {"speaker": "Narrator", "text": "大学で男の学生と女の学生が話しています。女の学生はパーティーに何を持って行きますか。"},
+     {"speaker": "Man", "text": "土曜日のパーティー、飲み物は田中さんが持ってくるって。"},
+     {"speaker": "Woman", "text": "じゃ、私はお菓子を買っていこうか。"},
+     {"speaker": "Man", "text": "お菓子は山田さんが買うって言ってたよ。紙のお皿とコップがまだないんだ。"},
+     {"speaker": "Woman", "text": "わかった。じゃ、それを持っていくね。"},
+     {"speaker": "Man", "text": "あ、コップはぼくの家にたくさんあるから、お皿だけでいいよ。"},
+     {"speaker": "Woman", "text": "うん、じゃ、お皿ね。"},
+     {"speaker": "Narrator", "text": "女の学生はパーティーに何を持って行きますか。"}
+    ]},
+    {"type": "transkrip", "title": "問題2 ポイント理解", "lines": [
+     {"text": "**1番**"},
+     {"speaker": "Narrator", "text": "男の人と女の人が話しています。女の人はどうして引っ越しますか。"},
+     {"speaker": "Man", "text": "引っ越すんだって？今のアパート、駅から近くて便利だって言ってたのに。"},
+     {"speaker": "Woman", "text": "うん、便利なんだけど、部屋がちょっと狭くて。"},
+     {"speaker": "Man", "text": "家賃が高いの？"},
+     {"speaker": "Woman", "text": "ううん、家賃は安いよ。実は、来月から会社が変わるの。新しい会社は今のアパートから一時間半もかかるから。"},
+     {"speaker": "Man", "text": "そうか。それは遠いね。"},
+     {"speaker": "Narrator", "text": "女の人はどうして引っ越しますか。"},
+     {"text": "**2番**"},
+     {"speaker": "Narrator", "text": "女の人と男の人が話しています。男の人は明日何時に家を出ますか。"},
+     {"speaker": "Woman", "text": "明日の朝、空港に何時に着けばいいの？"},
+     {"speaker": "Man", "text": "飛行機は10時だから、8時半には着きたいな。"},
+     {"speaker": "Woman", "text": "家から空港までバスで一時間だよね。"},
+     {"speaker": "Man", "text": "うん。でも朝は道がこむから、もう30分早く出るよ。"},
+     {"speaker": "Narrator", "text": "男の人は明日何時に家を出ますか。"},
+     {"text": "**3番**"},
+     {"speaker": "Narrator", "text": "男の人と女の人が話しています。女の人は昨日何をしましたか。"},
+     {"speaker": "Man", "text": "昨日の日曜日、何してた？映画に行くって言ってたよね。"},
+     {"speaker": "Woman", "text": "うん、そのつもりだったんだけど、朝から雨だったでしょう。"},
+     {"speaker": "Man", "text": "じゃ、ずっと家にいたの？"},
+     {"speaker": "Woman", "text": "ううん、友だちが遊びに来て、いっしょに料理を作ったの。映画は来週行くつもり。"},
+     {"speaker": "Narrator", "text": "女の人は昨日何をしましたか。"},
+     {"text": "**4番**"},
+     {"speaker": "Narrator", "text": "女の学生と男の学生が話しています。男の学生は何がいちばん難しいと言っていますか。"},
+     {"speaker": "Woman", "text": "日本語の勉強はどう？"},
+     {"speaker": "Man", "text": "楽しいよ。漢字は大変だけど、毎日書いているから、少しずつ覚えられるようになった。"},
+     {"speaker": "Woman", "text": "会話は？"},
+     {"speaker": "Man", "text": "会話は友だちとよく話すから大丈夫。でも、聞くのがいちばん難しいね。駅のアナウンスとか、速くて全然わからないんだ。"},
+     {"speaker": "Narrator", "text": "男の学生は何がいちばん難しいと言っていますか。"},
+     {"text": "**5番**"},
+     {"speaker": "Narrator", "text": "男の人と女の人が話しています。パン屋は今月から何曜日が休みですか。"},
+     {"speaker": "Man", "text": "駅の前のパン屋、今日休みだったよ。"},
+     {"speaker": "Woman", "text": "え、火曜日なのに？いつも月曜日が休みでしょう。"},
+     {"speaker": "Man", "text": "うん、でも今月から休みが変わったんだって。月曜日は開いていて、火曜日と水曜日が休みになったって。"},
+     {"speaker": "Woman", "text": "そう。じゃ、木曜日に行こう。"},
+     {"speaker": "Narrator", "text": "パン屋は今月から何曜日が休みですか。"}
+    ]}
+   ]
+  },
+  {
+   "title": "Menilai diri & latihan dengar harian",
+   "blocks": [
+    {"type": "p", "text": "Sesudah memeriksa jawaban, dengar ulang audionya sambil membaca naskah, lalu sekali lagi **tanpa** naskah. Untuk tiap soal yang salah, tentukan jenis kesalahannya:"},
+    {"type": "tabel", "head": ["Jenis kesalahan", "Tandanya", "Latihan perbaikan"], "rows": [
+     ["Memilih yang pertama disebut", "kamu memilih コピー, [洗濯物|せんたくもの], [映画|えいが]", "tulis urutan kejadian sebagai panah 1→2→3 saat mendengar"],
+     ["Tidak menangkap pembatalan", "kamu memilih benda yang dijawab \"もう ある\" atau \"あしたで いい\"", "hafalkan tabel \"Bunyi yang mengubah jawaban\" sampai refleks"],
+     ["Salah hitung waktu", "kamu memilih jam yang disebut, bukan hasil hitungan", "selalu tulis angka di buku soal, hitung sesudah audio selesai"]
+    ]},
+    {"type": "kotak", "title": "Latihan harian 10 menit", "items": [
+     "Pilih satu video pendek berbahasa Jepang dengan percakapan sehari-hari. Sebelum menonton, tulis satu pertanyaan gaya JLPT (「[女|おんな]の [人|ひと]は この あと [何|なに]を しますか」). Tonton sekali, jawab, baru cek dengan subtitle."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[問題|もんだい]1：まず しつもんを [聞|き]いて ください。それから [話|はなし]を [聞|き]いて、1から4の [中|なか]から、いちばん いい ものを [一|ひと]つ えらんで ください。 — Artinya: Dengarkan pertanyaannya dulu. Lalu dengarkan percakapannya, dan pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "1[番|ばん]　[男|おとこ]の [人|ひと]は この あと まず [何|なに]を しますか。____ (1) [資料|しりょう]を コピーする (2) [部長|ぶちょう]に [資料|しりょう]を [見|み]て もらう (3) [会議室|かいぎしつ]を [予約|よやく]する (4) [数字|すうじ]を [直|なお]す",
+    "2[番|ばん]　[男|おとこ]の [人|ひと]は [何|なに]を [買|か]いますか。____ (1) じゃがいもと にんじん (2) じゃがいもと [牛乳|ぎゅうにゅう] (3) [肉|にく]と [牛乳|ぎゅうにゅう] (4) じゃがいもと [卵|たまご]",
+    "3[番|ばん]　[女|おんな]の [人|ひと]は どうやって [美術館|びじゅつかん]へ [行|い]きますか。____ (1) 3[番|ばん]の バスに [乗|の]る (2) 2[番線|ばんせん]の [電車|でんしゃ]に [乗|の]って、[三|みっ]つ[目|め]の [駅|えき]で [降|お]りる (3) [駅|えき]から [美術館|びじゅつかん]まで [歩|ある]いて [行|い]く (4) 2[番線|ばんせん]の [電車|でんしゃ]に [乗|の]って、[二|ふた]つ[目|め]の [駅|えき]で [降|お]りる",
+    "4[番|ばん]　[男|おとこ]の [人|ひと]は この あと まず [何|なに]を しますか。____ (1) [保険証|ほけんしょう]を [出|だ]す (2) [熱|ねつ]を [測|はか]る (3) [紙|かみ]に [名前|なまえ]と [住所|じゅうしょ]を [書|か]く (4) [受付|うけつけ]で お[金|かね]を [払|はら]う",
+    "5[番|ばん]　[女|おんな]の [学生|がくせい]は パーティーに [何|なに]を [持|も]って [行|い]きますか。____ (1) [紙|かみ]の お[皿|さら] (2) [飲|の]み[物|もの] (3) お[菓子|かし] (4) [紙|かみ]の お[皿|さら]と コップ"
+   ]
+  },
+  {
+   "prompt": "[問題|もんだい]2：まず しつもんを [聞|き]いて ください。そのあと、せんたくしを [読|よ]んで ください。[読|よ]む [時間|じかん]が あります。それから [話|はなし]を [聞|き]いて、1から4の [中|なか]から、いちばん いい ものを [一|ひと]つ えらんで ください。 — Artinya: Dengarkan pertanyaannya dulu, lalu baca pilihannya (ada waktu membaca). Kemudian dengarkan percakapannya dan pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "1[番|ばん]　[女|おんな]の [人|ひと]は どうして [引|ひ]っ[越|こ]しますか。____ (1) [駅|えき]から [遠|とお]いから (2) [部屋|へや]が [狭|せま]いから (3) [家賃|やちん]が [高|たか]いから (4) [会社|かいしゃ]が [遠|とお]く なるから",
+    "2[番|ばん]　[男|おとこ]の [人|ひと]は [明日|あした] [何時|なんじ]に [家|いえ]を [出|で]ますか。____ (1) 6[時|じ][半|はん] (2) 7[時|じ] (3) 7[時|じ][半|はん] (4) 8[時|じ][半|はん]",
+    "3[番|ばん]　[女|おんな]の [人|ひと]は [昨日|きのう] [何|なに]を しましたか。____ (1) [映画|えいが]を [見|み]に [行|い]った (2) [友|とも]だちの [家|いえ]へ [遊|あそ]びに [行|い]った (3) [家|いえ]で [友|とも]だちと [料理|りょうり]を [作|つく]った (4) [一人|ひとり]で ずっと [家|いえ]に いた",
+    "4[番|ばん]　[男|おとこ]の [学生|がくせい]は [何|なに]が いちばん [難|むずか]しいと [言|い]って いますか。____ (1) [速|はや]い [日本語|にほんご]を [聞|き]くこと (2) [漢字|かんじ]を [書|か]くこと (3) [漢字|かんじ]を [覚|おぼ]えること (4) [友|とも]だちと [話|はな]すこと",
+    "5[番|ばん]　パン[屋|や]は [今月|こんげつ]から [何曜日|なんようび]が [休|やす]みですか。____ (1) [月曜日|げつようび] (2) [月曜日|げつようび]と [火曜日|かようび] (3) [火曜日|かようび]だけ (4) [火曜日|かようび]と [水曜日|すいようび]"
+   ]
+  },
+  {
+   "prompt": "[話|はな]した [人|ひと]の [言|い]いたい ことは どれですか。1・2・3・4から いちばん いい ものを [一|ひと]つ えらんで ください。 — Artinya: Apa maksud pembicara? Pilih satu yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "「それは もう [私|わたし]が して おきました。」____ (1) もう [終|お]わったので、あなたは しなくて いい。 (2) これから [私|わたし]が する。 (3) あなたが して ください。 (4) [忘|わす]れて いた。",
+    "「[卵|たまご]は あしたで いいわ。」____ (1) [卵|たまご]を [今日|きょう] [買|か]って ほしい。 (2) [卵|たまご]は もう ぜんぜん いらない。 (3) [卵|たまご]は [今日|きょう]は [買|か]わなくて いい。 (4) あした [卵|たまご]を [食|た]べる。",
+    "「[実|じつ]は、[来月|らいげつ]から [会社|かいしゃ]が [変|か]わるの。」「[実|じつ]は」の あとに [来|く]るのは ____ (1) どうでも いい こと (2) [前|まえ]に [言|い]った ことと [同|おな]じ こと (3) [本当|ほんとう]の [理由|りゆう]や [大切|たいせつ]な こと (4) うその こと",
+    "「[朝|あさ]は [道|みち]が こむから、もう 30[分|ぷん] [早|はや]く [出|で]るよ。」[出|で]る [時間|じかん]は ____ (1) [考|かんが]えて いた [時間|じかん]より 30[分|ぷん] [早|はや]く なった。 (2) 30[分|ぷん] [遅|おそ]く なった。 (3) [変|か]わらない。 (4) 1[時間|じかん] [早|はや]く なった。",
+    "「コップは ぼくの [家|いえ]に たくさん あるから、お[皿|さら]だけで いいよ。」[女|おんな]の [学生|がくせい]は ____ (1) お[皿|さら]と コップを [持|も]って [行|い]く。 (2) お[皿|さら]だけ [持|も]って [行|い]く。 (3) お[皿|さら]は [持|も]って [行|い]かない。 (4) コップだけ [持|も]って [行|い]く。"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 2 — 4 — 3 — 1",
+  "4 — 2 — 3 — 1 — 4",
+  "1 — 3 — 3 — 1 — 2"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 · [問題|もんだい]1 [課題理解|かだいりかい]"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "*コピーの [前|まえ]に、[部長|ぶちょう]に もう [一度|いちど] [見|み]て もらって ください* → bertemu manajer dulu, fotokopi sesudahnya. (1) disebut pertama tapi digeser ke belakang. (3) *それは もう [私|わたし]が して おきました* — sudah beres. (4) angka mungkin berubah, tapi yang memeriksa manajer."],
+     ["2", "2", "Wortel *まだ [冷蔵庫|れいぞうこ]に あった* → dicoret. Daging *[昨日|きのう] [買|か]った* → dicoret. Telur *あしたで いい* → dicoret. Yang tersisa: じゃがいも + [牛乳|ぎゅうにゅう]. Tiap pengecoh memuat satu barang yang dibatalkan."],
+     ["3", "4", "Bus disebut dulu tapi *[道|みち]が とても こんで います*; petugas menyarankan kereta jalur 2, turun di stasiun **kedua** (*[二|ふた]つ[目|め]*). *[三|みっ]つ[目|め]まで [行|い]くと…* adalah peringatan, bukan petunjuk — pengecoh (2). Perempuan itu menutup dengan *[電車|でんしゃ]で [行|い]きます*."],
+     ["4", "3", "*この [紙|かみ]に [名前|なまえ]と [住所|じゅうしょ]を [書|か]いて ください*; [保険証|ほけんしょう] diserahkan *[紙|かみ]を [書|か]いた あとで*; suhu badan *[紙|かみ]を [書|か]いてから*. Jadi まず = menulis formulir. (4) tidak disebut sama sekali."],
+     ["5", "1", "Minuman → Tanaka; kue → Yamada; piring + gelas → diminta, lalu *コップは ぼくの [家|いえ]に たくさん ある から、お[皿|さら]だけで いい*. Pengecoh (4) adalah jawaban yang benar SEBELUM kalimat terakhir."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 · [問題|もんだい]2 ポイント[理解|りかい]"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "4", "Alasan sebenarnya sesudah *[実|じつ]は*: kantornya pindah dan perjalanan jadi 1,5 jam. (2) kamar sempit memang disebut, tapi hanya keluhan kecil (*ちょっと*). (3) dijawab *ううん、[家賃|やちん]は [安|やす]いよ*. (1) kebalikan dari fakta (*[駅|えき]から [近|ちか]くて*)."],
+     ["2", "2 (7[時|じ])", "Ingin tiba 8:30 → bus 1 jam → 7:30 → *もう 30[分|ぷん] [早|はや]く* → 7:00. (4) 8:30 = jam tiba; (3) 7:30 = lupa tambahan 30 menit; (1) 6:30 = mengurangi 30 menit dua kali."],
+     ["3", "3", "*そのつもりだった けど* → rencana nonton batal karena hujan. *ううん* menyangkal \"di rumah terus\". Teman datang (*[遊|あそ]びに [来|き]て*) dan mereka memasak. (2) membalik arah: teman yang datang, bukan dia yang pergi."],
+     ["4", "1", "*[聞|き]くのが いちばん [難|むずか]しい* — pengumuman stasiun terlalu cepat. Kanji *[大変|たいへん]* tapi sudah mulai hafal; percakapan *[大丈夫|だいじょうぶ]*. Kata いちばん di pertanyaan = cari superlatif yang sama di percakapan."],
+     ["5", "4", "*[今月|こんげつ]から [休|やす]みが [変|か]わった* → Selasa dan Rabu. (1) Senin = aturan lama (*いつも [月曜日|げつようび]*); (3) Selasa saja = kesimpulan dari \"hari ini tutup\" tanpa mendengar kalimat berikutnya."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 · bunyi yang mengubah jawaban"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1", "～て おきました = sudah dikerjakan sebagai persiapan. Tugas itu keluar dari daftar."],
+     ["2", "3", "～で いい = \"(besok) saja cukup\". Bukan menolak selamanya (2), hanya tidak hari ini."],
+     ["3", "3", "[実|じつ]は membuka informasi yang sebenarnya/penting, sering alasan utama. Di ポイント[理解|りかい] ini sinyal terkuat."],
+     ["4", "1", "もう 30[分|ぷん] [早|はや]く = 30 menit LEBIH awal dari rencana. もう di sini berarti \"lagi/tambahan\", bukan \"sudah\"."],
+     ["5", "2", "～だけで いい = cukup ~ saja; gelas dicoret."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Di semua soal latihan, **jawaban yang salah tetap disebut di percakapan**. Mendengar sebuah kata bukan bukti; yang menentukan adalah apa yang terjadi padanya sesudah itu — dibatalkan, ditunda, dikerjakan orang lain, atau diganti.",
+     "Pertanyaan diulang di akhir. Pakai pengulangan itu untuk memeriksa: **siapa** ([男|おとこ] atau [女|おんな]?) dan **kata tanya** (まず? いちばん? [今月|こんげつ]から?). Banyak peserta menjawab tentang orang yang salah.",
+     "Kalau satu soal terlewat, pilih jawaban apa saja dan langsung siapkan soal berikutnya. Di [聴解|ちょうかい] tidak ada waktu untuk menyesal."
+    ]}
+   ]
+  }
+ ]
+}

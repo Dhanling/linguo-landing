@@ -1,0 +1,210 @@
+{
+ "jenis": "testprep",
+ "skill": "文字・語彙 · 表記",
+ "title": "表記: memilih kanji yang benar",
+ "title_target": "文字・語彙 問題2 — ことばの書き方",
+ "goal": "Memilih tulisan kanji yang benar untuk kata yang tertulis dalam hiragana, dengan cepat menyingkirkan kanji kembar-bentuk dan homofon yang maknanya tidak cocok.",
+ "bekal": [
+  "mengenali dua jenis pengecoh 表記: kanji yang mirip bentuknya dan kanji yang sama bunyinya",
+  "memakai makna kalimat untuk memilih di antara homofon (治る/直る, 会う/合う, 飼う/買う)",
+  "menghafal kanji lewat bagian-bagiannya (部首) supaya kanji palsu yang mirip langsung terlihat janggal"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "**問題2 表記** adalah kebalikan 漢字読み. Di kalimatnya, satu kata ditulis dalam **hiragana** dan digarisbawahi; empat pilihan menawarkan cara menulisnya dengan kanji. Jumlahnya kira-kira **6 soal**, masih di sesi 言語知識（文字・語彙） yang 30 menit."},
+    {"type": "p", "text": "Di soal ini kamu tidak perlu bisa MENULIS kanji dengan tangan — cukup **mengenali** yang benar. Itu kabar baik. Kabar buruknya: pembuat soal memasang kanji yang hampir sama, kadang berbeda satu goresan atau satu bagian, dan kadang kanji yang benar-benar ada tapi untuk kata lain."},
+    {"type": "tabel", "head": ["Hal", "Keterangan"], "rows": [
+     ["Jumlah soal", "± 6 (patokan resmi)"],
+     ["Bentuk", "Kata hiragana bergaris bawah → pilih tulisan kanji 1–4"],
+     ["Target waktu", "15–20 detik per soal"],
+     ["Dua jenis pengecoh", "(a) kanji mirip bentuk — sering BUKAN kanji sungguhan atau gabungan yang tak ada; (b) homofon — kanji sungguhan, bunyi sama, makna lain"]
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: bentuk dulu, makna kemudian",
+   "blocks": [
+    {"type": "p", "text": "Tiap soal 表記 bisa dijawab dengan dua saringan berurutan."},
+    {"type": "list", "items": [
+     "**Saringan 1 — bentuk.** Lihat keempat pilihan sekaligus. Biasanya ada satu bagian kanji yang berganti-ganti: 複/復/腹, 距/拒/巨, 準/淮. Tanyakan: bagian mana yang membawa makna? 距離 (jarak) memakai 足 (kaki) karena jarak ditempuh dengan kaki; 拒 (menolak) memakai 手. Pilihan yang bagiannya tidak masuk akal biasanya palsu.",
+     "**Saringan 2 — makna.** Kalau dua atau lebih pilihan adalah kanji sungguhan dengan bunyi sama (治る dan 直る), baca kalimatnya. Siapa yang sembuh, apa yang diperbaiki? Makna kalimat yang memutuskan.",
+     "**Okurigana ikut dicek.** Di kata kerja dan kata sifat, hiragana di belakang kanji sudah tercetak sama di keempat pilihan — jadi yang diuji kanjinya, bukan okurigananya. Fokuskan mata pada kanji pertama."
+    ]},
+    {"type": "tabel", "head": ["Bagian (部首)", "Makna yang dibawanya", "Contoh N3", "Pengecoh khas"], "rows": [
+     ["扌 (tangan)", "tindakan tangan", "[払|はら]う, 拾う, 投げる, 指", "dipasang di kata yang bukan tindakan tangan: 拒離 ✗"],
+     ["足/⻊ (kaki)", "kaki, jarak, langkah", "距離, 路, 跳ぶ", "diganti 扌 atau 巨"],
+     ["氵 (air)", "air, cairan", "[泳|およ]ぐ, 洗う, 港, 湖", "diganti 冫 (es) — 冷 vs 治"],
+     ["言 (kata)", "bicara, bahasa", "説明, 議論, 調べる, 認める", "diganti 義 atau 儀"],
+     ["忄 (hati)", "perasaan, sifat", "性格, 慣れる, 情報", "diganti 生 atau 貫"],
+     ["攵 (memukul/tindakan)", "tindakan", "故障, 教える, 数", "diganti 古 atau 個"]
+    ]},
+    {"type": "kotak", "title": "Homofon yang paling sering diuji di N3", "items": [
+     "**なおる/なおす**: 治る (penyakit, luka sembuh) — 直る (barang, kesalahan diperbaiki).",
+     "**あう**: 会う (bertemu orang) — 合う (cocok, sesuai, benar) — 遭う (mengalami kejadian buruk).",
+     "**かう**: 買う (membeli) — 飼う (memelihara hewan).",
+     "**きく**: 聞く (mendengar, bertanya) — 効く (manjur, berkhasiat) — 利く (berfungsi; 気が利く).",
+     "**あける**: 開ける (membuka) — 明ける (pagi tiba, tahun berganti) — 空ける (mengosongkan).",
+     "**せいかく**: 性格 (watak) — 正確 (tepat, akurat)."
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "tabel", "head": ["Soal", "Pilihan", "Jawaban", "Saringan yang bekerja"], "rows": [
+     ["この地図は**ふくざつ**で分かりにくい。", "(1) 複雑 (2) 復雑 (3) 腹雑 (4) 複殺", "1", "Bentuk. 複 (berlapis, ganda: 衤 pakaian berlapis) — 復 (kembali, 彳 jalan) — 腹 (perut, 月 tubuh). Yang \"rumit\" adalah yang berlapis."],
+     ["けがが早く**なおる**といいですね。", "(1) 直る (2) 治る (3) 成る (4) 納る", "2", "Makna. Yang sembuh adalah luka (けが) → 治る. 直る untuk barang atau kesalahan."],
+     ["答えが**あって**いるか確かめてください。", "(1) 会って (2) 遭って (3) 合って (4) 有って", "3", "Makna. Jawaban \"cocok/benar\" → 合う. 会う untuk orang, 遭う untuk kejadian buruk (事故に遭う)."]
+    ]},
+    {"type": "p", "text": "Perhatikan bahwa pengecoh di soal pertama **bukan kata sungguhan** (復雑 dan 腹雑 tidak ada), sedangkan di soal kedua dan ketiga semua pilihan sungguhan. Saat melihat pilihan, tentukan dulu jenisnya — lalu pakai saringan yang tepat."}
+   ]
+  },
+  {
+   "title": "Bahan latihan: pasangan kanji yang mudah tertukar",
+   "blocks": [
+    {"type": "p", "text": "Pelajari tabel ini dengan menutup kolom kanan, menyebut makna kanji kiri, lalu membuka. Pasangan di sini sering muncul sebagai pengecoh satu sama lain di level N3."},
+    {"type": "tabel", "head": ["Kata (benar)", "Bacaan", "Arti", "Kanji pengecoh yang mirip"], "rows": [
+     ["距離", "きょり", "jarak", "拒 (menolak), 巨 (raksasa)"],
+     ["複雑", "ふくざつ", "rumit", "復 (kembali), 腹 (perut)"],
+     ["準備", "じゅんび", "persiapan", "淮 (bukan kanji N3), 順 (urutan — じゅん juga!)"],
+     ["故障", "こしょう", "kerusakan mesin", "古 (lama), 個 (buah), 章 (bab)"],
+     ["比べる", "くらべる", "membandingkan", "北 (utara), 此, 批 (kritik)"],
+     ["営業", "えいぎょう", "jam usaha, penjualan", "栄 (makmur — えい juga!), 蛍"],
+     ["議論", "ぎろん", "diskusi, perdebatan", "義 (keadilan), 儀 (upacara), 輪 (roda)"],
+     ["慣れる", "なれる", "terbiasa", "貫 (menembus), 憤 (marah)"],
+     ["守る", "まもる", "menjaga, menepati", "字, 宇, 宅 — semua beratap 宀"],
+     ["性格", "せいかく", "watak", "正確 (akurat) — homofon"]
+    ]},
+    {"type": "p", "text": "Catatan: tidak ada daftar kanji resmi untuk N3. Pasangan di atas dipilih karena kanji-kanji ini lazim di bacaan level N3 dan bagian-bagiannya mudah tertukar."}
+   ]
+  },
+  {
+   "title": "Bahan tambahan: homofon dengan contoh kalimat",
+   "blocks": [
+    {"type": "p", "text": "Homofon adalah pengecoh 表記 yang paling kuat karena semua pilihannya kanji sungguhan. Hafalkan pasangan di bawah ini bersama contoh kalimatnya — kalimat itulah yang akan muncul di kepalamu saat ujian."},
+    {"type": "tabel", "head": ["Bunyi", "Kanji & arti", "Contoh", "Kanji & arti", "Contoh"], "rows": [["あう", "会う — bertemu", "友だちに会う", "合う — cocok, benar", "サイズが合う"], ["あける", "開ける — membuka", "窓を開ける", "明ける — (malam/tahun) berganti", "夜が明ける"], ["あつい", "暑い — panas (cuaca)", "今日は暑い", "熱い — panas (benda)", "熱いお茶"], ["かえる", "帰る — pulang", "家に帰る", "変える — mengubah", "予定を変える"], ["かう", "買う — membeli", "本を買う", "飼う — memelihara", "猫を飼う"], ["きく", "聞く — mendengar, bertanya", "道を聞く", "効く — manjur", "薬が効く"], ["なおす", "直す — memperbaiki", "時計を直す", "治す — menyembuhkan", "病気を治す"], ["はかる", "測る — mengukur (panjang, suhu)", "熱を測る", "計る — mengukur (waktu)", "時間を計る"], ["はじめ", "初め — awal (waktu)", "月の初め", "始め — permulaan (kegiatan)", "仕事の始め"], ["うつす", "写す — menyalin, memotret", "ノートを写す", "移す — memindahkan", "机を移す"], ["とる", "取る — mengambil", "塩を取る", "撮る — memotret", "写真を撮る"], ["せいかく", "性格 — watak", "明るい性格", "正確 — akurat", "正確な時間"], ["いし", "意志 — kemauan", "強い意志", "医師 — dokter", "医師になる"], ["かてい", "家庭 — rumah tangga", "家庭の料理", "過程 — proses", "変化の過程"]]},
+    {"type": "p", "text": "Catatan: beberapa pasangan (はかる, はじめ) dipakai berbeda-beda bahkan oleh penutur asli. Di ujian, soalnya selalu memakai konteks yang jelas — misalnya 熱を（はかる）, bukan konteks yang bisa dua-duanya."},
+    {"type": "kotak", "title": "Cara cepat membedakan", "items": ["Cari **bagian kanji yang membawa makna**: 暑 punya 日 (matahari, cuaca), 熱 punya 灬 (api, benda panas); 飼 punya 食 (memberi makan); 撮 punya 扌 (tangan memegang kamera).", "Kalau dua kanji masih membingungkan, ingat SATU kata majemuk untuk masing-masing: 会話 (percakapan) vs 試合 (pertandingan); 治療 (pengobatan) vs 直接 (langsung)."]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri dan menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Kartu kanji berpasangan.** Untuk setiap kanji yang kamu pelajari, tulis di baliknya satu kanji yang MIRIP dan bedanya (bagian mana, makna apa). Otak lebih mudah membedakan pasangan daripada mengingat satu per satu.",
+     "**Daftar homofon pribadi.** Setiap kali menemukan dua kata berbunyi sama, catat dengan satu kalimat contoh masing-masing. Target: 30 pasangan sebelum ujian.",
+     "**Latihan membaca terbalik.** Ambil 10 kata dari tabel kosakata Unit 1, tulis hiraganya saja, lalu besoknya coba bayangkan kanjinya sebelum melihat."
+    ]},
+    {"type": "kotak", "title": "Periksa dirimu", "items": [
+     "Apakah kamu bisa menyebut bagian (部首) yang membawa makna di kanji yang kamu pilih?",
+     "Saat dua pilihan sama-sama kanji sungguhan, apakah kamu membaca kalimatnya dulu sebelum memilih?",
+     "Dari kesalahanmu: lebih banyak tertipu bentuk atau tertipu homofon? Yang pertama butuh latihan visual; yang kedua butuh kalimat contoh."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらんでください。 — Artinya: pilih tulisan kanji yang paling tepat untuk kata yang digarisbawahi (dicetak tebal).",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "新しい仕事に**なれる**まで時間がかかった。 (1) 貫れる (2) 慣れる (3) 憤れる (4) 噴れる ____",
+    "この説明書は**ふくざつ**で分かりにくい。 (1) 複雑 (2) 復雑 (3) 複殺 (4) 腹雑 ____",
+    "家から駅までの**きょり**を調べた。 (1) 拒離 (2) 距離 (3) 距難 (4) 巨離 ____",
+    "先生に作文を**なおして**もらった。 (1) 治して (2) 真して (3) 値して (4) 直して ____",
+    "環境問題について、クラスで**ぎろん**した。 (1) 議論 (2) 義論 (3) 議輪 (4) 儀論 ____",
+    "彼はいつも約束の時間を**まもらない**。 (1) 宇らない (2) 字らない (3) 守らない (4) 宅らない ____"
+   ]
+  },
+  {
+   "prompt": "Homofon. ＿＿＿のことばを漢字で書くとき、最もよいものを一つえらんでください。 — Artinya: pilih tulisan kanji yang paling tepat; semua pilihan berbunyi sama, jadi tentukan dari makna kalimatnya.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "かぜが早く**なおる**といいですね。 (1) 直る (2) 治る (3) 納る (4) 成る ____",
+    "父が修理したら、こわれた時計が**なおった**。 (1) 直った (2) 治った (3) 納った (4) 成った ____",
+    "きのう、駅で高校の友だちに**あった**。 (1) 合った (2) 会った (3) 遭った (4) 有った ____",
+    "計算の答えが**あって**いるか確かめてください。 (1) 会って (2) 遭って (3) 合って (4) 有って ____",
+    "小さいころ、家で犬を**かって**いた。 (1) 買って (2) 勝って (3) 飼って (4) 借って ____",
+    "この薬はよく**きいて**、すぐに熱が下がった。 (1) 聞いて (2) 気いて (3) 来いて (4) 効いて ____"
+   ]
+  },
+  {
+   "prompt": "Kanji mirip bentuk. ＿＿＿のことばを漢字で書くとき、最もよいものを一つえらんでください。 — Artinya: pilih tulisan kanji yang paling tepat untuk kata yang dicetak tebal.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "この店は夜十時まで**えいぎょう**している。 (1) 栄業 (2) 営業 (3) 蛍業 (4) 営行 ____",
+    "来週の引っ越しの**じゅんび**をしている。 (1) 準備 (2) 準傭 (3) 淮備 (4) 順備 ____",
+    "電車の**こしょう**で、会社に遅れてしまった。 (1) 故障 (2) 古障 (3) 故章 (4) 個障 ____",
+    "いくつかの店の値段を**くらべて**から買う。 (1) 北べて (2) 此べて (3) 比べて (4) 批べて ____",
+    "妹は**せいかく**が明るくて、友だちが多い。 (1) 正確 (2) 性各 (3) 生格 (4) 性格 ____"
+   ]
+  },
+  {
+   "prompt": "Campuran. ＿＿＿のことばを漢字で書くとき、最もよいものを一つえらんでください。 — Artinya: pilih tulisan kanji yang paling tepat untuk kata yang dicetak tebal.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "あなたの意見に**さんせい**です。 (1) 賛成 (2) 賛整 (3) 替成 (4) 讃成 ____",
+    "駅の**かいさつ**の前で待っています。 (1) 改察 (2) 改札 (3) 開札 (4) 改礼 ____",
+    "子どもの**せいちょう**は本当に早い。 (1) 成張 (2) 正長 (3) 成長 (4) 成帳 ____",
+    "先生の話を**ちゅうい**して聞いてください。 (1) 注衣 (2) 柱意 (3) 住意 (4) 注意 ____"
+   ]
+  }
+ ],
+ "answers": [
+  "2 — 1 — 2 — 4 — 1 — 3",
+  "2 — 1 — 2 — 3 — 3 — 4",
+  "2 — 1 — 1 — 3 — 4",
+  "1 — 2 — 3 — 4"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2 慣れる", "慣 memakai 忄 (hati) — terbiasa adalah urusan perasaan. 貫 (menembus) adalah bagian kanan 慣 tanpa 忄; 憤 (marah) dan 噴 (menyembur) hanya mirip bentuk."],
+     ["2", "1 複雑", "複 = berlapis (衤). 復 = kembali (復習), 腹 = perut. 複殺: 殺 (membunuh) menggantikan 雑 yang benar."],
+     ["3", "2 距離", "距 memakai ⻊ (kaki). 拒 = menolak (拒否), 巨 = raksasa. (3) 距難: 難 menggantikan 離 — dua kanji yang sama-sama punya 隹 di kanan."],
+     ["4", "4 直して", "Yang diperbaiki adalah karangan, bukan penyakit → 直す. (1) 治して adalah homofon sungguhan — pengecoh makna. (2)(3) hanya mirip bentuk (真, 値)."],
+     ["5", "1 議論", "議 dan 論 sama-sama memakai 言 karena berhubungan dengan bicara. 義 tanpa 言, 儀 (upacara) memakai 亻, 輪 (roda) memakai 車."],
+     ["6", "3 守る", "Empat kanji beratap 宀. 守 = menjaga/menepati (約束を守る). 字 = huruf, 宇 = ruang angkasa, 宅 = rumah."]
+    ]},
+    {"type": "sub", "text": "Latihan 2"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2 治る", "Yang sembuh adalah flu (かぜ) → 治る. 直る untuk benda."],
+     ["2", "1 直った", "Jam yang rusak diperbaiki → 直る. Kalimatnya sengaja memakai こわれた supaya jelas yang dibicarakan benda."],
+     ["3", "2 会った", "Bertemu teman → 会う. 遭う dipakai untuk mengalami hal buruk (事故に遭う, 雨に遭う). 合う = cocok."],
+     ["4", "3 合って", "Jawaban yang benar/cocok → 合う (答えが合う). Pasangan soal 3 dan 4 sengaja diletakkan berdampingan."],
+     ["5", "3 飼って", "Memelihara hewan → 飼う (memakai 食, memberi makan). 買う = membeli. Kalimat \"di rumah\" dan \"sejak kecil\" menunjukkan pemeliharaan, bukan pembelian."],
+     ["6", "4 効いて", "Obat yang manjur → 効く. 聞く = mendengar. (2)(3) bukan tulisan yang ada."]
+    ]},
+    {"type": "sub", "text": "Latihan 3"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2 営業", "営業時間 = jam buka. 栄 (makmur) juga dibaca えい — pengecoh bunyi sekaligus bentuk. 営行 tidak ada."],
+     ["2", "1 準備", "準 + 備. 順 (urutan) juga dibaca じゅん — 順番 benar untuk \"giliran\", tapi bukan untuk persiapan. 淮 dan 傭 hanya mirip bentuk."],
+     ["3", "1 故障", "故 (sebab, mati) + 障 (halangan). 古 (lama), 個 (buah), 章 (bab) hanya mirip bentuk atau bunyi."],
+     ["4", "3 比べる", "比 = dua orang berdiri berdampingan — membandingkan. 北 = utara. 批 = kritik (批判), ada 扌 di depan."],
+     ["5", "4 性格", "Watak → 性格. (1) 正確 = akurat — homofon sungguhan dan pengecoh terkuat. (2)(3) campuran kanji yang tak membentuk kata."]
+    ]},
+    {"type": "sub", "text": "Latihan 4"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "1 賛成", "賛 (setuju) + 成. 替 (mengganti) mirip bagian atasnya; 整 menggantikan 成 — keduanya dibaca せい."],
+     ["2", "2 改札", "札 = kartu, karcis (木 + 乚). 察 dibaca さつ juga (警察) — pengecoh bunyi. 開 (membuka) menggantikan 改 (memperbarui)."],
+     ["3", "3 成長", "成 + 長 (panjang, tumbuh). 張 dan 帳 dibaca ちょう juga — dua pengecoh homofon sebagian. 正長 bukan kata."],
+     ["4", "4 注意", "注 memakai 氵 (menuang perhatian). 柱 (tiang, 木) dan 住 (tinggal, 亻) berbagi bagian 主."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Tentukan dulu jenis pengecohnya: kalau keempat pilihan mirip BENTUK, cari bagian kanji yang membawa makna; kalau keempatnya kanji sungguhan berbunyi sama, baca kalimatnya.",
+     "Pengecoh paling kuat adalah homofon yang benar-benar ada (正確/性格, 治す/直す, 順/準). Kumpulkan pasangan seperti ini sejak sekarang.",
+     "Menghafal kanji lewat bagian-bagiannya membuat kanji palsu terasa \"aneh\" tanpa kamu harus tahu kenapa — itulah refleks yang dibutuhkan di 15 detik."
+    ]}
+   ]
+  }
+ ]
+}

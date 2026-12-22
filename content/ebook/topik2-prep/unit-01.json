@@ -1,0 +1,256 @@
+{
+ "jenis": "testprep",
+ "skill": "듣기 · 1–12번",
+ "title": "Listening 1–12: gambar, kalimat lanjutan, tindakan berikutnya",
+ "title_target": "듣기 1~12번: 그림, 이어질 말, 이어서 할 행동",
+ "goal": "Mengamankan dua belas soal pembuka 듣기: membaca opsi gambar dan grafik sebelum rekaman mulai, menangkap kalimat terakhir yang menentukan jawaban soal 4–8, dan membedakan tindakan yang AKAN dilakukan dari yang sudah selesai di soal 9–12.",
+ "bekal": [
+  "membandingkan empat opsi gambar atau grafik dalam hitungan detik dan tahu apa yang harus didengar",
+  "memilih tanggapan yang nyambung dengan kalimat terakhir, bukan yang sekadar mengulang kata dari dialog",
+  "mengenali ungkapan janji dan perintah (-(으)ㄹ게요, -아/어 주세요, -아/어 놓다) yang menandai tindakan berikutnya"
+ ],
+ "sections": [
+  {
+   "title": "Dua belas soal pertama: bentuk & cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Bagian 듣기 (Listening) TOPIK II berisi **50 soal dalam 60 menit**, semuanya pilihan ganda dengan empat opsi ①②③④. Tiap soal bernilai **2 poin**, jadi skor 듣기 maksimal 100. Tidak ada pengurangan nilai untuk jawaban salah — **jangan pernah mengosongkan** satu nomor pun. Kalau ragu, tebak."},
+    {"type": "p", "text": "Soal 1–20 memakai rekaman pendek: satu rekaman untuk satu soal. Unit ini membahas soal 1–12. Ketiga tipe di bawah ini muncul dengan urutan yang hampir selalu sama di soal-soal resmi yang pernah diterbitkan (기출), walaupun nomornya bisa bergeser satu-dua di tes tertentu."},
+    {"type": "tabel", "head": ["No", "Tipe", "Perintah di kertas soal", "Isi rekaman"], "rows": [
+     ["1–2", "그림 고르기 (memilih gambar)", "다음을 듣고 알맞은 그림을 고르십시오.", "percakapan pendek 2–3 giliran; yang ditanya: apa yang sedang terjadi"],
+     ["3", "그래프 고르기 (memilih grafik)", "다음을 듣고 알맞은 그래프를 고르십시오.", "laporan berita tentang hasil survei atau perubahan angka"],
+     ["4–8", "이어질 말 (kalimat lanjutan)", "다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.", "dialog 2–3 giliran yang berhenti; kamu memilih kalimat berikutnya"],
+     ["9–12", "이어서 할 행동 (tindakan berikutnya)", "다음 대화를 잘 듣고 여자가 이어서 할 행동으로 알맞은 것을 고르십시오.", "dialog 4–5 giliran tentang urusan kantor, toko, kampus"]
+    ]},
+    {"type": "p", "text": "Hitungan target modul ini (perkiraan, bukan aturan): untuk level 4 kamu butuh total minimal **150 dari 300**, dan 듣기 sebaiknya menyumbang **55–60 poin**, artinya kira-kira 28–30 jawaban benar dari 50. Soal 1–12 adalah bagian termudah di 듣기. Targetkan **10 dari 12** di sini, supaya soal 40-an yang sulit tidak perlu sempurna."}
+   ]
+  },
+  {
+   "title": "Strategi per tipe soal",
+   "blocks": [
+    {"type": "sub", "text": "Soal 1–2: gambar"},
+    {"type": "list", "items": [
+     "**Bandingkan keempat gambar sebelum rekaman mulai.** Biasanya tempatnya sama, yang berbeda adalah *siapa melakukan apa*: siapa yang memegang barang, siapa yang menunjuk, siapa yang duduk.",
+     "Yang digambar adalah **saat ini** — kejadian yang berlangsung ketika kalimat terakhir diucapkan. Kegiatan yang baru *akan* dilakukan (mis. *보관소에 세우세요*) biasanya justru menjadi pengecoh.",
+     "Dengarkan kata kerja permintaan: *-아/어 주시겠어요?*, *-아/어 줄래요?*. Permintaan itu sering langsung dijalankan, dan itulah gambarnya."
+    ]},
+    {"type": "sub", "text": "Soal 3: grafik"},
+    {"type": "p", "text": "Opsinya biasanya campuran dua jenis grafik: dua grafik **peringkat** (막대그래프 batang, mis. 1위–3위 jawaban survei) dan dua grafik **perubahan** (선 그래프 garis, angka dari tahun ke tahun). Rekamannya menyebut keduanya. Tugasmu mencoret opsi yang urutannya terbalik atau arah perubahannya salah."},
+    {"type": "grafik", "jenis": "batang", "judul": "퇴근 후 주로 하는 활동 (직장인 500명, %)", "sumbu_y": "응답 비율", "satuan": "%", "maks": 50, "label_nilai": true, "kategori": ["운동", "휴식", "자기 계발", "기타"], "seri": [{"nama": "응답 비율", "nilai": [38, 31, 22, 9]}]},
+    {"type": "p", "text": "Grafik di atas akan dibacakan kira-kira begini: *‘운동’이 38%로 가장 많았고, ‘휴식’과 ‘자기 계발’이 그 뒤를 이었습니다.* Perhatikan: yang disebut jelas hanya juara satu; peringkat dua dan tiga cukup dirangkum dengan *그 뒤를 이었다*. Urutan penyebutan = urutan peringkat."},
+    {"type": "tabel", "head": ["Ungkapan", "Arti", "Yang kamu cek di grafik"], "rows": [
+     ["~이/가 가장 많았다, 1위를 차지했다", "terbanyak, menempati posisi pertama", "batang tertinggi"],
+     ["그 뒤를 이었다, 다음으로 ~ 순이었다", "menyusul sesudahnya, berikutnya berurutan …", "urutan peringkat 2–3"],
+     ["꾸준히 증가했다, 해마다 늘어났다", "naik terus setiap tahun", "garis naik tanpa turun"],
+     ["급격히 감소했다, 크게 줄어들었다", "turun tajam", "garis menukik"],
+     ["두 배 가까이, 절반 이상", "hampir dua kali lipat, lebih dari separuh", "hitung kasar angkanya"],
+     ["~(으)로 나타났다, ~을/를 기록했다", "tercatat, menunjukkan angka …", "angka di ujung garis"]
+    ]},
+    {"type": "sub", "text": "Soal 4–8: kalimat lanjutan"},
+    {"type": "list", "items": [
+     "Yang menentukan hampir selalu **kalimat terakhir**. Tanyakan pada dirimu: kalimat itu pertanyaan, usul, keluhan, kabar buruk, atau permintaan? Tanggapan yang benar harus cocok dengan jenis itu.",
+     "Pengecoh favorit: opsi yang **mengulang kata dari dialog** (*자료*, *그래프*, *토요일*) tapi isinya bertentangan atau waktunya salah (*-았/었어요* untuk hal yang belum terjadi).",
+     "Opsi yang sopan dan masuk akal tapi **tidak menjawab** juga salah. Tanggapan TOPIK selalu menyambung langsung."
+    ]},
+    {"type": "tabel", "head": ["Kalimat terakhir lawan bicara", "Jenisnya", "Bentuk tanggapan yang nyambung"], "rows": [
+     ["아직 그래프를 못 만들었어요.", "masalah, belum selesai", "tawaran bantuan: *제가 도와줄 테니까 같이 만들어요.*"],
+     ["토요일에 비가 많이 온대요.", "kabar buruk", "usul alternatif: *그럼 일요일에 가는 게 어때요?*"],
+     ["영수증 가지고 오셨어요?", "pertanyaan ya-tidak", "jawaban + tujuan: *네, 여기 있어요. 바꾸고 싶어서요.*"],
+     ["한 시간이나 기다렸어요.", "pengalaman tak enak", "simpati + saran: *다음엔 일찍 가야겠네요.*"]
+    ]},
+    {"type": "sub", "text": "Soal 9–12: tindakan berikutnya"},
+    {"type": "p", "text": "Dialognya biasanya menyebut **tiga sampai empat kegiatan**: satu sudah selesai, satu dikerjakan lawan bicara, satu bersyarat (*안 됐으면…*), dan satu yang benar-benar akan dikerjakan perempuan sesudah percakapan. Tandai tiap kegiatan dengan simbol kecil di kertas: ✓ sudah, → nanti, ✗ orang lain."},
+    {"type": "tabel", "head": ["Ungkapan", "Fungsi", "Contoh"], "rows": [
+     ["-(으)ㄹ게요", "janji penutur — kandidat kuat jawaban", "*지금 바로 연락드려 볼게요.*"],
+     ["-아/어 주세요, -아/어 주시겠어요?", "permintaan ke lawan bicara — lawan bicara yang akan melakukannya", "*이 종이에 주소를 적어 주시겠어요?*"],
+     ["-아/어 놓다, -아/어 두다", "sudah disiapkan sebelumnya — biasanya BUKAN jawaban", "*자료도 출력해 놨어요.*"],
+     ["먼저 ~부터, -기 전에", "urutan: yang pertama dikerjakan", "*인쇄하기 전에 날짜부터 확인해 줄래?*"],
+     ["그동안, 그 사이에", "pembagian tugas: dua orang mengerjakan hal berbeda", "*그동안 난 인쇄소에 전화할게.*"]
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "transkrip", "title": "Cuplikan: 이어서 할 행동", "lines": [
+     {"speaker": "Woman", "text": "팀장님, 내일 워크숍 장소 예약은 끝났습니다. 참석자 명단도 정리해 놨고요."},
+     {"speaker": "Man", "text": "수고했어요. 그런데 점심 도시락은 주문했어요?"},
+     {"speaker": "Woman", "text": "아직이요. 메뉴를 먼저 정해야 할 것 같아서요."},
+     {"speaker": "Man", "text": "그럼 참석자들한테 메뉴부터 물어보세요. 주문은 내가 오후에 할게요."},
+     {"speaker": "Woman", "text": "네, 그럼 바로 메일을 보내겠습니다."}
+    ]},
+    {"type": "p", "text": "Pertanyaannya: 여자가 이어서 할 행동. Opsi: ① 장소를 예약한다 ② 명단을 정리한다 ③ 도시락을 주문한다 ④ 참석자들에게 메일을 보낸다."},
+    {"type": "list", "items": [
+     "*예약은 끝났습니다*, *정리해 놨고요* → ① dan ② **sudah selesai**. Coret.",
+     "*주문은 내가 오후에 할게요* → ③ dikerjakan **laki-laki**, dan nanti sore. Coret.",
+     "*바로 메일을 보내겠습니다* → janji perempuan untuk **sekarang**. Jawaban ④.",
+     "Perhatikan bahwa kata *도시락*, *주문* muncul paling sering di dialog. Kata yang paling sering diulang belum tentu jawabannya; yang menentukan adalah **siapa** dan **kapan**."
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: 이어질 말", "lines": [
+     {"speaker": "Man", "text": "이 노트북 수리를 맡기고 싶은데요. 화면이 자꾸 꺼져요."},
+     {"speaker": "Woman", "text": "확인해 보니까 부품을 바꿔야 해서 일주일 정도 걸리겠네요."}
+    ]},
+    {"type": "p", "text": "Opsi: ① 다행히 화면이 잘 켜져서 괜찮아요 ② 일주일이나요? 좀 더 빨리는 안 될까요? ③ 수리를 맡겨 주셔서 감사합니다 ④ 지난주에 부품을 바꿔 줘서 고마웠어요. Kalimat terakhir = **kabar buruk** (lama). Tanggapan alami: reaksi + permintaan → ②. Opsi ① bertentangan dengan keluhan, ③ kalimat petugas (bukan pelanggan), ④ salah waktu."}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/topik2-prep/unit-01.mp3", "title": "듣기 1~12번 연습", "lines": [
+     {"speaker": "Narrator", "text": "1번부터 3번까지는 다음을 듣고 알맞은 그림 또는 그래프를 고르십시오."},
+     {"text": "**1번**"},
+     {"speaker": "Woman", "text": "안녕하세요. 주문하신 복사 용지 가지고 왔어요. 그런데 상자가 생각보다 무겁네요. 이걸 어디에 둘까요?"},
+     {"speaker": "Man", "text": "아, 벌써 왔네요. 이리 주세요. 제가 사무실 안까지 들고 갈게요. 문이 자꾸 닫혀서 그러는데, 대신 문 좀 잡아 주시겠어요? 오늘 오후 회의 때문에 종이가 꼭 필요했거든요."},
+     {"speaker": "Woman", "text": "네, 그럴게요. 천천히 들어가세요."},
+     {"text": "**2번**"},
+     {"speaker": "Man", "text": "저, 실례합니다. 도서관에 책을 반납하러 왔는데요, 여기에 자전거를 잠깐 세워도 되나요?"},
+     {"speaker": "Woman", "text": "죄송하지만 여기는 소방차가 지나가는 길이라서 자전거를 세울 수 없어요. 저쪽 건물 뒤에 자전거 보관소가 있으니까 거기에 세우세요. 거기는 지붕도 있어서 비가 와도 괜찮아요."},
+     {"speaker": "Man", "text": "아, 그렇군요. 몰랐어요. 알려 주셔서 감사합니다."},
+     {"text": "**3번**"},
+     {"speaker": "Man", "text": "한빛연구소가 직장인 500명을 대상으로 퇴근 후 주로 하는 활동을 조사한 결과, ‘운동’이라고 답한 사람이 가장 많았고 ‘휴식’과 ‘자기 계발’이 그 뒤를 이었습니다. 또한 퇴근 후 운동을 한다고 답한 직장인의 비율은 2022년 20%에서 해마다 늘어나 올해는 35%를 기록했습니다. 연구소 측은 건강에 대한 관심이 높아진 것이 운동하는 직장인이 늘어난 가장 큰 이유라고 분석했습니다. 특히 20대와 30대 직장인 가운데 절반 가까이가 일주일에 세 번 이상 운동한다고 답해 눈길을 끌었습니다."},
+     {"speaker": "Narrator", "text": "4번부터 8번까지는 다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오."},
+     {"text": "**4번**"},
+     {"speaker": "Woman", "text": "민수 씨, 내일 오전 회의 자료는 다 준비했어요? 부장님이 오늘 퇴근 전까지 보내 달라고 하셨는데요. 회의 시간이 아홉 시로 당겨졌거든요."},
+     {"speaker": "Man", "text": "거의 다 했는데요, 매출 그래프 하나를 아직 못 만들었어요. 숫자가 많아서 시간이 좀 걸리네요."},
+     {"text": "**5번**"},
+     {"speaker": "Man", "text": "저, 이 셔츠를 어제 여기서 샀는데요, 집에 가서 입어 보니까 어깨 부분이 좀 작더라고요."},
+     {"speaker": "Woman", "text": "아, 그러세요? 교환은 구입하신 날부터 일주일 안에 가능해요. 혹시 영수증 가지고 오셨어요?"},
+     {"text": "**6번**"},
+     {"speaker": "Woman", "text": "민호야, 이번 주말에 등산 가기로 한 거 기억하지? 그런데 아까 일기 예보를 보니까 토요일에 비가 많이 온대. 산길이 미끄러울 것 같아. 일요일은 맑다고 하던데."},
+     {"text": "**7번**"},
+     {"speaker": "Man", "text": "과장님, 바쁘신데 죄송합니다. 다음 달 부산 출장 일정은 정해졌습니까? 기차표를 미리 예매해 두려고요."},
+     {"speaker": "Woman", "text": "아직이요. 거래처에서 이번 주까지 날짜를 확인해 주기로 했는데 아직 연락이 없네요."},
+     {"text": "**8번**"},
+     {"speaker": "Woman", "text": "회사 근처에 새로 생긴 식당이 맛있다고 소문이 났던데, 혹시 가 봤어요? 저도 이번 주에 팀 사람들하고 가 보려고 했거든요."},
+     {"speaker": "Man", "text": "네, 어제 점심시간에 가 봤어요. 음식은 괜찮았는데 손님이 너무 많아서 한 시간이나 기다렸어요."},
+     {"speaker": "Narrator", "text": "9번부터 12번까지는 다음 대화를 잘 듣고 여자가 이어서 할 행동으로 알맞은 것을 고르십시오."},
+     {"text": "**9번**"},
+     {"speaker": "Woman", "text": "부장님, 내일 신입 사원 교육 준비는 다 됐습니다. 교육 자료도 인원수대로 출력해 놨고요."},
+     {"speaker": "Man", "text": "수고했어요. 그런데 교육실 프로젝터가 고장 났다는 얘기를 들었는데, 혹시 확인해 봤어요?"},
+     {"speaker": "Woman", "text": "아, 그건 아직 확인하지 못했습니다. 지난주에 관리실에 수리를 부탁하기는 했는데요."},
+     {"speaker": "Man", "text": "그럼 지금 관리실에 가서 수리가 끝났는지 물어보세요. 수리가 안 됐으면 다른 교육실을 예약하고요. 교육이 아침 일찍 시작하니까 오늘 안에 확인해야 해요."},
+     {"speaker": "Woman", "text": "네, 알겠습니다. 바로 다녀오겠습니다."},
+     {"text": "**10번**"},
+     {"speaker": "Man", "text": "손님, 결제는 끝났습니다. 케이크는 지금 바로 포장해 드릴게요. 초는 몇 개 넣어 드릴까요?"},
+     {"speaker": "Woman", "text": "큰 초 세 개하고 작은 초 다섯 개 주세요. 오늘 저녁에 아버지 생신 파티를 하거든요."},
+     {"speaker": "Man", "text": "네. 그런데 케이크가 꽤 커서 들고 가시기 힘드실 것 같아요. 댁까지 배달해 드릴까요? 이 근처는 배달비가 무료예요."},
+     {"speaker": "Woman", "text": "정말요? 그럼 배달해 주세요. 여섯 시까지만 도착하면 돼요."},
+     {"speaker": "Man", "text": "네, 그 시간까지 충분히 갈 수 있습니다. 그럼 이 종이에 주소하고 연락처를 적어 주시겠어요?"},
+     {"text": "**11번**"},
+     {"speaker": "Woman", "text": "이번 동아리 발표회 포스터 말이야, 디자인은 다 끝났어?"},
+     {"speaker": "Man", "text": "응, 방금 끝냈어. 그런데 인쇄하기 전에 행사 날짜가 맞는지 한 번만 더 확인해 줄래? 지난번에 날짜를 잘못 써서 다시 인쇄했잖아."},
+     {"speaker": "Woman", "text": "맞다, 그때 돈이 두 배로 들었지. 알았어. 회장님이 보낸 메시지를 찾아볼게."},
+     {"speaker": "Man", "text": "고마워. 그동안 나는 인쇄소에 전화해서 가격을 물어볼게. 이번에는 백 장 정도 뽑으면 될 것 같아."},
+     {"speaker": "Woman", "text": "응, 확인하고 바로 알려 줄게."},
+     {"text": "**12번**"},
+     {"speaker": "Man", "text": "김 선생님, 다음 주 학부모 상담 신청서는 다 모였어요?"},
+     {"speaker": "Woman", "text": "스무 명 중에 열여덟 명이 냈어요. 두 명은 아직 안 냈고요."},
+     {"speaker": "Man", "text": "마감이 내일인데 걱정이네요. 그럼 그 두 분께는 문자를 보내 드려야겠네요."},
+     {"speaker": "Woman", "text": "문자보다는 직접 전화를 드리는 게 나을 것 같아요. 지난번에도 문자는 잘 확인을 안 하셨거든요. 지금 바로 연락드려 볼게요."},
+     {"speaker": "Man", "text": "그게 좋겠네요. 그럼 저는 그동안 상담 시간표를 만들어 놓을게요."}
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas terbuka: shadowing & kartu kata kunci",
+   "blocks": [
+    {"type": "p", "text": "Soal 1–12 jarang gagal karena kosakata sulit. Biasanya gagal karena telinga belum terbiasa dengan kecepatan ujaran sehari-hari dan bentuk singkat seperti *놨어요* (놓았어요), *온대* (온다고 해), *하던데*. Latihan ini melatih telingamu ke bentuk-bentuk itu."},
+    {"type": "list", "items": [
+     "**Shadowing 4–8.** Putar rekaman 4–8 per kalimat, jeda, lalu ucapkan ulang dengan intonasi yang sama. Ulangi sampai kamu bisa mengikuti tanpa jeda. Perhatikan intonasi naik di akhir pertanyaan (*가 봤어요?*).",
+     "**Kartu kata kunci 9–12.** Untuk tiap dialog, tulis semua kegiatan yang disebut, lalu beri simbol: ✓ sudah, → nanti (siapa?), ✗ bersyarat. Cocokkan dengan pembahasan.",
+     "**Tulis tanggapan sendiri.** Untuk 4–8, tulis satu tanggapan lain yang juga nyambung (bukan opsi yang ada). Kalau bisa membuat tanggapan sendiri, berarti kamu benar-benar paham jenis kalimat terakhirnya."
+    ]},
+    {"type": "tabel", "head": ["Menilai diri", "Ya", "Belum"], "rows": [
+     ["Aku sudah membaca keempat opsi soal 1–3 sebelum rekaman mulai", "", ""],
+     ["Aku bisa menyebut jenis kalimat terakhir di soal 4–8 (tanya, usul, keluhan, kabar buruk)", "", ""],
+     ["Di soal 9–12 aku mencoret kegiatan yang sudah selesai dan milik orang lain", "", ""],
+     ["Aku bisa menirukan dialog 4–8 tanpa melihat naskah", "", ""]
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "[1~3] 다음을 듣고 알맞은 그림 또는 그래프를 고르십시오. (그림과 그래프는 글로 설명되어 있습니다.) — Artinya: dengarkan, lalu pilih gambar atau grafik yang sesuai (gambar dan grafik dideskripsikan dengan teks).",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "1번. ① 여자가 상자를 들고 있고 남자가 문을 잡아 주는 그림 ② 남자가 상자를 들고 있고 여자가 문을 잡아 주는 그림 ③ 남자와 여자가 함께 상자를 들고 계단을 올라가는 그림 ④ 남자가 상자를 바닥에 내려놓고 여자에게 열쇠를 건네는 그림 ____",
+    "2번. ① 남자가 자전거 보관소에 자전거를 세우고 있는 그림 ② 여자가 자전거를 타고 건물 뒤쪽으로 가는 그림 ③ 남자가 주차 금지 표지판 앞에 자동차를 세우는 그림 ④ 남자가 자전거를 잡고 서 있고 여자가 건물 뒤쪽을 가리키는 그림 ____",
+    "3번. ① 막대그래프: 퇴근 후 활동 1위 휴식, 2위 운동, 3위 자기 계발 ② 막대그래프: 퇴근 후 활동 1위 운동, 2위 자기 계발, 3위 휴식 ③ 선 그래프: 퇴근 후 운동하는 직장인 비율이 2022년 20%에서 올해 35%로 해마다 증가 ④ 선 그래프: 퇴근 후 운동하는 직장인 비율이 2022년 35%에서 올해 20%로 해마다 감소 ____"
+   ]
+  },
+  {
+   "prompt": "[4~8] 다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오. — Artinya: dengarkan dialognya baik-baik, lalu pilih kalimat yang paling tepat untuk melanjutkannya.",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "4번. ① 네, 자료는 벌써 다 출력해 놨어요. ② 자료를 미리 다 준비해 둬서 다행이에요. ③ 그래요? 그럼 제가 도와줄 테니까 같이 만들어요. ④ 그래프를 만들어 줘서 정말 고마웠어요. ____",
+    "5번. ① 네, 여기 있어요. 한 치수 큰 걸로 바꾸고 싶어요. ② 아니요, 이 셔츠는 저한테 딱 맞아요. ③ 영수증은 필요 없으니까 버리셔도 돼요. ④ 그럼 더 작은 사이즈로 보여 주세요. ____",
+    "6번. ① 비가 와서 등산하기 좋았어. ② 맞아, 그래서 토요일에 출발하기로 했잖아. ③ 지난주에 산 등산화가 정말 편해. ④ 그럼 하루 미뤄서 일요일에 가는 게 어때? ____",
+    "7번. ① 출장을 잘 다녀오셔서 다행입니다. ② 그럼 제가 거래처에 한번 전화해 볼까요? ③ 거래처에서 벌써 날짜를 알려 줬군요. ④ 다음 달에는 출장이 없어서 아쉽습니다. ____",
+    "8번. ① 그렇게 오래 기다렸으면 다음엔 일찍 가야겠네요. ② 손님이 별로 없어서 조용했겠네요. ③ 어제 그 식당이 문을 닫아서 못 갔군요. ④ 음식이 맛이 없었다니 아쉽네요. ____"
+   ]
+  },
+  {
+   "prompt": "[9~12] 다음 대화를 잘 듣고 여자가 이어서 할 행동으로 알맞은 것을 고르십시오. — Artinya: dengarkan dialognya baik-baik, lalu pilih tindakan yang akan dilakukan perempuan sesudahnya.",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "9번. ① 교육 자료를 출력한다. ② 관리실에 가서 물어본다. ③ 다른 교육실을 예약한다. ④ 프로젝터를 직접 고친다. ____",
+    "10번. ① 케이크를 들고 집에 간다. ② 카드로 계산한다. ③ 종이에 주소를 쓴다. ④ 케이크를 포장한다. ____",
+    "11번. ① 포스터를 인쇄한다. ② 인쇄소에 전화한다. ③ 포스터를 디자인한다. ④ 행사 날짜를 확인한다. ____",
+    "12번. ① 학부모에게 전화를 건다. ② 학부모에게 문자를 보낸다. ③ 상담 시간표를 만든다. ④ 상담 신청서를 나누어 준다. ____"
+   ]
+  },
+  {
+   "prompt": "다음 표현과 의미가 가장 가까운 것을 고르십시오. — Artinya: pilih makna yang paling dekat dengan ungkapan berikut (ungkapan yang sering muncul di soal 1–12; tanpa audio).",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "‘응답자의 절반 가까이를 차지했다’ ① 응답자의 4분의 1 정도였다. ② 응답자의 절반을 조금 넘었다. ③ 응답자 전체였다. ④ 응답자의 50%에 조금 못 미쳤다. ____",
+    "‘해마다 꾸준히 늘어났다’ ① 해마다 조금씩 줄었다. ② 해마다 계속 증가했다. ③ 한 해만 크게 늘었다. ④ 변화가 거의 없었다. ____",
+    "‘(설문 조사에서) 그 뒤를 이었다’ ① 바로 다음 순위였다. ② 가장 낮은 순위였다. ③ 1위와 순위가 같았다. ④ 조사에서 빠졌다. ____",
+    "‘제가 알아볼게요’ (대화의 마지막 말) ① 상대방이 정보를 찾아야 한다. ② 말하는 사람은 이미 정보를 알고 있다. ③ 말하는 사람이 이어서 정보를 찾을 것이다. ④ 정보를 찾을 필요가 없다. ____",
+    "‘100명에서 두 배 가까이 늘었다’ ① 90명이 되었다. ② 190명쯤 되었다. ③ 300명이 되었다. ④ 120명쯤 되었다. ____"
+   ]
+  }
+ ],
+ "answers": [
+  "② — ④ — ③",
+  "③ — ① — ④ — ② — ①",
+  "② — ③ — ④ — ①",
+  "④ — ② — ① — ③ — ②"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1번", "②", "*제가 사무실 안까지 들고 갈게요. 대신 문 좀 잡아 주시겠어요?* — *네, 그럴게요.* Laki-laki membawa kotak, perempuan menahan pintu. ① membalik peran; ③ tak ada *함께* atau tangga; ④ tak ada kunci."],
+     ["2번", "④", "Saat ini perempuan **menunjukkan arah**: *저쪽 건물 뒤에 자전거 보관소가 있으니까 거기에 세우세요.* ① adalah tindakan yang BARU AKAN dilakukan laki-laki — pengecoh klasik soal gambar. ② perempuan tidak naik sepeda; ③ yang dibawa sepeda, bukan mobil."],
+     ["3번", "③", "*2022년 20%에서 해마다 늘어나 올해는 35%를 기록했습니다.* ① menukar peringkat 1 dan 2; ② urutan *휴식* dan *자기 계발* terbalik (*‘휴식’과 ‘자기 계발’이 그 뒤를 이었습니다* = 휴식 ke-2, 자기 계발 ke-3); ④ arah perubahannya terbalik."],
+     ["4번", "③", "Kalimat terakhir: *그래프 하나를 아직 못 만들었어요* (masalah). Tawaran bantuan paling nyambung. ① dan ② menganggap semua sudah siap; ④ salah waktu (berterima kasih atas hal yang belum terjadi)."],
+     ["5번", "①", "*영수증 가지고 오셨어요?* dijawab *네, 여기 있어요* + tujuan tukar ukuran yang lebih besar (셔츠-nya *작더라고요*). ② bertentangan; ③ kalimat petugas; ④ ukuran lebih kecil justru salah arah."],
+     ["6번", "④", "Kabar buruk (*토요일에 비가 많이 온대*) + info *일요일은 맑다고 하던데* → usul pindah ke Minggu. ① salah waktu dan isi; ② bertentangan dengan logika; ③ memakai kata *등산* tapi tak menanggapi."],
+     ["7번", "②", "*거래처에서… 아직 연락이 없네요* → bawahan menawarkan diri menelepon. ① seolah perjalanan sudah selesai; ③ bertentangan dengan *아직*; ④ perjalanan bulan depan ada, hanya tanggalnya belum pasti."],
+     ["8번", "①", "*손님이 너무 많아서 한 시간이나 기다렸어요* → saran datang lebih awal. ② bertentangan (ramai); ③ dia justru sudah datang; ④ makanannya *괜찮았는데*, bukan tidak enak."],
+     ["9번", "②", "Laki-laki menyuruh *지금 관리실에 가서… 물어보세요*, perempuan menjawab *바로 다녀오겠습니다*. ① sudah (*출력해 놨고요*); ③ bersyarat (*안 됐으면*), belum tentu terjadi; ④ tidak disebut."],
+     ["10번", "③", "Ucapan terakhir: *이 종이에 주소하고 연락처를 적어 주시겠어요?* ① tidak jadi karena dikirim; ② *결제는 끝났습니다*; ④ pekerjaan petugas (*포장해 드릴게요*)."],
+     ["11번", "④", "*행사 날짜가 맞는지 한 번만 더 확인해 줄래?* — *메시지를 찾아볼게.* ② dikerjakan laki-laki (*그동안 나는 인쇄소에 전화해서*); ③ sudah selesai (*방금 끝냈어*); ① baru sesudah tanggal dicek."],
+     ["12번", "①", "*직접 전화를 드리는 게 나을 것 같아요… 지금 바로 연락드려 볼게요.* ② usul laki-laki yang ditolak; ③ tugas laki-laki (*만들어 놓을게요*); ④ tidak disebut."],
+     ["Ungkapan 1", "④", "*절반 가까이* = mendekati separuh tapi belum sampai: mis. 46–49%. ② *넘었다* = lebih dari separuh, kebalikannya."],
+     ["Ungkapan 2", "②", "*꾸준히* = terus-menerus, stabil; *늘어나다* = bertambah. ③ hanya satu tahun, tidak *꾸준히*."],
+     ["Ungkapan 3", "①", "Dalam laporan survei, *A가 가장 많았고 B와 C가 그 뒤를 이었다* = B peringkat 2, C peringkat 3."],
+     ["Ungkapan 4", "③", "*-(으)ㄹ게요* = janji penutur untuk melakukan sesuatu — persis penanda jawaban soal 9–12."],
+     ["Ungkapan 5", "②", "*두 배* dari 100 = 200; *가까이* = hampir, jadi sekitar 190. ③ = tiga kali lipat; ④ hanya naik 20%."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Soal gambar menggambar **yang sedang terjadi**, bukan yang direncanakan. Di 2번, *거기에 세우세요* adalah rencana — gambarnya adalah perempuan yang sedang menunjukkan arah.",
+     "Di soal 4–8, pengecoh paling sering memakai kata dari dialog dengan **waktu yang salah** (*-았/었어요* untuk hal yang belum terjadi) atau **isi yang terbalik**. Cek dua hal itu dulu sebelum memilih.",
+     "Di soal 9–12, kegiatan yang disebut dengan *-아/어 놓다* atau *-았/었어요* sudah selesai, kegiatan dengan *안 됐으면/없으면* bersyarat, dan kegiatan dengan *-(으)ㄹ게요* dari laki-laki milik laki-laki. Yang tersisa hampir selalu jawabannya."
+    ]}
+   ]
+  }
+ ]
+}

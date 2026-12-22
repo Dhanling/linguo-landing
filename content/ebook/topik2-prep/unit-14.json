@@ -1,0 +1,265 @@
+{
+ "jenis": "testprep",
+ "skill": "모의고사 · 미니 테스트",
+ "title": "Tes latihan mini: 듣기, 쓰기, 읽기 dalam satu duduk",
+ "title_target": "TOPIK II 미니 모의고사",
+ "goal": "Mengerjakan versi kecil TOPIK II — 10 soal 듣기, empat tugas 쓰기, 10 soal 읽기 — dengan waktu ketat, lalu memperkirakan skor dan level dari hasilnya.",
+ "bekal": [
+  "mengerjakan semua tipe soal utama berurutan seperti di ruang ujian",
+  "menulis 53 dan 54 di bawah tekanan waktu yang sesungguhnya",
+  "membaca hasil tes mini sebagai perkiraan skor, bukan angka pasti"
+ ],
+ "sections": [
+  {
+   "title": "Aturan main tes mini",
+   "blocks": [
+    {"type": "p", "text": "TOPIK II asli: 듣기 50 soal (60 menit) dan 쓰기 4 soal (50 menit) di 1교시, lalu 읽기 50 soal (70 menit) di 2교시. Tes mini memotong pilihan ganda menjadi 10 + 10 soal, tapi **쓰기 tetap utuh** (51–54)."},
+    {"type": "tabel", "head": ["Bagian", "Soal di tes mini", "Tipe yang diwakili", "Waktu"], "rows": [
+     ["듣기", "1–10", "kalimat lanjutan, tindakan, isi cocok, gagasan utama, set, kuliah", "±15 menit (sekali putar audio)"],
+     ["쓰기", "51–54", "51 dan 52 sebagai soal pilihan + menulis celah lainnya; 53 dan 54 menulis penuh", "50 menit"],
+     ["읽기", "1–10", "tata bahasa, sinonim, iklan, pengumuman, urutan, celah, judul berita, gagasan utama, sisipan, sikap penulis", "±15 menit"]
+    ]},
+    {"type": "list", "items": [
+     "Satu duduk, dengan timer, tanpa kamus.",
+     "듣기: putar audio sekali, jawab sambil mendengar.",
+     "쓰기: tulis tangan, lalu hitung 자 53 dan 54 (termasuk spasi).",
+     "Isi semua soal pilihan ganda. Tidak ada pengurangan nilai untuk jawaban salah — kosong pasti nol."
+    ]}
+   ]
+  },
+  {
+   "title": "쓰기 51–54",
+   "blocks": [
+    {"type": "p", "text": "Di sini 51 ㉠ dan 52 ㉡ dikerjakan sebagai pilihan ganda di Latihan; 51 ㉡ dan 52 ㉠ **tulis sendiri**, lalu cocokkan dengan model di *Pembahasan*."},
+    {"type": "passage", "title": "51번 — 우산을 빌려 드립니다", "paragraphs": [
+     "갑자기 비가 와서 곤란하셨던 적이 있으십니까? 우리 아파트 관리사무소에서는 주민 여러분께 우산을 (          ㉠          ). 관리사무소에 오셔서 이름과 동, 호수를 적으시면 됩니다. 빌려 가신 우산은 사흘 안에 (          ㉡          ). 다른 주민들도 이용할 수 있도록 꼭 지켜 주십시오."
+    ]},
+    {"type": "passage", "title": "52번", "paragraphs": [
+     "사람들은 흔히 혼잣말을 하는 것을 이상하게 생각한다. 그러나 혼잣말은 생각을 정리하는 데 도움이 된다. 머릿속으로만 생각하면 생각이 흩어지기 쉽지만, 소리 내어 말하면 (          ㉠          ). 그래서 어려운 문제를 풀 때 혼잣말을 하는 사람이 많다. 따라서 혼잣말을 부끄럽게 여기기보다는 (          ㉡          )."
+    ]},
+    {"type": "sub", "text": "53번 (15분 권장)"},
+    {"type": "p", "text": "*다음을 참고하여 '한빛시 시민의 여가 활동 변화'에 대한 글을 200~300자로 쓰십시오. 단, 글의 제목을 쓰지 마십시오.* — Artinya: dengan mengacu pada data berikut, tulislah tentang perubahan kegiatan waktu luang warga Kota Hanbit dalam 200–300 자, tanpa judul."},
+    {"type": "grafik", "jenis": "batang", "judul": "주로 하는 여가 활동 (한빛시 시민 1,000명, %)", "sumbu_y": "응답 비율", "satuan": "%", "label_nilai": true, "kategori": ["영화·공연 관람", "운동", "여행", "휴식"], "seri": [{"nama": "2015년", "nilai": [30, 18, 25, 27]}, {"nama": "2025년", "nilai": [22, 31, 27, 20]}]},
+    {"type": "tabel", "head": ["항목", "내용"], "rows": [
+     ["원인", "건강에 대한 관심 증가 · 집 근처 운동 시설 확대"],
+     ["전망", "운동을 선택하는 시민 계속 증가 예상"]
+    ]},
+    {"type": "sub", "text": "54번 (25분 권장)"},
+    {"type": "passage", "title": "Soal 54", "paragraphs": [
+     "다음을 주제로 하여 자신의 생각을 600~700자로 글을 쓰십시오. 단, 문제를 그대로 옮겨 쓰지 마십시오.",
+     "최근 외국어를 배우는 사람들 사이에서 AI 번역기 사용이 늘고 있다. 아래의 내용을 중심으로 외국어 학습에서의 AI 번역기 사용에 대한 자신의 생각을 쓰라.",
+     "· AI 번역기를 사용하면 어떤 점이 좋은가? · AI 번역기 사용에는 어떤 문제가 있는가? · 외국어 학습에 AI 번역기를 어떻게 활용해야 하는가?"
+    ]},
+    {"type": "p", "text": "Artinya: tulislah pendapatmu tentang penggunaan penerjemah AI dalam belajar bahasa asing, 600–700 자: kelebihannya, masalahnya, dan cara memakainya dengan tepat."}
+   ]
+  },
+  {
+   "title": "읽기 1–10: bacaan",
+   "blocks": [
+    {"type": "p", "text": "Soal 1–3 dan 7 ada di item latihan; bacaan soal lainnya di bawah."},
+    {"type": "passage", "title": "4번 — 제5회 한빛시 외국인 요리 대회", "paragraphs": [
+     "· 일시: 2027년 5월 15일(토) 10:00~15:00 · 장소: 한빛시청 앞 광장",
+     "· 참가 대상: 한빛시에 사는 외국인 (2명이 한 팀) · 신청: 4월 30일까지 한빛시 홈페이지",
+     "· 참가비 없음 · 요리 재료는 각 팀이 준비해 오십시오."
+    ]},
+    {"type": "passage", "title": "5번", "paragraphs": [
+     {"label": "(가)", "text": "그래서 요즘은 장바구니를 가지고 다니는 사람이 늘었다."},
+     {"label": "(나)", "text": "비닐봉지는 편리하지만 썩는 데 아주 오랜 시간이 걸린다."},
+     {"label": "(다)", "text": "그 결과 마트의 비닐봉지 사용량도 크게 줄었다."},
+     {"label": "(라)", "text": "이 때문에 많은 마트에서 비닐봉지를 무료로 주지 않게 되었다."}
+    ]},
+    {"type": "passage", "title": "6번", "paragraphs": [
+     "사람의 기억은 생각보다 정확하지 않다. 우리는 경험한 일을 그대로 저장해 둔다고 믿지만, 실제로는 기억을 떠올릴 때마다 (          ). 그래서 같은 사건을 겪은 사람들도 서로 다르게 기억하는 경우가 많다."
+    ]},
+    {"type": "passage", "title": "8번", "paragraphs": [
+     "흔히 아이에게 칭찬을 많이 할수록 좋다고 생각한다. 그러나 결과만 칭찬하면 아이는 실패를 두려워하게 되어 쉬운 일만 하려고 한다. '머리가 좋구나'보다 '끝까지 노력했구나'처럼 과정을 칭찬할 때 아이는 어려운 일에도 도전하려는 태도를 갖게 된다."
+    ]},
+    {"type": "passage", "title": "9번", "paragraphs": [
+     "한빛 어린이 박물관은 '보는 박물관'이 아니라 '경험하는 박물관'을 목표로 한다. ( ㉠ ) 아이들은 눈으로만 볼 때보다 손으로 만지고 움직여 볼 때 더 오래 기억하기 때문이다. ( ㉡ ) 예를 들어 옛날 생활 도구 전시실에서는 아이들이 직접 맷돌을 돌려 콩을 갈아 볼 수 있다. ( ㉢ ) 문을 연 이후 이곳을 찾는 가족 관람객은 해마다 늘고 있다. ( ㉣ )",
+     "<보기> 그래서 이 박물관에서는 관람객이 전시물을 직접 만져 볼 수 있다."
+    ]},
+    {"type": "passage", "title": "10번", "paragraphs": [
+     "최근 일부 지역에서는 학생 수가 줄어든 작은 학교를 문 닫게 하고 근처의 큰 학교와 합치는 정책을 추진하고 있다. 운영 비용을 줄일 수 있다는 점에서 이해할 수 있는 결정이다. 그러나 작은 학교는 단순한 교육 시설이 아니라 마을 사람들이 모이고 소식을 나누는 공간이기도 하다. 학교가 사라지면 아이가 있는 젊은 가족들이 마을을 떠나고, 마을은 더 빨리 비어 가게 된다. 비용만으로 학교의 가치를 판단하기 전에 학교가 지역에서 하는 역할을 함께 따져 보아야 한다."
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/topik2-prep/unit-14.mp3", "title": "듣기 1~10번", "lines": [
+     {"text": "**1번**"},
+     {"speaker": "Woman", "text": "민수 씨, 내일 아침에 같이 등산 가기로 한 거 기억하죠? 일곱 시에 학교 앞에서 만나기로 했잖아요."},
+     {"speaker": "Man", "text": "그럼요. 그런데 일기 예보를 보니까 내일 오후부터 비가 많이 온대요."},
+     {"text": "**2번**"},
+     {"speaker": "Man", "text": "저, 이 셔츠를 어제 여기에서 샀는데 사이즈가 좀 작아서요. 큰 걸로 바꿀 수 있을까요?"},
+     {"speaker": "Woman", "text": "네, 가능합니다. 영수증 가지고 오셨어요?"},
+     {"speaker": "Man", "text": "아, 영수증을 집에 두고 왔는데요. 그때 카드로 계산했어요."},
+     {"text": "**3번**"},
+     {"speaker": "Woman", "text": "과장님, 내일 발표 자료를 다 만들었는데 한번 봐 주시겠어요?"},
+     {"speaker": "Man", "text": "지금은 바로 회의에 들어가야 해서요. 이메일로 보내 주면 회의 끝나고 확인할게요."},
+     {"speaker": "Woman", "text": "네, 알겠습니다. 발표 시간은 몇 분 정도로 준비하면 될까요?"},
+     {"speaker": "Man", "text": "질문 시간까지 해서 이십 분이면 충분해요."},
+     {"speaker": "Woman", "text": "그럼 회의실 예약은 제가 할까요?"},
+     {"speaker": "Man", "text": "회의실은 내가 아까 예약해 뒀어요. 자료만 먼저 보내 줘요."},
+     {"text": "**4번**"},
+     {"speaker": "Man", "text": "여보세요, 한빛 도서관이죠? 지난주에 빌린 책을 잃어버려서요. 어떻게 해야 하나요?"},
+     {"speaker": "Woman", "text": "같은 책을 새로 사서 가져오시거나 책값을 내시면 됩니다. 그 전에 먼저 도서관 홈페이지에서 분실 신고를 해 주셔야 해요. 신고를 하신 후에는 책 문제가 해결될 때까지 다른 책을 빌리실 수 없으니 참고해 주세요."},
+     {"speaker": "Man", "text": "아, 그렇군요. 그럼 지금 바로 신고부터 할게요."},
+     {"text": "**5번**"},
+     {"speaker": "Woman", "text": "승객 여러분께 안내 말씀 드리겠습니다. 오늘 오후 두 시부터 네 시까지 중앙역에서 선로 점검 공사가 있을 예정입니다. 이 시간 동안 열차는 중앙역에 서지 않고 그대로 지나갑니다. 중앙역에 가실 손님께서는 한 정거장 앞인 시장역에서 내리신 후 역 앞에서 버스를 이용해 주시기 바랍니다. 공사가 끝나는 오후 네 시 이후에는 열차가 정상적으로 운행합니다. 이용에 불편을 드려 죄송합니다."},
+     {"text": "**6번**"},
+     {"speaker": "Man", "text": "수진 씨, 이번 주말에 한국어 말하기 대회에 나간다면서요?"},
+     {"speaker": "Woman", "text": "네, 원래는 제 친구가 나가기로 했는데 갑자기 아파서 제가 대신 나가게 됐어요. 주제는 '한국에서 처음 배운 것'인데, 준비할 시간이 일주일밖에 없어서 아직 원고도 다 못 썼어요."},
+     {"speaker": "Man", "text": "주제가 재미있네요. 처음 한국에 왔을 때 겪은 일을 이야기하면 되겠어요. 수진 씨는 발음이 좋으니까 잘할 거예요. 연습할 때 제가 들어 줄까요?"},
+     {"speaker": "Woman", "text": "정말요? 그럼 내일 점심시간에 좀 들어 주세요."},
+     {"text": "**7번**"},
+     {"speaker": "Woman", "text": "요즘 아침마다 삼십 분씩 일찍 일어나서 운동을 하니까 하루가 길어진 것 같아요."},
+     {"speaker": "Man", "text": "좋네요. 그런데 저는 무리해서 일찍 일어나는 것보다 잠을 충분히 자는 게 더 중요하다고 생각해요. 잠이 부족한 상태로 운동을 하면 오히려 몸이 더 피곤해지거든요. 운동은 잠을 충분히 잔 다음에 해도 늦지 않아요."},
+     {"speaker": "Woman", "text": "그런데 저는 저녁에는 시간이 없어서 아침밖에 운동할 시간이 없어요."},
+     {"speaker": "Man", "text": "그럼 밤에 조금 일찍 자는 습관부터 만들어 보세요. 잠을 줄여서 얻은 시간은 결국 낮에 피곤함으로 돌려받게 돼요. 건강을 위해 시작한 운동이 오히려 건강을 해치면 안 되잖아요."},
+     {"text": "**8번과 9번**"},
+     {"speaker": "Man", "text": "이번에 회사에서 '점심시간 걷기' 프로그램을 시작한다고 들었어요. 어떤 프로그램인가요?"},
+     {"speaker": "Woman", "text": "점심을 먹고 이십 분 정도 회사 근처 공원을 직원들이 함께 걷는 거예요. 오래 앉아서 일하다 보니 허리나 목이 아프다는 직원이 많아서 제가 회사에 제안했어요."},
+     {"speaker": "Man", "text": "좋은 생각이네요. 그런데 점심시간이 한 시간밖에 안 되는데 참여하는 사람이 있을까요?"},
+     {"speaker": "Woman", "text": "그래서 회사에서 참가하는 날에는 점심시간을 삼십 분 늘려 주기로 했어요. 다음 주부터 일주일에 두 번, 화요일과 목요일에 진행할 예정이에요. 처음에는 희망자만 받고, 반응이 좋으면 횟수를 늘릴 생각이에요."},
+     {"speaker": "Man", "text": "걷기만 하는 건가요, 아니면 다른 활동도 있어요?"},
+     {"speaker": "Woman", "text": "걷기 전에 오 분 정도 간단한 스트레칭을 함께 하고, 비가 오는 날에는 회사 강당에서 실내 체조로 대신할 거예요."},
+     {"speaker": "Man", "text": "저도 신청하고 싶은데 어디에서 하면 되죠?"},
+     {"speaker": "Woman", "text": "사내 게시판에 신청서가 올라가 있어요. 이번 금요일까지 내시면 돼요. 참가비는 없고, 편한 운동화만 준비하시면 됩니다."},
+     {"text": "**10번**"},
+     {"speaker": "Speaker", "text": "여러분, 혹시 '번아웃'이라는 말을 들어 보셨습니까? 번아웃은 오랫동안 일에 몰두하던 사람이 몸과 마음이 지쳐서 아무 의욕도 느끼지 못하게 되는 상태를 말합니다. 이 말은 원래 불이 다 타서 꺼진다는 뜻의 영어 표현에서 왔습니다. 많은 사람들이 번아웃을 개인의 의지가 약해서 생기는 문제라고 생각합니다. 그래서 지친 사람에게 조금만 더 힘을 내라고 말하기도 합니다. 하지만 실제로는 지나치게 많은 업무나 휴식을 허락하지 않는 조직 문화에서 비롯되는 경우가 많습니다. 예를 들어 밤늦게까지 이어지는 회의, 퇴근 후에도 계속 오는 업무 메시지, 휴가를 쓰면 동료에게 미안해해야 하는 분위기 같은 것들이 그렇습니다. 아무리 의지가 강한 사람이라도 쉴 수 없는 환경에서 계속 일하면 지칠 수밖에 없습니다. 따라서 번아웃을 막으려면 개인의 노력만으로는 부족합니다. 회사가 업무를 적절히 나누고, 직원들이 눈치를 보지 않고 충분히 쉴 수 있는 환경을 함께 만들어야 합니다. 물론 개인도 자신의 상태를 잘 살펴야 합니다. 잠을 제대로 자지 못하거나 좋아하던 일에도 흥미가 없어졌다면 그것은 몸과 마음이 보내는 신호일 수 있습니다. 이럴 때는 혼자 참지 말고 주변에 도움을 요청하시기 바랍니다."}
+    ]}
+   ]
+  },
+  {
+   "title": "Menghitung skor perkiraan",
+   "blocks": [
+    {"type": "p", "text": "Sepuluh soal terlalu sedikit untuk skor pasti. Semua angka di bawah adalah **perkiraan kasar**, bukan ramalan hasil ujian."},
+    {"type": "tabel", "head": ["Benar di tes mini (dari 10)", "Perkiraan skor 듣기 atau 읽기 (dari 100)"], "rows": [
+     ["9–10", "perkiraan 80 ke atas"],
+     ["7–8", "perkiraan 60–79"],
+     ["5–6", "perkiraan 45–59"],
+     ["3–4", "perkiraan 30–44"],
+     ["0–2", "perkiraan di bawah 30"]
+    ]},
+    {"type": "tabel", "head": ["Bagian 쓰기", "Kondisi jawabanmu (bandingkan dengan model)", "Perkiraan nilai"], "rows": [
+     ["51 + 52 (20)", "tiap celah yang isi DAN ragamnya benar", "perkiraan ±5 per celah"],
+     ["53 (30)", "daftar periksa unit 7 lolos semua · sebagian · < 200 자", "perkiraan 20–25 · 12–19 · 0–11"],
+     ["54 (50)", "daftar periksa unit 8 lolos semua · sebagian · < 600 자", "perkiraan 30–40 · 18–29 · 0–17"]
+    ]},
+    {"type": "tabel", "head": ["Perkiraan skor total (듣기 + 쓰기 + 읽기)", "Level TOPIK II (batas resmi)"], "rows": [
+     ["230–300", "6급"],
+     ["190–229", "5급"],
+     ["150–189", "4급 — target modul ini"],
+     ["120–149", "3급"],
+     ["di bawah 120", "belum mendapat level"]
+    ]},
+    {"type": "kotak", "title": "Membaca hasilmu", "items": [
+     "Target modul (perkiraan): 듣기 55–60 + 읽기 55–65 + 쓰기 35–45 ≈ 150–165. Bagian yang jauh di bawah target → ulangi unitnya.",
+     "Lihat TIPE soal yang salah, bukan hanya jumlahnya. Dua kesalahan di tipe yang sama menunjukkan unit mana yang perlu diulang."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "듣기 1~10번. 잘 듣고 알맞은 것을 고르십시오. — Artinya: dengarkan baik-baik dan pilih jawaban yang tepat (audio diputar sekali).",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "1번. 이어질 수 있는 말로 가장 알맞은 것을 고르십시오. ① 그럼 출발 시간을 좀 앞당기는 게 어때요? ② 등산을 가서 정말 즐거웠어요. ③ 비가 와서 우산을 샀어요. ④ 내일은 하루 종일 맑을 거예요. ____",
+    "2번. 이어질 수 있는 말로 가장 알맞은 것을 고르십시오. ① 셔츠가 아주 잘 어울리시네요. ② 그럼 영수증을 보여 주시겠어요? ③ 결제하신 카드가 있으면 확인해 드릴게요. ④ 더 작은 사이즈로 바꿔 드릴게요. ____",
+    "3번. 여자가 이어서 할 행동으로 알맞은 것을 고르십시오. ① 회의실을 예약한다 ② 발표 연습을 한다 ③ 회의에 들어간다 ④ 자료를 이메일로 보낸다 ____",
+    "4번. 남자가 이어서 할 행동으로 알맞은 것을 고르십시오. ① 책값을 낸다 ② 홈페이지에서 분실 신고를 한다 ③ 새 책을 산다 ④ 다른 책을 빌린다 ____",
+    "5번. 들은 내용과 같은 것을 고르십시오. ① 공사는 하루 종일 진행된다 ② 공사 시간에도 열차가 중앙역에 선다 ③ 공사는 오후 네 시에 시작된다 ④ 중앙역에 가려면 시장역에서 내려야 한다 ____",
+    "6번. 들은 내용과 같은 것을 고르십시오. ① 남자는 여자의 연습을 들어 주기로 했다 ② 여자는 처음부터 대회에 나가려고 했다 ③ 여자는 원고를 다 썼다 ④ 남자도 이번 대회에 나간다 ____",
+    "7번. 남자의 중심 생각으로 가장 알맞은 것을 고르십시오. ① 아침 운동은 하루를 길게 만든다 ② 운동보다 충분한 잠이 먼저다 ③ 운동은 저녁에 하는 것이 좋다 ④ 일찍 일어나는 습관은 쉽게 만들 수 있다 ____",
+    "8번. 여자가 이 프로그램을 제안한 이유로 알맞은 것을 고르십시오. ① 직원들의 허리와 목 건강을 위해서 ② 점심시간을 줄이기 위해서 ③ 회사 근처에 공원을 만들기 위해서 ④ 회사를 홍보하기 위해서 ____",
+    "9번. 들은 내용과 같은 것을 고르십시오. ① 프로그램은 매일 진행된다 ② 비가 오면 프로그램을 쉰다 ③ 참가하는 날에는 점심시간이 길어진다 ④ 참가하려면 참가비를 내야 한다 ____",
+    "10번. 강연의 중심 내용으로 가장 알맞은 것을 고르십시오. ① 번아웃은 의지가 약한 사람에게만 생긴다 ② 번아웃을 막으려면 조직의 노력도 필요하다 ③ 번아웃은 잠깐 쉬면 쉽게 회복된다 ④ 번아웃은 최근에 새로 생긴 병이다 ____"
+   ]
+  },
+  {
+   "prompt": "쓰기 51~52번. ㉠ 또는 ㉡에 들어갈 말로 가장 알맞은 것을 고르십시오. — Artinya: pilih isian yang paling tepat untuk celah yang ditanyakan.",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "51번 ㉠ ① 빌려 드렸습니다 ② 빌려 드릴 수 없습니다 ③ 팔고 있습니다 ④ 무료로 빌려 드립니다 ____",
+    "52번 ㉡ ① 혼잣말을 하지 않도록 노력해야 한다 ② 적절히 활용하는 것이 좋아요 ③ 생각을 정리하는 도구로 활용하는 것이 좋다 ④ 다른 사람과 이야기하는 것이 좋다 ____"
+   ]
+  },
+  {
+   "prompt": "읽기 1~10번. 알맞은 것을 고르십시오. — Artinya: pilih jawaban yang tepat (bacaan soal 4–6 dan 8–10 ada di bagian \"읽기 1–10: bacaan\").",
+   "tipe": "isian",
+   "pilihan": ["①", "②", "③", "④"],
+   "items": [
+    "1번. 빈칸에 들어갈 가장 알맞은 것: 어제는 너무 피곤해서 집에 ( ) 바로 잠이 들었다. ① 오자마자 ② 오더라도 ③ 오려면 ④ 오느라고 ____",
+    "2번. '회의가 *끝나는 대로* 연락을 드리겠습니다.'에서 밑줄 친 부분과 의미가 비슷한 것: ① 끝나도록 ② 끝나자마자 ③ 끝나더니 ④ 끝나는 바람에 ____",
+    "3번. 무엇에 대한 글인지 고르십시오. '언제나 신선하게, 넉넉하게! 채소는 아래 칸에, 음료는 문 쪽에 쏙!' ① 정수기 ② 세탁기 ③ 냉장고 ④ 에어컨 ____",
+    "4번. 안내문의 내용과 같은 것: ① 대회는 일요일에 열린다 ② 혼자서도 참가할 수 있다 ③ 참가비를 내야 한다 ④ 재료는 참가자가 준비해야 한다 ____",
+    "5번. 순서대로 맞게 배열한 것: ① (나)-(가)-(라)-(다) ② (라)-(나)-(가)-(다) ③ (나)-(라)-(다)-(가) ④ (나)-(라)-(가)-(다) ____",
+    "6번. ( )에 들어갈 내용으로 가장 알맞은 것: ① 기억이 더 선명해진다 ② 사건을 완전히 잊어버린다 ③ 내용이 조금씩 바뀐다 ④ 다른 사람에게 말하게 된다 ____",
+    "7번. 신문 기사의 제목을 가장 잘 설명한 것: '귀성길 고속도로 거북이걸음, 평소보다 2배 이상 걸려' ① 명절 고속도로가 막혀 평소의 두 배 넘게 걸렸다 ② 고속도로에 거북이가 나타나 차가 멈췄다 ③ 고향에 가는 사람이 두 배로 늘었다 ④ 공사로 길이 두 배 길어졌다 ____",
+    "8번. 글의 주제로 가장 알맞은 것: ① 칭찬은 결과보다 노력의 과정에 맞춰야 한다 ② 아이에게는 칭찬을 하지 않는 것이 좋다 ③ 머리가 좋은 아이는 도전을 좋아한다 ④ 아이는 쉬운 일부터 해야 한다 ____",
+    "9번. <보기>의 문장이 들어갈 곳으로 가장 알맞은 것: ① ㉠ ② ㉡ ③ ㉢ ④ ㉣ ____",
+    "10번. 필자의 태도로 가장 알맞은 것: ① 학교 통합 정책을 적극적으로 지지하고 있다 ② 학교 통합의 효과를 숫자로 분석하고 있다 ③ 비용만 보고 학교를 합치는 것을 우려하고 있다 ④ 작은 학교의 운영 비용 문제를 강조하고 있다 ____"
+   ]
+  }
+ ],
+ "answers": [
+  "① — ③ — ④ — ② — ④ — ① — ② — ① — ③ — ②",
+  "④ — ③",
+  "① — ② — ③ — ④ — ④ — ③ — ① — ① — ② — ③"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["듣기 1", "①", "Hujan mulai *오후부터* → usul berangkat lebih pagi. ② lampau, ④ bertentangan dengan prakiraan."],
+     ["듣기 2", "③", "*카드로 계산했어요* → cek lewat kartu. ② struknya tertinggal, ④ ia butuh ukuran lebih BESAR."],
+     ["듣기 3", "④", "*자료만 먼저 보내 줘요* — ruangan *내가 아까 예약해 뒀어요*. ① sudah dilakukan pria, ③ tindakan pria."],
+     ["듣기 4", "②", "*그럼 지금 바로 신고부터 할게요.* ① dan ③ menyusul nanti, ④ justru tidak boleh sampai urusannya selesai."],
+     ["듣기 5", "④", "*시장역에서 내리신 후 … 버스*. ① hanya pukul 2–4, ② *서지 않고*, ③ mulai pukul dua."],
+     ["듣기 6", "①", "*연습할 때 제가 들어 줄까요?* — *그럼 … 들어 주세요*. ② ia menggantikan teman, ③ *원고도 다 못 썼어요*, ④ tidak disebut."],
+     ["듣기 7", "②", "*잠을 충분히 자는 게 더 중요하다*. ① pendapat perempuan."],
+     ["듣기 8", "①", "*허리나 목이 아프다는 직원이 많아서 제가 … 제안했어요*. ② waktu istirahat justru ditambah."],
+     ["듣기 9", "③", "*점심시간을 삼십 분 늘려 주기로*. ① dua kali seminggu, ② diganti senam, ④ *참가비는 없고*."],
+     ["듣기 10", "②", "*개인의 노력만으로는 부족 … 회사가 … 함께 만들어야*. ① anggapan yang dibantah, ③ dan ④ tak disebut."],
+     ["쓰기 51 ㉠", "④", "Sesudahnya cara meminjam → layanan yang berlaku sekarang. ① lampau, ② bertentangan, ③ menjual."],
+     ["쓰기 52 ㉡", "③", "*-기보다는* → manfaatkan sebagai alat. ② ragam -요, ① kebalikan."],
+     ["읽기 1", "①", "*-자마자* cocok dengan *바로*. ④ *-느라고* alasan yang menghalangi."],
+     ["읽기 2", "②", "*-는 대로* = *-자마자*. ④ sebab yang tak diinginkan."],
+     ["읽기 3", "③", "Sayur di rak bawah, minuman di pintu → kulkas."],
+     ["읽기 4", "④", "*요리 재료는 각 팀이 준비해 오십시오*. ① Sabtu, ② tim dua orang, ③ *참가비 없음*."],
+     ["읽기 5", "④", "(나) masalah → (라) mart berhenti memberi kantong gratis → (가) orang membawa tas → (다) pemakaian turun."],
+     ["읽기 6", "③", "*서로 다르게 기억* → ingatan berubah sedikit-sedikit. ① bertentangan."],
+     ["읽기 7", "①", "*거북이걸음* = sangat lambat; *귀성길* = mudik. ② makna harfiah."],
+     ["읽기 8", "①", "Inti: puji prosesnya. ② terlalu jauh."],
+     ["읽기 9", "②", "<보기> dibuka *그래서*: sesudah ALASAN (lebih ingat kalau menyentuh) dan sebelum *예를 들어* (contoh menyentuh)."],
+     ["읽기 10", "③", "*그러나 … 비용만으로 … 판단하기 전에* → keberatan. ① hanya *이해할 수 있는*."]
+    ]},
+    {"type": "kotak", "title": "Model 쓰기 51–52 (celah yang ditulis sendiri)", "items": [
+     "**51 ㉡:** *관리사무소로 돌려주시기 바랍니다* (atau *반납해 주십시오*). Kalimat sesudahnya *꼭 지켜 주십시오* menandai aturan.",
+     "**52 ㉠:** *생각을 하나씩 정리할 수 있다* (atau *생각이 더 분명해진다*). Kontras dengan *흩어지기 쉽지만*."
+    ]},
+    {"type": "kotak", "title": "Model 53 (276 자 termasuk spasi)", "items": [
+     "한빛시에서 시민 1,000명을 대상으로 주로 하는 여가 활동을 조사하였다. 조사 결과 2015년에는 '영화·공연 관람'이 30%로 가장 많았으나 2025년에는 '운동'이 18%에서 31%로 크게 증가하여 가장 높은 비율을 차지하였다. 반면에 '영화·공연 관람'은 22%로, '휴식'은 27%에서 20%로 감소하였다. 이러한 변화의 원인으로는 건강에 대한 관심이 높아지고 집 근처에 운동 시설이 늘어난 것을 들 수 있다. 앞으로도 운동을 여가 활동으로 선택하는 시민은 더 늘어날 것으로 예상된다."
+    ]},
+    {"type": "kotak", "title": "Model 54 (661 자 termasuk spasi, tanpa menghitung ganti paragraf)", "items": [
+     "최근 외국어를 배우는 사람들 사이에서 AI 번역기를 사용하는 일이 흔해졌다. 문장을 입력하기만 하면 몇 초 만에 자연스러운 번역이 나오기 때문이다. 그러나 편리한 도구일수록 어떻게 사용하느냐에 따라 그 결과가 크게 달라진다.",
+     "먼저 AI 번역기의 가장 큰 장점은 모르는 표현을 빠르게 확인할 수 있다는 것이다. 사전을 여러 번 찾지 않아도 문장 전체의 뜻을 알 수 있고, 자신이 쓴 문장과 번역 결과를 비교하며 더 자연스러운 표현을 배울 수도 있다.",
+     "하지만 AI 번역기에 지나치게 의존하면 문제가 생긴다. 스스로 문장을 만들어 보는 과정이 사라지기 때문에 실력이 잘 늘지 않는다. 또한 번역기는 상황이나 상대에 맞는 높임 표현을 잘못 고르는 경우가 있는데, 실력이 부족한 학습자는 그 실수를 알아차리기 어렵다.",
+     "따라서 AI 번역기는 정답을 주는 기계가 아니라 학습을 돕는 도구로 활용해야 한다. 예를 들어 먼저 자신의 힘으로 문장을 쓴 다음, 번역기의 결과와 비교하여 차이가 나는 부분을 공부하는 것이 좋다. 그리고 번역 결과를 그대로 쓰기 전에 사전이나 교사를 통해 한 번 더 확인하는 습관을 가져야 한다.",
+     "결론적으로 AI 번역기는 잘 활용하면 외국어 학습의 좋은 동반자가 될 수 있다. 중요한 것은 번역기에 생각을 맡기는 것이 아니라 번역기를 이용해 스스로 생각하는 힘을 기르는 것이다."
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Hasil tes mini adalah perkiraan. Ulangi tes penuh berwaktu (50 + 50 soal) sebelum hari-H untuk angka yang lebih bisa dipercaya.",
+     "Pengecoh 듣기 dan 읽기 hampir selalu memakai kata yang benar-benar muncul di teks — cocokkan maknanya, bukan katanya.",
+     "Bandingkan 53 dan 54-mu dengan model per bagian kerangka: semua butir data dan semua pertanyaan pengarah terjawab?"
+    ]}
+   ]
+  }
+ ]
+}
