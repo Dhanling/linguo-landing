@@ -16,9 +16,18 @@ export function prepareNumberSlide(slide: MateriSlide, theme: NumberTheme) {
   for (const entry of supplement) if (!entries.some(local => local.value === entry.value)) entries.push(entry);
   entries.sort((a, b) => a.value - b.value);
   const fromTwenty = own.every(entry => entry.value >= 20) && own.some(entry => entry.value > 20);
-  const groupFor = (value: number) => fromTwenty && value >= 20 && value <= 100 ? '20–100' : numberGroup(value);
+  /* [angka-rentang-jujur-v1] 22 Des 2026 (Meet Davin German, tab "20–100" padahal isinya 20–30):
+     label rentang dulu dipatok '20–100' untuk slide yang mulai dari 20. Kini label = rentang ASLI
+     isi slide (20–30, 31–99, 70–97); lebih dari 10 kartu → dipecah 2 tab di angka 30 supaya kartu
+     tak berdesakan. Judul memakai rentang utuh slide. */
+  const nilai = entries.map(entry => entry.value);
+  const rentang = (vs: number[]) => vs.length ? `${Math.min(...vs)}–${Math.max(...vs)}` : '';
+  const pecah = fromTwenty && entries.length > 10 && nilai.some(v => v <= 30) && nilai.some(v => v > 30);
+  const bawah = rentang(nilai.filter(v => v <= 30)), atas = rentang(nilai.filter(v => v > 30));
+  const groupFor = (value: number) => !fromTwenty ? numberGroup(value) : pecah ? (value <= 30 ? bawah : atas) : rentang(nilai);
   const labels = [...new Set(entries.map(entry => groupFor(entry.value)))];
-  return { entries, labels, groupFor, initial: own[0] ? groupFor(own[0].value) : labels[0] };
+  const judul = fromTwenty ? rentang(nilai) : '';
+  return { entries, labels, groupFor, judul, initial: own[0] ? groupFor(own[0].value) : labels[0] };
 }
 
 // [angka-rtl-urutan-v1] 24 Nov 2026 (Ibrani "שמונה / שמונה" — shmone / shmona). Bentuk ganda
@@ -39,7 +48,7 @@ export default function NumberSlide({ slide, theme, lang, renderSpeech }: {
   renderSpeech: (text: string, translit?: string) => ReactNode;
 }) {
   const suaraKids = useSuaraKids(); // [tts-anak-v2]
-  const { entries, labels, initial, groupFor } = prepareNumberSlide(slide, theme);
+  const { entries, labels, initial, groupFor, judul } = prepareNumberSlide(slide, theme);
   const [selected, setSelected] = useState(initial);
   const id = useId();
   const active = labels.includes(selected) ? selected : labels[0];
@@ -64,7 +73,7 @@ export default function NumberSlide({ slide, theme, lang, renderSpeech }: {
   return <section className={styles.scene} aria-label={`Materi angka ${theme.label}`}>
     <div className={styles.panel}>
       <span className={styles.label}>Kosakata · {theme.label}{systemLabel}</span>
-      <h3 className={styles.heading}><span>{theme.label}</span> — angka {active}</h3>
+      <h3 className={styles.heading}><span>{theme.label}</span> — angka {judul || active}</h3>
       <p className={styles.subtitle}>{canSpeak ? 'Klik tab untuk dengar semua angka, atau klik angka untuk dengar satu kata.' : slide.heading}</p>
       <div className={styles.tabs} role="tablist" aria-label="Rentang angka">
         {labels.map((label, index) => <button key={label} id={`${id}-tab-${index}`} type="button" role="tab"
