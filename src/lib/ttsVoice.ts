@@ -106,7 +106,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
 /* [tts-gemini-kata-v1] versi naik → kata lepas Gemini lama (lafal Inggris) tak dipakai lagi dari cache perangkat. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -168,6 +168,9 @@ export const GEMINI_VOICES: Record<string, { voice: string; model: string; speak
   /* [tts-turki-gemini-v1] 14 Des 2026 (owner, dek Turki A1.1 di Meet): Chirp tr-TR → Gemini
      flash-lite 3.8. Kalau Gemini gagal, /api/tts turun ke Chirp tr-TR (tak disimpan). */
   tr: { voice: "tr-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Turkish", locale: "tr-TR" },
+  /* [tts-irlandia-gemini-v1] 23 Des 2026 (owner, dek Irish A1.1): Azure ga-IE-OrlaNeural di prod 401
+     (semua tombol suara Irlandia bisu) → Gemini flash-lite 3.8, diuji ga-IE 23 Des. KEMBAR 2 repo. */
+  ga: { voice: "ga-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Irish", locale: "ga-IE" },
 };
 
 /** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak ∪ Gemini). */
