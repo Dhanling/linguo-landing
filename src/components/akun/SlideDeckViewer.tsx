@@ -29,8 +29,9 @@ import { isImagegenA2GoalCover } from "../../data/imagegenA2Cover";
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import {
-  ChevronLeft, ChevronRight, X, Maximize2, Minimize2, Eye, EyeOff, Volume2, Check, RotateCcw,
+  ChevronLeft, ChevronRight, X, Maximize2, Minimize2, Eye, EyeOff, Volume2, Check, RotateCcw, Copy,
 } from "lucide-react";
+import { toast } from "sonner";
 import type { MateriSlide, SlideType } from "@/lib/materiSlides";
 import { useT } from "@/lib/uiLang"; // [ui-lang-switcher-v1]
 import { SLIDE_TYPE_LABEL } from "@/lib/materiSlides";
@@ -128,7 +129,7 @@ function pecahKata(teks: string, lang: string): string[] {
   }
 }
 
-type Tip = { kata: string; x: number; y: number; bawah: boolean; arti: HasilArti | undefined; translit?: string };
+type Tip = { kata: string; x: number; y: number; bawah: boolean; arti: HasilArti | undefined; translit?: string; ucap?: string };
 
 /* [slide-lup-aksara-v1] Permintaan owner 10 Nov 2026: kata beraksara non-Latin
    (Arab, Kiril, Han, Thai, Devanagari, …) diperbesar seperti kaca pembesar saat
@@ -138,6 +139,50 @@ const NON_LATIN = /(?=\p{L})\P{Script=Latin}/u;
    membuang tanda diakritik akhir seperti dhammah أَحْمَرُ, justru yang mau diperjelas. */
 const TEPI_LUP = /^[\s\p{P}\p{S}]+|[\s\p{P}\p{S}]+$/gu;
 type Lup = { kata: string; x: number; y: number; bawah: boolean; px: number };
+
+/* [tooltip-kata-salin-tts-v1] Baris tombol di tooltip arti kata: Dengar, Salin kata,
+   Salin + arti. Tooltip ditutup oleh pointerdown di luar — klik di sini dihentikan. */
+async function salinTeks(teks: string): Promise<boolean> {
+  try { await navigator.clipboard.writeText(teks); return true; } catch { /* lanjut cara lama */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = teks; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch { return false; }
+}
+function TombolTip({ tip, lang, suara, en }: { tip: Tip; lang: string; suara?: string; en: boolean }) {
+  const [disalin, setDisalin] = useState<"kata" | "arti" | null>(null);
+  const tr = tip.translit || (tip.arti && tip.arti !== "mati" ? tip.arti.translit : undefined);
+  const arti = tip.arti && tip.arti !== "mati" ? tip.arti.arti : "";
+  const salin = (jenis: "kata" | "arti") => {
+    const teks = jenis === "kata" ? tip.kata : `${tip.kata}${tr ? ` /${tr}/` : ""}${arti ? ` — ${arti}` : ""}`;
+    void salinTeks(teks).then((ok) => {
+      if (!ok) { toast.error(en ? "Copy failed" : "Gagal menyalin"); return; }
+      setDisalin(jenis);
+      setTimeout(() => setDisalin((d) => (d === jenis ? null : d)), 1400);
+    });
+  };
+  const kelas = "inline-flex items-center gap-[0.3em] rounded-full bg-white/10 px-[0.6em] py-[0.2em] text-[0.82em] font-semibold text-white transition hover:bg-white/20";
+  return (
+    <span className="mt-[0.45em] flex flex-wrap gap-[0.35em]">
+      <button type="button" className={kelas} title={en ? "Listen" : "Dengarkan"}
+        onClick={(e) => { e.stopPropagation(); bukaKunciAudio(); void ucapkanEbook(tip.ucap || tip.kata, lang, 1, suara); }}>
+        <Volume2 className="h-[1em] w-[1em]" style={{ color: "#7FE3D6" }} />{en ? "Listen" : "Dengar"}
+      </button>
+      <button type="button" className={kelas} title={en ? "Copy word" : "Salin kata"} onClick={(e) => { e.stopPropagation(); salin("kata"); }}>
+        {disalin === "kata" ? <Check className="h-[1em] w-[1em] text-emerald-300" /> : <Copy className="h-[1em] w-[1em]" />}
+        {en ? "Copy" : "Salin"}
+      </button>
+      {arti && (
+        <button type="button" className={kelas} title={en ? "Copy word + meaning" : "Salin kata + arti"} onClick={(e) => { e.stopPropagation(); salin("arti"); }}>
+          {disalin === "arti" ? <Check className="h-[1em] w-[1em] text-emerald-300" /> : <Copy className="h-[1em] w-[1em]" />}
+          {en ? "Copy + meaning" : "Salin + arti"}
+        </button>
+      )}
+    </span>
+  );
+}
 
 /* [slide-kartu-ketuk-v1] Klik di mana saja pada kartu (contoh pola, kosakata,
    gelembung dialog) = bunyikan kalimat utamanya, tanpa harus mengenai ikon.
@@ -203,7 +248,7 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
     })}</span>;
   }
 
-  const bukaTip = (kata: string, el: HTMLElement, tr?: string) => {
+  const bukaTip = (kata: string, el: HTMLElement, tr?: string, ucap?: string) => {
     const kartu = el.closest("[data-slide-card]");
     if (!kartu) return;
     const k = kartu.getBoundingClientRect();
@@ -213,7 +258,7 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
     setWadah(kartu as HTMLElement);
     setLup(null);
     setTip({
-      kata, bawah, arti: ada, translit: tr,
+      kata, bawah, arti: ada, translit: tr, ucap,
       x: Math.min(Math.max(r.left + r.width / 2 - k.left, k.width * 0.15), k.width * 0.85),
       y: (bawah ? r.bottom : r.top) - k.top,
     });
@@ -253,7 +298,7 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
     e.stopPropagation();
     bukaKunciAudio();
     setAktif(idx);
-    if (idx >= 0) bukaTip(apa, e.currentTarget as HTMLElement, trKata.get(idx));
+    if (idx >= 0) bukaTip(apa, e.currentTarget as HTMLElement, trKata.get(idx), ucap);
     const ke = ++putaran.current;
     setBaca(null);
     void ucapkanEbook(ucap, lang, 1, suara)
@@ -352,7 +397,8 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
       {/* Layanan arti sedang tak bisa dipakai → tanpa tooltip, bunyinya tetap jalan. */}
       {tip && tip.arti !== null && tip.arti !== "mati" && wadah && createPortal(
         <span role="tooltip"
-          className="pointer-events-none z-30 block w-max max-w-[28cqw] rounded-[0.7em] bg-gray-900 px-[0.85em] py-[0.55em] text-left text-[clamp(0.6rem,1.25cqw,0.9rem)] font-normal not-italic leading-snug text-white shadow-xl"
+          onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}
+          className="pointer-events-auto z-30 block w-max max-w-[28cqw] rounded-[0.7em] bg-gray-900 px-[0.85em] py-[0.55em] text-left text-[clamp(0.6rem,1.25cqw,0.9rem)] font-normal not-italic leading-snug text-white shadow-xl"
           style={{ position: "fixed", left: tip.x, top: tip.y, transform: `translate(-50%, ${tip.bawah ? "0.5em" : "calc(-100% - 0.5em)"})` }}>
           <span className="block font-bold" style={{ color: "#7FE3D6" }}>
             {tip.kata}
@@ -378,6 +424,9 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
           ) : (
             <span className="block text-gray-400">{en ? "Looking up…" : "Mencari arti…"}</span>
           )}
+          {/* [tooltip-kata-salin-tts-v1] Owner 23 Des 2026 (Meet Irlandia "múinteoir"): tooltip
+              kata diberi tombol dengar ulang + salin kata + salin kata beserta artinya. */}
+          <TombolTip tip={tip} lang={lang} suara={suara} en={en} />
         </span>,
         wadah,
       )}
