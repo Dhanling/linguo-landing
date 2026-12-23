@@ -61,6 +61,7 @@ export const languages: LanguageMeta[] = [
   { slug: "tamil",      name: "Tamil",     nativeName: "தமிழ்",         flag: "🇮🇳", region: "asian", available: false },
   { slug: "punjabi",    name: "Punjabi",   nativeName: "ਪੰਜਾਬੀ",        flag: "🇮🇳", region: "asian", available: false },
   { slug: "nepali",     name: "Nepal",     nativeName: "नेपाली",         flag: "🇳🇵", region: "asian", available: false },
+  { slug: "kazakh",     name: "Kazakh",    nativeName: "Қазақ тілі",  flag: "🇰🇿", region: "asian", available: true, description: "Bahasa Turkik Kazakhstan — Kiril 42 huruf & harmoni vokal, A1 sampai B2.", aliases: ["kazak","kazakhstan","qazaq","kazakstan"] }, // [silabus-kazakh-landing-v1]
   { slug: "mongolian",  name: "Mongol",    nativeName: "Монгол",      flag: "🇲🇳", region: "asian", available: false },
 
   // === Middle Eastern ===

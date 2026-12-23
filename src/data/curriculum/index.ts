@@ -43,6 +43,7 @@ import romanian from './data/romanian';
 import bulgarian from './data/bulgarian';
 import khmer from './data/khmer';
 import lao from './data/lao';
+import kazakh from './data/kazakh'; // [silabus-kazakh-landing-v1]
 import burmese from './data/burmese';
 import cantonese from './data/cantonese';
 import hindi from './data/hindi';
@@ -117,6 +118,7 @@ const registry: Record<string, LanguageCurriculum> = {
   betawi,
   swahili,
   bengali,
+  kazakh,
 };
 
 export function getCurriculum(slug: string): LanguageCurriculum | null {
