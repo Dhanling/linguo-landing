@@ -728,6 +728,7 @@ const EN: Record<string, string> = {
 
   /* ── Sertifikat & Simulasi Tes ──────────────────────────────────────────── */
   "4 skill lengkap · penilaian AI": "All 4 skills · AI grading",
+  "Format tes asli · penilaian AI": "Real test format · AI grading",
   "Asli & diterbitkan oleh Linguo": "Authentic & issued by Linguo",
   "Begitu kelasmu di satu sublevel tuntas (Private 16 sesi, Reguler 8 sesi), sertifikatnya terbit otomatis di tab ini — misal selesai A1.1 langsung lanjut A1.2. Kalau evaluasi pengajar menyatakan kamu sudah mampu, sublevel boleh dilompati.": "Once your class for a sublevel is complete (16 Private sessions or 8 Group sessions), the certificate is issued automatically in this tab — finish A1.1 and you move straight to A1.2. If your teacher's assessment says you're ready, a sublevel can be skipped.",
   "Beli Paket": "Buy Package",
@@ -826,6 +827,7 @@ const EN: Record<string, string> = {
   "Sublevel": "Sublevels",
   "Sudah beli? Akses terhubung ke email pembelian — kamu login sebagai": "Already bought it? Access is tied to the purchase email — you are signed in as",
   "TOEFL, IELTS & PTE — latihan dengan penilaian AI": "TOEFL, IELTS & PTE — practice with AI grading",
+  "Latihan tes bahasa dengan penilaian AI": "Language test practice with AI grading",
   "Tambah ke LinkedIn": "Add to LinkedIn",
   "Tampilkan lebih sedikit": "Show less",
   "Tanggal": "Date",
@@ -1439,6 +1441,7 @@ const EN: Record<string, string> = {
   "tetap": "unchanged",
   "video maks": "videos up to",
   "Sesuai format tes asli TOEFL & IELTS": "Matches the real TOEFL & IELTS format",
+  "Sesuai format tes asli ujiannya": "Matches the real exam format",
   "Skor & pembahasan langsung keluar": "Score & explanations right away",
   "Akses selamanya (sekali bayar)": "Lifetime access (one-time payment)",
   "Akses semua level dari A2 sampai B2": "Access every level from A2 through B2",

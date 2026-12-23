@@ -15,7 +15,8 @@ import {
 import SimulasiBeliModal from "./SimulasiBeliModal";
 // [sim-riwayat-v1] daftar skor pengerjaan sebelumnya (tak tampil di mode pratinjau)
 import RiwayatSkor from "./simulasi/RiwayatSkor";
-import { testTypeHasAvailable } from "@/lib/simulasiPakets";
+import { SIM_TEST_TYPES, testTypeLive } from "@/lib/simulasiPakets";
+import { useSimTersedia } from "@/lib/useSimTersedia";
 import { readProgress, readAnyProgress, answeredCount } from "@/lib/simProgress";
 import { useT } from "@/lib/uiLang"; // [ui-lang-switcher-v1]
 
@@ -23,7 +24,13 @@ const TEAL = "#1A9E9E";
 const TEAL_DEEP = "#0F6E56";
 const PRICE = 79000;
 const formatRp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
-const ALL_TYPES: TestType[] = ["toefl", "ielts", "pte"];
+// [sim-ujian-bahasa-v1] Semua jenis tes yang dijual (lib/simulasiPakets).
+const ALL_TYPES: TestType[] = [...SIM_TEST_TYPES];
+// Warna badge per jenis tes di kartu paket yang dimiliki.
+const TYPE_COLOR: Partial<Record<TestType, string>> = {
+  toefl: "#2563eb", ielts: "#e11d48", pte: "#0B7FA3", hsk: "#D94F30", jlpt: "#C2185B",
+  topik: "#1E5AA8", goethe: "#2E7D32", tocfl: "#00838F", delf: "#3949AB", dele: "#C77700",
+};
 
 // [perf:simulasi-cache-v1] cache module-level: pindah tab lalu balik → render instan
 // dari cache (tanpa spinner), data tetap di-refresh di belakang layar.
@@ -230,7 +237,11 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
   // Jenis tes yang belum dimiliki → tampilkan kartu teaser terkunci.
   // [ui-lang-switcher-v1] `tl` — `t` sudah dipakai jadi nama jenis tes di map.
   const tl = useT();
-  const lockedTypes = ALL_TYPES.filter((t) => !owned.includes(t));
+  // [sim-ujian-bahasa-v1] Kartu terkunci hanya untuk jenis tes yang minimal satu
+  // levelnya sudah terbit — yang belum ada sama sekali disembunyikan (otomatis
+  // muncul begitu admin mem-publish paketnya).
+  const live = useSimTersedia();
+  const lockedTypes = ALL_TYPES.filter((t) => !owned.includes(t) && testTypeLive(t, live));
 
   return (
     <div className="w-full">
@@ -241,7 +252,7 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
         </span>
         <div>
           <h1 className="text-[20px] font-extrabold leading-tight text-[#12172B]">{tl("Simulasi Tes")}</h1>
-          <p className="text-[13px] text-gray-500">{tl("TOEFL, IELTS & PTE — latihan dengan penilaian AI")}</p>
+          <p className="text-[13px] text-gray-500">{tl("Latihan tes bahasa dengan penilaian AI")}</p>
         </div>
       </div>
 
@@ -264,7 +275,7 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {/* Paket terkunci (belum dibeli) → CTA ke halaman checkout */}
           {lockedTypes.map((t) => {
-            const comingSoon = !testTypeHasAvailable(t); // semua paket jenis tes ini masih "soon"
+            const comingSoon = !testTypeLive(t, live); // semua paket jenis tes ini masih "soon"
             return (
             <div key={`lock-${t}`} className={`flex flex-col overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-white ${comingSoon ? "opacity-90" : ""}`}>
               {/* Cover — pakai foto per-jenis dari admin bila ada (mis. logo IELTS);
@@ -292,7 +303,7 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
               </div>
               <div className="flex flex-1 flex-col p-4">
                 <h2 className="font-bold text-slate-900">{tl("Simulasi")} {TEST_TYPE_LABEL[t]}</h2>
-                <p className="text-[13px] text-slate-500">{tl("4 skill lengkap · penilaian AI")}</p>
+                <p className="text-[13px] text-slate-500">{tl("Format tes asli · penilaian AI")}</p>
                 {comingSoon ? (
                   <>
                     <p className="mt-3 text-sm text-slate-500">{tl("Masih dalam pengembangan. Segera hadir!")}</p>
@@ -373,7 +384,7 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
               <div className="mb-3 flex items-center gap-2">
                 <span
                   className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white"
-                  style={{ background: s.test_type === "toefl" ? "#2563eb" : s.test_type === "pte" ? "#0B7FA3" : "#e11d48" }}
+                  style={{ background: TYPE_COLOR[s.test_type] ?? "#e11d48" }}
                 >
                   <Globe className="h-3 w-3" />{testTypeLabel(s.test_type, s.test_variant)}
                 </span>

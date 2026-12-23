@@ -15,6 +15,7 @@
 //   POST /api/simulasi/aktivasi           -> { token, email } terbitkan akses
 
 import { NextRequest, NextResponse } from "next/server";
+import { isSimTestType } from "@/lib/simulasiPakets";
 
 export const dynamic = "force-dynamic";
 
@@ -58,7 +59,8 @@ async function loadInvoice(token: string): Promise<Invoice | null> {
 
 const testTypeOf = (inv: Invoice) => {
   const t = String(inv.language ?? "").trim().toLowerCase();
-  return t === "toefl" || t === "ielts" ? t : null;
+  // [sim-ujian-bahasa-v1] semua jenis tes yang dijual (dulu TOEFL/IELTS saja — PTE ikut tertolak).
+  return isSimTestType(t) ? t : null;
 };
 
 const externalIdOf = (inv: Invoice) => `LINGUO-INV-${inv.id}`;

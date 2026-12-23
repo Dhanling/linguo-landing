@@ -1,4 +1,4 @@
-// Sisi siswa (LMS) — baca simulasi TOEFL/IELTS yang dipublish + simpan attempt & nilai.
+// Sisi siswa (LMS) — baca simulasi (TOEFL/IELTS/PTE/HSK/JLPT/TOPIK/Goethe/TOCFL/DELF/DELE) yang dipublish + simpan attempt & nilai.
 // Skema dibikin di admin dashboard (test_simulations / _sections / _questions /
 // simulation_attempts / simulation_answers). Penilaian Writing/Speaking via
 // edge function grade-simulation (transcribe speaking + AI scoring).
@@ -8,16 +8,19 @@ import { PROMO_SOURCE_PREFIX, FREE_PROMOS } from "@/lib/simulasiPakets";
 // jadi impor nilai akan jadi lingkaran.
 import type { SkillRaw } from "@/lib/simScore";
 
-export type TestType = "toefl" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic" | "pte";
+export type TestType = "toefl" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic" | "pte"
+  | "tocfl" | "delf" | "dele"; // [sim-ujian-bahasa-v1]
 // Varian/level: IELTS Academic/General · TOEFL ITP/iBT · JLPT N5–N1 · HSK 1–6 ·
 // TOPIK I/II · Goethe (CEFR) A1–C2 · TOEIC Listening & Reading / Speaking & Writing.
 export type TestVariant =
   | "academic" | "general" | "itp" | "ibt"
   | "n5" | "n4" | "n3" | "n2" | "n1"
-  | "hsk1" | "hsk2" | "hsk3" | "hsk4" | "hsk5" | "hsk6"
+  | "hsk1" | "hsk2" | "hsk3" | "hsk4" | "hsk5" | "hsk6" | "hsk79"
   | "topik1" | "topik2"
   | "a1" | "a2" | "b1" | "b2" | "c1" | "c2"
-  | "lr" | "sw";
+  | "lr" | "sw"
+  // [sim-ujian-bahasa-v1] TOCFL Band A (Level 1–2) / Band B (Level 3–4).
+  | "band_a" | "band_b";
 export type Skill = "reading" | "listening" | "writing" | "speaking" | "structure";
 export type QuestionType =
   | "multiple_choice" | "true_false_ng" | "fill_blank" | "short_answer"
@@ -68,14 +71,16 @@ export const TEST_TYPE_LABEL: Record<TestType, string> = {
   toefl: "TOEFL", ielts: "IELTS", jlpt: "JLPT", hsk: "HSK", topik: "TOPIK", goethe: "Goethe",
   toeic: "TOEIC", // [toeic-sim-v1]
   pte: "PTE", // [pte-sim-v1]
+  tocfl: "TOCFL", delf: "DELF", dele: "DELE", // [sim-ujian-bahasa-v1]
 };
 export const TEST_VARIANT_LABEL: Record<TestVariant, string> = {
   academic: "Academic", general: "General", itp: "ITP", ibt: "iBT",
   n5: "N5", n4: "N4", n3: "N3", n2: "N2", n1: "N1",
-  hsk1: "1", hsk2: "2", hsk3: "3", hsk4: "4", hsk5: "5", hsk6: "6",
+  hsk1: "1", hsk2: "2", hsk3: "3", hsk4: "4", hsk5: "5", hsk6: "6", hsk79: "7–9",
   topik1: "I", topik2: "II",
   a1: "A1", a2: "A2", b1: "B1", b2: "B2", c1: "C1", c2: "C2",
   lr: "Listening & Reading", sw: "Speaking & Writing",
+  band_a: "Band A", band_b: "Band B",
 };
 // Label lengkap jenis + varian, mis. "IELTS Academic" / "TOEFL iBT".
 export function testTypeLabel(testType: TestType, variant?: TestVariant | null): string {
@@ -97,6 +102,10 @@ export const REAL_TEST_DURATION_BY_VARIANT: Partial<Record<TestVariant, number>>
   n5: 90, n4: 105, n3: 115, n2: 140, n1: 165,
   // HSK 1–2 pendek, makin tinggi makin panjang.
   hsk1: 40, hsk2: 55, hsk3: 90, hsk4: 105, hsk5: 125, hsk6: 140,
+  // HSK 7–9 (chinesetest.cn): 91 soal, 200 menit termasuk Speaking.
+  hsk79: 200,
+  // TOCFL Listening 60 + Reading 60 menit (Band A & B sama).
+  band_a: 120, band_b: 120,
   // TOPIK I (listening+reading) vs TOPIK II (+writing).
   topik1: 100, topik2: 180,
   // Goethe (CEFR) — 4 modul, makin tinggi makin panjang.
@@ -106,8 +115,21 @@ export const REAL_TEST_DURATION_BY_VARIANT: Partial<Record<TestVariant, number>>
 };
 export const REAL_TEST_DURATION_BY_TYPE: Record<TestType, number> = {
   toefl: 115, ielts: 165, jlpt: 115, hsk: 90, topik: 140, goethe: 120, toeic: 120, pte: 120,
+  // [sim-ujian-bahasa-v1] DELF/DELE beda durasi per level (lihat CEFR_DURATION_BY_TYPE).
+  tocfl: 120, delf: 120, dele: 165,
+};
+// [sim-ujian-bahasa-v1] Varian CEFR a1..c2 dipakai Goethe, DELF & DELE dengan
+// durasi resmi berbeda — jadi untuk ketiganya durasi dibaca per (jenis, level).
+// DELF (France Éducation international): A1 1j20 + lisan · A2 1j40 · B1 1j45 ·
+// B2 2j30 (+ lisan 5–20 menit). DELE (Instituto Cervantes): jumlah durasi
+// empat prueba — A1 45+20+25+15 · A2 60+35+45+12 · B1 70+40+60+15 · B2 70+40+80+20.
+const CEFR_DURATION_BY_TYPE: Partial<Record<TestType, Partial<Record<TestVariant, number>>>> = {
+  delf: { a1: 90, a2: 110, b1: 120, b2: 170 },
+  dele: { a1: 105, a2: 150, b1: 185, b2: 210 },
 };
 export function defaultDurationMinutes(testType: TestType, variant?: TestVariant | null): number {
+  const perType = variant ? CEFR_DURATION_BY_TYPE[testType]?.[variant] : undefined;
+  if (perType != null) return perType;
   if (variant && REAL_TEST_DURATION_BY_VARIANT[variant] != null) return REAL_TEST_DURATION_BY_VARIANT[variant]!;
   return REAL_TEST_DURATION_BY_TYPE[testType] ?? 0;
 }
@@ -133,11 +155,17 @@ export const TEST_OVERVIEW: Record<TestType, string> = {
   jlpt:
     "JLPT (日本語能力試験) mengukur kemampuan bahasa Jepang melalui Pengetahuan Bahasa (huruf, kosakata, tata bahasa), Membaca (読解), dan Menyimak (聴解). Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
   hsk:
-    "HSK (汉语水平考试) mengukur kemampuan bahasa Mandarin melalui Menyimak (听力), Membaca (阅读), dan Menulis (书写, mulai HSK 3). Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
+    "HSK (汉语水平考试, standar HSK 3.0) mengukur kemampuan bahasa Mandarin melalui Menyimak (听力), Membaca (阅读), dan Menulis (书写, mulai HSK 2). HSK 7–9 berupa satu ujian gabungan: Menyimak, Membaca, Menulis, Menerjemahkan (翻译), dan Berbicara (口语) — hasilnya menentukan Level 7, 8, atau 9. Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
   topik:
     "TOPIK (한국어능력시험) mengukur kemampuan bahasa Korea melalui Menyimak (듣기), Membaca (읽기), dan Menulis (쓰기, TOPIK II). Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
   goethe:
-    "Goethe-Zertifikat mengukur kemampuan bahasa Jerman melalui empat modul: Lesen (Membaca), Hören (Menyimak), Schreiben (Menulis), dan Sprechen (Berbicara). Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
+    "Goethe-Zertifikat mengukur kemampuan bahasa Jerman melalui empat modul: Lesen (Membaca), Hören (Menyimak), Schreiben (Menulis), dan Sprechen (Berbicara). Tiap modul dinilai 100 poin dan lulus bila minimal 60. Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
+  tocfl:
+    "TOCFL (華語文能力測驗) dari Taiwan mengukur kemampuan bahasa Mandarin dengan aksara TRADISIONAL (繁體字) lewat dua tes: Menyimak (聽力) dan Membaca (閱讀), masing-masing 50 soal ±60 menit dengan skor 0–80. Band A menentukan Level 1–2 (A1–A2), Band B Level 3–4 (B1–B2). Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
+  delf:
+    "DELF (Diplôme d'études en langue française) mengukur kemampuan bahasa Prancis lewat empat kompetensi: Compréhension de l'oral (Menyimak), Compréhension des écrits (Membaca), Production écrite (Menulis), dan Production orale (Berbicara), masing-masing 25 poin. Lulus bila total minimal 50/100 dan tiap kompetensi minimal 5/25. Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
+  dele:
+    "DELE (Diplomas de Español como Lengua Extranjera, Instituto Cervantes) mengukur kemampuan bahasa Spanyol lewat empat prueba: Comprensión de lectura (Membaca), Comprensión auditiva (Menyimak), Expresión e interacción escritas (Menulis), dan Expresión e interacción orales (Berbicara), masing-masing 25 poin. APTO bila Grupo 1 (Membaca + Menulis) dan Grupo 2 (Menyimak + Berbicara) masing-masing minimal 30/50. Kerjakan tiap bagian secara berurutan dan perhatikan sisa waktu.",
   pte:
     "PTE Academic mengukur kemampuan bahasa Inggris akademik lewat tes berbasis komputer: Speaking & Writing (Read Aloud, Repeat Sentence, Describe Image, Re-tell Lecture, dll.), Reading, dan Listening. Banyak soal hanya memutar audio satu kali, jadi siapkan headset dan mikrofon. Skor tiap skill dan Overall 10–90.",
   toeic:

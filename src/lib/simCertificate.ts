@@ -22,6 +22,9 @@ const OFFICIAL_BODY: Record<ScoreScale, string> = {
   goethe: "Goethe-Institut",
   toeic: "ETS",
   pte: "Pearson",
+  tocfl: "SC-TOP (Steering Committee for the Test of Proficiency–Huayu)",
+  delf: "France Éducation international",
+  dele: "Instituto Cervantes",
 };
 
 export const officialBody = (scale: ScoreScale): string => OFFICIAL_BODY[scale] ?? "lembaga tes resmi";

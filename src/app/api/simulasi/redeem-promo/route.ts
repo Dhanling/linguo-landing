@@ -8,12 +8,12 @@
 // BUKAN dari body — supaya orang tak bisa grant akses ke email sembarang.
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { FREE_PROMOS, normalizePromo, PROMO_SOURCE_PREFIX, testTypeHasAvailable } from "@/lib/simulasiPakets";
+import { FREE_PROMOS, normalizePromo, PROMO_SOURCE_PREFIX, isSimTestType } from "@/lib/simulasiPakets";
+import { simTestTypeSellable } from "@/lib/simTersediaServer";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-const VALID_TEST_TYPES = new Set(["toefl", "ielts", "pte"]);
 
 export async function POST(req: NextRequest) {
   try {
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     const testType = String(body?.test_type || "").toLowerCase();
     const promo = FREE_PROMOS[code];
     if (!promo) return NextResponse.json({ error: "Kode promo tidak berlaku." }, { status: 400 });
-    if (!VALID_TEST_TYPES.has(testType)) {
+    if (!isSimTestType(testType)) {
       return NextResponse.json({ error: "Jenis tes tidak valid." }, { status: 400 });
     }
     // [simulasi-ielts-open-v1] Kode yang dikunci ke satu jenis tes (mis.
@@ -51,7 +51,8 @@ export async function POST(req: NextRequest) {
       );
     }
     // Jenis tes yang masih "soon" (belum ada paket aktif) belum bisa diklaim.
-    if (!testTypeHasAvailable(testType)) {
+    // [sim-ujian-bahasa-v1] dibaca dari paket terbit di DB (cadangan: flag statis).
+    if (!(await simTestTypeSellable(testType))) {
       return NextResponse.json({ error: "Simulasi ini masih dalam pengembangan." }, { status: 400 });
     }
 

@@ -8,7 +8,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Check, Loader2, Mail, Tag, Sparkles } from "lucide-react";
 import { getStudentInfo } from "@/lib/simulations";
 import { supabase } from "@/lib/supabase-client";
-import { PAKET, PRICE, PROMO, FEATURES, SKILL_META, formatRp, getFreePromo, type Paket } from "@/lib/simulasiPakets";
+import { PAKET, PRICE, PROMO, FEATURES, SKILL_META, formatRp, getFreePromo, applyLive, type Paket } from "@/lib/simulasiPakets";
+import { useSimTersedia } from "@/lib/useSimTersedia";
 import { usePromoMerdeka } from "@/components/PromoMerdeka";
 import { useT } from "@/lib/uiLang"; // [ui-lang-switcher-v1]
 import { KODE_WA_WAJIB, normalisasiWa } from "@/lib/waPembeli";
@@ -28,7 +29,9 @@ export default function SimulasiBeliModal({
   testType?: string; // batasi paket ke satu jenis tes (mis. "toefl"); kosong = semua
   onGranted?: () => void; // dipanggil setelah kode promo gratis berhasil diklaim
 }) {
-  const list = testType ? PAKET.filter((p) => p.testType === testType) : PAKET;
+  // [sim-ujian-bahasa-v1] "Segera" dihitung dari paket terbit (cadangan: flag statis).
+  const live = useSimTersedia();
+  const list = applyLive(testType ? PAKET.filter((p) => p.testType === testType) : PAKET, live);
 
   const t = useT(); // [ui-lang-switcher-v1]
   const [paket, setPaket] = useState<Paket | null>(null);
@@ -76,7 +79,7 @@ export default function SimulasiBeliModal({
     const siapJual = list.filter((p) => !p.soon);
     setPaket(siapJual.length === 1 ? siapJual[0] : null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, testType]);
+  }, [open, testType, live]);
 
   // Klaim kode promo GRATIS (mis. LINGUOHEMAT) → grant akses via endpoint, tanpa Xendit.
   const claimFree = async () => {
@@ -198,7 +201,7 @@ export default function SimulasiBeliModal({
                         const Icon = s.icon;
                         return (
                           <span key={key} className="inline-flex items-center gap-1 rounded-lg bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                            <Icon className="h-3 w-3" style={{ color: p.accent }} /> {s.label}
+                            <Icon className="h-3 w-3" style={{ color: p.accent }} /> {p.skillLabel?.[key] ?? s.label}
                           </span>
                         );
                       })}

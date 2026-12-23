@@ -3,17 +3,23 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
-// simulasi-paywall-v1: invoice simulasi punya external_id `LINGUO-SIM-<toefl|ielts>-<ts>`.
+// simulasi-paywall-v1: invoice simulasi punya external_id `LINGUO-SIM-<test_type>-<ts>`.
 // Setelah PAID, webhook grant simulation_entitlements by email → begitu buyer login
 // dengan email yang sama, akses simulasi otomatis terbuka di menu Simulasi Tes.
 // Halaman ini mengarahkan buyer ke dashboard, BUKAN pesan "dihubungi utk jadwal kelas".
-function parseSim(id: string | null): { type: "TOEFL" | "IELTS" } | null {
-  const m = /^LINGUO-SIM-(toefl|ielts)-/.exec(id || "");
-  if (!m) return null;
-  return { type: m[1] === "toefl" ? "TOEFL" : "IELTS" };
+// [sim-ujian-bahasa-v1] Semua jenis tes yang dijual (dulu cuma TOEFL/IELTS — pembeli
+// PTE jatuh ke pesan "dihubungi untuk jadwal kelas").
+const SIM_NAMA: Record<string, string> = {
+  toefl: "TOEFL", ielts: "IELTS", pte: "PTE Academic", hsk: "HSK", jlpt: "JLPT", topik: "TOPIK",
+  goethe: "Goethe-Zertifikat", tocfl: "TOCFL", delf: "DELF", dele: "DELE",
+};
+function parseSim(id: string | null): { type: string } | null {
+  const m = /^LINGUO-SIM-([a-z]+)-/.exec(id || "");
+  if (!m || !SIM_NAMA[m[1]]) return null;
+  return { type: SIM_NAMA[m[1]] };
 }
 
-function SimulasiSuccess({ id, type }: { id: string | null; type: "TOEFL" | "IELTS" }) {
+function SimulasiSuccess({ id, type }: { id: string | null; type: string }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 to-white px-4">
       <div className="text-center max-w-md">

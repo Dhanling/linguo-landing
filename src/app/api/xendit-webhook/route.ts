@@ -83,7 +83,8 @@ async function activateLmsSubscription(invoiceId: string): Promise<void> {
 // cek dulu apakah entitlement aktif sudah ada (juga dijaga unique index DB).
 async function grantSimulationEntitlement(externalId: string): Promise<void> {
   try {
-    const m = /^LINGUO-SIM-(toefl|ielts)-/.exec(externalId || "");
+    // [sim-ujian-bahasa-v1] cermin SIM_SELLABLE di linguo-app (route ini cadangan, tak aktif).
+    const m = /^LINGUO-SIM-(toefl|ielts|pte|hsk|jlpt|topik|goethe|tocfl|delf|dele)-/.exec(externalId || "");
     if (!m) return; // bukan invoice simulasi — skip
     const testType = m[1];
 

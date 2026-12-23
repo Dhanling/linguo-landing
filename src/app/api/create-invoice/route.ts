@@ -7,6 +7,11 @@ import { regulerClosedRejection } from "@/lib/regulerOpen";
 import { getRegulerPrice } from "@/lib/regulerPricing";
 import { getEtpPrice, etpBatchPrice } from "@/lib/etpPricing";
 import { createClient } from "@supabase/supabase-js";
+import { PAKET, SIM_TEST_TYPES } from "@/lib/simulasiPakets";
+import { simTestTypeSellable } from "@/lib/simTersediaServer";
+
+// [sim-ujian-bahasa-v1] productKey simulasi → test_type (dipakai external_id LINGUO-SIM-<test_type>-<ts>).
+const SIM_PRODUCT_RE = new RegExp(`^simulasi-(${SIM_TEST_TYPES.join("|")})$`);
 import { KODE_WA_WAJIB, PESAN_WA_WAJIB, normalisasiWa, pastikanWaPembeli } from "@/lib/waPembeli";
 import {
   normalizeAddonPick,
@@ -45,6 +50,16 @@ const PRODUCT_PRICES: Record<string, { amount: number; description: string }> = 
   "simulasi-toefl": { amount: 79000, description: "Simulasi TOEFL iBT — penilaian AI (akses lifetime)" },
   "simulasi-ielts": { amount: 79000, description: "Simulasi IELTS — penilaian AI (akses lifetime)" },
   "simulasi-pte": { amount: 79000, description: "Simulasi PTE Academic — penilaian AI (akses lifetime)" }, // [pte-sim-beli-v1]
+  // [sim-ujian-bahasa-v1] Ujian bahasa non-Inggris — harga sama dengan PTE; 1x bayar
+  // = semua level ujian itu (entitlement per test_type). Level yang belum terbit
+  // tak bisa dibeli: lihat simTestTypeSellable() di bawah.
+  "simulasi-hsk": { amount: 79000, description: "Simulasi HSK 1–9 (HSK 3.0) — penilaian AI (akses lifetime)" },
+  "simulasi-jlpt": { amount: 79000, description: "Simulasi JLPT N5–N1 — akses lifetime" },
+  "simulasi-topik": { amount: 79000, description: "Simulasi TOPIK I & II — penilaian AI (akses lifetime)" },
+  "simulasi-goethe": { amount: 79000, description: "Simulasi Goethe-Zertifikat A1–C1 — penilaian AI (akses lifetime)" },
+  "simulasi-tocfl": { amount: 79000, description: "Simulasi TOCFL Band A & B — akses lifetime" },
+  "simulasi-delf": { amount: 79000, description: "Simulasi DELF A1–B2 — penilaian AI (akses lifetime)" },
+  "simulasi-dele": { amount: 79000, description: "Simulasi DELE A1–B2 — penilaian AI (akses lifetime)" },
   // ── ebook-xendit-v3: SKU bundle e-book per-edisi (id=Bahasa Indonesia, en=English) ──
   // [ebook-harga-katalog-sync-v1] angkanya TIDAK lagi ditulis di sini — halaman
   // /produk/ebook dan route ini membaca tabel yang sama (src/lib/ebookPricing),
@@ -283,9 +298,13 @@ export async function POST(req: NextRequest) {
       itp: "TOEFL ITP", ibt: "TOEFL iBT", academic: "IELTS Academic", general: "IELTS General",
     };
     // [pte-sim-beli-v1] varian "academic" dipakai IELTS DAN PTE — bedakan lewat productKey.
+    // [sim-ujian-bahasa-v1] Ujian lain: label dari PAKET (mis. "HSK 3", "DELF B1").
+    const isEnglishSim = productKey === "simulasi-toefl" || productKey === "simulasi-ielts" || productKey === "simulasi-pte";
     const variantLabel = productKey === "simulasi-pte"
       ? "PTE Academic"
-      : typeof variant === "string" ? SIM_VARIANT_LABEL[variant] : undefined;
+      : isEnglishSim
+      ? (typeof variant === "string" ? SIM_VARIANT_LABEL[variant] : undefined)
+      : PAKET.find((p) => p.productKey === productKey && p.variant === variant)?.short;
     const baseDescription = variantLabel
       ? `Simulasi ${variantLabel} — akses lifetime`
       : product.description;
@@ -342,7 +361,8 @@ export async function POST(req: NextRequest) {
 
     // simulasi-paywall-v1: external_id khusus simulasi (LINGUO-SIM-<test_type>-<ts>)
     // supaya xendit-webhook bisa deteksi & grant simulation_entitlements saat PAID.
-    const simMatch = /^simulasi-(toefl|ielts|pte)$/.exec(productKey || "");
+    // [sim-ujian-bahasa-v1] daftar jenis tes dari SIM_TEST_TYPES (lib/simulasiPakets).
+    const simMatch = SIM_PRODUCT_RE.exec(productKey || "");
     // ebook-fulfillment-v1: external_id e-book membawa SKU (paket + edisi) supaya
     // xendit-webhook bisa bikin baris digital_purchases-nya tanpa menebak dari
     // nominal. Baris `leads` tidak menyimpan productKey, dan harga bundle bisa
@@ -363,6 +383,15 @@ export async function POST(req: NextRequest) {
     // boleh checkout tanpa WA → lead lahir cuma dengan email dan tak bisa
     // di-follow-up. Nomor dari form dipakai apa adanya; kalau kosong dicari di
     // profil siswa; kosong dua-duanya → ditolak, klien memunculkan kolomnya.
+    // [sim-ujian-bahasa-v1] Jangan menjual simulasi yang belum punya satu pun paket
+    // terbit (test_simulations.is_published) — "segera" dibuka otomatis dari DB.
+    if (simMatch && !(await simTestTypeSellable(simMatch[1]))) {
+      return NextResponse.json(
+        { error: "Simulasi ini masih disiapkan dan belum bisa dibeli. Coba lagi nanti ya.", code: "sim_belum_terbit" },
+        { status: 400 },
+      );
+    }
+
     if (simMatch || ebookMatch) {
       const admin = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
       const waPasti = await pastikanWaPembeli(admin, { email: String(email || ""), kiriman: wa_number });

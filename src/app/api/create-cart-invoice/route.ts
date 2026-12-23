@@ -42,6 +42,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { fetchProductLangs, materialReady } from "@/lib/digitalAccess";
 import { promoAmountFor } from "@/lib/promoMerdeka";
+import { SIM_TEST_TYPES, type SimTestType } from "@/lib/simulasiPakets";
+import { simTestTypeSellable } from "@/lib/simTersediaServer";
 import { KODE_WA_WAJIB, PESAN_WA_WAJIB, pastikanWaPembeli } from "@/lib/waPembeli";
 import { hitungPaketLengkap, type ModulDimiliki } from "@/lib/bundelEbook";
 import { amanIlike } from "@/lib/amanIlike"; // [audit9-ilike-escape-v1]
@@ -59,14 +61,21 @@ const MAKS_ITEM = 20;
 // [onboarding-belanja-v1] Simulasi Tes. Harga normalnya sama dengan
 // PRODUCT_PRICES di /api/create-invoice (79.000) dan tetap ditentukan SERVER;
 // promoAmountFor menutup jendela promonya sendiri tanpa deploy.
-const SIM_TEST_TYPES = ["toefl", "ielts", "pte"] as const;
-type SimTestType = (typeof SIM_TEST_TYPES)[number];
+// [sim-ujian-bahasa-v1] Daftar jenis tes kini dari lib/simulasiPakets (satu sumber).
 const SIM_HARGA_NORMAL = 79000;
 const hargaSimulasi = (t: SimTestType) => promoAmountFor(`simulasi-${t}`) ?? SIM_HARGA_NORMAL;
 const SIM_LABEL: Record<SimTestType, string> = {
   toefl: "Simulasi TOEFL — ITP & iBT (akses selamanya)",
   ielts: "Simulasi IELTS — Academic & General (akses selamanya)",
   pte: "Simulasi PTE Academic (akses selamanya)",
+  // [sim-ujian-bahasa-v1]
+  hsk: "Simulasi HSK 1–9, standar HSK 3.0 (akses selamanya)",
+  jlpt: "Simulasi JLPT N5–N1 (akses selamanya)",
+  topik: "Simulasi TOPIK I & II (akses selamanya)",
+  goethe: "Simulasi Goethe-Zertifikat A1–C1 (akses selamanya)",
+  tocfl: "Simulasi TOCFL Band A & B (akses selamanya)",
+  delf: "Simulasi DELF A1–B2 (akses selamanya)",
+  dele: "Simulasi DELE A1–B2 (akses selamanya)",
 };
 
 // [ebook-modul-dashboard-v1] Tab Pembayaran WA Inbox (dashboard.linguo.id) memakai
@@ -269,6 +278,8 @@ async function buatInvoice(req: NextRequest): Promise<NextResponse> {
     const punya = new Set((entitled ?? []).map((r: { test_type: string }) => String(r.test_type).toLowerCase()));
     for (const t of simMinta) {
       if (punya.has(t)) simDitolak.push(`Simulasi ${t.toUpperCase()} sudah bisa kamu akses`);
+      // [sim-ujian-bahasa-v1] belum ada satu pun paket terbit → jangan ditagih.
+      else if (!(await simTestTypeSellable(t))) simDitolak.push(`Simulasi ${t.toUpperCase()} masih disiapkan`);
       else simSah.push(t);
     }
   }

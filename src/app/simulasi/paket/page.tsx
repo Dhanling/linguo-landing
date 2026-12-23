@@ -1,14 +1,16 @@
 "use client";
 
-// simulasi-paywall-v1 — halaman pilih paket Simulasi Tes (TOEFL / IELTS @ 79k).
-// Checkout via /api/create-invoice (productKey simulasi-toefl|simulasi-ielts) →
+// simulasi-paywall-v1 — halaman pilih paket Simulasi Tes (TOEFL / IELTS / PTE /
+// HSK / JLPT / TOPIK / Goethe / TOCFL / DELF / DELE @ 79k).
+// Checkout via /api/create-invoice (productKey simulasi-<test_type>) →
 // Xendit invoice. Setelah PAID, webhook grant simulation_entitlements (by email).
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Sparkles, Check, Loader2, Tag, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/lib/supabase-client";
-import { PAKET, PRICE, PROMO, FEATURES, SKILL_META, TEST_GROUPS, formatRp, getFreePromo, paketsFor, defaultVariantFor, type Variant } from "@/lib/simulasiPakets";
+import { PAKET, PRICE, PROMO, FEATURES, SKILL_META, TEST_GROUPS, formatRp, getFreePromo, paketsFor, defaultVariantFor, applyLive, testTypeLive, type Variant } from "@/lib/simulasiPakets";
+import { useSimTersedia } from "@/lib/useSimTersedia";
 import { PromoMerdekaRibbon, usePromoMerdeka } from "@/components/PromoMerdeka";
 import { fetchMyEntitlements, type TestType } from "@/lib/simulations";
 
@@ -25,10 +27,12 @@ export default function SimulasiPaketPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   // [simulasi-2-kartu-tab-v1] varian yang sedang dibuka per jenis tes.
-  const [varian, setVarian] = useState<Record<string, Variant>>(() =>
-    Object.fromEntries(TEST_GROUPS.map((g) => [g.testType, defaultVariantFor(g.testType)])),
-  );
-  const variantOf = (testType: string) => varian[testType] ?? defaultVariantFor(testType);
+  // [sim-ujian-bahasa-v1] "Segera" otomatis dari daftar paket terbit (null = cadangan statis).
+  const live = useSimTersedia();
+  const [varian, setVarian] = useState<Record<string, Variant>>({});
+  const variantOf = (testType: string) => varian[testType] ?? defaultVariantFor(testType, live);
+  // Jenis tes yang semua levelnya belum terbit tidak dipajang sama sekali.
+  const groups = TEST_GROUPS.filter((g) => testTypeLive(g.testType, live));
 
   const freePromo = getFreePromo(code, paket?.testType); // kode gratis (mis. GRATISIELTS) → klaim tanpa bayar; kode terkunci jenis tes lain = dianggap kode afiliator biasa
 
@@ -141,14 +145,14 @@ export default function SimulasiPaketPage() {
           jadi tanpa ini kartu (yang ditarik naik -mt-10) ketutupan hero. */}
       <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-5 pb-16">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {TEST_GROUPS.map((g) => {
-            const varian = paketsFor(g.testType);
+          {groups.map((g) => {
+            const varian = applyLive(paketsFor(g.testType), live);
             const p = varian.find((v) => v.variant === variantOf(g.testType)) ?? varian[0];
             const punya = owned.includes(g.testType as TestType);
             return (
             <div key={g.testType} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
               {/* Tab varian */}
-              <div className="flex gap-1 rounded-2xl bg-slate-100 p-1">
+              <div className="flex flex-wrap gap-1 rounded-2xl bg-slate-100 p-1">
                 {varian.map((v) => {
                   const aktif = v.variant === p.variant;
                   return (
@@ -156,12 +160,13 @@ export default function SimulasiPaketPage() {
                       key={v.variant}
                       type="button"
                       onClick={() => setVarian((m) => ({ ...m, [g.testType]: v.variant }))}
-                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-bold transition ${aktif ? "bg-white shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+                      className={`flex min-w-[3.25rem] flex-1 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-bold transition ${aktif ? "bg-white shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
                       style={aktif ? { color: v.accent } : undefined}
                     >
                       {v.tabLabel}
-                      {v.soon && (
-                        <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">Segera</span>
+                      {v.soon && (varian.length > 3
+                        ? <span className="h-1.5 w-1.5 rounded-full bg-amber-400" title="Segera" />
+                        : <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">Segera</span>
                       )}
                     </button>
                   );
@@ -185,7 +190,7 @@ export default function SimulasiPaketPage() {
                   const Icon = sk.icon;
                   return (
                     <span key={key} className="inline-flex items-center gap-1 rounded-lg bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
-                      <Icon className="h-3.5 w-3.5" style={{ color: p.accent }} /> {sk.label}
+                      <Icon className="h-3.5 w-3.5" style={{ color: p.accent }} /> {p.skillLabel?.[key] ?? sk.label}
                     </span>
                   );
                 })}
@@ -235,9 +240,9 @@ export default function SimulasiPaketPage() {
                     {varian.some((v) => !v.soon) && (
                       <button
                         type="button"
-                        onClick={() => setVarian((m) => ({ ...m, [g.testType]: defaultVariantFor(g.testType) }))}
+                        onClick={() => setVarian((m) => ({ ...m, [g.testType]: defaultVariantFor(g.testType, live) }))}
                         className="mt-2 w-full text-xs font-semibold text-slate-500 underline-offset-2 hover:underline">
-                        Beli {varian.find((v) => !v.soon)!.short} dulu — {g.label} lainnya ikut terbuka
+                        Beli {varian.find((v) => !v.soon)!.short} dulu — level {g.label} lainnya ikut terbuka begitu terbit
                       </button>
                     )}
                   </>
@@ -257,7 +262,8 @@ export default function SimulasiPaketPage() {
         <p className="mx-auto mt-8 max-w-xl text-center text-xs text-slate-400">
           Setelah pembayaran, akses simulasi otomatis terbuka di dashboard. Gunakan email yang sama
           saat login agar aksesnya cocok. Butuh bimbingan intensif?{" "}
-          <Link href="/jadwal-kelas-reguler?tab=etp" className="font-semibold text-teal-600">Lihat kelas IELTS/TOEFL</Link>.
+          <Link href="/jadwal-kelas-reguler?tab=etp" className="font-semibold text-teal-600">Lihat kelas IELTS/TOEFL</Link>{" "}
+          atau <Link href="/persiapan-tes" className="font-semibold text-teal-600">persiapan HSK/JLPT/TOPIK/Goethe</Link>.
         </p>
       </section>
 

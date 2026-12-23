@@ -39,6 +39,19 @@ const YELLOW = "#FFC93C";
 const SKILL_SEQUENCE: Skill[] = ["listening", "structure", "reading", "writing", "speaking"];
 // [pte-sim-v1] PTE Academic: Speaking & Writing → Reading → Listening (urutan resmi Pearson).
 const PTE_SKILL_SEQUENCE: Skill[] = ["speaking", "writing", "reading", "listening", "structure"];
+// [sim-ujian-bahasa-v1] Urutan resmi ujian bahasa lain (yang tak ada di sini
+// memakai SKILL_SEQUENCE). JLPT: 言語知識 → 読解 → 聴解 · TOPIK II: 듣기 → 쓰기
+// (sesi 1) → 읽기 · HSK: 听力 → 阅读 → 书写 (+翻译) → 口语 ·
+// Goethe: Lesen → Hören → Schreiben → Sprechen · DELE: lectura → auditiva →
+// escritas → orales. DELF & TOCFL sudah sama dengan SKILL_SEQUENCE.
+const SKILL_SEQUENCE_BY_TYPE: Partial<Record<string, Skill[]>> = {
+  pte: PTE_SKILL_SEQUENCE,
+  jlpt: ["structure", "reading", "listening", "writing", "speaking"],
+  topik: ["listening", "writing", "reading", "structure", "speaking"],
+  hsk: ["listening", "reading", "writing", "structure", "speaking"],
+  goethe: ["reading", "listening", "writing", "speaking", "structure"],
+  dele: ["reading", "listening", "writing", "speaking", "structure"],
+};
 
 // Maksimal soal yang tampil per halaman — supaya siswa tak perlu menggulir jauh
 // ke bawah; sisanya dibagi ke halaman berikutnya (tombol "Lanjut" di atas).
@@ -899,7 +912,7 @@ export default function SimulasiRunnerPage() {
     // [sim-subtes-urut-v1] Urutkan subtes seperti ujian aslinya — TOEFL ITP:
     // Listening → Structure → Reading; IELTS: Listening → Reading → Writing →
     // Speaking. Satu daftar SKILL_SEQUENCE memenuhi keduanya.
-    const seq = sim?.test_type === "pte" ? PTE_SKILL_SEQUENCE : SKILL_SEQUENCE;
+    const seq = (sim?.test_type && SKILL_SEQUENCE_BY_TYPE[sim.test_type]) || SKILL_SEQUENCE;
     return arr.sort((a, b) => seq.indexOf(a.skill) - seq.indexOf(b.skill));
   }, [sections, questions, sim?.test_type]);
 

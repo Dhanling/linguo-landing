@@ -2,7 +2,8 @@
 //
 // Sebelumnya siswa hanya melihat poin mentah (mis. "78/110") sehingga tak tahu
 // posisinya di skala aslinya: TOEFL ITP 310–677, TOEFL iBT 0–120, IELTS band
-// 0–9, JLPT 0–180, HSK 200/300, TOPIK 200/300, Goethe 100/modul.
+// 0–9, JLPT 0–180, HSK 200/300 (HSK 7–9: 500), TOPIK 200/300, Goethe 100/modul,
+// TOCFL 0–80 per tes, DELF/DELE 25 per kompetensi (total 100). [sim-ujian-bahasa-v1]
 //
 // Cara kerjanya BUKAN linear atas total poin (itu bikin TOEFL 0% = 310 tapi
 // 50% = 493 padahal tabel resmi tidak begitu). Yang dipakai:
@@ -16,7 +17,8 @@
 // selalu berada di rentang skala yang benar.
 import type { Skill, TestType, TestVariant } from "@/lib/simulations";
 
-export type ScoreScale = "toefl_itp" | "toefl_ibt" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic" | "pte";
+export type ScoreScale = "toefl_itp" | "toefl_ibt" | "ielts" | "jlpt" | "hsk" | "topik" | "goethe" | "toeic" | "pte"
+  | "tocfl" | "delf" | "dele"; // [sim-ujian-bahasa-v1]
 
 // Rincian mentah satu subtes (skill) dalam satu attempt.
 export interface SkillRaw {
@@ -43,7 +45,7 @@ export interface OfficialSkill {
   detail: string; // "32 dari 50 soal benar" · "nilai AI 74/100"
   fraction: number; // 0–1 (untuk bar)
   informational?: boolean; // subtes yang tidak dihitung di skala resmi ujian ini
-  belowMin?: boolean; // JLPT: di bawah nilai minimum per seksi
+  belowMin?: boolean; // JLPT/DELF/TOCFL/Goethe modular: di bawah nilai minimum seksi
 }
 
 export interface OfficialScore {
@@ -79,6 +81,9 @@ export function detectScoreScale(
   if (testType === "goethe") return "goethe";
   if (testType === "toeic") return "toeic";
   if (testType === "pte") return "pte";
+  if (testType === "tocfl") return "tocfl";
+  if (testType === "delf") return "delf";
+  if (testType === "dele") return "dele";
   // TOEFL — varian eksplisit paling andal; fallback ke petunjuk pada judul.
   if (variant === "ibt") return "toefl_ibt";
   if (variant === "itp") return "toefl_itp";
@@ -165,6 +170,9 @@ export const SCALE_LABEL: Record<ScoreScale, string> = {
   goethe: "Goethe-Zertifikat",
   toeic: "TOEIC",
   pte: "PTE Academic",
+  tocfl: "TOCFL",
+  delf: "DELF",
+  dele: "DELE",
 };
 
 // ── Spesifikasi skala ────────────────────────────────────────────────────────
@@ -266,8 +274,37 @@ function scaleSpec(scale: ScoreScale, variant?: TestVariant | null): ScaleSpec {
       note: `Tiap seksi diskalakan ke nilai resminya, total 0–180. Lulus butuh ${pass}/180 DAN tiap seksi memenuhi nilai minimum.`,
     };
   }
+  // [sim-ujian-bahasa-v1] HSK mengikuti standar HSK 3.0 (GF0025-2021, chinesetest.cn).
+  // Per Des 2026 CTI baru menggelar HSK 3.0 level 1–6 (pilot 31 Jan & 20 Sep 2026)
+  // dan BELUM menerbitkan skala skor maupun batas lulusnya → dipakai 60% dari total,
+  // sama dengan patokan HSK 2.0 (120/200 untuk HSK 1, 180/300 untuk HSK 2–6 — di HSK
+// 3.0 level 2 sudah memuat 书写).
+  // Speaking (口语) HSK 3.0 level 3–6 adalah tes terpisah → bila ada di simulasi,
+  // tampil sebagai info (tak masuk total).
+  if (scale === "hsk" && variant === "hsk79") {
+    // HSK 7–9: satu ujian gabungan; laporan resmi berisi 5 skor 0–100 (听力 · 阅读 ·
+    // 写作 · 翻译 · 口语), total 0–500 (chinesetest.cn/HSK/7-9). Level 7/8/9 ditentukan
+    // CTI lewat IRT TANPA ambang publik → di sini PERKIRAAN: ≥60% total → Level 7,
+    // ≥70% → Level 8, ≥80% → Level 9. Simulasi tak punya skill "translation":
+    // 翻译 tertulis masuk Writing, 翻译 lisan (口译) masuk Speaking — jadi 4 seksi
+    // 0–100 dan total = jumlahnya × 500/400 (rasio 4 seksi diproyeksikan ke 5).
+    return {
+      unit: "/500", min: 0, max: 500, totalMax: 500,
+      sections: [
+        { key: "listening", label: "Menyimak (听力)", skills: ["listening"], max: 100, convert: linearTo(100) },
+        { key: "reading", label: "Membaca (阅读)", skills: ["reading"], max: 100, convert: linearTo(100) },
+        { key: "writing", label: "Menulis + Terjemahan tertulis (写作·翻译)", skills: ["writing"], max: 100, convert: linearTo(100) },
+        { key: "speaking", label: "Berbicara + Terjemahan lisan (口语·口译)", skills: ["speaking"], max: 100, convert: linearTo(100) },
+      ],
+      total: (_p, scaled) => Math.max(0, Math.min(500, Math.round(scaled))),
+      format: (v) => String(Math.round(v)),
+      verdict: (v) => (v >= 400 ? "Level 9 (perkiraan)" : v >= 350 ? "Level 8 (perkiraan)" : v >= 300 ? "Level 7 (perkiraan)" : "Belum mencapai Level 7 (butuh ±300/500)"),
+      note: "HSK 7–9: tiap bagian 0–100; terjemahan tertulis dihitung di Menulis dan terjemahan lisan di Berbicara, lalu total diproyeksikan ke skala resmi 0–500 (jumlah × 1,25). CTI menentukan Level 7/8/9 lewat IRT tanpa ambang resmi yang diumumkan — perkiraan di sini: ≥60% Level 7, ≥70% Level 8, ≥80% Level 9.",
+    };
+  }
   if (scale === "hsk") {
-    const two = variant === "hsk1" || variant === "hsk2"; // HSK 1–2: tanpa 书写
+    // [sim-ujian-bahasa-v1] HSK 3.0: HSK 2 kini juga punya 书写 → hanya HSK 1 tanpa menulis.
+    const two = variant === "hsk1"; // HSK 1: tanpa 书写
     const sections: SectionSpec[] = [
       { key: "listening", label: "Menyimak (听力)", skills: ["listening"], max: 100, convert: linearTo(100) },
       { key: "reading", label: "Membaca (阅读)", skills: ["reading"], max: 100, convert: linearTo(100) },
@@ -281,7 +318,7 @@ function scaleSpec(scale: ScoreScale, variant?: TestVariant | null): ScaleSpec {
       total: (_p, scaled) => Math.max(0, Math.min(totalMax, Math.round(scaled))),
       format: (v) => String(Math.round(v)),
       verdict: (v) => (v >= pass ? "Lulus" : `Belum lulus (butuh ${pass}/${totalMax})`),
-      note: `Tiap bagian bernilai 100 poin. Lulus bila total minimal ${pass}/${totalMax}.`,
+      note: `Tiap bagian bernilai 100 poin. Lulus bila total minimal ${pass}/${totalMax} (60% — batas lulus HSK 3.0 belum diumumkan resmi, dipakai patokan HSK 2.0).`,
     };
   }
   if (scale === "topik") {
@@ -352,19 +389,152 @@ function scaleSpec(scale: ScoreScale, variant?: TestVariant | null): ScaleSpec {
       note: "Tiap seksi dikonversi ke skala 5–495 dari jumlah benar (per 100 soal), total = Listening + Reading (10–990).",
     };
   }
+  // [sim-ujian-bahasa-v1] TOCFL (SC-TOP, Taiwan) — Listening & Reading adalah dua
+  // tes terpisah, masing-masing skor skala 0–80, dan LEVEL diberikan PER TES.
+  // Ambang (tocfl.edu.tw, dibaca Nov 2026): Band A Level 1 = L41/R42, Level 2 =
+  // L57/R60 · Band B Level 3 = L46/R48, Level 4 = L61/R64. Skor resmi berbasis IRT;
+  // di simulasi persen benar dipetakan linear ke 0–80.
+  if (scale === "tocfl") {
+    const bandB = variant === "band_b";
+    const levels: { name: string; l: number; r: number }[] = bandB
+      ? [{ name: "Level 4 (高階級)", l: 61, r: 64 }, { name: "Level 3 (進階級)", l: 46, r: 48 }]
+      : [{ name: "Level 2 (基礎級)", l: 57, r: 60 }, { name: "Level 1 (入門級)", l: 41, r: 42 }];
+    const lowest = levels[levels.length - 1];
+    const levelOf = (key: "listening" | "reading", v: number) =>
+      levels.find((lv) => v >= (key === "listening" ? lv.l : lv.r))?.name ?? null;
+    return {
+      unit: "/160", min: 0, max: 160, totalMax: 160,
+      sections: [
+        { key: "listening", label: "Menyimak (聽力)", skills: ["listening"], max: 80, min: lowest.l, convert: linearTo(80) },
+        { key: "reading", label: "Membaca (閱讀)", skills: ["reading"], max: 80, min: lowest.r, convert: linearTo(80) },
+      ],
+      total: (_p, scaled) => Math.max(0, Math.min(160, Math.round(scaled))),
+      format: (v) => String(Math.round(v)),
+      verdict: (_v, present) => {
+        const got = present.map((p) => ({ key: p.spec.key as "listening" | "reading", lv: levelOf(p.spec.key as "listening" | "reading", p.value) }));
+        if (!got.length) return null;
+        if (got.every((g) => !g.lv)) return `Belum mencapai ${lowest.name} (butuh Menyimak ${lowest.l} · Membaca ${lowest.r})`;
+        const uniq = new Set(got.map((g) => g.lv));
+        if (uniq.size === 1) return got[0].lv!;
+        return got.map((g) => `${g.key === "listening" ? "聽力" : "閱讀"} ${g.lv ?? "belum Level"}`).join(" · ");
+      },
+      note: bandB
+        ? "Menyimak & Membaca masing-masing skor 0–80 dan levelnya dinilai per tes. Band B: Level 3 = Menyimak ≥46 / Membaca ≥48 · Level 4 = ≥61 / ≥64."
+        : "Menyimak & Membaca masing-masing skor 0–80 dan levelnya dinilai per tes. Band A: Level 1 = Menyimak ≥41 / Membaca ≥42 · Level 2 = ≥57 / ≥60.",
+    };
+  }
+  // [sim-ujian-bahasa-v1] DELF A1–B2 (France Éducation international) — 4 épreuves
+  // @25 poin, total 100. Réussi bila total ≥50/100 DAN tiap épreuve ≥5/25.
+  if (scale === "delf") {
+    return {
+      unit: "/100", min: 0, max: 100, totalMax: 100,
+      sections: [
+        { key: "listening", label: "Compréhension de l'oral (Menyimak)", skills: ["listening"], max: 25, min: 5, convert: linearTo(25) },
+        { key: "reading", label: "Compréhension des écrits (Membaca)", skills: ["reading"], max: 25, min: 5, convert: linearTo(25) },
+        { key: "writing", label: "Production écrite (Menulis)", skills: ["writing"], max: 25, min: 5, convert: linearTo(25) },
+        { key: "speaking", label: "Production orale (Berbicara)", skills: ["speaking"], max: 25, min: 5, convert: linearTo(25) },
+      ],
+      total: (_p, scaled) => Math.max(0, Math.min(100, Math.round(scaled))),
+      format: (v) => String(Math.round(v)),
+      verdict: (v, present) => {
+        if (v < 50) return "Belum lulus (butuh 50/100)";
+        if (present.some((p) => p.spec.min != null && p.value < p.spec.min)) return "Belum lulus (ada kompetensi di bawah 5/25)";
+        return "Lulus (Réussi)";
+      },
+      note: "Empat kompetensi masing-masing 25 poin (total 100). Lulus bila total minimal 50/100 DAN tiap kompetensi minimal 5/25.",
+    };
+  }
+  // [sim-ujian-bahasa-v1] DELE A1–B2 (Instituto Cervantes) — 4 prueba @25 poin.
+  // APTO bila Grupo 1 (Comprensión de lectura + Expresión e interacción escritas)
+  // ≥30/50 DAN Grupo 2 (Comprensión auditiva + Expresión e interacción orales)
+  // ≥30/50; grup tak saling menutupi. Grup yang hanya ada separuh di simulasi
+  // diperkirakan proporsional (×2).
+  if (scale === "dele") {
+    const GROUPS: { name: string; keys: string[] }[] = [
+      { name: "Grupo 1 (Lectura + Escritura)", keys: ["reading", "writing"] },
+      { name: "Grupo 2 (Auditiva + Oral)", keys: ["listening", "speaking"] },
+    ];
+    return {
+      unit: "/100", min: 0, max: 100, totalMax: 100,
+      sections: [
+        { key: "reading", label: "Comprensión de lectura (Membaca)", skills: ["reading"], max: 25, convert: linearTo(25) },
+        { key: "listening", label: "Comprensión auditiva (Menyimak)", skills: ["listening"], max: 25, convert: linearTo(25) },
+        { key: "writing", label: "Expresión e interacción escritas (Menulis)", skills: ["writing"], max: 25, convert: linearTo(25) },
+        { key: "speaking", label: "Expresión e interacción orales (Berbicara)", skills: ["speaking"], max: 25, convert: linearTo(25) },
+      ],
+      total: (_p, scaled) => Math.max(0, Math.min(100, Math.round(scaled))),
+      format: (v) => String(Math.round(v)),
+      verdict: (_v, present) => {
+        const gagal: string[] = [];
+        let dinilai = 0;
+        for (const g of GROUPS) {
+          const rows = present.filter((p) => g.keys.includes(p.spec.key));
+          if (!rows.length) continue;
+          dinilai++;
+          const score = Math.round((rows.reduce((n, p) => n + p.value, 0) / (rows.length * 25)) * 50);
+          if (score < 30) gagal.push(`${g.name} ${score}/50`);
+        }
+        if (!dinilai) return null;
+        return gagal.length ? `Belum APTO (No apto — ${gagal.join(", ")}; tiap grup butuh 30/50)` : "APTO (Lulus)";
+      },
+      note: "Empat prueba masing-masing 25 poin. APTO bila Grupo 1 (Membaca + Menulis) dan Grupo 2 (Menyimak + Berbicara) masing-masing minimal 30/50 — grup tidak saling menutupi.",
+    };
+  }
   // Goethe — 4 modul, tiap modul 100 poin, lulus 60.
+  // [sim-ujian-bahasa-v1] Goethe-Zertifikat A1–A2 (Start Deutsch 1 / Goethe A2):
+  // ujian TERTULIS (Lesen + Hören + Schreiben, 75 poin) dan LISAN (Sprechen, 25
+  // poin) harus lulus MASING-MASING ≥60% → tertulis ≥45/75 DAN Sprechen ≥15/25.
+  if (variant === "a1" || variant === "a2") {
+    return {
+      unit: "/100", min: 0, max: 100, totalMax: 100,
+      sections: [
+        { key: "reading", label: "Lesen (Membaca)", skills: ["reading"], max: 25, convert: linearTo(25) },
+        { key: "listening", label: "Hören (Menyimak)", skills: ["listening"], max: 25, convert: linearTo(25) },
+        { key: "writing", label: "Schreiben (Menulis)", skills: ["writing"], max: 25, convert: linearTo(25) },
+        { key: "speaking", label: "Sprechen (Berbicara)", skills: ["speaking"], max: 25, min: 15, convert: linearTo(25) },
+      ],
+      total: (_p, scaled) => Math.max(0, Math.min(100, Math.round(scaled))),
+      format: (v) => String(Math.round(v)),
+      verdict: (_v, present) => {
+        const tulis = present.filter((p) => p.spec.key !== "speaking");
+        const lisan = present.find((p) => p.spec.key === "speaking");
+        const parts: string[] = [];
+        let gagal = false;
+        if (tulis.length) {
+          // Bagian tertulis yang tak ada di simulasi diperkirakan proporsional ke 75.
+          const t = Math.round((tulis.reduce((n, p) => n + p.value, 0) / (tulis.length * 25)) * 75);
+          if (t < 45) gagal = true;
+          parts.push(`tertulis ${t}/75${t < 45 ? " (butuh 45)" : ""}`);
+        }
+        if (lisan) {
+          if (lisan.value < 15) gagal = true;
+          parts.push(`Sprechen ${lisan.value}/25${lisan.value < 15 ? " (butuh 15)" : ""}`);
+        }
+        if (!parts.length) return null;
+        return `${gagal ? "Belum lulus" : "Lulus"} — ${parts.join(" · ")}`;
+      },
+      note: "Lesen, Hören, Schreiben masing-masing 25 poin (ujian tertulis 75) dan Sprechen 25 poin. Lulus bila tertulis minimal 45/75 DAN Sprechen minimal 15/25.",
+    };
+  }
+  // Goethe-Zertifikat B1–C2 modular: TIAP modul lulus sendiri bila ≥60/100
+  // (sertifikat per modul). Nilai akhir yang ditampilkan = rata-rata modul.
   return {
     unit: "/100", min: 0, max: 100, totalMax: 100,
     sections: [
-      { key: "reading", label: "Lesen (Membaca)", skills: ["reading"], max: 100, convert: linearTo(100) },
-      { key: "listening", label: "Hören (Menyimak)", skills: ["listening"], max: 100, convert: linearTo(100) },
-      { key: "writing", label: "Schreiben (Menulis)", skills: ["writing"], max: 100, convert: linearTo(100) },
-      { key: "speaking", label: "Sprechen (Berbicara)", skills: ["speaking"], max: 100, convert: linearTo(100) },
+      { key: "reading", label: "Lesen (Membaca)", skills: ["reading"], max: 100, min: 60, convert: linearTo(100) },
+      { key: "listening", label: "Hören (Menyimak)", skills: ["listening"], max: 100, min: 60, convert: linearTo(100) },
+      { key: "writing", label: "Schreiben (Menulis)", skills: ["writing"], max: 100, min: 60, convert: linearTo(100) },
+      { key: "speaking", label: "Sprechen (Berbicara)", skills: ["speaking"], max: 100, min: 60, convert: linearTo(100) },
     ],
     total: (present) => Math.round(mean(present.map((p) => p.value))),
     format: (v) => String(Math.round(v)),
-    verdict: (v) => (v >= 60 ? "Lulus" : "Belum lulus (butuh 60/100)"),
-    note: "Tiap modul bernilai 100 poin; nilai akhir = rata-rata modul. Lulus bila minimal 60 poin.",
+    verdict: (_v, present) => {
+      const gagal = present.filter((p) => p.value < 60);
+      if (!gagal.length) return "Lulus semua modul";
+      if (gagal.length === present.length) return "Belum lulus (tiap modul butuh 60/100)";
+      return `Belum lulus semua modul — lulus ${present.length - gagal.length}/${present.length}; ${gagal.map((p) => p.spec.label.split(" ")[0]).join(", ")} di bawah 60`;
+    },
+    note: "Tiap modul bernilai 100 poin dan lulus sendiri-sendiri bila minimal 60 (sertifikat per modul). Nilai akhir = rata-rata modul.",
   };
 }
 
