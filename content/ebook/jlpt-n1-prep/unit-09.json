@@ -1,0 +1,253 @@
+{
+ "jenis": "testprep",
+ "skill": "聴解 · 課題理解・ポイント理解",
+ "title": "聴解 問題1–2: tugas yang benar-benar tersisa & alasan yang sebenarnya",
+ "title_target": "課題理解・ポイント理解",
+ "goal": "Menjawab 問題1 (apa yang harus dikerjakan lebih dulu) dan 問題2 (alasan atau hal yang ditanyakan) di percakapan kantor, kampus, dan wawancara N1 yang penuh keigo, ralat, dan alasan yang dikecilkan.",
+ "bekal": [
+  "melacak urutan tugas di percakapan rapat yang berkeigo, lalu mencoret tugas yang sudah beres, diambil alih orang lain, atau ditunda",
+  "menangkap perintah tidak langsung khas kantor Jepang: 〜ておいて, 〜てからでいい, それには及ばない, 〜いただけますと幸いです",
+  "memisahkan alasan utama dari alasan yang dibantah atau dikecilkan lewat penanda 誤差の範囲, それ自体が目的ではない, むしろ, 一番響いた"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal & cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "聴解 N1 berlangsung **55 menit** (sejak Desember 2022; sebelumnya 60 menit) dan audionya diputar **sekali saja**. 問題1 dan 問題2 adalah dua bagian yang pilihannya **tercetak** di buklet. Isinya rapat kantor, konsultasi dengan dosen, telepon dengan klien, wawancara, dan kuliah — dengan kecepatan bicara alami. Dibanding N2, keigonya lebih rapat dan ralat jarang diumumkan dengan *やっぱり*."},
+    {"type": "tabel", "head": ["Bagian", "Jumlah soal", "Yang tercetak", "Urutan audio", "Pertanyaan khas"], "rows": [
+     ["問題1 課題理解", "kira-kira 5", "4 pilihan (tindakan)", "situasi + pertanyaan → percakapan → pertanyaan diulang", "このあとまず何をしなければなりませんか"],
+     ["問題2 ポイント理解", "kira-kira 6", "4 pilihan (alasan, hal, pendapat)", "situasi + pertanyaan → waktu membaca pilihan → percakapan → pertanyaan diulang", "一番の理由は何ですか · 何が最も重要だと言っていますか"]
+    ]},
+    {"type": "p", "text": "Nilai 聴解 berskala **0–60**. Lulus N1 = total **≥ 100 dari 180** dan **minimal 19 di tiap bagian**. Tidak ada pengurangan nilai: kalau ragu, pilih satu dan lanjut."},
+    {"type": "kotak", "title": "Cara memakai unit ini", "items": [
+     "Kerjakan latihan 1–2 dengan audio, **sekali putar**, sambil memo; baru sesudahnya cocokkan dengan naskah dan pembahasan. Latihan 3 (tertulis) melatih ungkapan kantor."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi 問題1: urutan tugas di rapat berkeigo",
+   "blocks": [
+    {"type": "p", "text": "Keempat pilihan hampir selalu **disebut semua**. Yang ditanya: tugas mana yang **masih tersisa** dan **paling dulu**. Cara kerjanya:"},
+    {"type": "list", "items": [
+     "**Dengar pertanyaannya.** Siapa yang ditanya, dan adakah **まず** atau **最初に**? Di N1 yang mengerjakan kadang justru atasannya.",
+     "**Pindai empat pilihan** sebagai daftar tugas; siapkan tanda ✓ × ↑ ↓ di memo.",
+     "**Coret (×)** tugas yang dibatalkan (*不要だと連絡があった*), dikerjakan pihak lain, atau tak perlu (*それは結構です*).",
+     "**Naikkan (↑)** yang ditandai *それより*, *先に*, *〜の前に*; **turunkan (↓)** yang ditandai *〜はそのあとで*, *〜が通ってから*.",
+     "**Tunggu dua baris terakhir**: syarat baru sering muncul di sana."
+    ]},
+    {"type": "tabel", "head": ["Ungkapan", "読み", "Artinya", "Efek pada pilihan"], "rows": [
+     ["それは結構です · それには及びません", "けっこう · およびません", "tidak perlu", "coret"],
+     ["〜から不要だと連絡があった", "ふよう", "dibatalkan pihak lain", "coret"],
+     ["先に動かしておいて · 何はさておき", "さき · なにはさておき", "dahulukan ini", "naik"],
+     ["〜てから持ってきて · 〜はそのあとで", "—", "sesudah tugas lain", "turun"],
+     ["お手数ですが、〜いただけますか", "おてすう", "permintaan kepada lawan bicara", "tugas milik yang diminta"]
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: 問題1 — tugas yang dibatalkan diam-diam", "lines": [
+     {"speaker": "Narrator", "text": "会社で課長と女の人が話しています。女の人はこのあとまず何をしますか。"},
+     {"speaker": "Man", "text": "明日の取引先への説明資料、どうなってる？"},
+     {"speaker": "Woman", "text": "本文は仕上がりましたので、これから図表を差し替えて、そのあと先方の人数分を印刷いたします。"},
+     {"speaker": "Man", "text": "印刷は向こうがプロジェクターで映すそうだから、いらないよ。それより、図表の数字、先週の速報値のままじゃない？経理から確定値が出てるはずだから、それをもらってから差し替えて。"},
+     {"speaker": "Woman", "text": "承知しました。すぐ経理に確認いたします。"},
+     {"speaker": "Narrator", "text": "女の人はこのあとまず何をしますか。"}
+    ]},
+    {"type": "p", "text": "Jawabannya **経理に確定値をもらう**. 印刷 dicoret oleh informasi baru (*プロジェクターで映す*), dan 図表の差し替え turun karena *それをもらってから*."}
+   ]
+  },
+  {
+   "title": "Strategi 問題2: alasan yang ditolak, dikecilkan, lalu diangkat",
+   "blocks": [
+    {"type": "p", "text": "Di 問題2 ada jeda membaca pilihan sesudah pertanyaan. Tandai **perbedaan** keempat pilihan, jangan menerjemahkan. Polanya: lawan bicara menebak (*条件がいいの？*), pembicara menolak atau mengecilkan, baru alasan sebenarnya keluar."},
+    {"type": "tabel", "head": ["Penanda N1", "Fungsi", "Contoh"], "rows": [
+     ["それは誤差の範囲 · たいした差じゃない", "mengecilkan", "年収は上がるけど、誤差の範囲かな"],
+     ["それ自体が目的ではない", "menolak sebagai alasan utama", "地元の木を使うこと自体が目的ではない"],
+     ["確かに〜。ただ、それは〜", "mengakui fakta, lalu menyingkirkannya", "確かに部品は滞った。ただ、二か月で解消した"],
+     ["むしろ · 問題は〜ことです", "mengalihkan ke inti", "むしろ問題は、開発と営業が別々に動いていたこと"],
+     ["一番響いた · それが一番大きい · 鍵になる", "menunjuk yang paling menentukan", "これが一番響きましたね"]
+    ]},
+    {"type": "kotak", "title": "Jebakan khas pembelajar Indonesia di N1", "items": [
+     "Memilih pilihan yang **kata-katanya persis** terdengar. Pilihan benar di N1 hampir selalu parafrase.",
+     "Menganggap fakta yang diakui (*確かに*, *もちろん*) sebagai alasan — itu pembuka sebelum dibelokkan."
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/jlpt-n1-prep/unit-09.mp3", "title": "問題1　課題理解", "lines": [
+     {"speaker": "Narrator", "text": "問題1。問題1では、まず質問を聞いてください。それから話を聞いて、問題用紙の1から4の中から、最もよいものを一つ選んでください。"},
+     {"text": "**1番**"},
+     {"speaker": "Narrator", "text": "会社で部長と女の人が話しています。女の人はこのあとまず何をしなければなりませんか。"},
+     {"speaker": "Man", "text": "来週の先方へのご提案の件、進み具合はどう？"},
+     {"speaker": "Woman", "text": "資料はほぼ仕上がっておりまして、あとは見積書の金額を最新の単価に直すだけです。英訳版も明日中に用意いたします。"},
+     {"speaker": "Man", "text": "英訳は、先方から不要だと連絡があったから、それはいいよ。それより、契約書の条項、法務部のチェックは済んでる？"},
+     {"speaker": "Woman", "text": "いえ、まだです。見積もりを直してから回そうかと存じまして。"},
+     {"speaker": "Man", "text": "法務は今週立て込んでいて、回答に三日はかかるらしいんだ。見積もりの金額が変わっても条項には影響しないから、法務のほうを先に動かしておいて。"},
+     {"speaker": "Woman", "text": "承知しました。日程も先方に改めて伺いましょうか。"},
+     {"speaker": "Man", "text": "いや、日程は先方の役員会に合わせてあるから、動かせないよ。"},
+     {"speaker": "Narrator", "text": "女の人はこのあとまず何をしなければなりませんか。"},
+     {"text": "**2番**"},
+     {"speaker": "Narrator", "text": "大学の研究室で、先生と男の学生が話しています。男の学生はこのあとまず何をしますか。"},
+     {"speaker": "Woman", "text": "来月からのインタビュー調査、準備は進んでる？"},
+     {"speaker": "Man", "text": "はい。協力者の方には来週ご連絡するつもりです。その前に倫理審査の申請書を、今日中に事務室に出そうと思っています。"},
+     {"speaker": "Woman", "text": "申請書には私の署名が要るでしょう。"},
+     {"speaker": "Man", "text": "はい、それで今お持ちしたんですが。"},
+     {"speaker": "Woman", "text": "ちょっと見せて。うーん、質問紙の項目が多すぎるね。これだと審査で協力者の負担が大きいって指摘されるよ。削ってから持ってきて。署名はそのあとでするから。"},
+     {"speaker": "Woman", "text": "それと、協力者への連絡は審査が通ってからね。"},
+     {"speaker": "Narrator", "text": "男の学生はこのあとまず何をしますか。"},
+     {"text": "**3番**"},
+     {"speaker": "Narrator", "text": "イベント会社の女の人が、取引先の男の人と電話で話しています。女の人はこのあとまず何をしなければなりませんか。"},
+     {"speaker": "Man", "text": "先日お伝えした参加人数ですが、申し込みが予想以上に伸びまして、百二十名を超えそうなんです。"},
+     {"speaker": "Woman", "text": "さようでございますか。定員は百五十名ですので、会場はそのままで問題ないかと存じます。椅子の追加と、資料の増刷が必要になりますね。"},
+     {"speaker": "Man", "text": "資料はデータで配ることにしましたので、印刷は結構です。"},
+     {"speaker": "Woman", "text": "かしこまりました。では、椅子のほうを手配いたします。"},
+     {"speaker": "Man", "text": "あ、それなんですが、椅子は会場の方が当日並べてくださるそうで、人数だけ前日までに伝えればいいそうです。"},
+     {"speaker": "Man", "text": "それより、登壇者のお一人からスライドがまだ届いていないんです。明日には揃えないと間に合わなくて。お手数ですが、そちらから一度ご連絡いただけますか。"},
+     {"speaker": "Woman", "text": "かしこまりました。早速ご連絡いたします。"},
+     {"speaker": "Narrator", "text": "女の人はこのあとまず何をしなければなりませんか。"},
+     {"text": "**4番**"},
+     {"speaker": "Narrator", "text": "会社で女の人と課長が、社内アンケートについて話しています。課長はこのあとまず何をしますか。"},
+     {"speaker": "Woman", "text": "課長、社内アンケートの集計、数値のほうは終わりました。グラフも作っておきました。"},
+     {"speaker": "Man", "text": "ありがとう。自由記述はどうなってる？"},
+     {"speaker": "Woman", "text": "三百件ほどありまして、まだ手つかずです。"},
+     {"speaker": "Man", "text": "じゃあ、それは僕が分類するよ。役員会議の資料に要約を一枚入れなきゃいけないから。あ、でも待って。回答率は全社で何パーセントだった？"},
+     {"speaker": "Woman", "text": "部署ごとの人数がわからないので、まだ出せていないんです。人事部に聞けばわかると思いますが。"},
+     {"speaker": "Man", "text": "役員は真っ先にそこを聞いてくるからなあ。回答率が低ければ、自由記述をどこまで重く見るかも変わってくる。分類の前に、そこをはっきりさせておこう。人事には僕から聞いてみるよ。"},
+     {"speaker": "Narrator", "text": "課長はこのあとまず何をしますか。"},
+     {"text": "**5番**"},
+     {"speaker": "Narrator", "text": "博物館で、職員が新しいボランティアに説明しています。ボランティアは、朝、最初に何をしなければなりませんか。"},
+     {"speaker": "Speaker", "text": "朝の作業の流れをご説明します。皆さんには九時に集合していただきます。以前は、まず受付で音声ガイドの充電を確認していただいていたのですが、今月から音声ガイドはスマートフォンのアプリに切り替わりましたので、その作業はなくなりました。代わりに最初にお願いしたいのが、各展示室の温度と湿度の記録です。特別展の古い掛け軸は湿度に弱いので、開館前に必ず確認してください。収蔵庫の作業は学芸員が行いますので、皆さんが鍵を借りる必要はありません。来館者アンケートの回収は、閉館後にお願いします。"},
+     {"speaker": "Narrator", "text": "ボランティアは、朝、最初に何をしなければなりませんか。"}
+    ]},
+    {"type": "transkrip", "title": "問題2　ポイント理解", "lines": [
+     {"speaker": "Narrator", "text": "問題2。問題2では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、問題用紙の1から4の中から、最もよいものを一つ選んでください。"},
+     {"text": "**1番**"},
+     {"speaker": "Narrator", "text": "男の人と女の人が話しています。女の人が転職を決めた一番の理由は何ですか。"},
+     {"speaker": "Man", "text": "聞いたよ、来月で辞めるんだって？やっぱり条件がいいの？"},
+     {"speaker": "Woman", "text": "まあ、年収は多少上がるけど、正直、誤差の範囲かな。"},
+     {"speaker": "Man", "text": "じゃあ、前から言ってた海外勤務？"},
+     {"speaker": "Woman", "text": "向こうにも海外拠点はあるけど、当面は国内なの。今の会社だと、データ分析の案件でも、結局は上が決めた方針をなぞるだけでしょう。新しいところは、分析の設計から提案まで任せてもらえるんだって。それが一番大きいかな。"},
+     {"speaker": "Man", "text": "通勤は？"},
+     {"speaker": "Woman", "text": "むしろ遠くなるの。でも、それを差し引いても、ね。"},
+     {"speaker": "Narrator", "text": "女の人が転職を決めた一番の理由は何ですか。"},
+     {"text": "**2番**"},
+     {"speaker": "Narrator", "text": "テレビで、アナウンサーが会社の社長にインタビューしています。社長は、新製品の発売が遅れた最大の原因は何だと言っていますか。"},
+     {"speaker": "Woman", "text": "新製品の発売が半年遅れたことについて、部品不足が原因だと報じられていますが。"},
+     {"speaker": "Man", "text": "確かに一時期、部品の入荷は滞りました。ただ、それは二か月ほどで解消しているんです。"},
+     {"speaker": "Woman", "text": "では、人手の問題でしょうか。"},
+     {"speaker": "Man", "text": "技術者は足りていました。むしろ問題は、開発と営業がそれぞれ別々に動いていたことです。お客様の要望が開発に届くのが遅く、試作品ができるたびに仕様を変えることになった。これが一番響きましたね。"},
+     {"speaker": "Narrator", "text": "社長は、新製品の発売が遅れた最大の原因は何だと言っていますか。"},
+     {"text": "**3番**"},
+     {"speaker": "Narrator", "text": "大学の講義で先生が話しています。先生は、この実験で最も重要な発見は何だと言っていますか。"},
+     {"speaker": "Speaker", "text": "今日は学習と睡眠の関係を調べた実験を紹介します。睡眠不足が集中力を下げることや、昼寝で午後の作業効率が上がることは、すでに多くの研究で示されていますので、ここでは繰り返しません。この実験が注目されたのは、学習した直後に二十分ほど眠ったグループが、同じ時間起きていたグループよりも、翌日のテストで明らかに高い得点を取った点です。しかも、夜の睡眠時間には両グループで差がありませんでした。つまり、長く眠ればいいということではなく、学んだ直後のわずかな眠りが、記憶を固めるうえで鍵になる、というわけです。"},
+     {"speaker": "Narrator", "text": "先生は、この実験で最も重要な発見は何だと言っていますか。"},
+     {"text": "**4番**"},
+     {"speaker": "Narrator", "text": "書店で、男の人と店主の女の人が話しています。女の人は、どうして店の閉店時間を早めましたか。"},
+     {"speaker": "Man", "text": "閉店、八時に早めたんですね。夜のお客さん、減っちゃいました？"},
+     {"speaker": "Woman", "text": "それが、夜もそこそこ来てくださるんですよ。"},
+     {"speaker": "Man", "text": "じゃあ、人を雇う余裕がないとか。"},
+     {"speaker": "Woman", "text": "アルバイトの子は今もいますし、人件費はたいして変わらないんです。実はね、朝七時から店を開けて、出勤前の方向けに読書会を始めたんです。そのぶん閉めるのを早めないと、私の体がもたなくて。"},
+     {"speaker": "Narrator", "text": "女の人は、どうして店の閉店時間を早めましたか。"},
+     {"text": "**5番**"},
+     {"speaker": "Narrator", "text": "ラジオで建築家が話しています。この建築家が、設計で最も大切にしていることは何ですか。"},
+     {"speaker": "Speaker", "text": "よく、地元の木を使うことにこだわっていらっしゃるんですか、と聞かれます。もちろん使える場合は使いますが、それ自体が目的ではありません。周りの景観との調和や、省エネルギーも当然考えます。ただ、私が設計のたびに最初に自分に問うのは、この家が二十年後、三十年後にも、住む人の役に立っているか、ということなんです。子どもが生まれ、独立し、親を引き取ることもある。そのたびに壁を動かしたり、部屋を分けたりできるようにしておくんです。"},
+     {"speaker": "Narrator", "text": "この建築家が、設計で最も大切にしていることは何ですか。"}
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri & menilai diri",
+   "blocks": [
+    {"type": "list", "items": [
+     "Putar ulang 問題1 1番 dan 3番; tulis daftar tugasnya dengan tanda ✓ × ↑ ↓, lalu bandingkan dengan pembahasan.",
+     "Untuk tiap soal 問題2, tulis kalimat penanda yang mengangkat alasan utama (*それが一番大きい*, *鍵になる*), lalu latih *shadowing* pada kalimat itu.",
+     "Buat dialog kantor pendek berkeigo dengan satu tugas yang dibatalkan dan satu yang didahulukan dengan *先に*."
+    ]},
+    {"type": "kotak", "title": "Model dialog untuk tugas ketiga", "items": [
+     "部下：会議の資料、人数分お刷りしておきましょうか。 上司：今回はタブレットで共有するから、それには及ばないよ。それより、先方の出席者、確定してる？ 部下：いえ、まだです。 上司：じゃあ、先にそっちを確認しておいて。座席表はそのあとでいいから。 部下：承知いたしました。"
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題1　まず質問を聞いてください。それから話を聞いて、1から4の中から、最もよいものを一つ選びなさい。 — Artinya: dengarkan pertanyaannya dulu, lalu percakapannya, dan pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "1番　(1) 見積書の金額を修正する (2) 先方に日程の変更を打診する (3) 法務部に契約書の確認を依頼する (4) 提案資料の英訳版を作る ____",
+    "2番　(1) 事務室に申請書を提出する (2) 協力者に連絡をとる (3) 先生に署名をもらう (4) 質問紙の項目を減らす ____",
+    "3番　(1) 会場に追加の椅子を手配する (2) 登壇者にスライドの送付を頼む (3) 参加者に会場の変更を知らせる (4) 配布資料を増刷する ____",
+    "4番　(1) 人事部に回答率を問い合わせる (2) 自由記述の回答を分類する (3) 集計結果をグラフにする (4) 役員会議の資料に要約を載せる ____",
+    "5番　(1) 受付で音声ガイドを充電する (2) 展示室の温度と湿度を記録する (3) 収蔵庫の鍵を借りる (4) 来館者アンケートを回収する ____"
+   ]
+  },
+  {
+   "prompt": "問題2　まず質問を聞いてください。そのあと選択肢を読んでください。それから話を聞いて、1から4の中から、最もよいものを一つ選びなさい。 — Artinya: dengarkan pertanyaannya, baca pilihannya, lalu dengarkan percakapannya dan pilih satu jawaban yang paling tepat dari 1–4.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "1番　(1) 給与が上がるから (2) 海外で働けるから (3) 仕事の進め方を任されるから (4) 通勤が楽になるから ____",
+    "2番　(1) 部品の調達が滞ったこと (2) 開発部門と営業部門の連携が欠けていたこと (3) 安全基準が厳しくなったこと (4) 技術者が不足していたこと ____",
+    "3番　(1) 学習直後の短い睡眠が記憶の定着を助けること (2) 昼寝が午後の作業効率を高めること (3) 睡眠時間が長いほど記憶が定着すること (4) 睡眠不足が集中力を下げること ____",
+    "4番　(1) 夜の客が減ったから (2) 人件費を抑えたいから (3) 近所から苦情が出たから (4) 朝に読書会を開くようになったから ____",
+    "5番　(1) 地元の木材を使うこと (2) 住む人の暮らしの変化に対応できること (3) 周りの景観と調和させること (4) エネルギーの消費を抑えること ____"
+   ]
+  },
+  {
+   "prompt": "次の発言を聞いたとき、聞き手はどう理解すればよいですか。最もよいものを一つ選びなさい。 — Artinya: kalau mendengar ucapan berikut, bagaimana pendengar sebaiknya memahaminya? Pilih satu yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "「その件につきましては、社内で検討させていただいたうえで、改めてご連絡いたします。」 Maksud pembicara: (1) langsung menyetujui (2) menolak dengan tegas (3) belum memutuskan, akan dibahas dulu (4) meminta lawan bicara yang memutuskan ____",
+    "「お手すきの際に、こちらの資料にお目通しいただけますと幸いです。」 Tugas membaca dokumen: (1) harus selesai hari ini juga (2) dikerjakan saat ada waktu luang (3) tidak perlu dikerjakan (4) diserahkan ke orang lain ____",
+    "「見積もりはもう先方に出しちゃったんだよね。だから、そっちは触らなくていいから。」 Tugas merevisi penawaran harga: (1) dicoret, tidak perlu (2) dikerjakan paling dulu (3) dikerjakan sesudah tugas lain (4) dikerjakan bersama ____",
+    "「会場の手配も大事だけど、何はさておき、講師の先生に日程を確定していただかないと。」 Yang harus dikerjakan paling dulu: (1) mengirim undangan (2) memesan tempat (3) membuat materi (4) memastikan jadwal dengan pembicara ____",
+    "「価格が決め手になったわけではないんです。むしろ、アフターサービスの手厚さですね。」 Alasan utama memilih produk itu: (1) harganya (2) desainnya (3) layanan purnajualnya (4) harga dan layanan sama pentingnya ____",
+    "「ご提案自体には異論はございません。ただ、時期については再考の余地があるかと。」 Sikap pembicara: (1) setuju isinya, tapi mempersoalkan waktunya (2) menolak usulan seluruhnya (3) setuju penuh tanpa syarat (4) meminta usulan diganti ____"
+   ]
+  }
+ ],
+ "answers": [
+  "3 — 4 — 2 — 1 — 2",
+  "3 — 2 — 1 — 4 — 2",
+  "3 — 2 — 1 — 4 — 3 — 1"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 · 問題1 課題理解"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1番", "3", "*法務のほうを先に動かしておいて* — alasannya waktu: *回答に三日はかかる*. (1) masih harus dikerjakan, tapi turun karena *条項には影響しない*; (4) dibatalkan: *先方から不要だと連絡があった*; (2) ditolak: *日程は…動かせない*."],
+     ["2番", "4", "*削ってから持ってきて。署名はそのあとでする* → urutan: kurangi item → tanda tangan → serahkan → hubungi responden. (1) rencana awal si mahasiswa yang tersalip; (3) menunggu revisi; (2) *審査が通ってから*."],
+     ["3番", "2", "*それより…お手数ですが、そちらから一度ご連絡いただけますか* dengan tenggat *明日には揃えないと*. (4) dibatalkan: *印刷は結構です*; (1) dikerjakan pihak gedung, cukup kabari *前日までに*; (3) tempat tidak berubah: *会場はそのままで問題ない*."],
+     ["4番", "1", "Yang ditanya **課長**: *分類の前に、そこをはっきりさせておこう。人事には僕から聞いてみる*. (2) sesudahnya; (3) sudah beres: *グラフも作っておきました*; (4) tahap terakhir."],
+     ["5番", "2", "*代わりに最初にお願いしたいのが、各展示室の温度と湿度の記録*. (1) sudah dihapus: *その作業はなくなりました*; (3) *鍵を借りる必要はありません*; (4) *閉館後に*."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 · 問題2 ポイント理解"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1番", "3", "*分析の設計から提案まで任せてもらえる…それが一番大きい* — diparafrasekan menjadi *仕事の進め方を任される*. (1) dikecilkan: *誤差の範囲*; (2) *当面は国内*; (4) terbalik: *むしろ遠くなる*."],
+     ["2番", "2", "*むしろ問題は、開発と営業がそれぞれ別々に動いていたこと…これが一番響きました*. (1) diakui (*確かに*) lalu disingkirkan: *二か月ほどで解消*; (4) *技術者は足りていました*; (3) tak disebut."],
+     ["3番", "1", "*学んだ直後のわずかな眠りが、記憶を固めるうえで鍵になる*. (2) dan (4) disebut sebagai temuan lama: *ここでは繰り返しません*; (3) dibantah: *長く眠ればいいということではなく*."],
+     ["4番", "4", "*実はね、朝七時から店を開けて…読書会を始めた…体がもたなくて*. (1) dibantah: *夜もそこそこ来てくださる*; (2) *人件費はたいして変わらない*; (3) tak disebut."],
+     ["5番", "2", "*二十年後、三十年後にも住む人の役に立っているか*. (1) *それ自体が目的ではありません*; (3) dan (4) *当然考えます* — dipertimbangkan, tapi yang utama datang sesudah *ただ*."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 · ungkapan kantor"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3", "*検討させていただいたうえで、改めてご連絡* = keputusan ditunda sampai dibahas. (2) terlalu keras; yang **diucapkan** adalah belum memutuskan."],
+     ["2", "2", "*お手すきの際に* = saat senggang. (1) terbalik — tidak ada desakan waktu."],
+     ["3", "1", "*触らなくていい* = jangan diutak-atik, karena sudah dikirim: *もう先方に出しちゃった*."],
+     ["4", "4", "*何はさておき* = di atas segalanya, yang pertama. (2) diakui penting (*も大事だけど*) tapi bukan yang pertama."],
+     ["5", "3", "*〜わけではない* menolak harga; *むしろ* mengangkat *アフターサービスの手厚さ*. (1) yang dibantah; (4) tidak setara."],
+     ["6", "1", "*提案自体には異論はございません* (setuju isi) + *時期については再考の余地* (waktu perlu dipikir ulang). (2) dan (4) terlalu jauh."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Di 問題1 N1, ralat jarang diumumkan: informasi baru seperti *不要だと連絡があった* diam-diam mencoret pilihan. Dengarkan **siapa** mengerjakan dan **kapan**.",
+     "Di 問題2, alasan yang diakui dengan *確かに*, *もちろん*, atau dikecilkan dengan *誤差の範囲*, *それ自体が目的ではない* adalah bahan pengecoh. Jawabannya datang sesudah *むしろ*, *ただ*, *実は*.",
+     "Pilihan benar biasanya parafrase; pilihan yang memakai kata persis dari audio patut dicurigai."
+    ]}
+   ]
+  }
+ ]
+}

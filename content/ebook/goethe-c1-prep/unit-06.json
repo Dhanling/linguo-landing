@@ -1,0 +1,215 @@
+{
+ "jenis": "testprep",
+ "skill": "HÖREN · TEIL 2",
+ "title": "Hören Teil 2: wawancara pakar — stimmt, stimmt nicht, atau tidak disebut?",
+ "title_target": "Ein Radiointerview verstehen: stimmt · stimmt nicht · dazu wird nichts gesagt",
+ "goal": "Memahami wawancara radio dengan seorang pakar sampai ke detail, dan dengan tegas membedakan pernyataan yang dibantah oleh audio dari pernyataan yang sama sekali tidak dibicarakan.",
+ "bekal": [
+  "menerapkan uji tiga langkah untuk pilihan **c** (*dazu wird nichts gesagt*) sehingga tidak tertukar dengan **b** (*stimmt nicht*)",
+  "menangkap tingkat kepastian pakar: *eindeutig* vs. *deutet darauf hin* vs. *das würde ich vorsichtig formulieren*",
+  "memanfaatkan dua kali putar: putaran pertama untuk yang yakin, putaran kedua khusus untuk soal yang masih ragu"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal: satu wawancara, sembilan pernyataan, tiga pilihan",
+   "blocks": [
+    {"type": "p", "text": "**Teil 2 (soal 7–15)** adalah bagian dengan soal terbanyak di Hören: **9 dari 30 soal**. Kamu mendengar wawancara radio — seorang moderator bertanya, seorang pakar dari bidang seni, budaya, politik, atau sains menjawab. Panjangnya kira-kira 620 kata, registernya objektif, dan audio diputar **dua kali**. Sebelum audio ada **60 detik** untuk membaca soal."},
+    {"type": "tabel", "head": ["Pilihan", "Artinya", "Kapan dipilih"], "rows": [
+     ["**a** stimmt", "benar", "audio menyatakan hal yang sama (biasanya dengan kata lain)"],
+     ["**b** stimmt nicht", "salah", "audio menyatakan hal yang BERTENTANGAN dengan pernyataan"],
+     ["**c** dazu wird nichts gesagt", "tidak dibicarakan", "audio tidak memberi informasi untuk memutuskan benar atau salah"]
+    ]},
+    {"type": "p", "text": "Ketiga pilihan sama untuk kesembilan soal. Urutan soal mengikuti urutan wawancara. Karena audio diputar dua kali, bagian ini terasa \"lebih ramah\" — tapi justru di sinilah banyak peserta kehilangan poin, karena mereka memilih *stimmt nicht* untuk hal yang sebenarnya tidak disebut, atau *stimmt* untuk hal yang hanya \"masuk akal\"."},
+    {"type": "kotak", "title": "Kenapa pilihan c paling menjebak", "items": [
+     "Pernyataan **c** hampir selalu memakai topik yang memang dibahas. Contoh: pakar membicarakan studinya — pernyataan berbunyi \"Die Studie wurde vom Ministerium finanziert\". Topiknya ada (studi), tapi informasi pendanaan tidak pernah muncul → **c**.",
+     "Pernyataan **b** menuntut audio yang membantah secara jelas. Kalau pakar berkata \"Das hat es früher kaum gegeben\" dan pernyataan berbunyi \"Das war früher üblich\", itu bantahan → **b**."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: uji tiga langkah dan dua putaran",
+   "blocks": [
+    {"type": "list", "items": [
+     "**60 detik membaca:** garis bawahi bagian pernyataan yang bisa \"dibalik\" — angka, kata pengukur (*vor allem*, *ausschließlich*, *im Durchschnitt*), kata kepastian (*erwiesen*, *vermutlich*), dan pelaku (*laut Frau X*, *Eltern*).",
+     "**Putaran pertama:** isi hanya yang yakin (biasanya a dan b yang jelas). Untuk yang lain, tulis kata pendek dari audio di samping nomor (*kein Geld erwähnt?*).",
+     "**Putaran kedua:** fokus pada soal kosong. Terapkan uji tiga langkah di bawah.",
+     "**Jangan memakai pengetahuan umum.** Kalau sesuatu benar di dunia nyata tapi tidak dikatakan di audio, jawabannya tetap **c**."
+    ]},
+    {"type": "tabel", "head": ["Langkah", "Pertanyaan", "Hasil"], "rows": [
+     ["1", "Apakah topik pernyataan ini dibicarakan di audio?", "tidak → **c**; ya → langkah 2"],
+     ["2", "Apakah audio memberi informasi tentang BAGIAN yang bisa dibalik (angka, pelaku, kepastian, tujuan)?", "tidak → **c**; ya → langkah 3"],
+     ["3", "Apakah informasi itu sama atau berlawanan dengan pernyataan?", "sama → **a**; berlawanan → **b**"]
+    ]},
+    {"type": "transkrip", "title": "Cuplikan: satu topik, tiga jawaban berbeda", "lines": [
+     {"speaker": "Woman", "text": "Wir haben die Ausstellung mit Unterstützung der Stadt aufgebaut. Inzwischen kommen jährlich rund dreißigtausend Besucher, deutlich mehr als erwartet."}
+    ]},
+    {"type": "tabel", "head": ["Pernyataan", "Jawaban", "Kenapa"], "rows": [
+     ["Die Ausstellung ist erfolgreicher als geplant.", "a", "*deutlich mehr als erwartet* = lebih sukses dari rencana."],
+     ["Die Besucherzahlen blieben hinter den Erwartungen zurück.", "b", "Berlawanan dengan *deutlich mehr als erwartet*."],
+     ["Die Stadt finanziert die Ausstellung bis heute.", "c", "Hanya disebut dukungan kota saat membangun (*aufgebaut*). Tentang sekarang tidak ada informasi."]
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah: kepastian dan suara orang lain",
+   "blocks": [
+    {"type": "p", "text": "Pakar C1 jarang berbicara hitam-putih. Ia membedakan hasil studinya, dugaan, dan pendapat orang lain. Pernyataan soal sering menggeser tingkat kepastian ini: audio berkata \"ada petunjuk\", soal berkata \"sudah terbukti\" → **b**."},
+    {"type": "tabel", "head": ["Ungkapan di audio", "Tingkat kepastian", "Pernyataan yang menjadi b"], "rows": [
+     ["*Unsere Daten zeigen eindeutig …* · *Daran besteht kein Zweifel.*", "pasti", "*Es ist noch unklar, ob …*"],
+     ["*Manches deutet darauf hin …* · *Das dürfte …* · *Ich würde das vorsichtig formulieren.*", "dugaan", "*Es ist erwiesen, dass …* · *Sie ist überzeugt, dass …*"],
+     ["*Viele Eltern fürchten …* · *Manche Vereine fordern …* · *Laut Ministerium soll …*", "pendapat orang lain", "*Frau X fordert …* (kalau pakar sendiri tidak setuju)"],
+     ["*Ich halte nichts davon, …* · *Davon bin ich nicht überzeugt.*", "menolak", "*Frau X unterstützt …*"]
+    ]},
+    {"type": "kotak", "title": "Jawaban *Jein* dan *Ja, aber …*", "items": [
+     "Pakar suka membuka dengan *Jein* (ya dan tidak) atau *Das stimmt nur zum Teil*. Pernyataan soal biasanya mengambil SALAH SATU sisi. Dengarkan sisi mana yang menurut pakar lebih penting — biasanya yang sesudah *aber* atau *doch*.",
+     "*Die Zahl ist zurückgegangen, aber das Bild ist schief.* → Pernyataan \"Dialekte sterben aus\" = **b**, karena pakar justru mengoreksi kesan itu."
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan latihan",
+   "blocks": [
+    {"type": "p", "text": "Latihan 1 adalah Teil 2 lengkap. Baca soal 7–15 selama **60 detik**, putar audio **dua kali** (di tes juga dua kali), lalu jawab. Latihan 2 dan 3 tanpa audio: melatih uji tiga langkah dan membaca tingkat kepastian."},
+    {"type": "kotak", "title": "Situasi", "items": [
+     "Sie hören ein Radiointerview in der Sendung „Wissen am Mittag“. Der Moderator spricht mit der Sprachwissenschaftlerin Prof. Dr. Katrin Wendt über das Thema „Stirbt der Dialekt aus?“."
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/goethe-c1-prep/unit-06.mp3", "title": "Hören Teil 2: Stirbt der Dialekt aus?", "lines": [
+     {"speaker": "Man", "text": "Herzlich willkommen bei „Wissen am Mittag“. Unser Thema heute: Stirbt der Dialekt aus? Bei mir im Studio ist Prof. Dr. Katrin Wendt, Sprachwissenschaftlerin in Regensburg. Frau Wendt, man hört oft, junge Leute sprächen kaum noch Dialekt. Stimmt das?"},
+     {"speaker": "Woman", "text": "Jein. Wenn man nur zählt, wie viele Menschen im Alltag noch einen echten Ortsdialekt sprechen, dann ist die Zahl in Deutschland tatsächlich deutlich zurückgegangen, vor allem im Norden, wo das Plattdeutsche in vielen Familien nicht mehr weitergegeben wurde. Aber das Bild ist schief. Dialekte verschwinden nicht einfach, sie verändern sich. Es entstehen regionale Umgangssprachen: Man hört weiterhin, woher jemand kommt, auch wenn er kein reines Bairisch mehr spricht."},
+     {"speaker": "Man", "text": "In der Schweiz sieht das anders aus, oder?"},
+     {"speaker": "Woman", "text": "Völlig anders. In der Deutschschweiz spricht praktisch jeder im Alltag Dialekt, vom Bankdirektor bis zur Schülerin. Hochdeutsch ist dort vor allem Schriftsprache. Bemerkenswert ist, dass Jugendliche inzwischen sogar ihre Kurznachrichten im Dialekt schreiben. Das hat es früher kaum gegeben."},
+     {"speaker": "Man", "text": "Sie haben gerade eine Studie abgeschlossen. Worum ging es dabei?"},
+     {"speaker": "Woman", "text": "Wir haben drei Jahre lang Schülerinnen und Schüler in vier Regionen begleitet, in Oberbayern, in Schwaben, im Ruhrgebiet und in Vorpommern, und aufgezeichnet, wie sie auf dem Schulhof, im Unterricht und in Chats sprechen. Das wichtigste Ergebnis: Die Jugendlichen wechseln sehr bewusst. Im Unterricht sprechen sie Hochdeutsch, mit Freunden regional gefärbt. Sie beherrschen also mehrere Register, und das ist eine Fähigkeit, keine Schwäche."},
+     {"speaker": "Man", "text": "Viele Eltern fürchten allerdings, Dialekt schade den Schulnoten."},
+     {"speaker": "Woman", "text": "Diese Sorge ist weit verbreitet, aber unsere Daten stützen sie nicht. Kinder, die zu Hause Dialekt sprechen, schneiden in Diktaten nicht schlechter ab als andere. Manche Untersuchungen deuten sogar darauf hin, dass der ständige Wechsel zwischen Dialekt und Standardsprache das Sprachbewusstsein schärft, ähnlich wie bei zweisprachig aufwachsenden Kindern. Das würde ich aber vorsichtig formulieren. Dafür fehlen noch große Langzeitstudien."},
+     {"speaker": "Man", "text": "Gibt es auch Nachteile, etwa bei Bewerbungen?"},
+     {"speaker": "Woman", "text": "Leider ja. Es gibt Experimente, in denen dieselbe Person einen Text einmal mit und einmal ohne regionalen Akzent vorliest. Mit sächsischem Akzent wird sie im Schnitt als weniger kompetent eingeschätzt, und das bei identischem Inhalt. Das sagt mehr über die Zuhörer als über die Sprecher, aber es hat reale Folgen."},
+     {"speaker": "Man", "text": "Sollte die Schule Dialekte also gezielt fördern?"},
+     {"speaker": "Woman", "text": "Ich halte nichts davon, Dialekt als eigenes Schulfach einzuführen, wie es manche Heimatvereine fordern. Dialekt lebt vom Alltag, nicht vom Lehrplan. Aber Lehrkräfte sollten Dialekt nicht als falsches Deutsch abwerten. Wenn ein Kind sagt „Ich bin gesessen“, dann ist das in Süddeutschland völlig korrekt, nur eben nicht im Standard. Das kann man im Unterricht wunderbar besprechen."},
+     {"speaker": "Man", "text": "Und wie ist es bei Zugewanderten? Lernen sie auch Dialekt?"},
+     {"speaker": "Woman", "text": "Mehr, als man denkt. Kinder, die in Stuttgart aufwachsen, übernehmen schwäbische Merkmale oft schneller als ihre Eltern. Für Erwachsene, die Deutsch lernen, kann Dialekt dagegen eine echte Hürde sein. Im Kurs lernt man Hochdeutsch, und dann versteht man die Kollegin in der Kantine nicht. Mein Rat: nicht verzweifeln, sondern freundlich bitten, Hochdeutsch zu sprechen. Die meisten Dialektsprecher wechseln gern."},
+     {"speaker": "Man", "text": "Welche Rolle spielen eigentlich die Medien und die sozialen Netzwerke?"},
+     {"speaker": "Woman", "text": "Eine größere, als viele glauben. Früher hat das Fernsehen das Hochdeutsche in jedes Wohnzimmer gebracht und damit zum Rückgang der Dialekte beigetragen. Heute ist es beinahe umgekehrt: Auf Videoplattformen sind Dialektsprecherinnen und -sprecher plötzlich sichtbar, manche haben Hunderttausende Follower. Für Jugendliche wird Dialekt dadurch wieder zu etwas Coolem, zu etwas, das die eigene Herkunft zeigt."},
+     {"speaker": "Man", "text": "Zum Schluss: Werden wir in fünfzig Jahren noch Dialekte hören?"},
+     {"speaker": "Woman", "text": "Ganz sicher, nur andere als heute. Was mir eher Sorgen macht, ist der Verlust kleiner Mundarten, die nur noch in wenigen Dörfern gesprochen werden. Wenn die letzten Sprecherinnen und Sprecher sterben, geht ein Stück Wissen verloren, etwa Wörter für alte Werkzeuge, Pflanzen oder das Wetter. Deshalb nehmen wir in einem neuen Projekt gerade ältere Menschen auf, die diese Mundarten noch sprechen."},
+     {"speaker": "Man", "text": "Frau Wendt, vielen Dank für das Gespräch."}
+    ]}
+   ]
+  },
+  {
+   "title": "Menilai diri & tugas tambahan",
+   "blocks": [
+    {"type": "tabel", "head": ["Kesalahan", "Penyebab umum", "Yang dilatih"], "rows": [
+     ["Memilih b padahal c", "Menganggap \"tidak disebut\" = \"salah\"", "Uji tiga langkah: apakah ada informasi tentang bagian yang bisa dibalik?"],
+     ["Memilih a padahal c", "Mengisi dengan pengetahuan umum atau logika", "Hanya audio yang berlaku"],
+     ["Memilih a padahal b karena kepastian", "Tidak menangkap *vorsichtig*, *deutet darauf hin*", "Tandai kata kepastian di soal (*erwiesen*, *sicher*)"],
+     ["Menukar pendapat pakar dengan pendapat yang ia kutip", "Tidak memperhatikan *viele Eltern fürchten*, *manche fordern*", "Siapa pemilik pendapat? Pakar atau orang lain?"]
+    ]},
+    {"type": "kotak", "title": "Tugas menulis singkat (menyambung ke Schreiben Teil 1)", "items": [
+     "Tulis 80–100 kata: *Sollte Dialekt in der Schule eine größere Rolle spielen? Beziehen Sie sich auf mindestens ein Argument von Frau Wendt.* Pakai satu ungkapan kepastian dan satu ungkapan dugaan dari tabel di atas.",
+     "Model jawaban ada di pembahasan."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "Hören Teil 2, Aufgaben 7–15. Sie hören das Interview zweimal. Wählen Sie: a = stimmt, b = stimmt nicht, c = dazu wird nichts gesagt. — Artinya: wawancara diputar dua kali. Pilih: a = benar, b = salah, c = tidak dibicarakan.",
+   "tipe": "isian",
+   "pilihan": ["a", "b", "c"],
+   "items": [
+    "7. Laut Frau Wendt verschwinden Dialekte nicht, sondern wandeln sich. ____",
+    "8. In der Deutschschweiz sprechen vor allem ältere Menschen Dialekt. ____",
+    "9. Frau Wendts Studie wurde von einem Bundesministerium finanziert. ____",
+    "10. Die Jugendlichen in der Studie passen ihre Sprechweise der Situation an. ____",
+    "11. Kinder, die Dialekt sprechen, machen in Diktaten mehr Fehler. ____",
+    "12. Frau Wendt hält es für erwiesen, dass Dialekt das Sprachbewusstsein stärkt. ____",
+    "13. Menschen mit sächsischem Akzent verdienen im Durchschnitt weniger. ____",
+    "14. Frau Wendt rät Deutschlernenden, bei Verständnisproblemen um Hochdeutsch zu bitten. ____",
+    "15. Frau Wendt will ein Wörterbuch bedrohter Mundarten veröffentlichen. ____"
+   ]
+  },
+  {
+   "prompt": "Textstelle und Aussage. Lesen Sie das Zitat. Wählen Sie: a = stimmt, b = stimmt nicht, c = dazu wird nichts gesagt. — Artinya: baca kutipan, lalu putuskan apakah pernyataan sesudahnya benar (a), salah (b), atau tidak dibicarakan (c).",
+   "tipe": "isian",
+   "pilihan": ["a", "b", "c"],
+   "items": [
+    "„Die Zahl der Mitglieder hat sich seit 2015 fast verdoppelt.“ — Aussage: Die Mitgliederzahl ist nur leicht gestiegen. ____",
+    "„Wir haben das Projekt mit Mitteln der Stadt begonnen.“ — Aussage: Die Stadt finanziert das Projekt bis heute. ____",
+    "„Ich würde das nicht überbewerten, die Stichprobe war klein.“ — Aussage: Der Forscher betrachtet sein Ergebnis mit Vorsicht. ____",
+    "„Natürlich gab es Kritik von Anwohnern, aber die meisten sind inzwischen begeistert.“ — Aussage: Die Anwohner lehnen das Projekt mehrheitlich ab. ____",
+    "„Das Buch erscheint im kommenden Frühjahr.“ — Aussage: Das Buch wird bereits ins Englische übersetzt. ____",
+    "„Ohne meine Doktorandinnen wäre diese Arbeit nicht möglich gewesen.“ — Aussage: Die Forscherin betont den Beitrag anderer. ____"
+   ]
+  },
+  {
+   "prompt": "Wie sicher ist die Aussage? Wählen Sie: a = die Person ist sicher, b = die Person vermutet nur, c = die Person gibt die Meinung anderer wieder. — Artinya: seberapa pasti pernyataan ini? a = yakin, b = hanya menduga, c = mengutip pendapat orang lain.",
+   "tipe": "isian",
+   "pilihan": ["a", "b", "c"],
+   "items": [
+    "„Unsere Daten zeigen eindeutig, dass die Zahl gesunken ist.“ ____",
+    "„Manches deutet darauf hin, dass sich die Lage bessert.“ ____",
+    "„Einige Verbände behaupten, die Reform komme zu spät.“ ____",
+    "„Es dürfte sich um einen Einzelfall handeln.“ ____",
+    "„Laut Ministerium sollen die Mittel im nächsten Jahr steigen.“ ____",
+    "„Daran besteht für mich kein Zweifel.“ ____"
+   ]
+  }
+ ],
+ "answers": [
+  "a — b — c — a — b — b — c — a — c",
+  "b — c — a — b — c — a",
+  "a — b — c — b — c — a"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 · Hören Teil 2"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["7", "a", "*Dialekte verschwinden nicht einfach, sie verändern sich.* *wandeln sich* = *verändern sich*. Pengecoh: angka penutur memang *deutlich zurückgegangen*, tapi pakar mengoreksi kesan \"mati\"."],
+     ["8", "b", "*praktisch jeder im Alltag … vom Bankdirektor bis zur Schülerin* — semua usia, bahkan remaja menulis pesan dalam dialek. Bertentangan dengan *vor allem ältere Menschen*."],
+     ["9", "c", "Studinya dibahas (tiga tahun, empat wilayah), tapi siapa yang membiayai tidak pernah disebut. Langkah 2 gagal → c."],
+     ["10", "a", "*Die Jugendlichen wechseln sehr bewusst. Im Unterricht … Hochdeutsch, mit Freunden regional gefärbt.*"],
+     ["11", "b", "*Kinder, die zu Hause Dialekt sprechen, schneiden in Diktaten nicht schlechter ab.* Yang khawatir adalah orang tua (*Viele Eltern fürchten*) — pendapat yang dibantah pakar."],
+     ["12", "b", "*Das würde ich aber vorsichtig formulieren. Dafür fehlen noch große Langzeitstudien.* = belum terbukti. *erwiesen* bertentangan dengan sikap hati-hati ini."],
+     ["13", "c", "Yang dibahas: dinilai *weniger kompetent*. Penghasilan tidak disebut. Topiknya (diskriminasi aksen) ada, tapi informasi gaji tidak ada → c, bukan a."],
+     ["14", "a", "*Mein Rat: … freundlich bitten, Hochdeutsch zu sprechen.*"],
+     ["15", "c", "Proyek barunya adalah merekam penutur tua (*nehmen … ältere Menschen auf*). Kamus tidak disebut. Pengecoh khas: topik sama, produk lain."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 · Kutipan dan pernyataan"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "b", "*fast verdoppelt* (hampir dua kali lipat) ≠ *nur leicht gestiegen*."],
+     ["2", "c", "Hanya awal proyek (*begonnen*). Tentang sekarang tidak ada informasi."],
+     ["3", "a", "*nicht überbewerten* + *die Stichprobe war klein* = hati-hati."],
+     ["4", "b", "*die meisten sind inzwischen begeistert* bertentangan dengan *mehrheitlich ab*."],
+     ["5", "c", "Tanggal terbit disebut, terjemahan tidak."],
+     ["6", "a", "*Ohne meine Doktorandinnen … nicht möglich* = menekankan kontribusi orang lain."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 · Tingkat kepastian"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "a", "*eindeutig zeigen* = pasti."],
+     ["2", "b", "*deutet darauf hin* = ada petunjuk, belum pasti."],
+     ["3", "c", "*Einige Verbände behaupten* + Konjunktiv I *komme* = mengutip pihak lain, menjaga jarak."],
+     ["4", "b", "*dürfte* (Konjunktiv II dari *dürfen*) = dugaan kuat."],
+     ["5", "c", "*Laut Ministerium* + *sollen* = menurut sumber lain."],
+     ["6", "a", "*kein Zweifel* = yakin."]
+    ]},
+    {"type": "kotak", "title": "Model jawaban tugas menulis (± 95 kata)", "items": [
+     "*Meiner Ansicht nach sollte Dialekt in der Schule durchaus eine Rolle spielen, allerdings nicht als eigenes Fach. Frau Wendt weist überzeugend darauf hin, dass Jugendliche bewusst zwischen Dialekt und Hochdeutsch wechseln und damit mehrere Register beherrschen. Ihre Daten zeigen eindeutig, dass Dialekt den Noten nicht schadet. Manches deutet sogar darauf hin, dass er das Sprachbewusstsein fördert. Daher wäre es sinnvoll, Dialektformen im Deutschunterricht zu besprechen, statt sie als Fehler zu markieren. Ein Pflichtfach halte ich hingegen für überflüssig, denn Dialekt lebt – wie Frau Wendt sagt – vom Alltag.*"
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Pilihan **c** biasanya membawa topik yang memang dibahas, tapi menambah detail baru (sumber dana, gaji, kamus). Tanyakan selalu: apakah DETAIL ini ada di audio?",
+     "Pergeseran kepastian (*vorsichtig* → *erwiesen*) dan pergeseran pemilik pendapat (*Eltern fürchten* → *Frau Wendt meint*) adalah dua sumber jawaban **b** yang paling sering.",
+     "Manfaatkan putaran kedua hanya untuk soal yang ragu — jangan mengubah jawaban yang sudah yakin tanpa alasan dari audio."
+    ]}
+   ]
+  }
+ ]
+}

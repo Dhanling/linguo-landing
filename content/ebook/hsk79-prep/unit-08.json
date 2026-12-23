@@ -1,0 +1,196 @@
+{
+ "jenis": "testprep",
+ "skill": "WRITING · 写作 第一部分",
+ "title": "写作 第一部分: deskripsi dan analisis grafik",
+ "title_target": "图表描述与分析 — 不少于200字，15分钟",
+ "goal": "Menulis teks deskripsi-analisis grafik minimal 200 karakter dalam 15 menit: memilih data yang paling penting, membandingkan dengan bahasa data yang tepat (占、高达、仅为、上升了X个百分点、是……的X倍), lalu menutup dengan analisis singkat yang masuk akal.",
+ "bekal": [
+  "membaca grafik batang, garis, dan pai dalam dua menit dan memilih tiga sampai empat temuan utama",
+  "memakai bahasa data yang tepat, termasuk beda 百分比 dan 百分点, 增长了X倍 dan 是X倍",
+  "menulis paragraf analisis yang menjelaskan sebab atau dampak tanpa melebih-lebihkan data"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "**写作 第一部分 (soal 81)**: kamu diberi satu grafik dan diminta *对图表进行描述与分析*, menulis **tidak kurang dari 200 karakter** dalam **15 menit**. Di 样卷 resmi grafiknya tentang alasan orang pergi ke pusat kebugaran — data persentase dengan beberapa kategori. Grafik garis (tren waktu) dan pai (komposisi) juga wajar dipersiapkan."},
+    {"type": "tabel", "head": ["Hal", "写作 第一部分"], "rows": [
+     ["Nomor soal", "81 (1 soal)"],
+     ["Tugas", "描述 (deskripsi) + 分析 (analisis)"],
+     ["Panjang", "minimal 200 karakter; target aman 250–320"],
+     ["Waktu", "15 menit (terpisah dari 40 menit soal 82)"],
+     ["Bentuk", "tes kertas: tulisan tangan di kotak karakter; tes komputer: diketik"]
+    ]},
+    {"type": "kotak", "title": "Apa yang dinilai (pegangan praktis)", "items": [
+     "CTI tidak menerbitkan rubrik rinci soal ini. Dari perintahnya jelas dua hal wajib: **deskripsi** data yang akurat dan **analisis** — bukan hanya daftar angka.",
+     "Pegangan yang aman: data yang dipilih tepat dan akurat, perbandingan jelas, struktur runtut (pembuka → temuan → analisis), bahasa data yang benar dan beragam, register tulis, hanzi benar, panjang terpenuhi.",
+     "Teks yang hanya menyalin semua angka berurutan, atau yang analisisnya tidak didukung data, kehilangan nilai walau panjangnya cukup."
+    ]}
+   ]
+  },
+  {
+   "title": "Kerangka empat langkah dan bahasa data",
+   "blocks": [
+    {"type": "tabel", "head": ["Bagian", "Isi", "Kalimat pembuka yang bisa dipakai"], "rows": [
+     ["1 · 引言 pembuka", "jenis grafik + apa yang ditunjukkan (parafrase judul)", "这张柱状图展示了…… · 从这两张饼图可以看出……"],
+     ["2 · 主要发现 temuan utama", "angka tertinggi/terendah, tren utama", "其中，……最为突出，高达…… · 总体来看，……呈上升趋势"],
+     ["3 · 对比 perbandingan", "2–3 perbandingan bermakna", "相比之下，…… · ……紧随其后 · 与……相比，……"],
+     ["4 · 分析 analisis + 总结", "sebab yang mungkin, dampak, saran singkat", "这可能与……有关 · 由此可见，…… · 综上所述，……"]
+    ]},
+    {"type": "sub", "text": "Bahasa data yang wajib benar"},
+    {"type": "tabel", "head": ["Ungkapan", "Pinyin", "Pemakaian", "Jebakan"], "rows": [
+     ["占 + %", "zhàn", "*A占……的45%* — bagian dari keseluruhan", "jangan *占了是*"],
+     ["[高达|gāodá] · [仅为|jǐn wéi]", "gāodá · jǐn wéi", "menekankan besar/kecil", "高达 untuk angka kecil terdengar aneh"],
+     ["上升/下降了 X 个[百分点|bǎifēndiǎn]", "bǎifēndiǎn", "selisih dua persentase: 18% → 27% = naik 9 个百分点", "**bukan** 上升了9%"],
+     ["是……的 X 倍", "shì … de X bèi", "3,2 → 24 = 是原来的7.5倍", "*增长了7.5倍* salah: seharusnya 增长了6.5倍"],
+     ["[翻了一番|fān le yì fān]", "fān le yì fān", "menjadi dua kali", "翻两番 = empat kali, bukan tiga"],
+     ["[紧随其后|jǐn suí qí hòu]", "jǐn suí qí hòu", "urutan kedua", "—"],
+     ["[呈……趋势|chéng … qūshì]", "chéng … qūshì", "呈上升/下降/波动趋势", "—"],
+     ["[增速放缓|zēngsù fànghuǎn]", "zēngsù fànghuǎn", "masih naik tapi lebih lambat", "jangan ditulis 下降"],
+     ["[略有|lüè yǒu] · [大幅|dàfú]", "lüè yǒu · dàfú", "略有下降 (sedikit) · 大幅上升 (tajam)", "2 poin bukan 大幅"]
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "grafik", "jenis": "batang", "judul": "某市居民选择线上学习的主要原因（多选）", "sumbu_y": "选择比例", "satuan": "%", "maks": 80, "label_nilai": true, "kategori": ["时间灵活", "不受地点限制", "课程选择多", "费用较低", "可以反复观看"], "seri": [{"nama": "比例", "nilai": [68, 61, 52, 45, 37]}]},
+    {"type": "passage", "title": "Model jawaban (± 290 karakter)", "paragraphs": [
+     "这张柱状图展示了某市居民选择线上学习的主要原因（多选）。从图中可以看出，“时间灵活”是最主要的原因，选择比例高达68%；“不受地点限制”紧随其后，占61%。两者都超过了六成，说明便利性是居民选择线上学习的首要考虑。其次，“课程选择多”和“费用较低”分别占52%和45%，反映出线上学习在资源和价格方面也有一定优势。相比之下，“可以反复观看”的比例最低，仅为37%。",
+     "综上所述，居民选择线上学习，最看重的是时间和空间上的自由。我认为，这一结果可能与现代人工作节奏快、可支配时间零散有关。因此，线上教育机构在设计课程时，不妨更多考虑碎片化学习的需求，例如推出短小精悍的课程单元。"
+    ]},
+    {"type": "tabel", "head": ["Yang dilakukan model", "Contohnya"], "rows": [
+     ["Pembuka memparafrasekan judul, termasuk catatan 多选", "*展示了某市居民选择线上学习的主要原因（多选）*"],
+     ["Mengelompokkan data, bukan mendaftar satu per satu", "dua yang > 60% → 'kemudahan'; dua yang tengah → 'sumber & harga'"],
+     ["Bahasa data beragam", "*高达、紧随其后、占、分别占、仅为*"],
+     ["Analisis berhati-hati", "*可能与……有关*, *不妨*, bukan *一定是因为*"],
+     ["Panjang aman tanpa mengulang", "± 290 karakter dalam dua paragraf"]
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan latihan: dua grafik lagi",
+   "blocks": [
+    {"type": "p", "text": "Grafik garis dipakai di Latihan 1 dan Latihan 3; grafik pai dipakai di Latihan 2 dan Latihan 4."},
+    {"type": "grafik", "jenis": "garis", "judul": "2019—2025年某市新能源汽车销量", "sumbu_y": "销量（万辆）", "satuan": "", "maks": 30, "label_nilai": true, "kategori": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"], "seri": [{"nama": "销量（万辆）", "nilai": [3.2, 4.1, 7.8, 12.5, 15.9, 21.3, 24.0]}]},
+    {"type": "grafik", "jenis": "pai", "judul": "某高校毕业生就业去向", "satuan": "%", "pai": [
+     {"judul": "2015年", "irisan": [{"nama": "企业", "nilai": 55}, {"nama": "继续深造", "nilai": 18}, {"nama": "政府机关和事业单位", "nilai": 15}, {"nama": "自主创业", "nilai": 4}, {"nama": "其他", "nilai": 8}]},
+     {"judul": "2025年", "irisan": [{"nama": "企业", "nilai": 48}, {"nama": "继续深造", "nilai": 27}, {"nama": "政府机关和事业单位", "nilai": 12}, {"nama": "自主创业", "nilai": 6}, {"nama": "其他", "nilai": 7}]}
+    ]},
+    {"type": "p", "text": "Paragraf untuk Latihan 2 (isi celah (1)–(5) dengan kata dari bank; satu kata tidak terpakai):"},
+    {"type": "passage", "title": "毕业生就业去向的变化", "paragraphs": [
+     "这两张饼图对比了某高校2015年和2025年毕业生的就业去向。（1），进入企业工作始终是毕业生的首选，但比例由55%降至48%。（2），选择继续深造的毕业生比例明显上升，从18%增至27%，提高了9个百分点。（3），进入政府机关和事业单位的比例略有下降，自主创业的比例则小幅上升。（4）这些变化来看，越来越多的毕业生希望通过提升学历来增强竞争力。（5），仅凭两年的数据，还不足以判断长期的趋势。"
+    ]},
+    {"type": "p", "text": "Bank kata: **A 结合 · B 当然 · C 总体来看 · D 以至于 · E 相比之下 · F 此外**"}
+   ]
+  },
+  {
+   "title": "Kesalahan khas penutur Indonesia",
+   "blocks": [
+    {"type": "p", "text": "Kesalahan di bawah sering muncul karena kalimat Indonesia diterjemahkan langsung ke Mandarin. Masing-masing kecil, tapi dalam teks 250 karakter tiga-empat kesalahan seperti ini sudah terasa."},
+    {"type": "tabel", "head": ["Kalimat bermasalah", "Perbaikan", "Kenapa"], "rows": [
+     ["比例是增加了9%。", "比例上升了9个百分点。", "selisih persentase = 百分点; 是 tidak perlu di depan kata kerja"],
+     ["从2019年到2025年，销量越来越多。", "2019年至2025年，销量持续增长。", "越来越多 terlalu lisan; 持续增长 lebih tulis"],
+     ["最多的原因是时间灵活，有68%。", "“时间灵活”是最主要的原因，占68%。", "pakai 占 untuk proporsi"],
+     ["这个图表说明我们的生活。", "这张图表反映了……的变化。", "kata ukur 张; objek harus jelas"],
+     ["销量在2024年很高增加。", "2024年销量大幅增加。", "keterangan derajat di depan kata kerja: 大幅增加"],
+     ["我认为原因一定是政府的政策。", "这可能与相关政策有关。", "jangan memastikan sebab yang tidak ada di grafik"]
+    ]},
+    {"type": "kotak", "title": "Pembuka dan penutup cadangan", "items": [
+     "Pembuka: *如图所示，……* · *这张……图反映了……年至……年间……的变化情况。* · *从……可以看出，……*",
+     "Penutup: *由此可见，……* · *总的来说，……呈……趋势，这可能与……有关。* · *这一变化值得引起……的关注。*",
+     "Hafalkan dua pembuka dan dua penutup; 15 menit tidak cukup untuk mencari kata-kata pembingkai di ruang ujian."
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas terbuka dan menilai diri",
+   "blocks": [
+    {"type": "p", "text": "Pilih **satu** grafik (garis atau pai) dan tulis teks minimal 200 karakter dalam **15 menit**. Model jawaban ada di pembahasan."},
+    {"type": "list", "items": [
+     "*请对“2019—2025年某市新能源汽车销量”图进行描述与分析，写一篇不少于200字的文章。* — Artinya: deskripsikan dan analisis grafik penjualan mobil energi baru, minimal 200 karakter.",
+     "*请对“某高校毕业生就业去向”图进行描述与分析，写一篇不少于200字的文章。* — Artinya: deskripsikan dan analisis grafik tujuan kerja lulusan, minimal 200 karakter."
+    ]},
+    {"type": "tabel", "head": ["Daftar periksa", "Ya/Tidak"], "rows": [
+     ["Pembuka menyebut jenis grafik dan apa yang ditunjukkan", ""],
+     ["Ada temuan tertinggi/terendah atau tren utama", ""],
+     ["Ada minimal dua perbandingan dengan angka yang benar", ""],
+     ["百分点 dan 倍 dipakai dengan benar", ""],
+     ["Analisis memakai *可能、或许、与……有关* (tidak melebihkan)", ""],
+     ["≥ 200 karakter, hanzi benar, selesai dalam 15 menit", ""]
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {"prompt": "第1～4题：请根据新能源汽车销量折线图选出正确答案。 — Artinya: berdasarkan grafik garis penjualan mobil energi baru, pilih jawaban yang benar.", "tipe": "isian", "pilihan": ["A", "B", "C", "D"], "items": [
+   "1. 下列描述正确的是： (A) 2019年至2025年销量逐年下降 (B) 2025年销量是2019年的七倍多 (C) 2021年销量比2020年翻了两番 (D) 2023年销量首次突破二十万辆 ____",
+   "2. 销量比上一年增加最多（按万辆计）的是哪一年？ (A) 2020年 (B) 2021年 (C) 2022年 (D) 2024年 ____",
+   "3. 与2024年相比，2025年的销量： (A) 有所下降 (B) 增长了一倍 (C) 继续增长，但增速明显放缓 (D) 与上年持平 ____",
+   "4. 最适合作为总结句的是： (A) 七年间销量持续增长，近年增速有所放缓 (B) 销量起伏不定，难以预测 (C) 销量在2022年达到顶峰 (D) 前期增长较快，后期出现负增长 ____"
+  ]},
+  {"prompt": "第5～9题：请从A—F中选择恰当的词语填空，其中一个选项为干扰项。 — Artinya: isi celah (1)–(5) di paragraf 毕业生就业去向的变化 dengan kata A–F; satu kata adalah pengecoh.", "tipe": "isian", "pilihan": ["A", "B", "C", "D", "E", "F"], "items": ["（1） ____", "（2） ____", "（3） ____", "（4） ____", "（5） ____"]},
+  {"prompt": "第10～14题：请选出正确答案。 — Artinya: pilih ungkapan data yang benar.", "tipe": "isian", "pilihan": ["A", "B", "C", "D"], "items": [
+   "10. 2025年，继续深造的毕业生比例____27%。 (A) 达到了 (B) 增加了 (C) 降低了 (D) 翻了",
+   "11. 从18%到27%，继续深造的比例上升了____。 (A) 9% (B) 9个百分点 (C) 一倍 (D) 27个百分点",
+   "12. 新能源汽车销量从3.2万辆增至24.0万辆，____。 (A) 增长了七倍多 (B) 翻了七番 (C) 是原来的七倍多 (D) 增加了七个百分点",
+   "13. 选择“可以反复观看”的居民比例最低，____37%。 (A) 高达 (B) 仅为 (C) 超过 (D) 增至",
+   "14. 下列句子中，用词不当的一句是： (A) “时间灵活”的选择比例最高 (B) 前两项的比例都超过了六成 (C) “费用较低”的比例为45% (D) 自主创业的比例大幅上升了两个百分点 ____"
+  ]},
+  {"prompt": "第15～18题：下面的分析合理吗？ (A) 合理 (B) 推断过度 — Artinya: apakah analisis berikut wajar? (A) wajar (B) menyimpulkan berlebihan dari data.", "tipe": "isian", "pilihan": ["A", "B"], "items": [
+   "15. “时间灵活”和“不受地点限制”的比例都超过六成，说明便利性是居民选择线上学习的主要原因。 ____",
+   "16. “费用较低”只占45%，说明线上课程比线下课程更贵。 ____",
+   "17. 继续深造的比例明显上升，这可能说明毕业生越来越重视提升学历。 ____",
+   "18. 进入企业工作的比例下降，说明企业已经不再招聘大学毕业生。 ____"
+  ]}
+ ],
+ "answers": [
+  "B — D — C — A",
+  "C — E — F — A — B",
+  "A — B — C — B — D",
+  "A — B — A — B"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 · grafik garis"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "B", "24,0 ÷ 3,2 = 7,5 → *是2019年的七倍多*. (C) [翻两番|fān liǎng fān] = empat kali; 7,8 ÷ 4,1 ≈ 1,9. (D) 2023 = 15,9; batas 20 baru dilewati 2024."],
+     ["2", "D", "Selisih per tahun: 0,9 · 3,7 · 4,7 · 3,4 · **5,4** · 2,7. Tahun 2021 punya **persentase** kenaikan terbesar (± 90%), tapi soal bertanya jumlah unit — baca soalnya dua kali."],
+     ["3", "C", "Naik 2,7 (± 13%) dibanding kenaikan tahun sebelumnya 5,4 (± 34%) → *增速放缓*. (A) salah: masih naik."],
+     ["4", "A", "Naik setiap tahun, kenaikan terakhir lebih kecil. (C) puncak ada di 2025, bukan 2022."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 · kata penghubung"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["(1)", "C", "[总体来看|zǒngtǐ lái kàn] memperkenalkan temuan umum (perusahaan tetap pilihan utama)."],
+     ["(2)", "E", "[相比之下|xiāngbǐ zhī xià] — kontras: perusahaan turun, studi lanjut naik."],
+     ["(3)", "F", "[此外|cǐwài] — menambah temuan yang lebih kecil."],
+     ["(4)", "A", "*[结合|jiéhé]这些变化来看* — bingkai tetap 结合……来看."],
+     ["(5)", "B", "*[当然|dāngrán]，仅凭两年的数据……* — konsesi yang membatasi kesimpulan. D *以至于* 'sampai-sampai' (akibat) tidak cocok di celah mana pun."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 dan 4"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["10", "A", "*达到了27%* — mencapai angka. 增加了27% berarti selisihnya 27, salah."],
+     ["11", "B", "Selisih dua persentase = [百分点|bǎifēndiǎn]. *上升了9%* berarti 18% × 1,09 ≈ 19,6% — salah."],
+     ["12", "C", "*是原来的7.5倍*; kalau memakai 增长了, tulis *增长了6.5倍*. (B) 翻七番 = 2⁷ kali."],
+     ["13", "B", "Angka terendah → [仅为|jǐn wéi] (hanya)."],
+     ["14", "D", "4% → 6% hanya dua poin; [大幅|dàfú] (tajam) tidak cocok — pakai *小幅* atau *略有*."],
+     ["15", "A", "Didukung langsung oleh dua angka tertinggi."],
+     ["16", "B", "Grafik tidak memuat harga kelas tatap muka; tidak bisa dibandingkan."],
+     ["17", "A", "Disertai *可能* — kesimpulan berhati-hati yang sesuai data."],
+     ["18", "B", "48% lulusan masih masuk perusahaan; 'tidak merekrut lagi' bertentangan dengan data."]
+    ]},
+    {"type": "kotak", "title": "Model jawaban: grafik garis (± 260 karakter)", "items": [
+     "这张折线图展示了2019年至2025年某市新能源汽车的销量变化。总体来看，七年间销量持续增长，从3.2万辆增至24.0万辆，是2019年的七倍多。具体而言，2019年至2020年增长较为平缓，仅增加0.9万辆；从2021年起，销量进入快速增长期，2024年更是比上一年增加了5.4万辆，首次突破20万辆。不过，2025年的增速明显放缓，仅增长了2.7万辆。",
+     "我认为，前期的快速增长可能与充电设施的完善和购车补贴政策有关；而近年增速放缓，或许说明市场正逐渐趋于饱和。今后，提升产品质量和服务水平，可能比单纯扩大销量更为重要。"
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Bedakan **百分比** (persentase) dan **百分点** (selisih dua persentase), **是X倍** dan **增长了X倍** (selisih satu). Inilah kesalahan data yang paling sering di karangan peserta.",
+     "Pilih data, jangan mendaftar. Tiga sampai empat temuan yang dikelompokkan lebih bernilai daripada tujuh angka berurutan.",
+     "Analisis yang baik **berhati-hati**: *可能、或许、与……有关*. Kesimpulan yang tidak didukung data (*企业不再招聘*) merusak isi."
+    ]}
+   ]
+  }
+ ]
+}

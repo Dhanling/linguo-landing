@@ -25,6 +25,10 @@ export const SLUG_UJIAN = [
   "modul-topik-1-prep-id", "modul-topik-2-prep-id",
   "modul-goethe-a1-prep-id", "modul-goethe-a2-prep-id", "modul-goethe-b1-prep-id",
   "modul-delf-a2-prep-id", "modul-delf-b1-prep-id", "modul-delf-b2-prep-id",
+  // [harga-ujian-bahasa-langganan-v2] 23 Des 2026: 11 modul lanjutan.
+  "modul-hsk-5-prep-id", "modul-hsk-6-prep-id", "modul-hsk-7-9-prep-id", "modul-jlpt-n1-prep-id",
+  "modul-goethe-b2-prep-id", "modul-goethe-c1-prep-id", "modul-delf-a1-prep-id",
+  "modul-dele-a1-prep-id", "modul-dele-a2-prep-id", "modul-dele-b1-prep-id", "modul-dele-b2-prep-id",
 ];
 const TIER = [
   { price: 79000, duration_days: 180, display_label: "6 Bulan", sort_order: 1 },

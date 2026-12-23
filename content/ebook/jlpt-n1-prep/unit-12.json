@@ -1,0 +1,230 @@
+{
+ "jenis": "testprep",
+ "skill": "模擬試験 · ミニテスト",
+ "title": "Tes latihan mini: semua bagian N1 dalam satu duduk",
+ "title_target": "ミニテスト — 言語知識・読解・聴解",
+ "goal": "Mengerjakan versi mini semua bagian JLPT N1 dengan batas waktu, menghitung skor perkiraan per bagian, dan menentukan unit mana yang perlu diulang sebelum hari tes.",
+ "bekal": [
+  "membagi waktu satu blok 言語知識・読解 tanpa kehabisan menit di bacaan",
+  "mengerjakan 聴解 sekali dengar dari awal sampai akhir tanpa berhenti",
+  "membaca hasil per bagian dengan aturan lulus N1 (total ≥ 100 dan tiap bagian ≥ 19) lalu memilih unit untuk diulang"
+ ],
+ "sections": [
+  {
+   "title": "Cara memakai tes mini ini",
+   "blocks": [
+    {"type": "p", "text": "Tes ini memadatkan seluruh susunan JLPT N1 menjadi **20 soal**: sepuluh soal 言語知識 (kosakata dan tata bahasa), empat soal 読解, dan enam soal 聴解. Skalanya kecil, jadi hasilnya bukan ramalan skor yang pasti — fungsinya adalah **pemeriksaan kesehatan**: bagian mana yang sudah aman, mana yang berisiko jatuh di bawah 19."},
+    {"type": "p", "text": "Kerjakan dalam satu duduk, di meja tanpa ponsel, dengan pensil dan jam. Di tes sungguhan kamu punya **110 menit** untuk 言語知識・読解 dan **55 menit** untuk 聴解. Untuk versi mini ini, pakai waktu di bawah — kira-kira sebanding dengan kecepatan yang dibutuhkan di tes asli."},
+    {"type": "tabel", "head": ["Bagian", "Isi", "Jumlah soal", "Waktu tes mini"], "rows": [
+     ["A · 文字・語彙", "漢字読み, 文脈規定, 言い換え, 用法", "6", "4 menit"],
+     ["B · 文法", "文法形式の判断, 文の組み立て", "4", "3 menit"],
+     ["C · 読解", "短文 1 teks, 中文 1 teks", "4", "10 menit"],
+     ["D · 聴解", "課題理解, ポイント理解, 概要理解, 即時応答", "6", "± 8 menit (ikut audio)"]
+    ]},
+    {"type": "kotak", "title": "Aturan main", "items": [
+     "Kerjakan A–C sebagai SATU blok 17 menit, seperti buklet asli: kamu sendiri yang membagi waktunya. Kalau macet di satu soal, tandai dan lanjut.",
+     "Untuk D, putar audio *ミニテスト　聴解* **sekali saja** tanpa berhenti. Baca pilihan 1番 dan 2番 sebelum audio mulai; untuk 3番 dan 問題4 tidak ada pilihan tercetak.",
+     "Jangan mengosongkan satu nomor pun. Di JLPT tidak ada pengurangan nilai untuk jawaban salah.",
+     "Sesudah selesai, cocokkan dengan kunci, isi tabel skor perkiraan, lalu baca pembahasannya."
+    ]}
+   ]
+  },
+  {
+   "title": "Bahan bacaan Bagian C",
+   "blocks": [
+    {"type": "p", "text": "Teks di bawah dipakai untuk Bagian C. Baca pertanyaannya di latihan dulu, baru baca teksnya — kebiasaan yang sama dengan tes asli."},
+    {"type": "passage", "title": "読解 問題8（短文）", "words": 230, "paragraphs": [
+     "地図アプリが普及してから、私は見知らぬ町でも迷わなくなった。画面の矢印に従って歩けば、目的地には必ず着く。しかし、ある日、帰り道を思い出そうとして、どの角を曲がったのかまるで覚えていないことに気づいた。道に迷うことは、たしかに時間の無駄である。だが、迷いながら周囲の建物や坂道を確かめるうちに、町は少しずつ自分の中に地図として刻まれていったのではなかったか。効率よく目的地に着くことと、町を知ることとは、どうやら別のことらしい。"
+    ]},
+    {"type": "passage", "title": "読解 問題9（中文）", "words": 500, "paragraphs": [
+     "ある製造会社では、数年前から「失敗報告会」という集まりを月に一度開いている。社員が自分の失敗を発表し、その原因を皆で考えるのである。始めた当初は、発表を申し出る者はほとんどいなかった。失敗を人前で話せば評価が下がると、誰もが考えていたからだ。",
+     "状況が変わったのは、ある役員が自ら壇上に立ち、数億円の損失を出した過去の判断ミスを詳しく語ってからだという。それ以来、発表者は少しずつ増え、今では順番待ちが出るほどになった。報告された失敗をもとに作業手順が見直され、同じ種類の事故は目に見えて減った。",
+     "失敗を責める組織では、失敗は消えるのではなく、①隠れるだけである。隠れた失敗は、やがてより大きな失敗となって表に出る。この会社の例が示しているのは、制度を作ることそのものより、上に立つ者がまず自らの弱みを見せることの重要さではないだろうか。"
+    ]}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/jlpt-n1-prep/unit-12.mp3", "title": "ミニテスト　聴解", "lines": [
+     {"text": "**問題1　1番**"},
+     {"speaker": "Narrator", "text": "会社で男の人と女の人が話しています。男の人はこのあとまず何をしなければなりませんか。"},
+     {"speaker": "Man", "text": "課長、来週の取引先向けの説明会の件ですが、資料は一通りできました。"},
+     {"speaker": "Woman", "text": "ありがとう。じゃあ、印刷に回してくれる？あ、待って。先方から昨日、参加者が十名ほど増えるって連絡があったのよ。"},
+     {"speaker": "Man", "text": "そうですか。では、今の会議室だと手狭ですね。大会議室の予約を取り直しましょうか。"},
+     {"speaker": "Woman", "text": "それは総務の田中さんに頼んであるから大丈夫。それより、増えた方の中に海外の担当者が何人かいらっしゃるそうなの。資料の要点だけでも、英語の版を付けたほうがいいと思うんだけど。"},
+     {"speaker": "Man", "text": "わかりました。翻訳は外注しますか。"},
+     {"speaker": "Woman", "text": "時間がないから、要点のところは自分で訳してもらえる？印刷はそのあとでいいから。"},
+     {"speaker": "Man", "text": "承知しました。"},
+     {"speaker": "Narrator", "text": "男の人はこのあとまず何をしなければなりませんか。"},
+     {"text": "**問題2　1番**"},
+     {"speaker": "Narrator", "text": "大学で男の学生と女の先生が話しています。先生は、学生のレポートの何が一番問題だと言っていますか。"},
+     {"speaker": "Man", "text": "先生、先日提出したレポートのことで伺いました。"},
+     {"speaker": "Woman", "text": "ああ、地域の商店街についてのレポートね。調査はよくできていたわ。インタビューの数も十分だし。"},
+     {"speaker": "Man", "text": "ありがとうございます。字数が少し足りなかったので、気になっていたんですが。"},
+     {"speaker": "Woman", "text": "字数はね、あのくらいなら問題ないの。それより気になったのは結論のところ。インタビューで聞いた意見をそのまま並べて終わっているでしょう。そこからあなたが何を考えたのかが、どこにも書かれていないのよ。"},
+     {"speaker": "Man", "text": "あ、はい……。"},
+     {"speaker": "Woman", "text": "引用の書き方も少し直してほしいけど、それは形式の問題だから後でいいわ。まずは、あなた自身の考えを書き足してください。"},
+     {"speaker": "Narrator", "text": "先生は、学生のレポートの何が一番問題だと言っていますか。"},
+     {"text": "**問題3　1番**"},
+     {"speaker": "Narrator", "text": "ラジオで、睡眠の専門家が話しています。"},
+     {"speaker": "Speaker", "text": "最近、睡眠時間を削って働くのが当たり前だという考え方は、ずいぶん見直されてきました。ただ、睡眠についての議論は、どうしても何時間寝ればよいかという、長さの話に偏りがちです。実際には、同じ七時間眠っていても、寝る時刻が毎日ばらばらな人と、ほぼ一定の人とでは、日中の集中力に大きな差が出ることが分かっています。体内時計は、規則正しいリズムによって整えられるからです。つまり、まず見直すべきなのは、睡眠の量よりも、毎日同じ時刻に寝て起きるという習慣のほうなのです。"},
+     {"speaker": "Narrator", "text": "専門家は何について話していますか。"},
+     {"speaker": "Narrator", "text": "1、睡眠時間を削って働く人が増えた理由。2、睡眠を規則正しくとることの大切さ。3、理想的な睡眠時間の長さ。4、集中力を高める仕事の進め方。"},
+     {"text": "**問題4　1番**"},
+     {"speaker": "Woman", "text": "先日は、お忙しいところ、わざわざお越しいただきまして。"},
+     {"speaker": "Man", "text": "1、いえ、こちらこそお時間をいただき、ありがとうございました。2、いえいえ、またいつでもお越しください。3、はい、ぜひ伺わせていただきます。"},
+     {"text": "**問題4　2番**"},
+     {"speaker": "Man", "text": "今回のプロジェクト、君がいなかったら、どうなっていたことか。"},
+     {"speaker": "Woman", "text": "1、そうですね、どうなっていたか心配です。2、いえ、皆さんのご協力のおかげです。3、はい、いなくて申し訳ありませんでした。"},
+     {"text": "**問題4　3番**"},
+     {"speaker": "Woman", "text": "このデザイン案、悪くはないんだけど、もう一押しほしいところね。"},
+     {"speaker": "Man", "text": "1、ありがとうございます。では、このまま進めます。2、押してみたんですが、動きませんでした。3、わかりました。もう少し印象に残るように練り直します。"}
+    ]}
+   ]
+  },
+  {
+   "title": "Menghitung skor perkiraan",
+   "blocks": [
+    {"type": "p", "text": "JLPT memakai skor berskala, jadi jumlah benar tidak bisa diubah persis menjadi skor. Tabel di bawah adalah **perkiraan** kasar untuk membaca hasil tes mini ini. Hitung persentase benar per bagian nilai: 言語知識 = Bagian A + B (10 soal), 読解 = Bagian C (4 soal), 聴解 = Bagian D (6 soal)."},
+    {"type": "tabel", "head": ["Persentase benar per bagian", "Skor bagian perkiraan (0–60)", "Status"], "rows": [
+     ["90–100%", "± 54–60", "sangat aman"],
+     ["75–89%", "± 44–53", "aman"],
+     ["60–74%", "± 34–43", "cukup; pertahankan"],
+     ["45–59%", "± 24–33", "rawan bila bagian lain juga lemah"],
+     ["30–44%", "± 17–23", "bahaya: dekat batas 19"],
+     ["di bawah 30%", "di bawah ± 17", "kemungkinan besar di bawah 19 → tidak lulus"]
+    ]},
+    {"type": "p", "text": "Lalu jumlahkan tiga skor bagian perkiraan. Bandingkan dengan aturan lulus dan referensi CEFR resmi (dicantumkan di hasil JLPT sejak Desember 2025, hanya untuk yang lulus):"},
+    {"type": "tabel", "head": ["Total perkiraan (0–180)", "Artinya"], "rows": [
+     ["di bawah 100", "belum lulus — fokus pada bagian dengan persentase terendah"],
+     ["100–119", "lulus tipis; referensi CEFR ≈ B2. Satu hari buruk bisa membuatmu gagal"],
+     ["120–141", "lulus dengan aman; referensi CEFR ≈ B2"],
+     ["142 ke atas", "referensi CEFR ≈ C1"]
+    ]},
+    {"type": "kotak", "title": "Baca per bagian, bukan hanya total", "items": [
+     "Total 120 dengan 読解 18 tetap **tidak lulus**. Bagian dengan persentase di bawah 45% adalah prioritas nomor satu, sekalipun totalmu tampak cukup.",
+     "Karena tes mini hanya 20 soal, satu soal bisa menggeser persentase 10–25%. Ulangi tes ini sesudah dua minggu, atau kerjakan juga contoh soal resmi di situs JLPT, sebelum mengambil kesimpulan."
+    ]}
+   ]
+  },
+  {
+   "title": "Sesudah tes: dari kesalahan ke unit",
+   "blocks": [
+    {"type": "tabel", "head": ["Soal yang salah", "Ulangi unit", "Fokus"], "rows": [
+     ["A1–A2", "Unit 1", "bacaan dari kata lain, つ kecil, kun-yomi berokurigana"],
+     ["A3–A4", "Unit 2", "kolokasi tetap dan idiom (〜に追い込まれる, 暗礁に乗り上げる)"],
+     ["A5–A6", "Unit 3", "sinonim ungkapan dan cara menguji 用法"],
+     ["B1–B3", "Unit 4", "pola N1 dan syarat sambungannya"],
+     ["B4", "Unit 5", "menyusun ★ dari \"lem\" pola"],
+     ["C1", "Unit 6 dan 8", "inti tulisan dan pendapat penulis"],
+     ["C2–C4", "Unit 6 dan 7", "alasan, rujukan, kalimat penutup yang membawa pendapat"],
+     ["D1–D2", "Unit 9", "tugas yang diserobot, alasan sampingan yang dikecilkan"],
+     ["D3", "Unit 10", "tema vs detail di monolog"],
+     ["D4–D6", "Unit 11", "keigo, pujian yang ditolak halus, kritik tak langsung"]
+    ]},
+    {"type": "list", "items": [
+     "Untuk tiap soal salah, tulis satu kalimat: *kenapa pengecoh itu terlihat benar?* Jawaban itu lebih berharga daripada kuncinya.",
+     "Kalau 聴解 paling lemah, dengarkan ulang naskah dengan teks terbuka, lalu ulangi tanpa teks keesokan harinya.",
+     "Dua minggu sebelum tes, pindah ke Lampiran 3 (rencana belajar) jalur cepat."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {"prompt": "Bagian A · 文字・語彙　問題1–4 campuran. 文の＿＿の言葉の読み方、または____に入れるのに最もよいもの、意味が最も近いもの、使い方が最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: pilih cara baca kata yang dicetak tebal (＿＿), kata yang paling tepat untuk celah, makna yang paling dekat, atau pemakaian yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（漢字読み）大学の就職課は、学生に地元企業への就職を**斡旋**している。 (1) かんせん (2) あっせん (3) あつせん (4) かっせん ____",
+    "（漢字読み）出張の旅費は、すべて会社の経費で**賄う**ことになった。 (1) おぎなう (2) うやまう (3) あがなう (4) まかなう ____",
+    "（文脈規定）不正な会計処理が明るみに出て、社長は辞任に ____ 。 (1) 追い込まれた (2) 押し込まれた (3) 持ち込まれた (4) 取り込まれた",
+    "（文脈規定）両社の合併交渉は ____ に乗り上げ、合意の見通しは立っていない。 (1) 難関 (2) 岩礁 (3) 暗礁 (4) 浅瀬",
+    "（言い換え）容疑者の説明は、どうも**つじつまが合わない**。 (1) 話が長すぎる (2) 声が小さすぎる (3) 根拠が古い (4) 筋が通らない ____",
+    "（用法）**手分け** (1) 彼は料理の手分けが上手で、何でもすぐに作ってしまう。 (2) 引っ越しの荷物は、家族で手分けして運んだ。 (3) 急いで手分けを取ったので、最終電車に間に合った。 (4) 長年の手分けが実り、ついに全国大会で優勝した。 ____"
+   ]},
+  {"prompt": "Bagian B · 文法　問題5–6. 次の文の____に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。問題6は［★］に入るものを選びなさい。 — Artinya: pilih yang paling tepat untuk celah; untuk soal 問題6, pilih potongan yang masuk ke kotak ★.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "全国大会の常連校の選手 ____ 、そう簡単に一回戦で負けるはずがない。 (1) にあって (2) ならでは (3) ともなれば (4) をもって",
+    "地震で倒壊した町並みの惨状は、まさに見る ____ ものだった。 (1) をよそに (2) にかたくない (3) べからざる (4) にたえない",
+    "家族の心配 ____ 、彼は真冬の山に一人で登っていった。 (1) をよそに (2) をもって (3) にひきかえ (4) とあいまって",
+    "（問題6）新しい市長の［　］［　］［★］［　］、市民の期待は日に日に高まっている。 (1) 改革への (2) 姿勢 (3) 並々ならぬ (4) とあって ____"
+   ]},
+  {"prompt": "Bagian C · 読解　問題8–9. Baca teks di bagian \"Bahan bacaan Bagian C\". 質問の答えとして最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: pilih jawaban yang paling tepat untuk tiap pertanyaan.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（問題8）筆者がこの文章で最も言いたいことは何か。 (1) 地図アプリは不正確なので、頼りすぎるべきではない。 (2) 道に迷う経験は、町を自分のものとして知ることにつながっていた。 (3) 時間の無駄を避けるために、地図アプリを積極的に使うべきだ。 (4) 帰り道を覚えるには、歩いた道を紙に書き写すとよい。 ____",
+    "（問題9）報告会を始めた当初、発表する人がほとんどいなかったのはなぜか。 (1) 失敗を人前で話すと、評価が下がると思われていたから (2) 報告会の目的が社員に説明されていなかったから (3) 発表する順番が決まっていなかったから (4) 大きな失敗をした経験のある社員が少なかったから ____",
+    "（問題9）①「隠れるだけである」とあるが、どういうことか。 (1) 失敗をしても、周りの人は誰も気づかないということ (2) 失敗した社員が、やがて会社を辞めてしまうということ (3) 失敗の原因が、分からないままになるということ (4) 失敗はなくならず、表に出てこなくなるだけだということ ____",
+    "（問題9）この文章で筆者が最も言いたいことは何か。 (1) 失敗報告会のような制度を作れば、事故は必ず減る。 (2) 失敗を報告した社員は、正しく評価されるべきだ。 (3) 組織を変えるには、上の立場の者が先に自分の失敗を示すことが大切だ。 (4) 大きな損失を出した役員は、その責任を取るべきだ。 ____"
+   ]},
+  {"prompt": "Bagian D · 聴解　問題1–3. Putar audio \"ミニテスト　聴解\". 問題1・2は選択肢を読んでから話を聞き、問題3は話と選択肢を聞いて、最もよいものを一つ選びなさい。 — Artinya: untuk 問題1–2 baca pilihan dulu lalu dengarkan; untuk 問題3 dengarkan cerita dan pilihannya, lalu pilih yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "問題1　1番：男の人はこのあとまず何をしなければなりませんか。 (1) 資料を印刷に回す (2) 大会議室を予約する (3) 資料の要点を英語に訳す (4) 翻訳会社に依頼する ____",
+    "問題2　1番：先生は、学生のレポートの何が一番問題だと言っていますか。 (1) 自分の考えが書かれていないこと (2) 字数が足りないこと (3) 調査の量が足りないこと (4) 引用の書き方が正しくないこと ____",
+    "問題3　1番（選択肢は音声のみ）：____"
+   ]},
+  {"prompt": "Bagian D · 聴解　問題4. 文を聞いて、それに対する返事を聞き、1から3の中から最もよいものを一つ選びなさい。 — Artinya: dengarkan satu ucapan dan tanggapannya, lalu pilih tanggapan yang paling tepat dari 1 sampai 3.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3"],
+   "items": [
+    "問題4　1番：____",
+    "問題4　2番：____",
+    "問題4　3番：____"
+   ]}
+ ],
+ "answers": [
+  "2 — 4 — 1 — 3 — 4 — 2",
+  "3 — 4 — 1 — 2",
+  "2 — 1 — 4 — 3",
+  "3 — 1 — 2",
+  "1 — 2 — 3"
+ ],
+ "pembahasan": [
+  {"title": "Pembahasan", "blocks": [
+   {"type": "sub", "text": "Bagian A — 文字・語彙"},
+   {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+    ["A1", "2 あっせん", "*斡旋* = あつ + せん → あっせん (つ kecil). (1) dan (4) salah membaca 斡 seperti 幹 (かん) — kanji mirip; (3) tidak dipadatkan."],
+    ["A2", "4 まかなう", "*賄う* = menutupi biaya. (1) おぎなう = 補う (menambal kekurangan) — makna paling dekat; (2) うやまう = 敬う; (3) あがなう = 購う atau 贖う. Jawab dari kanji."],
+    ["A3", "1 追い込まれた", "*辞任に追い込まれる* = terpaksa mundur karena tekanan — kolokasi tetap. (2) 押し込む = menjejalkan; (3) 持ち込む = membawa masuk (持ち込まれた bisa untuk barang atau kasus, bukan 辞任に); (4) 取り込む = mengambil masuk."],
+    ["A4", "3 暗礁", "*暗礁に乗り上げる* = (perundingan) kandas — idiom. (2) 岩礁 juga karang, tapi idiomnya hanya 暗礁; (1) 難関 dipakai dengan 突破する; (4) 浅瀬 tidak membentuk idiom ini."],
+    ["A5", "4 筋が通らない", "*つじつまが合わない* = tidak konsisten, tidak masuk akal = 筋が通らない. (1)–(3) adalah kekurangan lain dari sebuah penjelasan yang masuk akal di dunia nyata, tapi bukan makna ungkapan ini."],
+    ["A6", "2", "*手分けする* = membagi pekerjaan di antara beberapa orang. (1) seharusnya 手際 (てぎわ, kecekatan); (3) tidak bermakna; mungkin tertukar dengan 手配 atau タクシーを拾う; (4) seharusnya 努力 atau 苦労."]
+   ]},
+   {"type": "sub", "text": "Bagian B — 文法"},
+   {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+    ["B1", "3 ともなれば", "*N ともなれば* = kalau sudah mencapai kedudukan setinggi N, wajar bila…; cocok dengan *はずがない*. (1) にあって = dalam situasi N (formal, untuk keadaan, bukan status orang yang dibandingkan); (2) ならでは butuh の + nomina sesudahnya (常連校ならではの強さ); (4) をもって = dengan (sarana) atau batas waktu."],
+    ["B2", "4 にたえない", "*見るにたえない* = terlalu menyedihkan atau buruk untuk dilihat. (1) をよそに butuh nomina di depan; (2) にかたくない hanya dengan 想像・察する (想像にかたくない); (3) べからざる sesudah bentuk kamus dan sebelum nomina (欠くべからざる人材), bukan ものだった."],
+    ["B3", "1 をよそに", "*N をよそに* = tak menghiraukan N (kekhawatiran orang lain). (2) をもって tidak cocok makna; (3) にひきかえ = berbeda dengan (membandingkan dua hal); (4) とあいまって = berpadu dengan (dua faktor saling menguatkan)."],
+    ["B4", "2 姿勢", "Susunan: 新しい市長の *改革への 並々ならぬ 姿勢 とあって*、. Kotak ★ (ketiga) = 姿勢. Urutan 並々ならぬ・改革への juga mungkin, tapi kotak ketiga tetap 姿勢 — とあって selalu di akhir karena menyambung ke klausa hasil."]
+   ]},
+   {"type": "sub", "text": "Bagian C — 読解"},
+   {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+    ["C1", "2", "Kalimat kuncinya di akhir: *迷いながら……町は少しずつ自分の中に地図として刻まれていった* dan *効率よく目的地に着くことと、町を知ることとは……別のこと*. (1) penulis tak bilang aplikasinya tidak akurat — malah *必ず着く*; (3) bertentangan dengan arah teks; (4) saran yang tak disebut."],
+    ["C2", "1", "*失敗を人前で話せば評価が下がると、誰もが考えていたからだ*. (2)–(4) masuk akal di dunia nyata tapi tidak disebut di teks."],
+    ["C3", "4", "*失敗は消えるのではなく、隠れるだけである* — kegagalan tidak hilang, hanya tidak tampak, lalu *やがてより大きな失敗となって表に出る*. (1) memakai kata 気づかない yang terdengar dekat tapi maknanya lain; (2) dan (3) tidak disebut."],
+    ["C4", "3", "Penutup dengan *〜ではないだろうか* membawa pendapat penulis: *制度を作ることそのものより、上に立つ者がまず自らの弱みを見せることの重要さ*. (1) justru dikecilkan (制度を作ることそのものより) dan 必ず terlalu mutlak; (2) dan (4) tidak dibahas."]
+   ]},
+   {"type": "sub", "text": "Bagian D — 聴解"},
+   {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+    ["D1 (問題1)", "3", "Mencetak diserobot oleh tambahan peserta, lalu diturunkan: *印刷はそのあとでいいから*. Ruangan sudah diurus orang lain: *総務の田中さんに頼んであるから大丈夫*. Penerjemah luar ditolak: *要点のところは自分で訳してもらえる?* Jadi yang pertama: menerjemahkan poin penting."],
+    ["D2 (問題2)", "1", "Jumlah kata dikecilkan (*あのくらいなら問題ないの*), penelitian dipuji, kutipan disebut *形式の問題だから後でいい*. Yang paling bermasalah: *あなたが何を考えたのかが、どこにも書かれていない*."],
+    ["D3 (問題3)", "2", "Pembicara menolak fokus pada durasi (*長さの話に偏りがち*) dan menutup dengan *まず見直すべきなのは、睡眠の量よりも、毎日同じ時刻に寝て起きるという習慣*. (1) hanya pembuka; (3) justru yang dikritik; (4) konsentrasi hanya disebut sebagai akibat."],
+    ["D4 (問題4 1番)", "1", "Tuan rumah berterima kasih karena tamu datang jauh-jauh. Tamu menjawab *こちらこそお時間をいただき*. (2) adalah ucapan tuan rumah — peran terbalik; (3) menjawab undangan yang belum ada."],
+    ["D5 (問題4 2番)", "2", "*君がいなかったらどうなっていたことか* = pujian besar (\"entah apa jadinya tanpamu\"). Tanggapan sopan: merendah dan menyebut bantuan orang lain. (1) salah menangkapnya sebagai kekhawatiran; (3) salah paham *いなかったら* sebagai 'kamu tidak hadir'."],
+    ["D6 (問題4 3番)", "3", "*悪くはないんだけど、もう一押しほしい* = kritik halus: masih kurang menonjol. Tanggapan: berjanji memperbaiki. (1) menganggapnya persetujuan; (2) memahami 一押し secara harfiah (mendorong)."]
+   ]},
+   {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+    "Di 言語知識 N1, kolokasi tetap (辞任に追い込まれる, 暗礁に乗り上げる, 見るにたえない) menyumbang banyak soal. Hafalkan sebagai satu frasa, bukan kata lepas.",
+    "Di 読解 dan 聴解 問題3, pendapat hampir selalu ada di **kalimat penutup** dan sesudah penanda pembalik (だが, つまり, 〜ではないだろうか). Detail di tengah sering dipakai sebagai pengecoh.",
+    "Di 即時応答 N1, ucapan jarang bermakna harfiah: pujian berbentuk pengandaian, kritik berbentuk 悪くはないんだけど. Tangkap **niatnya**, bukan kata-katanya."
+   ]}
+  ]}
+ ]
+}

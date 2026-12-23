@@ -1,0 +1,225 @@
+{
+ "jenis": "testprep",
+ "skill": "LISTENING · 听力 第一部分",
+ "title": "听力 第一部分: berita dengan jawaban √ × 〇",
+ "title_target": "判断是否符合原文 — 新闻报道",
+ "goal": "Menilai sepuluh pernyataan dari dua rekaman berita yang diputar sekali, dan membedakan dengan tegas pernyataan yang bertentangan dengan rekaman (×) dari pernyataan yang sama sekali tidak dibahas (〇).",
+ "bekal": [
+  "membaca sepuluh pernyataan sebelum audio dan menandai kata pemicu: angka, 全部/只/都, 主要, 已经/即将, perbandingan",
+  "memakai pohon keputusan tiga langkah: dibahas atau tidak? kalau dibahas, cocok atau bertentangan?",
+  "menangkap kosakata khas berita HSK 7–9: 据……报道、举措、有望、业内人士、有待验证、填补空白"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal dan cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Ujian HSK 7–9 dibuka dengan **听力 第一部分, soal 1–10**. Kamu mendengar laporan berita — di 样卷 resmi ada dua berita, masing-masing diikuti lima pernyataan yang sudah tercetak di lembar soal. Untuk tiap pernyataan kamu memberi satu dari tiga tanda: **√** (*符合原文*, sesuai rekaman), **×** (*不符合原文*, bertentangan dengan rekaman), atau **〇** (*原文没提到*, rekaman tidak menyebutnya)."},
+    {"type": "p", "text": "Bentuk ini mirip *True/False/Not Given* di IELTS, tapi dalam bentuk dengar dan diputar **sekali**. Berita di level ini padat: angka, nama lembaga, kebijakan, hasil penelitian, kutipan pejabat atau pakar — semuanya dalam register 书面语 yang dibacakan dengan tempo penyiar."},
+    {"type": "tabel", "head": ["Hal", "听力 第一部分"], "rows": [
+     ["Nomor soal", "1–10 (di 样卷: 2 berita × 5 pernyataan)"],
+     ["Jenis rekaman", "berita radio/TV: kebijakan, ekonomi, budaya, sains, pariwisata"],
+     ["Jawaban", "√ 符合原文 · × 不符合原文 · 〇 原文没提到"],
+     ["Waktu seluruh 听力", "40 soal, kira-kira 33 menit; audio diputar sekali"],
+     ["Pernyataan terakhir tiap berita", "sering menanyakan **isi utama** berita (这则新闻主要……)"]
+    ]},
+    {"type": "kotak", "title": "Kenapa bagian ini menjebak", "items": [
+     "Pernyataan hampir selalu **memparafrasekan** rekaman, bukan mengutipnya. *超过六成* di rekaman bisa menjadi *大多数* di pernyataan; *尚未* bisa menjadi *还没有*.",
+     "Beda × dan 〇 adalah sumber kesalahan terbesar. Kalau rekaman bilang warga khawatir soal kebisingan, pernyataan *warga khawatir soal harga* **bukan** × — rekaman tidak menyinggung harga sama sekali, jadi 〇.",
+     "Tidak ada pengurangan nilai untuk jawaban salah. Jangan pernah mengosongkan tanda."
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi: baca dulu, dengarkan pemicunya, putuskan dengan tiga langkah",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Pakai waktu sebelum rekaman untuk membaca lima pernyataan kelompok pertama.** Garis bawahi satu-dua kata kunci di tiap pernyataan. Pernyataan biasanya mengikuti urutan berita.",
+     "**Lingkari kata pemicu**: angka dan waktu (*凌晨两点*, *五年*), kata mutlak (*全部、所有、只、从不*), kata waktu-status (*已经、即将、尚未、下一步*), perbandingan (*比……更*), dan kata *主要*.",
+     "**Saat mendengar, tulis tanda sementara langsung di samping pernyataan.** Jangan menunggu rekaman selesai — lima pernyataan terlalu banyak untuk diingat.",
+     "**Pernyataan yang tak pernah 'terdengar' sampai berita berganti → kemungkinan besar 〇.** Tapi cek dulu: apakah ada parafrase yang terlewat?",
+     "**Pernyataan '主要' dijawab dari judul dan kalimat pembuka berita.** Detail di tengah berita jarang menjadi isi utama."
+    ]},
+    {"type": "sub", "text": "Pohon keputusan √ × 〇"},
+    {"type": "tabel", "head": ["Langkah", "Pertanyaan", "Kalau YA", "Kalau TIDAK"], "rows": [
+     ["1", "Apakah **topik** pernyataan ini (orang, hal, angka yang sama) dibahas di rekaman?", "lanjut ke langkah 2", "**〇**"],
+     ["2", "Apakah informasi rekaman **cocok** dengan pernyataan (termasuk lewat sinonim)?", "lanjut ke langkah 3", "**×**"],
+     ["3", "Apakah pernyataan menambah **kata mutlak, perbandingan, atau status** yang tidak didukung rekaman?", "**×** kalau bertentangan · **〇** kalau rekaman diam", "**√**"]
+    ]},
+    {"type": "sub", "text": "Kosakata berita yang wajib dikenali telinga"},
+    {"type": "tabel", "head": ["Kata", "Pinyin", "Arti", "Contoh fungsi di berita"], "rows": [
+     ["据……报道", "jù … bàodào", "menurut laporan …", "pembuka berita"],
+     ["[举措|jǔcuò]", "jǔcuò", "langkah kebijakan", "*出台一系列举措*"],
+     ["[开通|kāitōng]", "kāitōng", "membuka (jalur, layanan)", "*开通八条线路*"],
+     ["[受访者|shòufǎngzhě]", "shòufǎngzhě", "responden", "angka survei"],
+     ["[业内人士|yènèi rénshì]", "yènèi rénshì", "orang dalam industri", "pendapat/penilaian"],
+     ["[有望|yǒuwàng]", "yǒuwàng", "diharapkan, berpeluang", "**belum terjadi** — awas jebakan status"],
+     ["[逾|yú]", "yú", "lebih dari (书面语)", "*逾千万人次* = lebih dari sepuluh juta"],
+     ["[填补空白|tiánbǔ kòngbái]", "tiánbǔ kòngbái", "mengisi kekosongan", "temuan/penelitian baru"],
+     ["[门槛|ménkǎn]", "ménkǎn", "ambang batas, hambatan masuk", "*降低阅读门槛*"],
+     ["[有待验证|yǒudài yànzhèng]", "yǒudài yànzhèng", "masih perlu dibuktikan", "**belum pasti** — sering memicu ×"],
+     ["[试点|shìdiǎn]", "shìdiǎn", "uji coba (program)", "kebalikan *全面推广*"],
+     ["[同比|tóngbǐ]", "tóngbǐ", "dibanding periode yang sama tahun lalu", "angka ekonomi"]
+    ]}
+   ]
+  },
+  {
+   "title": "Contoh dibedah",
+   "blocks": [
+    {"type": "transkrip", "title": "Cuplikan: berita singkat tentang festival buku", "lines": [
+     {"speaker": "Speaker", "text": "本台消息：第五届江南读书节昨天在临海市开幕，为期十天。本届读书节共设置图书展销、作家见面会和古籍修复体验三大板块，吸引了来自全国的一百二十余家出版社参展。主办方介绍，与往届相比，今年最大的变化是增设了面向青少年的阅读专区。此外，读书节期间，市民凭借书卡在指定书店购书可享受八折优惠。"}
+    ]},
+    {"type": "tabel", "head": ["Pernyataan", "Tanda", "Bagaimana memutuskannya"], "rows": [
+     ["本届读书节将持续十天。", "√", "*为期十天* = berlangsung sepuluh hari. Parafrase langsung."],
+     ["参展的出版社都来自临海市。", "×", "Rekaman: *来自全国*. Kata mutlak *都* + tempat yang bertentangan → ×, bukan 〇, karena asal penerbit **dibahas**."],
+     ["今年的读书节第一次设置了古籍修复体验。", "〇", "Rekaman hanya bilang yang **baru** tahun ini adalah zona remaja. Apakah 古籍修复 sudah ada tahun lalu? Tidak dibahas → 〇. Banyak peserta memilih × di sini."],
+     ["市民购书全部可以打八折。", "×", "Rekaman membatasi: *凭借书卡在指定书店*. Pernyataan menghapus syaratnya dan menambah *全部* → bertentangan."],
+     ["这则新闻主要介绍了青少年阅读专区。", "×", "Zona remaja hanya satu detail. Isi utama: pembukaan dan susunan 读书节. Soal *主要* hampir selalu dijawab dari kalimat pembuka."]
+    ]},
+    {"type": "kotak", "title": "Pola × yang paling sering", "items": [
+     "**Syarat dihapus**: rekaman *凭书卡、在指定书店*, pernyataan *都可以*.",
+     "**Status digeser**: rekaman *有望、计划、下一步*, pernyataan *已经*. Atau sebaliknya: rekaman *已经完成*, pernyataan *即将*.",
+     "**Angka diubah sedikit**: *一百二十余家* jadi *一百家左右*; *八成* jadi *全部*.",
+     "**Hubungan sebab-akibat dilebihkan**: rekaman *存在关联*, pernyataan *证明了……导致……*."
+    ]}
+   ]
+  },
+  {
+   "title": "Parafrase: kunci membedakan √ dari ×",
+   "blocks": [
+    {"type": "p", "text": "Di HSK 7–9 hampir tidak ada pernyataan yang memakai kata persis sama dengan rekaman. Kamu harus cepat mengenali padanan makna. Tabel ini memuat padanan yang paling sering dipakai pembuat soal."},
+    {"type": "tabel", "head": ["Di rekaman", "Di pernyataan", "Keterangan"], "rows": [
+     ["[超过六成|chāoguò liù chéng]", "大多数 · 一半以上", "√ — 60% lebih = mayoritas"],
+     ["[尚未|shàngwèi]", "还没有", "√ — sinonim"],
+     ["[增加了一倍|zēngjiā le yí bèi]", "是原来的两倍", "√ — bukan *三倍*!"],
+     ["[逾千万|yú qiān wàn]", "超过一千万", "√ — 逾 = lebih dari"],
+     ["[暂时只向研究人员开放|zànshí zhǐ xiàng yánjiū rényuán kāifàng]", "普通读者目前无法阅读", "√ — kesimpulan langsung"],
+     ["[有望带动|yǒuwàng dàidòng]", "已经带动了", "× — status digeser"],
+     ["[存在关联|cúnzài guānlián]", "证明了因果关系", "× — dilebihkan"],
+     ["[部分患者|bùfen huànzhě]", "所有患者", "× — kata mutlak"]
+    ]},
+    {"type": "p", "text": "Latihan 4 menguji kemampuan ini **tanpa audio**: kamu membaca kalimat 原文 dan pernyataan, lalu memutuskan √, ×, atau 〇. Kerjakan Latihan 4 lebih dulu kalau kamu ingin pemanasan sebelum mendengar."}
+   ]
+  },
+  {
+   "title": "Naskah audio latihan",
+   "blocks": [
+    {"type": "p", "text": "Putar audionya dulu dan kerjakan latihan TANPA membaca naskah di bawah; naskah ini untuk memeriksa sesudahnya."},
+    {"type": "transkrip", "audio": "https://jbtgciepdmqxxcjflrxz.supabase.co/storage/v1/object/public/lms-audio/ebook/hsk79-prep/unit-01.mp3", "title": "新闻一（第1～5题）", "lines": [
+     {"text": "**第1到5题**"},
+     {"speaker": "Speaker", "text": "本台消息：为了满足市民和游客夜间出行的需要，江城市公交集团从本月十五日起新开通八条夜间公交线路，运营时间为每晚十点至次日凌晨两点。与普通线路不同，夜间线路主要连接商业街区、医院和大型交通枢纽，平均每二十分钟一班。"},
+     {"speaker": "Speaker", "text": "据公交集团负责人介绍，开通前，集团通过手机应用程序收集了近三万份乘客意见，其中超过六成的受访者表示，深夜打车难、费用高是他们最头疼的问题。为保障夜间行车安全，所有夜班车辆都安装了驾驶员疲劳监测系统，一旦发现司机注意力不集中，系统会立即发出提醒。"},
+     {"speaker": "Speaker", "text": "业内人士指出，夜间公交不仅方便了上夜班的群众，也有望进一步带动城市夜间消费。不过也有市民担心，部分线路途经居民区，夜间噪音可能影响居民休息。对此，公交集团表示，夜班车辆将全部使用纯电动公交车。"}
+    ]},
+    {"type": "transkrip", "title": "新闻二（第6～10题）", "lines": [
+     {"text": "**第6到10题**"},
+     {"speaker": "Speaker", "text": "近日，南州省图书馆宣布，馆藏的一万两千余册古籍已完成数字化扫描，读者今后可以通过官方网站免费在线阅读其中约八成的内容。其余部分由于涉及版权问题或保存状况较差，暂时只向研究人员开放。"},
+     {"speaker": "Speaker", "text": "这项工程历时五年，参与人员超过两百人。项目负责人表示，与以往简单拍照不同，此次采用了高精度扫描与文字识别相结合的技术，不仅能还原纸张的纹理和颜色，读者还可以直接检索古籍中的文字。在扫描过程中，工作人员还发现了三册此前未被记录的清代地方志，填补了当地历史研究的空白。"},
+     {"speaker": "Speaker", "text": "图书馆方面透露，下一步将与高校合作，利用人工智能技术为古籍添加标点和注释，降低普通读者的阅读门槛。"}
+    ]},
+    {"type": "transkrip", "title": "新闻三（第11～15题）", "lines": [
+     {"text": "**第11到15题**"},
+     {"speaker": "Speaker", "text": "一项发表在国际医学期刊上的研究显示，适度午睡可能有助于保护大脑健康。研究团队分析了三万多名四十岁至六十九岁成年人的数据，发现有午睡习惯的人，大脑总体积平均比不午睡的人略大，相当于大脑老化延缓了数年。"},
+     {"speaker": "Speaker", "text": "不过研究人员强调，午睡时间并非越长越好。他们建议将午睡控制在半小时以内，超过一小时反而可能让人醒来后头脑昏沉，甚至打乱夜间睡眠。"},
+     {"speaker": "Speaker", "text": "研究人员同时指出，这项研究只能说明午睡与大脑体积之间存在关联，还不能证明二者有因果关系。此外，参与研究的绝大多数是欧洲人，结论是否适用于其他人群，仍有待进一步验证。"}
+    ]}
+   ]
+  },
+  {
+   "title": "Menilai diri",
+   "blocks": [
+    {"type": "p", "text": "Sesudah mengoreksi Latihan 1–3, kelompokkan kesalahanmu. Pola kesalahan lebih penting daripada jumlahnya."},
+    {"type": "tabel", "head": ["Pola kesalahan", "Artinya", "Yang harus dilatih"], "rows": [
+     ["Memilih × padahal 〇", "kamu menganggap 'tidak disebut' = 'salah'", "langkah 1 pohon keputusan: topiknya dibahas atau tidak?"],
+     ["Memilih √ padahal ×", "kamu melewatkan kata mutlak atau status", "lingkari 全部/只/已经/证明 sebelum audio"],
+     ["Memilih 〇 padahal √", "parafrase tidak kamu kenali", "tabel parafrase; dengar ulang naskah sambil membaca"],
+     ["Salah di soal 主要", "kamu terpaku pada detail terakhir", "dengarkan baik-baik kalimat pertama berita"]
+    ]},
+    {"type": "kotak", "title": "Latihan harian 10 menit", "items": [
+     "Dengarkan satu berita pendek berbahasa Mandarin (radio atau TV berita) **sekali** tanpa teks.",
+     "Tulis tiga pernyataan sendiri tentang berita itu: satu √, satu ×, satu 〇. Membuat soal memaksa otakmu memikirkan beda × dan 〇.",
+     "Baca transkripnya (kalau ada) dan catat dua parafrase atau kata berita baru."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {"prompt": "第1～5题：请根据听到的内容，判断下列句子是否符合原文。符合原文的请选“√”，不符合原文的请选“×”，原文没提到的请选“〇”。 — Artinya: berdasarkan rekaman berita pertama, tentukan apakah tiap pernyataan sesuai (√), tidak sesuai (×), atau tidak disebut (〇).", "tipe": "isian", "pilihan": ["√", "×", "〇"], "items": [
+   "1. 新开通的夜间公交线路每晚运营到凌晨两点。 ____",
+   "2. 夜间线路的发车间隔比普通线路更短。 ____",
+   "3. 大多数受访者认为深夜打车既方便又便宜。 ____",
+   "4. 夜班车辆配备了监测司机状态的系统。 ____",
+   "5. 这则新闻主要介绍的是城市夜间消费的发展情况。 ____"
+  ]},
+  {"prompt": "第6～10题：请根据听到的内容，判断下列句子是否符合原文。 — Artinya: berdasarkan rekaman berita kedua, pilih √, ×, atau 〇.", "tipe": "isian", "pilihan": ["√", "×", "〇"], "items": [
+   "6. 南州省图书馆的全部古籍都可以免费在线阅读。 ____",
+   "7. 古籍数字化工程持续了五年。 ____",
+   "8. 这次数字化使用的扫描设备是从国外引进的。 ____",
+   "9. 工作人员在扫描时发现了以前没有记录的地方志。 ____",
+   "10. 图书馆已经利用人工智能为全部古籍加上了注释。 ____"
+  ]},
+  {"prompt": "第11～15题：请根据听到的内容，判断下列句子是否符合原文。 — Artinya: berdasarkan rekaman berita ketiga, pilih √, ×, atau 〇.", "tipe": "isian", "pilihan": ["√", "×", "〇"], "items": [
+   "11. 这项研究的对象全部是六十岁以上的老人。 ____",
+   "12. 研究发现，午睡习惯与大脑体积较大有关。 ____",
+   "13. 研究人员建议午睡最好不超过三十分钟。 ____",
+   "14. 研究证明了午睡可以直接让大脑变大。 ____",
+   "15. 有午睡习惯的人工作效率比不午睡的人高。 ____"
+  ]},
+  {"prompt": "第16～20题：阅读原文和句子，判断句子是否符合原文。 — Artinya: (tanpa audio) baca kalimat 原文 dan pernyataannya, lalu pilih √, ×, atau 〇.", "tipe": "isian", "pilihan": ["√", "×", "〇"], "items": [
+   "16. 原文：该项目目前仍处于试点阶段。 句子：该项目已经在全国推广。 ____",
+   "17. 原文：今年的报名人数比去年增加了一倍。 句子：今年的报名人数是去年的两倍。 ____",
+   "18. 原文：专家建议市民尽量错峰出行。 句子：专家认为错峰出行能减少交通事故。 ____",
+   "19. 原文：该市去年接待游客逾千万人次。 句子：该市去年接待的游客不到一千万人次。 ____",
+   "20. 原文：这款新药对部分患者有明显效果。 句子：这款新药的价格比同类药物高。 ____"
+  ]}
+ ],
+ "answers": [
+  "√ — 〇 — × — √ — ×",
+  "× — √ — 〇 — √ — ×",
+  "× — √ — √ — × — 〇",
+  "× — √ — 〇 — × — 〇"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "新闻一"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "√", "*运营时间为每晚十点至次日[凌晨|língchén]两点* — cocok persis."],
+     ["2", "〇", "Rekaman hanya menyebut *平均每二十分钟一班* untuk jalur malam. Interval jalur biasa tidak disebut, jadi perbandingan *比普通线路更短* tidak bisa dinilai. Kata *与普通线路不同* di rekaman merujuk ke **rute**, bukan interval — jebakan."],
+     ["3", "×", "*超过六成的受访者表示，深夜打车难、费用高* — justru sulit dan mahal. Topiknya dibahas dan isinya berlawanan → ×."],
+     ["4", "√", "*安装了驾驶员[疲劳监测系统|píláo jiāncè xìtǒng]* = sistem pemantau kondisi sopir. Parafrase *配备了*."],
+     ["5", "×", "Isi utama: pembukaan delapan jalur bus malam. *夜间消费* hanya disebut sebagai harapan pakar (*有望……带动*)."]
+    ]},
+    {"type": "sub", "text": "新闻二"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["6", "×", "*免费在线阅读其中约八成*; sisanya *暂时只向研究人员开放*. Kata mutlak *全部* bertentangan."],
+     ["7", "√", "*这项工程[历时|lìshí]五年* — 历时 = memakan waktu."],
+     ["8", "〇", "Teknologinya dijelaskan (*高精度扫描与文字识别*), tapi asal alatnya tidak pernah disebut."],
+     ["9", "√", "*发现了三册此前未被记录的清代[地方志|dìfāngzhì]* — 此前未被记录 = 以前没有记录."],
+     ["10", "×", "*下一步将……添加标点和注释* — masih rencana. Pernyataan memakai *已经* dan *全部*: dua jebakan sekaligus."]
+    ]},
+    {"type": "sub", "text": "新闻三"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["11", "×", "*四十岁至六十九岁成年人* — usia subjek dibahas dan tidak cocok dengan *全部六十岁以上*."],
+     ["12", "√", "*有午睡习惯的人，大脑总体积平均……略大* + *存在[关联|guānlián]* — 'berhubungan', persis yang dinyatakan."],
+     ["13", "√", "*控制在半小时以内* = tidak lebih dari tiga puluh menit."],
+     ["14", "×", "*还不能证明二者有[因果关系|yīnguǒ guānxì]* — pernyataan melebihkan hubungan menjadi sebab-akibat."],
+     ["15", "〇", "Efisiensi kerja tidak dibahas sama sekali. Terdengar masuk akal di dunia nyata — itulah jebakannya."]
+    ]},
+    {"type": "sub", "text": "Latihan 4 (tanpa audio)"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["16", "×", "*[试点|shìdiǎn]阶段* (uji coba) berlawanan dengan *在全国推广* (diterapkan nasional)."],
+     ["17", "√", "*增加了一倍* = bertambah seratus persen = dua kali lipat. Penutur Indonesia sering salah membaca ini sebagai 'tiga kali'."],
+     ["18", "〇", "Pakar menyarankan 错峰出行, tapi **alasannya** tidak disebut. 'Mengurangi kecelakaan' adalah tambahan."],
+     ["19", "×", "*[逾|yú]千万* = lebih dari sepuluh juta, bukan *不到*."],
+     ["20", "〇", "原文 bicara efektivitas, pernyataan bicara harga. Topik berbeda → 〇."]
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Dari dua puluh soal, delapan × lahir dari tiga sumber saja: **kata mutlak** (全部、所有), **status yang digeser** (下一步 → 已经, 试点 → 推广), dan **hubungan yang dilebihkan** (关联 → 证明). Lingkari ketiganya sebelum audio diputar.",
+     "〇 muncul ketika pernyataan menambah **topik baru** yang terdengar logis: harga, efisiensi kerja, asal alat. Tanyakan: 'Apakah rekaman pernah membicarakan hal ini?' — bukan 'Apakah ini mungkin benar?'",
+     "Pernyataan *这则新闻主要……* dijawab dari kalimat pembuka. Kalau isinya hanya satu detail atau harapan masa depan, jawabannya ×."
+    ]}
+   ]
+  }
+ ]
+}

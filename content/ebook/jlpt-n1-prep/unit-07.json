@@ -1,0 +1,196 @@
+{
+ "jenis": "testprep",
+ "skill": "読解 · 内容理解（長文）・統合理解",
+ "title": "Teks Panjang dan Membandingkan Dua Teks (問題10–11)",
+ "title_target": "内容理解（長文）・統合理解",
+ "goal": "Membuat peta paragraf teks ± 1.000 huruf sambil membaca sehingga tiap soal langsung tahu harus kembali ke paragraf mana, dan membandingkan sikap teks A dan B (setuju, menolak, bersyarat) sebelum membaca pilihan.",
+ "bekal": [
+  "memberi label fungsi tiap paragraf (問題提起, 例, 譲歩, 反論, 主張) dan memakai label itu untuk mencari jawaban dengan cepat",
+  "mencatat sikap dan alasan A dan B dalam satu baris masing-masing, lalu menemukan titik temu dan titik beda",
+  "mencoret pilihan AもBも… yang hanya benar untuk satu teks, dan pilihan yang menukar isi A dengan isi B"
+ ],
+ "sections": [
+  {
+   "title": "Bentuk soal & cara dinilai",
+   "blocks": [
+    {"type": "p", "text": "Kedua bagian ini masih masuk skor 読解 (0–60) dan dikerjakan di blok 110 menit yang sama. Ingat: total ≥ 100 dan tiap bagian ≥ 19. Teks panjang terasa menakutkan, tapi soalnya biasanya berurutan mengikuti teks — itu keuntungan besar kalau kamu membaca dengan peta."},
+    {"type": "tabel", "head": ["Bagian", "Bentuk", "Jumlah (kira-kira)", "Patokan waktu"], "rows": [
+     ["問題10 内容理解（長文）", "1 teks ± 1.000 huruf: esai, sains populer, kritik; soal mengikuti urutan paragraf, soal terakhir biasanya pendapat penulis", "± 4 soal", "± 10 menit"],
+     ["問題11 統合理解", "dua (kadang tiga) teks pendek A dan B, total ± 600 huruf, tentang topik yang sama", "± 2–3 soal", "± 6 menit"]
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi 問題10: peta paragraf",
+   "blocks": [
+    {"type": "list", "items": [
+     "**Lirik soalnya dulu**, cukup batangnya (bukan pilihan). Soal pertama biasanya menanyai paragraf awal, soal terakhir tentang keseluruhan.",
+     "**Baca per paragraf, beri label di margin** dengan 2–4 huruf: 問題 (masalah), 例, 譲歩, 反論, 主張. Paragraf yang dibuka もっとも atau とはいえ hampir selalu 譲歩 atau koreksi; yang dibuka ところが atau では menandai belokan.",
+     "**Jawab soal begitu paragrafnya selesai dibaca.** Jangan tunggu sampai akhir teks; ingatanmu tentang detail paragraf pertama sudah memudar.",
+     "**Soal terakhir (筆者が最も言いたいこと)**: cari di paragraf penutup dan cocokkan dengan judul. Pilihan yang hanya merangkum satu paragraf tengah = pengecoh."
+    ]},
+    {"type": "tabel", "head": ["Bentuk pertanyaan", "Yang dicari"], "rows": [
+     ["〜とあるが、どういうことか", "parafrase bagian tebal; biasanya dijelaskan di kalimat sebelum atau sesudahnya"],
+     ["筆者によると、〜はなぜか", "〜からだ, 〜ためである, atau paragraf yang dibuka そもそも"],
+     ["第◯段落の働きは何か", "peran paragraf: memberi contoh, membatasi, membantah, menyimpulkan"],
+     ["筆者が最も言いたいことは何か", "paragraf terakhir + kata 〜こそ, 〜ではないか, 〜かもしれない"]
+    ]}
+   ]
+  },
+  {
+   "title": "Strategi 問題11: bandingkan dulu, pilihan belakangan",
+   "blocks": [
+    {"type": "p", "text": "Pertanyaan 統合理解 hampir selalu salah satu dari: *AとBのどちらにも触れられている点は何か*, *〜について、AとBはどのように述べているか*, *AとBに共通する考えはどれか*. Pilihannya panjang dan mirip; kalau langsung dibaca, kamu akan tertarik pada kata-kata yang sama."},
+    {"type": "list", "items": [
+     "Sesudah membaca A, tulis satu baris: sikap (賛成, 反対, 条件付き) + alasan. Contoh: A：賛成・財源。条件＝使途公開.",
+     "Sesudah membaca B, tulis baris yang sama. Perhatikan *もっとも* atau *〜こと自体には異論はない* di ujung B — itu titik temu yang sering ditanyakan.",
+     "Baru baca pilihan. Pilihan *AもBも…* harus benar untuk keduanya; satu meleset = salah."
+    ]},
+    {"type": "kotak", "title": "Jebakan khas 統合理解", "items": [
+     "**A dan B ditukar.** Kekhawatiran A ditulis sebagai kekhawatiran B. Cek catatan satu barismu.",
+     "**Bersyarat dibaca menolak.** *導入には賛成だが、〜が条件だ* bukan 反対.",
+     "**Topik sama, sikap dikarang.** Keduanya menyebut topik X, tapi pilihan mengarang pendapat mereka tentang X."
+    ]},
+    {"type": "sub", "text": "Contoh dibedah"},
+    {"type": "passage", "title": "Contoh A・B", "words": 140, "paragraphs": [
+     {"label": "A", "text": "部活動の指導を地域の団体に移す動きが進んでいる。教員の長時間労働を減らすうえで、避けて通れない改革だ。"},
+     {"label": "B", "text": "教員の負担軽減が急務であることは疑いない。ただ、地域に受け皿となる団体がない町では、子どもが活動の場そのものを失いかねない。移行は地域の実情に合わせて段階的に進めるべきだ。"}
+    ]},
+    {"type": "tabel", "head": ["", "Sikap", "Alasan atau syarat"], "rows": [
+     ["A", "賛成", "教員の長時間労働を減らす"],
+     ["B", "条件付き賛成", "負担軽減は急務（＝Aと共通）。ただし受け皿のない地域に配慮し、段階的に"]
+    ]},
+    {"type": "p", "text": "Pilihan *AもBも、教員の負担を減らす必要があると考えている* = benar. *AもBも移行に反対している* = salah (B bersyarat, bukan menolak). *Aは地域の実情に配慮すべきだと述べている* = isi B ditukar ke A."}
+   ]
+  },
+  {
+   "title": "Bahan latihan: teks panjang dan dua pasang A・B",
+   "blocks": [
+    {"type": "p", "text": "Teks panjang untuk Latihan 1 dan Latihan 4 (soal 1–3). Pasangan 1 untuk Latihan 2, pasangan 2 untuk Latihan 3. Bagian yang dicetak tebal adalah bagian bergaris bawah (＿＿). Nomor ①–⑥ adalah nomor paragraf."},
+    {"type": "passage", "title": "長文 忘れるという能力", "words": 900, "paragraphs": [
+     {"label": "①", "text": "記憶力がよいことは、長らく知性の証とされてきた。試験では覚えた量が問われ、物忘れは衰えの兆しとして恐れられる。だが近年の脳科学は、こうした常識に修正を迫りつつある。忘れることは記憶の失敗ではなく、脳が積極的に行っている働きの一つだというのである。"},
+     {"label": "②", "text": "私たちの脳には、日々膨大な情報が流れ込む。通勤途中にすれ違った人の服の色、昼食の値段、会議で誰かが漏らした咳払い――そのすべてを保持し続けたとしたら、どうなるだろうか。必要な記憶を取り出そうとするたびに無数の不要な記憶が邪魔をし、判断は鈍るに違いない。実際、ごくまれに、見聞きしたことをほとんど忘れられない人がいるが、その中には、過去の細部が次々に押し寄せて日常生活に支障をきたすと訴える人もいるという。"},
+     {"label": "③", "text": "忘却はまた、知識を抽象化するうえでも欠かせない。たとえば、子どもが「犬」という概念を身につける過程を考えてみよう。出会った一匹一匹の毛並みや鳴き声をすべて覚えていたら、それらに共通する特徴を取り出すことは難しい。細部が適度に薄れるからこそ、個々の経験は一般的な知識へとまとめられていく。**忘れることは、学ぶことの裏面**なのである。"},
+     {"label": "④", "text": "もっとも、このことは、何でも忘れてよいという話ではない。問題は、何を残し、何を手放すかという選別にある。脳は、繰り返し使われる情報や感情を伴う出来事を優先して残す傾向があるとされる。逆に言えば、一度目を通しただけの情報が残らないのは怠慢ではなく、脳がそれを重要ではないと判断した結果にすぎない。"},
+     {"label": "⑤", "text": "ところが現代の私たちは、この選別の仕組みを自ら手放しつつあるのではないか。写真は撮るだけ撮って見返さず、気になった記事は保存したまま開かない。外部の装置にいくらでも記録できるようになった結果、何が自分にとって大切なのかを選ぶ機会そのものが失われている。すべてを残すことは、何も選ばないことと紙一重である。"},
+     {"label": "⑥", "text": "忘れることを恐れる必要はない。むしろ恐れるべきは、何を覚えておくべきかを自分で決められなくなることのほうだろう。記憶の量を競う時代は終わった。これからは、何を忘れるかを選ぶ力こそが、知性と呼ばれるようになるのかもしれない。"}
+    ]},
+    {"type": "passage", "title": "統合理解 Pasangan 1（観光地の入域料）", "words": 480, "paragraphs": [
+     {"label": "A", "text": "観光客の増加に悩む地域で、訪問者から「入域料」を徴収する動きが広がっている。混雑を和らげ、環境保全や住民生活への影響に対処する財源を確保できるという点で、理にかなった施策だと言える。観光の恩恵を受けるのは主に事業者であり、ごみの処理や交通渋滞といった負担を負うのは住民である。その不均衡を是正するためにも、訪れる側が一定の費用を負担するのは当然だろう。ただし、徴収した資金の使い道を明らかにしなければ、単なる値上げと受け取られかねない。使途の公開は欠かせない条件である。"},
+     {"label": "B", "text": "入域料の導入を混雑対策の切り札とみなす論調には、首をかしげざるを得ない。数百円から千円程度の負担で旅行をやめる人がどれほどいるだろうか。遠方から高い交通費をかけて来る観光客にとって、その程度の額はほとんど意味を持たない。むしろ、気軽に訪れていた近隣の住民や若者が足を遠ざけ、地域との結びつきが薄れるおそれさえある。混雑を本気で抑えたいのであれば、予約制による人数の上限設定や時間帯の分散といった方法を組み合わせるほうが効果的だ。もっとも、保全のための財源が必要であること自体には異論はない。"}
+    ]},
+    {"type": "passage", "title": "統合理解 Pasangan 2（機械翻訳と外国語学習）", "words": 480, "paragraphs": [
+     {"label": "A", "text": "機械翻訳の精度は、この数年で飛躍的に向上した。辞書を引きながら苦労して作文していた時代を思えば、隔世の感がある。旅行先での会話や仕事のメールなら、すでに実用に耐える水準にあると言ってよい。こうなると、すべての子どもに長い時間をかけて外国語を学ばせる意味は、改めて問われるべきだろう。限られた授業時間を、母語で論理的に考え、表現する力の育成に振り向けるほうが、将来の役に立つのではないか。もちろん、外国語を専門的に学びたい者には、その機会を十分に保障する必要がある。"},
+     {"label": "B", "text": "機械翻訳が便利になったことは認める。しかし、外国語を学ぶ意義は、意思を伝える手段を得ることだけにあるのではない。別の言語の仕組みに触れることで、人は自分の母語を外から眺め、当たり前だと思っていた発想を相対化する。同じ「雨」でも、日本語には季節や降り方によって数多くの呼び名がある。そうした「訳せない言葉」に出会う経験こそが、他者の世界の見方への想像力を育てるのだ。翻訳機は答えを示してくれるが、その答えに至るまでの戸惑いは与えてくれない。学習の時間を削ることは、その戸惑いの機会を手放すことに等しい。"}
+    ]}
+   ]
+  },
+  {
+   "title": "Tugas mandiri & menilai diri",
+   "blocks": [
+    {"type": "p", "text": "Cari dua kolom opini Jepang tentang topik yang sama (misalnya rubrik 賛否 atau 論点 di koran daring). Tulis catatan satu baris untuk masing-masing (sikap + alasan + syarat), lalu tulis satu kalimat Jepang tentang titik temunya dan satu kalimat tentang titik bedanya. Untuk teks panjang: ambil satu esai, beri label tiap paragraf, dan ringkas paragraf terakhir dalam 40 huruf."},
+    {"type": "kotak", "title": "Menilai diri", "items": [
+     "Latihan 1: 4 benar dalam 10 menit = siap. Kalau soal 2 salah, latih membaca kalimat tepat sebelum dan sesudah bagian tebal.",
+     "Latihan 2–3: kalau salahmu di soal AもBも, biasakan menulis catatan satu baris sebelum membaca pilihan.",
+     "Latihan 4: target 6 benar dalam 5 menit. Soal fungsi paragraf adalah poin murah kalau labelmu sudah ada."
+    ]}
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "prompt": "問題10　長文「忘れるという能力」を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: baca teks panjang, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（長文）筆者によると、近年の脳科学は「忘れること」をどのようにとらえているか。 (1) 年齢とともに避けられない記憶の衰え (2) 記憶をうまく取り出せないことによる失敗 (3) 脳が自ら行っている積極的な働き (4) 試験の成績に悪い影響を与える欠点 ____",
+    "（長文）「忘れることは、学ぶことの裏面」とあるが、どういうことか。 (1) 細部が薄れることで、個々の経験が一般的な知識にまとめられる (2) 学んだことは、いつか必ず忘れてしまう (3) 子どもは大人より忘れやすいので、学ぶのが速い (4) 忘れたことを学び直すことで、記憶が強くなる ____",
+    "（長文）筆者は、現代の私たちについてどのように述べているか。 (1) 外部の装置に頼るため、記憶力が落ちている (2) 写真や記事を見返す時間がないほど忙しい (3) 必要な情報を保存せず、すぐに忘れてしまう (4) 何でも記録できるため、大切なものを選ぶ機会を失っている ____",
+    "（長文）この文章で筆者が最も言いたいことは何か。 (1) 記憶力を高めるには、情報を繰り返し使うことが大切だ (2) 何を覚え、何を忘れるかを自分で選ぶ力が重要になる (3) 外部の装置に記録するのをやめ、自分の頭で覚えるべきだ (4) 忘れることは避けられないので、気にしないほうがよい ____"
+   ]
+  },
+  {
+   "prompt": "問題11　Pasangan 1（観光地の入域料）のAとBを読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: baca teks A dan B pasangan 1, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（Pasangan 1）入域料について、AとBはどのように述べているか。 (1) AもBも、混雑を減らす効果が大きいと述べている (2) Aは導入を支持しているが、Bは混雑対策としての効果を疑問視している (3) Aは住民の負担が増えると述べ、Bは事業者の負担が増えると述べている (4) AもBも、入域料より予約制のほうが効果的だと述べている ____",
+    "（Pasangan 1）AとBに共通している考えはどれか。 (1) 入域料の額をもっと高くすべきだ (2) 観光の恩恵は主に住民が受けている (3) 近隣の住民からは入域料を取るべきではない (4) 環境保全などのための財源は必要だ ____",
+    "（Pasangan 1）Bの筆者が懸念していることは何か。 (1) 近くに住む人や若者が、その地域を訪れなくなること (2) 徴収した資金の使い道が明らかにされないこと (3) 遠方からの観光客が、入域料のために来なくなること (4) 予約制を導入すると、手続きが複雑になること ____"
+   ]
+  },
+  {
+   "prompt": "問題11　Pasangan 2（機械翻訳と外国語学習）のAとBを読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: baca teks A dan B pasangan 2, lalu pilih jawaban yang paling tepat.",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（Pasangan 2）AとBのどちらの文章でも触れられている点は何か。 (1) 外国語を専門的に学ぶ機会の保障 (2) 母語で論理的に考える力の育成 (3) 機械翻訳が便利になったこと (4) 訳せない言葉に出会う経験 ____",
+    "（Pasangan 2）学校での外国語学習について、AとBはどのような立場をとっているか。 (1) Aは全員に長時間学ばせることを見直すべきだとし、Bは学習の時間を削るべきではないとしている (2) AもBも、学習の時間を減らすべきだとしている (3) Aは学習の時間を増やすべきだとし、Bは翻訳機の使い方を教えるべきだとしている (4) AもBも、学習の目的は意思を伝えることにあるとしている ____",
+    "（Pasangan 2）Bの筆者は、外国語を学ぶ意義をどのように考えているか。 (1) 機械翻訳の誤りを見抜けるようになること (2) 母語や自分の発想を、外から見直せるようになること (3) 旅行や仕事で困らない会話力が身につくこと (4) 論理的に考え、表現する力が伸びること ____"
+   ]
+  },
+  {
+   "prompt": "次の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。 — Artinya: pilih jawaban yang paling tepat (drill fungsi paragraf dan hubungan A・B; soal 1–3 tentang teks panjang).",
+   "tipe": "isian",
+   "pilihan": ["1", "2", "3", "4"],
+   "items": [
+    "（長文）第②段落の働きとして最も適当なものはどれか。 (1) 筆者の主張をまとめている (2) 新しい研究の方法を紹介している (3) 第①段落で示された常識を支持する例を挙げている (4) すべてを覚えている場合を想定して、忘却が必要な理由を説明している ____",
+    "（長文）第④段落の「もっとも」以下は、どのような働きをしているか。 (1) 前の段落の内容を全面的に否定している (2) まったく別の話題に移っている (3) 前の段落の内容が行き過ぎて解釈されないよう、条件を加えている (4) 前の段落と同じ内容の具体例を追加している ____",
+    "（長文）第⑤段落の「ところが」は、何と何の食い違いを示しているか。 (1) 脳が持つ選別の仕組みと、現代人の記録のしかた (2) 写真を撮る人と記事を読む人 (3) 昔の人の記憶力と現代人の記憶力 (4) 脳科学の考え方と心理学の考え方 ____",
+    "A「在宅勤務で通勤がなくなり、自由な時間が増えた。」B「確かに時間は増えたが、仕事と私生活の境目があいまいになった。」AとBの関係として最も適当なものはどれか。 (1) BはAの指摘を全面的に否定している (2) BはAの指摘を認めたうえで、別の問題を挙げている (3) AとBはまったく別の話題について述べている (4) BはAの指摘の根拠を詳しく説明している ____",
+    "A「紙の辞書は、引く過程で周辺の語が自然に目に入るのがよい。」B「電子辞書は速いが、目的の語以外がほとんど目に入らない。」AとBに共通する考えはどれか。 (1) 電子辞書は使うべきではない (2) 紙の辞書のほうが速く引ける (3) 電子辞書は持ち運びに不便だ (4) 目的の語以外の語に触れることには価値がある ____",
+    "A「制度の導入には賛成だが、財源についての説明が足りない。」B「財源以前に、そもそもこの制度は必要ない。」AとBの立場として正しいものはどれか。 (1) AもBも制度に反対している (2) AもBも財源の説明を求めている (3) Aは条件付きで賛成、Bは反対している (4) Aは反対、Bは条件付きで賛成している ____"
+   ]
+  }
+ ],
+ "answers": [
+  "3 — 1 — 4 — 2",
+  "2 — 4 — 1",
+  "3 — 1 — 2",
+  "4 — 3 — 1 — 2 — 4 — 3"
+ ],
+ "pembahasan": [
+  {
+   "title": "Pembahasan",
+   "blocks": [
+    {"type": "sub", "text": "Latihan 1 — 長文"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3", "Paragraf ①: *忘れることは記憶の失敗ではなく、脳が積極的に行っている働きの一つ*. Pilihan 1 dan 4 adalah 'akal sehat lama' yang dikoreksi. Pilihan 2 dibantah langsung oleh *失敗ではなく*."],
+     ["2", "1", "Kalimat sebelum bagian tebal: *細部が適度に薄れるからこそ、個々の経験は一般的な知識へとまとめられていく*. Pilihan 2 benar secara umum tapi bukan maksud teks. Pilihan 3 dan 4 tidak disebut."],
+     ["3", "4", "Paragraf ⑤: *外部の装置にいくらでも記録できるようになった結果、何が自分にとって大切なのかを選ぶ機会そのものが失われている*. Pilihan 1 pengecoh klasik — teks tidak bilang daya ingat menurun. Pilihan 2 mengarang alasan. Pilihan 3 kebalikan: kita justru menyimpan semua."],
+     ["4", "2", "Paragraf ⑥: *何を忘れるかを選ぶ力こそが、知性と呼ばれるようになる*. Pilihan 1 hanya detail paragraf ④. Pilihan 3 terlalu keras; penulis tidak melarang mencatat. Pilihan 4 menyalin *恐れる必要はない* tapi melewatkan inti sesudah *むしろ*."]
+    ]},
+    {"type": "sub", "text": "Latihan 2 — Pasangan 1"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "2", "A: *理にかなった施策だ* (mendukung). B: *混雑対策の切り札とみなす論調には、首をかしげざるを得ない*. Pilihan 1 salah untuk B. Pilihan 3 mengarang: A bilang beban warga SUDAH ada (bukan bertambah), B tidak bicara pengusaha. Pilihan 4 salah untuk A."],
+     ["2", "4", "A: *財源を確保できる*; B: *保全のための財源が必要であること自体には異論はない*. Pilihan 1 dan 3 tidak disebut di kedua teks. Pilihan 2 kebalikan A: *恩恵を受けるのは主に事業者*."],
+     ["3", "1", "B: *近隣の住民や若者が足を遠ざけ、地域との結びつきが薄れるおそれ*. Pilihan 2 adalah syarat dari A — A dan B ditukar. Pilihan 3 kebalikan B (*その程度の額はほとんど意味を持たない*). Pilihan 4: B justru menganjurkan sistem reservasi."]
+    ]},
+    {"type": "sub", "text": "Latihan 3 — Pasangan 2"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "3", "A: *精度は…飛躍的に向上した*; B: *便利になったことは認める*. Pilihan 1 dan 2 hanya di A. Pilihan 4 hanya di B."],
+     ["2", "1", "A: *すべての子どもに長い時間をかけて…意味は、改めて問われるべき*; B: *学習の時間を削ることは、その戸惑いの機会を手放すことに等しい*. Pilihan 2 salah untuk B. Pilihan 3 mengarang dua-duanya. Pilihan 4 dibantah B: *意思を伝える手段を得ることだけにあるのではない*."],
+     ["3", "2", "B: *自分の母語を外から眺め、当たり前だと思っていた発想を相対化する*. Pilihan 1 tidak disebut. Pilihan 3 adalah fungsi yang B anggap tidak cukup. Pilihan 4 adalah usulan A — ditukar."]
+    ]},
+    {"type": "sub", "text": "Latihan 4 — drill"},
+    {"type": "tabel", "head": ["No", "Jawaban", "Alasan & pengecoh"], "rows": [
+     ["1", "4", "Paragraf ② memakai pengandaian *そのすべてを保持し続けたとしたら* untuk menunjukkan kenapa lupa perlu. Pilihan 3 salah arah: paragraf ini mendukung pandangan BARU, bukan akal sehat lama."],
+     ["2", "3", "*もっとも、このことは、何でも忘れてよいという話ではない* = membatasi tafsiran paragraf ③, bukan menolaknya (pilihan 1)."],
+     ["3", "1", "Paragraf ④ menjelaskan sistem seleksi otak; ⑤ dibuka *ところが* dan bilang kita *選別の仕組みを自ら手放しつつある*. Pilihan 3 pengecoh: teks tidak membandingkan daya ingat."],
+     ["4", "2", "*確かに…が、…* = mengakui A, lalu menambah masalah lain. Bukan penolakan penuh (pilihan 1)."],
+     ["5", "4", "A memuji *周辺の語が自然に目に入る*; B memakai *速いが* sehingga *目的の語以外がほとんど目に入らない* adalah kekurangan. Keduanya menghargai bertemu kata lain. Pilihan 1 terlalu keras."],
+     ["6", "3", "A: *賛成だが…説明が足りない* = bersyarat. B: *そもそもこの制度は必要ない* = menolak. Pilihan 2 salah untuk B (*財源以前に*)."]
+    ]},
+    {"type": "kotak", "title": "Model jawaban tugas mandiri (dengan Pasangan 1)", "items": [
+     "Catatan satu baris — A：賛成・財源と不均衡是正。条件＝使途公開。B：効果に疑問・近隣離れ。対案＝予約制。",
+     "Titik temu: AもBも、環境保全のための財源が必要だと考えている。 Titik beda: Aは入域料を有効な施策とみるが、Bは混雑対策としての効果を疑っている。"
+    ]},
+    {"type": "kotak", "title": "Yang perlu dicatat", "items": [
+     "Soal 長文 berurutan mengikuti paragraf. Jawab begitu paragrafnya selesai; soal terakhir dijawab dari paragraf penutup, bukan dari detail tengah.",
+     "Kalimat penutup B yang berbunyi *もっとも、〜こと自体には異論はない* hampir selalu jawaban soal 共通点.",
+     "Pengecoh 統合理解 favorit adalah menukar isi A dan B. Catatan satu baris per teks adalah obat paling murah."
+    ]}
+   ]
+  }
+ ]
+}
