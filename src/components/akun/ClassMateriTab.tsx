@@ -1023,7 +1023,9 @@ export default function ClassMateriTab({
           silabus={silabusSesi(msTerbuka.no)}
           kuisKelas={kuisUntuk(msTerbuka.sched, msTerbuka.no)}
           dekSesi={dekUntuk(msTerbuka.no)}
-          dekTerbuka={msTerbuka.sudahJalan}
+          /* [slide-saat-kelas-v1] slide sesi berjadwal ikut terbuka 15 mnt sebelum mulai */
+          dekTerbuka={msTerbuka.sudahJalan || (!!msTerbuka.sched && msTerbuka.sched.status !== 'hangus'
+            && new Date(msTerbuka.sched.scheduled_at).getTime() - 15 * 60_000 <= Date.now())}
           terpakai={terpakai}
           lang={langDek}
           onClose={() => setSesiTerbuka(null)}

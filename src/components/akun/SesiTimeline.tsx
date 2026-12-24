@@ -407,7 +407,13 @@ export default function SesiTimeline({
             // [dek-siswa-v1] Terbuka = nomor sesinya sudah terlewati menurut angka
             // "Sesi X dari Y" di atas. Dek pengajar yang tersimpan menang (tak dobel).
             const dekSesi = variant === 'materi' && !items.some((it) => parseDeck(it.content)) ? dek?.[no] || null : null;
-            const slideTerbuka = !!dekSesi && no <= selesai;
+            // [slide-saat-kelas-v1] (24 Des 2026, Helbert — Dexa Khmer B2B) Siswa membuka
+            // tab Materi DI TENGAH kelas sesi 8 dan slide-nya masih terkunci, karena dulu
+            // baru terbuka sesudah sesi tercatat selesai. Sesi berjadwal nyata kini ikut
+            // terbuka 15 menit sebelum jam mulai (siswa perlu slide selama kelas).
+            const sudahMulai = !!s && !!d && s.status !== 'cancelled' && s.status !== 'hangus'
+              && d.getTime() - 15 * 60_000 <= now;
+            const slideTerbuka = !!dekSesi && (no <= selesai || sudahMulai);
             // di tab Sesi rekaman sudah punya tombol sendiri — chip ini cuma buat lampiran
             const jumlahMateri = Array.isArray(s?.material_links) ? s!.material_links!.length : 0;
             return (
