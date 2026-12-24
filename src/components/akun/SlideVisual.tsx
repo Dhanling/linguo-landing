@@ -15,7 +15,7 @@ import { audioEbookAktif } from "@/lib/ebookTts"; // [slide-banding-karaoke-v1]
 import { useSlideEn } from "@/lib/slideUiEn";
 import { createContext, Fragment, lazy, Suspense, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Volume2, Wind, X, Check, Play, Square, RotateCcw, Equal, Shuffle, ChevronLeft, ChevronRight, Target, CircleDashed, Ban, Shapes, TriangleAlert } from "lucide-react";
-import type { BandingBentuk, BandingStatus, BandingToken, HarmoniContoh, HarmoniSisi, Nada, SlideVisual as Visual } from "@/lib/materiSlides";
+import type { BandingBentuk, BandingStatus, BandingToken, HarmoniContoh, HarmoniSisi, Nada, PetaVokalPanel, PetaVokalSel, SlideVisual as Visual } from "@/lib/materiSlides";
 // [slide-menulis-v1] Papan aksara + latihan mandiri untuk slide "Latihan Menulis · Part N".
 import { LatihanAksaraModal, PapanAksara, muatFontAksara } from "./PapanAksara";
 import { bahasaAksara, paketDariSlide, sumberGoresanPaket, teksUcap } from "@/lib/paketMenulis";
@@ -1336,6 +1336,95 @@ function VisualHarmoni({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "harmo
   );
 }
 
+/* [slide-peta-vokal-v1] Peta vokal: dua tabel berdampingan — BELAKANG | DEPAN — tiap tabel dibagi
+   bentuk bibir (datar / bulat, dengan gambar bibir). Warna sama dengan diagram harmoni. */
+function Bibir({ bulat, warna }: { bulat: boolean; warna: string }) {
+  return (
+    <svg viewBox="0 0 40 24" className="h-[1.3em] w-[2.1em] shrink-0" aria-hidden="true">
+      {bulat ? <ellipse cx="20" cy="12" rx="8" ry="9" fill="none" stroke={warna} strokeWidth="4.5" />
+        : <path d="M4 12 Q20 4 36 12 Q20 20 4 12 Z" fill="none" stroke={warna} strokeWidth="3.5" strokeLinejoin="round" />}
+    </svg>
+  );
+}
+
+function VisualPetaVokal({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "petavokal" }>; ucap?: Ucap; siapkan?: (t: string) => void }) {
+  const en = useSlideEn();
+  const semua = [...v.belakang.kelompok, ...v.depan.kelompok].flatMap((k) => k.vokal).concat(v.netral?.vokal || []);
+  const tetap = hurufTetap(semua.map((x) => x.huruf));
+  // Baris isi panel terpanjang → makin padat makin kecil hurufnya (Hungaria 14 vokal = 4 baris).
+  const barisPanel = (p: PetaVokalPanel) => p.kelompok.reduce((n, k) => n + Math.ceil(k.vokal.length / 2), 0);
+  const padat = Math.max(barisPanel(v.belakang), barisPanel(v.depan)) + (v.netral ? 1 : 0) > 3;
+  const Sel = ({ x, w, lebar }: { x: PetaVokalSel; w: string; /** Kartu terakhir yang sendirian di barisnya. */ lebar?: boolean }) => (
+    <Bunyi teks={x.kata || x.huruf} ucap={ucap} siapkan={siapkan}
+      className={`flex min-h-0 min-w-0 items-center gap-[0.6em] rounded-[0.7em] px-[0.6em] ${padat ? "py-[0.2em]" : "py-[0.45em]"}`}
+      style={{ background: "#fff", border: `1px solid ${w}33`, ...(lebar ? { gridColumn: "1 / -1" } : null) }}>
+      <span dir="auto" className={`grid shrink-0 place-items-center rounded-[0.35em] font-extrabold leading-none text-white ${padat ? "h-[1.45em] w-[1.45em] text-[1.4em]" : "h-[1.6em] w-[1.6em] text-[1.75em]"}`} style={{ background: w }}>{x.huruf}</span>
+      {x.kata && (
+        <span className="flex min-w-0 flex-1 flex-col leading-tight">
+          <span dir="auto" className={`font-extrabold [overflow-wrap:anywhere] ${padat ? "text-[1.1em]" : "text-[1.25em]"}`} style={{ color: "#111827" }}>
+            <Sorot kata={x.kata} sorot={[x.huruf]} tetap={tetap} warna={w} garis />
+          </span>
+          {(x.baca || x.arti) && (
+            <span className={padat ? "text-[0.9em]" : "text-[1em]"} style={{ color: "#4B5563" }}>
+              {x.baca && <b style={{ color: w }}>“{x.baca}” </b>}{x.arti}
+            </span>
+          )}
+        </span>
+      )}
+      {ucap && <Volume2 className="h-[0.9em] w-[0.9em] shrink-0" style={{ color: "#9CA3AF" }} />}
+    </Bunyi>
+  );
+  const Panel = ({ p, w, tunda }: { p: PetaVokalPanel; w: string; tunda: number }) => (
+    <div className="sv-anim flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[1em]"
+      style={{ border: `0.14em solid ${w}`, background: `${w}0D`, animation: `slideVisMuncul .4s ease-out ${tunda}ms both` }}>
+      <div className={`flex shrink-0 flex-wrap items-baseline justify-center gap-x-[0.6em] px-[0.8em] text-center text-white ${padat ? "py-[0.25em]" : "py-[0.45em]"}`} style={{ background: w }}>
+        <span className="text-[1.1em] font-extrabold">{p.label}</span>
+        {p.ket && <span className="text-[0.8em] font-semibold" style={{ opacity: 0.92 }}>{p.ket}</span>}
+      </div>
+      <div className={`flex min-h-0 flex-1 flex-col ${padat ? "gap-[0.35em] p-[0.5em]" : "gap-[0.7em] p-[0.8em]"}`}>
+        {p.kelompok.map((k, i) => (
+          <div key={i} className="flex min-h-0 flex-col gap-[0.3em]" style={{ flex: `${Math.ceil(k.vokal.length / 2)} 1 0%` }}>
+            {(k.bentuk || k.label) && (
+              <div className="flex shrink-0 items-center gap-[0.4em] text-[0.85em] font-extrabold" style={{ color: w }}>
+                {k.bentuk && <Bibir bulat={k.bentuk === "bulat"} warna={w} />}
+                {k.label || (k.bentuk === "bulat" ? (en ? "Rounded lips" : "Bibir bulat") : (en ? "Unrounded lips" : "Bibir datar"))}
+              </div>
+            )}
+            <div className="grid min-h-0 flex-1 auto-rows-fr gap-[0.35em]" style={{ gridTemplateColumns: "repeat(2, minmax(0,1fr))" }}>
+              {k.vokal.map((x, j) => <Sel key={j} x={x} w={w} lebar={j === k.vokal.length - 1 && j % 2 === 0} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  const n = v.netral;
+  return (
+    <div className="flex h-full flex-col gap-[1.2cqh]">
+      <style>{MUNCUL}</style>
+      {v.aturan && (
+        <div className="shrink-0 self-center rounded-full px-[1.1em] py-[0.25em] text-center text-[0.9em] font-bold" style={{ background: "#F3F4F6", color: "#374151" }}>{v.aturan}</div>
+      )}
+      <div className="grid min-h-0 flex-1 gap-[1.4cqw]" style={{ gridTemplateColumns: "repeat(2, minmax(0,1fr))" }}>
+        <Panel p={v.belakang} w={HARMONI_WARNA.belakang} tunda={80} />
+        <Panel p={v.depan} w={HARMONI_WARNA.depan} tunda={200} />
+      </div>
+      {n && (
+        <div className="sv-anim flex shrink-0 items-center gap-[0.8em] rounded-[1em] p-[0.45em] pl-[0.9em]"
+          style={{ border: `0.14em solid ${HARMONI_WARNA.netral}`, background: `${HARMONI_WARNA.netral}0D`, animation: "slideVisMuncul .4s ease-out 320ms both" }}>
+          <div className="min-w-0 flex-1 leading-tight">
+            <div className="text-[1em] font-extrabold" style={{ color: HARMONI_WARNA.netral }}>{n.label}</div>
+            {n.ket && <div className="text-[0.78em]" style={{ color: "#4B5563" }}>{n.ket}</div>}
+          </div>
+          <div className="grid gap-[0.35em]" style={{ width: `${Math.min(n.vokal.length, 3) * 25}%`, gridTemplateColumns: `repeat(${Math.min(n.vokal.length, 3)}, minmax(0,1fr))` }}>
+            {n.vokal.map((x, i) => <Sel key={i} x={x} w={HARMONI_WARNA.netral} />)}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** [slide-harmoni-bulat-v2] Kotak berposisi mutlak; ukuran huruf isinya menyusut sampai muat (tinggi & lebar). */
 function KotakMuat({ style, kunci, children }: { style: React.CSSProperties; kunci: string; children: React.ReactNode }) {
   const kotak = useRef<HTMLDivElement>(null);
@@ -2200,7 +2289,7 @@ export function SlideVisual({ visual, aksen, ucap, siapkan, lang }: {
       : visual.kind === "urutan" ? visual.baris.filter((b) => b.target && !b.salah).map((b) => b.kata.filter(Boolean).join(" "))
       : visual.kind === "angka" ? visual.contoh.map((c) => c.tulis || c.bagian.map((b) => b.t).join(""))
       : visual.kind === "plural" ? visual.pola.flatMap((g) => g.contoh.flatMap((c) => [c.tunggal, polosSifat(c.jamak)]))
-      : visual.kind === "alfabet" || visual.kind === "bunyi" || visual.kind === "harmoni" || visual.kind === "isyarat" || visual.kind === "menulis" ? []
+      : visual.kind === "alfabet" || visual.kind === "bunyi" || visual.kind === "harmoni" || visual.kind === "petavokal" || visual.kind === "isyarat" || visual.kind === "menulis" ? []
       : visual.rows.map((r) => r.hanzi || "");
     teks.forEach((t) => { const u = urlKlip(t); if (u) void fetch(u, { cache: "force-cache" }).catch(() => {}); });
   }, [visual, klip]);
@@ -2220,6 +2309,7 @@ function Isi({ visual, aksen, ucap, siapkan }: { visual: Visual; aksen: string; 
   if (visual.kind === "sejarah") return <VisualSejarah v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "banding") return <VisualBanding v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "harmoni") return <VisualHarmoni v={visual} ucap={ucap} siapkan={siapkan} />;
+  if (visual.kind === "petavokal") return <VisualPetaVokal v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "bunyi") return <VisualBunyi v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "tabel") return <VisualTabel v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "sifat") return <VisualSifat v={visual} ucap={ucap} siapkan={siapkan} />;

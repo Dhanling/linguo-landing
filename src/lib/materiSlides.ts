@@ -186,6 +186,13 @@ export type JenisSeg = "akar" | "persona" | "waktu" | "bantu" | "lain";
 /** [slide-banding-tense-v1] `bisu` = sel tak dibunyikan TTS (baris Indonesia/English di slide perbandingan tense). */
 export interface TabelSel { t: string; tr?: string; arti?: string; seg?: [string, JenisSeg][]; bisu?: boolean }
 
+/* [slide-peta-vokal-v1] Owner 24 Des 2026 (Meet Turki A1.1 sesi 4, "peta 8 vokal"): daftar 10 kartu
+   "belakang · datar" susah dibaca → DUA tabel berdampingan (belakang | depan), tiap tabel dibagi
+   bentuk bibir (datar / bulat); vokal netral (Finlandia e i, Mongol и) di strip bawah. KEMBAR 2 repo. */
+export interface PetaVokalSel { huruf: string; kata?: string; baca?: string; arti?: string }
+export interface PetaVokalKelompok { bentuk?: "datar" | "bulat"; label?: string; vokal: PetaVokalSel[] }
+export interface PetaVokalPanel { label: string; ket?: string; kelompok: PetaVokalKelompok[] }
+
 /** [slide-harmoni-v1] Contoh kata; `hasil` = kata + akhiran (bagian akhirannya disorot). */
 export type HarmoniContoh = { kata: string; hasil?: string; baca?: string; arti?: string };
 /** Harmoni 3/4 arah: satu lingkaran dibagi lajur (mis. a ı → -lı · o u → -lu). */
@@ -254,6 +261,8 @@ export type SlideVisual =
   | { kind: "bunyi"; vokal: BunyiVokal[]; khas: BunyiKhas[]; vokalJudul?: string; vokalKet?: string; ui?: "en" }
   /** [slide-harmoni-v1] Diagram Venn harmoni vokal: lingkaran belakang & depan, irisan = vokal netral. */
   | { kind: "harmoni"; aturan?: string; belakang: HarmoniSisi; depan: HarmoniSisi; netral?: HarmoniNetral }
+  /** [slide-peta-vokal-v1] Dua tabel: vokal belakang | depan, dibagi bibir datar/bulat. */
+  | { kind: "petavokal"; aturan?: string; belakang: PetaVokalPanel; depan: PetaVokalPanel; netral?: { label: string; ket?: string; vokal: PetaVokalSel[] } }
   /** `sorot` = potongan teks yang diwarnai di sel target; `ket` = catatan kecil di bawah tabel. */
   | { kind: "tabel"; kolom: TabelKolom[]; baris: TabelSel[][]; sorot?: string[]; ket?: string }
   | { kind: "urutan"; slot: string[]; kunci?: number; baris: UrutanBaris[]; ket?: string }
@@ -605,6 +614,24 @@ function normVisual(v: any): SlideVisual | undefined {
       kind: "gender", g: (G.includes(v.g) ? v.g : "m") as SifatGender, label: str(v.label),
       ...(opt(v.artikel) ? { artikel: opt(v.artikel) } : null), ciri,
       ...(awas.length ? { awas } : null), ...(opt(v.ket) ? { ket: opt(v.ket) } : null),
+    } : undefined;
+  }
+  if (v.kind === "petavokal") {
+    const sel = (x: any): PetaVokalSel[] => arr(x).map((c) => ({
+      huruf: str(c?.huruf), ...(opt(c?.kata) ? { kata: opt(c?.kata) } : null),
+      ...(opt(c?.baca) ? { baca: opt(c?.baca) } : null), ...(opt(c?.arti) ? { arti: opt(c?.arti) } : null),
+    })).filter((c) => c.huruf).slice(0, 8);
+    const panel = (x: any): PetaVokalPanel | null => {
+      const kelompok: PetaVokalKelompok[] = arr(x?.kelompok).map((k) => ({
+        ...(k?.bentuk === "datar" || k?.bentuk === "bulat" ? { bentuk: k.bentuk as "datar" | "bulat" } : null),
+        ...(opt(k?.label) ? { label: opt(k?.label) } : null), vokal: sel(k?.vokal),
+      })).filter((k) => k.vokal.length).slice(0, 3);
+      return kelompok.length ? { label: str(x?.label), ...(opt(x?.ket) ? { ket: opt(x?.ket) } : null), kelompok } : null;
+    };
+    const belakang = panel(v.belakang), depan = panel(v.depan), nv = sel(v.netral?.vokal);
+    return belakang && depan ? {
+      kind: "petavokal", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), belakang, depan,
+      ...(nv.length ? { netral: { label: str(v.netral?.label) || "Netral", ...(opt(v.netral?.ket) ? { ket: opt(v.netral?.ket) } : null), vokal: nv } } : null),
     } : undefined;
   }
   if (v.kind === "harmoni") {
