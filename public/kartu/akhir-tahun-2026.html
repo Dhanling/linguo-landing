@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<!-- [kartu-akhir-tahun-v1] Kartu ucapan siswa: diklik lalu berbalik. Nama lewat ?n=Dhani. Tautan dikirim lewat email, tidak diindeks. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kartu akhir tahun dari Linguo</title>
+<meta property="og:title" content="Kartu akhir tahun dari Linguo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#008b7a;--tua:#0f2d2c;--krem:#f6ecdd;--oranye:#f59e16}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--tua);color:var(--krem);font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px 16px;min-height:100dvh;overflow-x:hidden}
+.panggung{--w:min(100%,400px,calc((100dvh - 110px)*5/7));width:var(--w);min-width:min(100%,290px);perspective:1500px}
+.kartu{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;aspect-ratio:5/7;cursor:pointer;
+  transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.9,.3,1);-webkit-tap-highlight-color:transparent}
+.panggung{container-type:inline-size}
+.kartu.buka{transform:rotateY(180deg)}
+.kartu:not(.buka):hover{transform:rotateY(-9deg) rotateX(2deg)}
+.kartu:focus-visible .sisi{outline:3px solid var(--oranye);outline-offset:4px}
+.sisi{position:absolute;inset:0;border-radius:5.5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sisi svg.latar{position:absolute;inset:0;width:100%;height:100%;display:block}
+.depan{background:var(--teal);color:var(--krem)}
+.belakang{background:var(--krem);color:var(--tua);transform:rotateY(180deg)}
+.judul{position:absolute;left:8cqw;right:8cqw;top:33cqw;font:700 12.6cqw/1.02 "Baloo 2",sans-serif;letter-spacing:-.01em}
+.maskot{position:absolute;left:50%;bottom:16.5cqw;width:47cqw;transform:translateX(-50%)}
+.surat{position:absolute;left:9cqw;right:9cqw;top:35cqw;font-weight:500;font-size:4.8cqw;line-height:1.55}
+.surat .p{display:block}
+.surat .p+.p{margin-top:3.6cqw}
+.surat .halo{font:700 7.6cqw/1.15 "Baloo 2",sans-serif;overflow-wrap:anywhere}
+.surat .ttd{font-weight:700}
+.petunjuk{font-size:15px;font-weight:500;color:#b9d3cf;min-height:1.5em;text-align:center}
+@media (prefers-reduced-motion:reduce){.kartu{transition:none}.kartu:not(.buka):hover{transform:none}}
+/* ?sampul=1 : hanya sisi depan, untuk gambar di email */
+.sampul{padding:0;display:block;min-height:0;overflow:hidden}.sampul .panggung{width:100%;--w:100%}.sampul .petunjuk{display:none}.sampul .sisi{border-radius:0}
+</style>
+</head>
+<body>
+<main class="panggung">
+  <button class="kartu" type="button" aria-expanded="false" aria-label="Buka kartu dari Linguo">
+    <span class="sisi depan">
+      <svg class="latar" viewBox="0 0 500 700" aria-hidden="true">
+        <circle cx="250" cy="520" r="178" fill="#f59e16"/>
+        <rect x="0" y="612" width="500" height="88" fill="#f6ecdd"/>
+        <path d="M0 612a78 78 0 0 1 78-78v78z" fill="#0f2d2c"/>
+        <path d="M500 612h-78a78 78 0 0 1 78-78z" fill="#0f2d2c"/>
+        <g data-tali></g>
+        <text x="250" y="664" text-anchor="middle" fill="#0f2d2c" font-family="'Plus Jakarta Sans',sans-serif" font-weight="700" font-size="21">Ketuk untuk membuka</text>
+      </svg>
+      <span class="judul">Ada kartu untuk kamu</span>
+      <img class="maskot" src="/kartu/maskot.webp" alt="">
+    </span>
+    <span class="sisi belakang" aria-hidden="true">
+      <svg class="latar" viewBox="0 0 500 700" aria-hidden="true">
+        <g data-tali></g>
+        <path d="M500 700h-96a96 96 0 0 1 96-96z" fill="#008b7a"/>
+        <rect x="356" y="652" width="48" height="48" fill="#f59e16"/>
+      </svg>
+      <span class="surat">
+        <span class="p halo">Halo<span id="nama"></span>!</span>
+        <span class="p">Terima kasih sudah belajar bareng Linguo tahun ini. Setiap kalimat baru yang berani kamu ucapkan bikin kami ikut bangga.</span>
+        <span class="p">Selamat berlibur, dan sampai ketemu di kelas tahun depan.</span>
+        <span class="p ttd">Salam hangat,<br>Tim Linguo</span>
+      </span>
+    </span>
+  </button>
+</main>
+<p class="petunjuk" aria-live="polite"></p>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var huruf=['あ','ñ','한','é','文','ß','ع'];
+  function el(t,a,isi){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(isi)e.textContent=isi;return e}
+  document.querySelectorAll('[data-tali]').forEach(function(g,sisi){
+    var depan=sisi===0, garis=depan?'#f6ecdd':'#0f2d2c';
+    var warna=depan?[['#f59e16','#0f2d2c'],['#f6ecdd','#0f2d2c'],['#0f2d2c','#f6ecdd']]:[['#f59e16','#0f2d2c'],['#008b7a','#f6ecdd'],['#0f2d2c','#f6ecdd']];
+    g.appendChild(el('path',{d:'M-10 26 Q250 92 510 26',fill:'none',stroke:garis,'stroke-width':2.5}));
+    huruf.forEach(function(h,i){
+      var x=43+i*69, t=(x+10)/520, y=26*(1-t)*(1-t)+184*t*(1-t)+26*t*t, c=warna[i%3], b=y+14;
+      g.appendChild(el('path',{d:'M'+x+' '+y+'V'+b,stroke:garis,'stroke-width':2.5}));
+      if(i%3===0) g.appendChild(el('circle',{cx:x,cy:b+27,r:27,fill:c[0]}));
+      else if(i%3===1) g.appendChild(el('rect',{x:x-25,y:b,width:50,height:52,fill:c[0]}));
+      else g.appendChild(el('path',{d:'M'+(x-27)+' '+b+'h54v27a27 27 0 0 1-54 0z',fill:c[0]}));
+      g.appendChild(el('text',{x:x,y:b+27,'text-anchor':'middle','dominant-baseline':'central',fill:c[1],'font-family':"'Baloo 2','Hiragino Sans','Noto Sans JP','Noto Sans KR',sans-serif",'font-weight':700,'font-size':29},h));
+    });
+  });
+  var q=new URLSearchParams(location.search);
+  var nama=(q.get('n')||'').replace(/[^\p{L}\p{M}'’. -]/gu,'').trim().slice(0,24);
+  if(nama) document.getElementById('nama').textContent=' '+nama;
+  if(q.get('sampul')) document.body.classList.add('sampul');
+  var k=document.querySelector('.kartu'), p=document.querySelector('.petunjuk'), d=document.querySelector('.depan'), b=document.querySelector('.belakang');
+  k.addEventListener('click',function(){
+    var buka=k.classList.toggle('buka');
+    k.setAttribute('aria-expanded',buka); d.setAttribute('aria-hidden',buka); b.setAttribute('aria-hidden',!buka);
+    k.setAttribute('aria-label',buka?b.querySelector('.surat').innerText+' Ketuk untuk menutup kartu.':'Buka kartu dari Linguo');
+    p.textContent=buka?'Ketuk lagi untuk menutup':'';
+  });
+})();
+</script>
+</body>
+</html>
