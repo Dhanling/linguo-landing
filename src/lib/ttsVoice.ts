@@ -106,7 +106,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
 /* [tts-gemini-kata-v1] versi naik → kata lepas Gemini lama (lafal Inggris) tak dipakai lagi dari cache perangkat. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1", sq: "gemini1", lv: "gemini1", lt: "gemini1", et: "gemini1", sl: "gemini1", sk: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -171,6 +171,16 @@ export const GEMINI_VOICES: Record<string, { voice: string; model: string; speak
   /* [tts-irlandia-gemini-v1] 23 Des 2026 (owner, dek Irish A1.1): Azure ga-IE-OrlaNeural di prod 401
      (semua tombol suara Irlandia bisu) → Gemini flash-lite 3.8, diuji ga-IE 23 Des. KEMBAR 2 repo. */
   ga: { voice: "ga-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Irish", locale: "ga-IE" },
+  /* [tts-gemini-6bahasa-v1] 24 Des 2026 (owner, dek baru Albania/Latvia/Lithuania/Estonia/Slovenia/Slovakia):
+     semua pakai Gemini flash-lite 3.8. Albania tak punya suara Google sama sekali; lv/lt/et/sl/sk
+     pindah dari Chirp (folder cache baru). Kata/frasa pendek lv/lt/et/sl/sk tetap suara Google satu
+     bahasa ([tts-gemini-kata-v2]); Albania kata pendek tetap Gemini. KEMBAR 2 repo. */
+  sq: { voice: "sq-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Albanian", locale: "sq-AL" },
+  lv: { voice: "lv-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Latvian", locale: "lv-LV" },
+  lt: { voice: "lt-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Lithuanian", locale: "lt-LT" },
+  et: { voice: "et-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Estonian", locale: "et-EE" },
+  sl: { voice: "sl-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Slovenian", locale: "sl-SI" },
+  sk: { voice: "sk-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Slovak", locale: "sk-SK" },
 };
 
 /** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak ∪ Gemini). */

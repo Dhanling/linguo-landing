@@ -88,6 +88,10 @@ const NAME_TO_CODE: Record<string, string> = {
      Diperiksa langsung ke `digital_products` 28 Agu 2026. */
   bengali: "bn", bangla: "bn",
   estonian: "et", estonia: "et",
+  /* [dek-6bahasa-v1] dek baru 24 Des 2026: tanpa alias ini slide Albania/Latvia/Lithuania bisu. */
+  albanian: "sq", albania: "sq", shqip: "sq",
+  latvian: "lv", latvia: "lv",
+  lithuanian: "lt", lithuania: "lt", lituania: "lt",
   mongolian: "mn", mongolia: "mn",
   /* [tts-kazakh-gemini-v1] Kazakh: tanpa alias ini dek Kazakh di Meet bisu (toLangCode null). */
   kazakh: "kk", kazak: "kk", kazakhstan: "kk", kazakstan: "kk", qazaq: "kk",
@@ -117,7 +121,7 @@ const CODE_TO_LABEL: Record<string, string> = {
   jv: "Jawa", su: "Sunda", ban: "Bali", bbc: "Batak", bug: "Bugis", mad: "Madura",
   eu: "Basque",
   bn: "Bengali", et: "Estonia", mn: "Mongolia", kk: "Kazakh", ps: "Pashto", sr: "Serbia",
-  sk: "Slovakia", sl: "Slovenia", uz: "Uzbek", la: "Latin",
+  sk: "Slovakia", sl: "Slovenia", sq: "Albania", lv: "Latvia", lt: "Lituania", uz: "Uzbek", la: "Latin",
 };
 
 /**
@@ -171,7 +175,7 @@ const CODE_TO_EN: Record<string, string> = {
   ms: "Malay", id: "Indonesian", jv: "Javanese", su: "Sundanese",
   ban: "Balinese", bbc: "Batak Toba", bug: "Buginese", mad: "Madurese",
   bn: "Bengali", et: "Estonian", mn: "Mongolian", kk: "Kazakh", ps: "Pashto", sr: "Serbian",
-  sk: "Slovak", sl: "Slovenian", uz: "Uzbek", la: "Latin",
+  sk: "Slovak", sl: "Slovenian", sq: "Albanian", lv: "Latvian", lt: "Lithuanian", uz: "Uzbek", la: "Latin",
 };
 
 export function langEnglishName(code?: string | null): string {
