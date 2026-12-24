@@ -46,6 +46,7 @@ import {
   bisaDibunyikan, bukaKunciAudio, hentikanEbookTts, siapkanEbook, ucapkanEbook, audioEbookAktif, jagaHangatTts, pramuatTeks, teksUcapDiElemen
 } from "@/lib/ebookTts";
 import { SUARA_BAWAAN_KIDS, personaDialog } from "@/lib/suaraPenutur";
+import { avatarDialog } from "@/lib/avatarPenutur";
 import { KonteksSuaraKids, useSuaraKids } from "@/lib/suaraKids"; // [tts-anak-v2]
 import { bahasaIbrani, lafalKalimat, lafalKata, translitBertanya, vokalKataIbrani } from "@/lib/ibraniTts";
 // [slide-arti-v1] Arti kata yang SAMA dengan kartu ketuk-kata reader e-book
@@ -818,9 +819,19 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
               // Pembicara pertama di kiri, yang lain di kanan — seperti gelembung chat.
               const kiri = !l.speaker || l.speaker === s.lines?.[0]?.speaker;
               const w = (!kiri && warnaPenutur((s.lines || []).map((x) => x.speaker), tema).get(l.speaker?.trim() ?? "")) || tema;
+              // [dialog-avatar-v1] Foto pembicara di samping gelembung (kiri/kanan ikut sisinya).
+              const foto = avatarDialog((s.lines || []).map((x) => x.speaker), lang).get(l.speaker?.trim() ?? "");
+              const fotoEl = foto && (
+                <img src={foto} alt={l.speaker || ""} loading="lazy" draggable={false}
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                  className="h-[3em] w-[3em] shrink-0 self-end rounded-full object-cover shadow-sm ring-2"
+                  style={{ ["--tw-ring-color" as string]: kiri ? TEAL : w.aksen }} />
+              );
               return (
-                <div key={i} className={`mb-[1cqh] flex break-inside-avoid ${kiri ? "justify-start" : "justify-end"}`}>
-                  <div data-kartu-ucap className={`${KARTU_KETUK} max-w-[86%] rounded-2xl px-[2cqw] py-[0.9cqh] shadow-sm ${kiri ? "rounded-bl-sm border border-[color:var(--tepi,transparent)] bg-white" : "rounded-br-sm"}`}
+                /* [dialog-jarak-v1] 24 Des 2026 (owner): jarak antar-gelembung dilonggarkan — dulu mepet. */
+                <div key={i} className={`mb-[2.4cqh] flex items-end gap-[0.9cqw] break-inside-avoid ${kiri ? "justify-start" : "justify-end"}`}>
+                  {kiri && fotoEl}
+                  <div data-kartu-ucap className={`${KARTU_KETUK} max-w-[80%] rounded-2xl px-[2cqw] py-[0.9cqh] shadow-sm ${kiri ? "rounded-bl-sm border border-[color:var(--tepi,transparent)] bg-white" : "rounded-br-sm"}`}
                     style={kiri ? undefined : { background: w.lembut }}>
                     {/* [dialog-3-baris-v1] Tiga baris: pembicara, kalimat bahasa target, arti. */}
                     {l.speaker && <div className="text-[0.76em] font-extrabold leading-tight" style={{ color: kiri ? TEAL : w.aksen }}>{l.speaker}</div>}
@@ -830,6 +841,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
                     {l.translit && <div className="text-[0.88em] text-gray-900">{translitBertanya(l.text, l.translit)}</div>}
                     {l.meaning && <div className="text-[0.88em] text-gray-500">{l.meaning}</div>}
                   </div>
+                  {!kiri && fotoEl}
                 </div>
               );
             })}
