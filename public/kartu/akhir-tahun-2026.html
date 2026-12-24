@@ -21,27 +21,31 @@ body{background:var(--tua);color:var(--krem);font-family:"Plus Jakarta Sans",sys
   transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.9,.3,1);-webkit-tap-highlight-color:transparent}
 .panggung{container-type:inline-size}
 .kartu.buka{transform:rotateY(180deg)}
-.kartu:not(.buka):hover{transform:rotateY(-9deg) rotateX(2deg)}
+.miring{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sk,1))}
+.kilau{position:absolute;inset:0;pointer-events:none;opacity:var(--ko,0);background:radial-gradient(circle at var(--kx,50%) var(--ky,50%),rgba(255,255,255,.34),rgba(255,255,255,0) 58%)}
+.belakang .kilau{background:radial-gradient(circle at var(--kx,50%) var(--ky,50%),rgba(255,255,255,.75),rgba(255,255,255,0) 50%)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .kartu:focus-visible .sisi{outline:3px solid var(--oranye);outline-offset:4px}
 .sisi{position:absolute;inset:0;border-radius:5.5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .sisi svg.latar{position:absolute;inset:0;width:100%;height:100%;display:block}
 .depan{background:var(--teal);color:var(--krem)}
 .belakang{background:var(--krem);color:var(--tua);transform:rotateY(180deg)}
-.judul{position:absolute;left:8cqw;right:8cqw;top:33cqw;font:700 12.6cqw/1.02 "Baloo 2",sans-serif;letter-spacing:-.01em}
-.maskot{position:absolute;left:50%;bottom:16.5cqw;width:47cqw;transform:translateX(-50%)}
+.judul{position:absolute;left:8cqw;right:8cqw;top:33cqw;font:700 12.6cqw/1.02 "Baloo 2",sans-serif;letter-spacing:-.01em;transform:translate(calc(var(--px,0)*1.2cqw),calc(var(--py,0)*1cqw))}
+.maskot{position:absolute;left:50%;bottom:16.5cqw;width:47cqw;transform:translate(calc(-50% + var(--px,0)*2.6cqw),calc(var(--py,0)*2cqw))}
 .surat{position:absolute;left:9cqw;right:9cqw;top:35cqw;font-weight:500;font-size:4.8cqw;line-height:1.55}
 .surat .p{display:block}
 .surat .p+.p{margin-top:3.6cqw}
 .surat .halo{font:700 7.6cqw/1.15 "Baloo 2",sans-serif;overflow-wrap:anywhere}
 .surat .ttd{font-weight:700}
 .petunjuk{font-size:15px;font-weight:500;color:#b9d3cf;min-height:1.5em;text-align:center}
-@media (prefers-reduced-motion:reduce){.kartu{transition:none}.kartu:not(.buka):hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.kartu{transition:none}}
 /* ?sampul=1 : hanya sisi depan, untuk gambar di email */
 .sampul{padding:0;display:block;min-height:0;overflow:hidden}.sampul .panggung{width:100%;--w:100%}.sampul .petunjuk{display:none}.sampul .sisi{border-radius:0}
 </style>
 </head>
 <body>
 <main class="panggung">
+  <div class="miring">
   <button class="kartu" type="button" aria-expanded="false" aria-label="Buka kartu dari Linguo">
     <span class="sisi depan">
       <svg class="latar" viewBox="0 0 500 700" aria-hidden="true">
@@ -54,6 +58,7 @@ body{background:var(--tua);color:var(--krem);font-family:"Plus Jakarta Sans",sys
       </svg>
       <span class="judul">Ada kartu untuk kamu</span>
       <img class="maskot" src="/kartu/maskot.webp" alt="">
+      <span class="kilau"></span>
     </span>
     <span class="sisi belakang" aria-hidden="true">
       <svg class="latar" viewBox="0 0 500 700" aria-hidden="true">
@@ -61,6 +66,7 @@ body{background:var(--tua);color:var(--krem);font-family:"Plus Jakarta Sans",sys
         <path d="M500 700h-96a96 96 0 0 1 96-96z" fill="#008b7a"/>
         <rect x="356" y="652" width="48" height="48" fill="#f59e16"/>
       </svg>
+      <span class="kilau"></span>
       <span class="surat">
         <span class="p halo">Halo<span id="nama"></span>!</span>
         <span class="p">Terima kasih sudah belajar bareng Linguo tahun ini. Setiap kalimat baru yang berani kamu ucapkan bikin kami ikut bangga.</span>
@@ -69,7 +75,9 @@ body{background:var(--tua);color:var(--krem);font-family:"Plus Jakarta Sans",sys
       </span>
     </span>
   </button>
+  </div>
 </main>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <p class="petunjuk" aria-live="polite"></p>
 <script>
 (function(){
@@ -98,8 +106,65 @@ body{background:var(--tua);color:var(--krem);font-family:"Plus Jakarta Sans",sys
     var buka=k.classList.toggle('buka');
     k.setAttribute('aria-expanded',buka); d.setAttribute('aria-hidden',buka); b.setAttribute('aria-hidden',!buka);
     k.setAttribute('aria-label',buka?b.querySelector('.surat').innerText+' Ketuk untuk menutup kartu.':'Buka kartu dari Linguo');
+    if(buka) setTimeout(ledakkan,320);
     p.textContent=buka?'Ketuk lagi untuk menutup':'';
   });
+
+  var tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Kartu miring mengikuti kursor. Yang dipantau .panggung (tidak ikut miring) supaya tepinya tidak bergetar.
+  var pang=document.querySelector('.panggung'), m=document.querySelector('.miring');
+  var tuju={x:0,y:0,a:0}, kini={x:0,y:0,a:0}, jalan=false;
+  function gerak(){
+    ['x','y','a'].forEach(function(s){kini[s]+=(tuju[s]-kini[s])*.13});
+    var diam=Math.abs(tuju.x-kini.x)+Math.abs(tuju.y-kini.y)+Math.abs(tuju.a-kini.a)<.002;
+    if(diam) kini={x:tuju.x,y:tuju.y,a:tuju.a};
+    var g=m.style, kx=50+kini.x*50;
+    g.setProperty('--ry',(kini.x*15).toFixed(2)+'deg'); g.setProperty('--rx',(-kini.y*12).toFixed(2)+'deg');
+    g.setProperty('--sk',(1+kini.a*.025).toFixed(4)); g.setProperty('--ko',kini.a.toFixed(3));
+    g.setProperty('--px',kini.x.toFixed(3)); g.setProperty('--py',kini.y.toFixed(3));
+    g.setProperty('--kx',kx+'%'); g.setProperty('--ky',(50+kini.y*50)+'%');
+    if(diam) jalan=false; else requestAnimationFrame(gerak);
+  }
+  function mulai(){if(!jalan){jalan=true;requestAnimationFrame(gerak)}}
+  if(!tenang){
+    pang.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch') return;
+      var k=pang.getBoundingClientRect();
+      tuju={x:Math.max(-1,Math.min(1,(e.clientX-k.left)/k.width*2-1)),y:Math.max(-1,Math.min(1,(e.clientY-k.top)/k.height*2-1)),a:1}; mulai();
+    });
+    pang.addEventListener('pointerleave',function(){tuju={x:0,y:0,a:0};mulai()});
+  }
+
+  // Confetti: bentuk & huruf yang sama dengan untaian di kartu.
+  var cv=document.getElementById('confetti'), c=cv.getContext('2d'), butir=[], hidup=false, lalu=0;
+  var cat=['#f59e16','#f6ecdd','#14b8a0','#ef5b4c','#3d6bf0'];
+  function ledakkan(){
+    if(tenang||!k.classList.contains('buka')) return;
+    var r=Math.min(devicePixelRatio||1,2); cv.width=innerWidth*r; cv.height=innerHeight*r; c.setTransform(r,0,0,r,0,0);
+    var q=pang.getBoundingClientRect(), n=innerWidth<600?110:170, kuat=Math.min(1.25,Math.max(.8,innerHeight/800));
+    for(var i=0;i<n;i++){
+      var kiri=i%2===0, sud=(kiri?-1:1)*(.08+Math.random()*1.0), v=(620+Math.random()*760)*kuat;
+      butir.push({x:q.left+q.width*(kiri?.3:.7),y:q.top+q.height*.45,vx:Math.sin(sud)*v,vy:-Math.cos(sud)*v,
+        s:7+Math.random()*8,p:Math.random()*6.3,vp:(Math.random()-.5)*11,g:Math.random()*6.3,vg:4+Math.random()*7,
+        w:cat[i%cat.length],j:i%6===0?3:i%3,h:huruf[i%huruf.length],u:0,l:2.6+Math.random()*1.3});
+    }
+    if(!hidup){hidup=true;lalu=performance.now();requestAnimationFrame(lukis)}
+  }
+  function lukis(t){
+    var dt=Math.max(0,Math.min(.034,(t-lalu)/1000)); lalu=t; c.clearRect(0,0,innerWidth,innerHeight);
+    butir=butir.filter(function(o){return o.u<o.l&&o.y<innerHeight+40});
+    butir.forEach(function(o){
+      o.u+=dt; o.vx*=Math.pow(.22,dt); o.vy=o.vy*Math.pow(.3,dt)+900*dt; o.x+=(o.vx+Math.sin(o.g)*26)*dt; o.y+=o.vy*dt; o.p+=o.vp*dt; o.g+=o.vg*dt;
+      c.save(); c.globalAlpha=Math.min(1,(o.l-o.u)/.5); c.translate(o.x,o.y); c.rotate(o.p); c.fillStyle=o.w;
+      if(o.j===3){c.font='700 '+(o.s*2.1)+'px "Baloo 2","Hiragino Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(o.h,0,0)}
+      else{c.scale(1,Math.cos(o.g));c.beginPath();
+        if(o.j===0)c.rect(-o.s*.5,-o.s*.8,o.s,o.s*1.6);else if(o.j===1)c.arc(0,0,o.s*.6,0,6.3);else c.arc(0,0,o.s*.85,0,Math.PI);
+        c.fill()}
+      c.restore();
+    });
+    if(butir.length) requestAnimationFrame(lukis); else{hidup=false;c.clearRect(0,0,innerWidth,innerHeight)}
+  }
 })();
 </script>
 </body>
