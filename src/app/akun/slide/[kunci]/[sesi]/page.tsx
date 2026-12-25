@@ -68,7 +68,7 @@ export default function SlideDibagikanPage() {
   const [ulang, setUlang] = useState(0);
 
   // [#f67267e2] pte tidak ada di katalog languages.ts (halaman publiknya /persiapan-tes/pte).
-  const namaBahasa = dek ? (CURRICULUM_LANGUAGES.find((l) => l.slug === dek.slug)?.name || (dek.slug === "pte" ? "PTE Academic" : dek.slug)) : "";
+  const namaBahasa = dek ? (CURRICULUM_LANGUAGES.find((l) => l.slug === dek.slug)?.name || (dek.slug === "pte" ? "PTE Academic" : dek.slug === "ancient-egyptian" ? "Mesir Kuno" : dek.slug)) : "";
 
   useEffect(() => {
     let alive = true;

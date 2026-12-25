@@ -65,6 +65,8 @@ export async function loadSilabusLevel(
   // [#f67267e2] Level registrasi PTE = level Inggris umum siswa (A2.2, B1.1, kosong), bukan
   // tahap program. Hanya tahap lanjutan yang PERSIS tercatat dipakai; sisanya B1.1 Foundation.
   if (slug === "pte") want = PTE_TAHAP_LANJUT.has(want) ? want : "B1.1";
+  // [silabus-mesir-kuno-v1] Kelas Mesir Kuno dijual sebagai "Basic" → mulai dari A1.1.
+  if (slug === "ancient-egyptian" && /^(BASIC|DASAR|PEMULA)?$/.test(want)) want = "A1.1";
   // Cocok persis dulu ("A1.2"), baru jatuh ke sublevel pertama level induknya
   // ("A1" → A1.1). Level kosong/aneh ("TBD") tidak ditebak-tebak.
   const hit =

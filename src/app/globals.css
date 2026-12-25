@@ -10,6 +10,16 @@
   --font-heading: var(--font-baloo), var(--font-jakarta), 'Baloo 2', sans-serif;
 }
 
+/* [font-hieroglif-v1] Noto Sans Egyptian Hieroglyphs (OFL), hanya dipakai kartu slide berisi hieroglif. */
+@font-face {
+  font-family: "Hieroglif Linguo"; font-weight: 400 900; font-display: swap; size-adjust: 125%;
+  src: url("/fonts/hieroglif.woff2") format("woff2"); unicode-range: U+13000-13455;
+}
+@font-face {
+  font-family: "Hieroglif Linguo Translit"; font-weight: 400 900; font-display: swap;
+  src: url("/fonts/hieroglif-translit.woff2") format("woff2"); unicode-range: U+1E00-1EFF, U+A720-A7FF;
+}
+
 html { scroll-behavior: smooth; }
 
 /* Prevent horizontal overflow on Android Chrome (white strip on right side).

@@ -139,6 +139,9 @@ const NON_LATIN = /(?=\p{L})\P{Script=Latin}/u;
 /* Lup memakai kata APA ADANYA (harakat/tanda vokal di tepi tetap ikut) — TEPI
    membuang tanda diakritik akhir seperti dhammah أَحْمَرُ, justru yang mau diperjelas. */
 const TEPI_LUP = /^[\s\p{P}\p{S}]+|[\s\p{P}\p{S}]+$/gu;
+/* [font-hieroglif-v1] Font hieroglif hanya untuk kartu yang isinya hieroglif. Lihat @font-face di globals.css. */
+const HIEROGLIF = /[\u{13000}-\u{13455}]/u;
+const FONT_HIEROGLIF = 'var(--font-jakarta), "Plus Jakarta Sans", "Hieroglif Linguo", "Hieroglif Linguo Translit", system-ui, sans-serif';
 type Lup = { kata: string; x: number; y: number; bawah: boolean; px: number };
 
 /* [tooltip-kata-salin-tts-v1] Baris tombol di tooltip arti kata: Dengar, Salin kata,
@@ -238,6 +241,8 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
   // dengan tanda baca di tempat yang benar, tanpa membalik tata letak kartu.
   // [slide-pola-warna-v1] `peran` = warna kata sifat/benda/kerja per kata berhuruf (urut).
   if (!lang || !bisaDibunyikan(lang)) {
+    // [font-hieroglif-v1] Tanda hieroglif diperbesar: bentuknya yang sedang dipelajari.
+    if (HIEROGLIF.test(teks)) return <span style={{ fontSize: "1.6em", lineHeight: 1.6, fontWeight: 400 }}>{teks}</span>;
     if (!peran?.some(Boolean) && !warna?.some(Boolean)) return <span dir="auto">{teks}</span>;
     let n = 0;
     return <span dir="auto">{teks.split(/(\s+)/).map((b, i) => {
@@ -798,7 +803,7 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
                 {s.pattern}
               </div>
             )}
-            <ul className={`grid gap-x-[1.6cqw] gap-y-[1.1cqh] ${!ganti && ((s.examples || []).length > 4) ? "grid-cols-2" : "grid-cols-1"}`}>
+            <ul className={`grid gap-x-[1.6cqw] gap-y-[1.1cqh] ${!ganti && ((s.examples || []).length > (s.examples?.some((e) => HIEROGLIF.test(e.target)) ? 2 : 4)) ? "grid-cols-2" : "grid-cols-1"}`}>
               {(s.examples || []).map((e, i) => (
                 <li key={i} data-kartu-ucap className={`${kartu} ${KARTU_KETUK}${ganti ? " flex flex-wrap items-baseline justify-between gap-x-[2cqw] gap-y-[0.3cqh]" : ""}`}>
                   <div className="font-semibold text-gray-900"><Ucap teks={e.target} lang={lang} peran={warnaPola[i]} warna={ganti?.warna[i]} translit={bahasaIbrani(lang) ? e.translit : undefined} /></div>
@@ -924,13 +929,14 @@ export function SlideCard({ s, showAnswers, lang, className = "" }: {
   s = { ...s, cover: a1CuteCover(s.cover, s.type === 'title') };
   const tema = TEMA[s.type] || TEMA.points;
   const judul = s.type === "title";
+  const hieroglif = HIEROGLIF.test(JSON.stringify(s));
   const sampul = isMongolianA1Body(s.cover) ? s.cover : isMsaPronounSlide(s, lang) ? ARABIC_PRONOUN_BACKGROUND : personalPronounTheme(s, lang)?.image || (isDutchNumberSlide(s, lang) ? "/slide-cover/dutch-numbers/background-reference-v3.jpg" : numberSlideTheme(s, lang)?.image || s.cover || null);
   return (
     // `container-type: size` bikin clamp(...cqw) menskala ikut LEBAR KARTU, bukan
     // lebar layar — itu yang bikin teks slide ikut membesar saat fullscreen.
     <KonteksSuaraKids.Provider value={s.kids ? SUARA_BAWAAN_KIDS : undefined}>
     <div data-slide-card data-suara-bawaan={s.kids ? SUARA_BAWAAN_KIDS : undefined} onClick={ketukKartuUcap} className={`relative flex flex-col overflow-hidden text-left ${className}`}
-      style={{ containerType: "size", contain: "layout", background: tema.bg, color: "#1f2937" }}>
+      style={{ containerType: "size", contain: "layout", background: tema.bg, color: "#1f2937", ...(hieroglif ? { fontFamily: FONT_HIEROGLIF } : {}) }}>
       <style>{CSS_TERANG + CSS_JAWAB}</style>
       {/* [slide-tema-v1] Dekor: dua lingkaran warna + watermark logo. Semuanya
           pointer-events-none supaya kata & opsi kuis di atasnya tetap bisa diklik. */}

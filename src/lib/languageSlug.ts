@@ -73,6 +73,12 @@ const ALIAS: Record<string, string> = {
   "sign language - sibi": "sibi",
   "sign language (sibi)": "sibi",
   "bahasa isyarat sibi": "sibi",
+  // [silabus-mesir-kuno-v1] Tidak ada di katalog publik /silabus; alias ini cukup untuk dek siswa di /akun.
+  "ancient egyptian": "ancient-egyptian",
+  "ancient-egyptian": "ancient-egyptian",
+  "mesir kuno": "ancient-egyptian",
+  "bahasa mesir kuno": "ancient-egyptian",
+  hieroglif: "ancient-egyptian",
 };
 
 // slug ↔ nama Indonesia ↔ nama asli, langsung dari master kurikulum (jangan

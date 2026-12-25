@@ -181,6 +181,9 @@ export default function SilabusOutline({
     };
   }, [slug]);
 
+  // [silabus-mesir-kuno-v1] Mesir Kuno tidak punya halaman publik /silabus → jangan tautkan ke 404.
+  const adaHalamanPublik = slug !== "ancient-egyptian";
+
   if (state === "loading") {
     return (
       <div className="flex items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/60 p-10">
@@ -338,7 +341,7 @@ export default function SilabusOutline({
         );
       })}
 
-      <div className="flex flex-wrap items-center gap-2 pt-1">
+      {adaHalamanPublik ? <div className="flex flex-wrap items-center gap-2 pt-1">
         <a
           href={`/silabus/${slug}`}
           className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12px] font-bold text-[#12172B] transition hover:border-slate-200 hover:text-[#16796E]"
@@ -355,7 +358,7 @@ export default function SilabusOutline({
             {t("Placement Test")}
           </a>
         ) : null}
-      </div>
+      </div> : null}
 
       {openSession ? (
         <div
