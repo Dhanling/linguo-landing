@@ -84,6 +84,7 @@ export const VOICE_OVERRIDE: Record<string, string> = {
   "he-IL": "he-IL-Wavenet-A",
   /* [tts-portugis-portugal-v1] Chirp 3 HD hanya pt-BR; Portugal pakai Wavenet pt-PT. */
   "pt-PT": "pt-PT-Wavenet-A",
+  "ms-MY": "ms-MY-Wavenet-A", // tak ada Chirp ms-MY; cadangan bila Gemini gagal
 };
 
 /** [tts-ibrani-wavenet-v1] Persona (lihat PERSONA_SUARA) untuk locale yang tak
@@ -93,6 +94,12 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
     wanita: "he-IL-Wavenet-A", pria: "he-IL-Wavenet-B",
     "remaja-pi": "he-IL-Wavenet-C", "remaja-pa": "he-IL-Wavenet-D",
     "wanita-tua": "he-IL-Wavenet-C", "pria-tua": "he-IL-Wavenet-D",
+  },
+  // [tts-gemini-gender-v1] Filipina: Neural2 A wanita, D pria; Wavenet B wanita, C pria.
+  "fil-PH": {
+    wanita: "fil-ph-Neural2-A", pria: "fil-ph-Neural2-D",
+    "remaja-pi": "fil-PH-Wavenet-B", "remaja-pa": "fil-PH-Wavenet-C",
+    "wanita-tua": "fil-PH-Wavenet-B", "pria-tua": "fil-PH-Wavenet-C",
   },
   /* [tts-portugis-portugal-v1] pt-PT Wavenet: A & D wanita, B & C pria. */
   "pt-PT": {
@@ -106,7 +113,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
 /* [tts-gemini-kata-v1] versi naik → kata lepas Gemini lama (lafal Inggris) tak dipakai lagi dari cache perangkat. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1", sq: "gemini1", lv: "gemini1", lt: "gemini1", et: "gemini1", sl: "gemini1", sk: "gemini1", ko: "gemini1", ja: "gemini1", zh: "gemini1", vi: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1", sq: "gemini1", lv: "gemini1", lt: "gemini1", et: "gemini1", sl: "gemini1", sk: "gemini1", ko: "gemini1", ja: "gemini1", zh: "gemini1", vi: "gemini1", ms: "gemini1", fa: "gemini1", ka: "gemini1", uz: "gemini1", lo: "gemini1", km: "gemini1", my: "gemini1", eu: "gemini1", is: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -188,6 +195,18 @@ export const GEMINI_VOICES: Record<string, { voice: string; model: string; speak
   ja: { voice: "ja-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Japanese", locale: "ja-JP" },
   zh: { voice: "zh-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Mandarin Chinese", locale: "cmn-CN" },
   vi: { voice: "vi-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Vietnamese", locale: "vi-VN" },
+  /* [tts-gemini-gender-v1] 25 Des 2026 (owner: suara dialog harus sesuai gender di SEMUA bahasa).
+     Kunci Azure prod 401 → ms/fa/ka/uz/lo/km/my bisu di server, eu & is cuma punya satu suara
+     Google (wanita). Gemini punya pria & wanita untuk semuanya. KEMBAR 2 repo. */
+  ms: { voice: "ms-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Malay", locale: "ms-MY" },
+  fa: { voice: "fa-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Persian", locale: "fa-IR" },
+  ka: { voice: "ka-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Georgian", locale: "ka-GE" },
+  uz: { voice: "uz-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Uzbek", locale: "uz-UZ" },
+  lo: { voice: "lo-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Lao", locale: "lo-LA" },
+  km: { voice: "km-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Khmer", locale: "km-KH" },
+  my: { voice: "my-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Burmese", locale: "my-MM" },
+  eu: { voice: "eu-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Basque", locale: "eu-ES" },
+  is: { voice: "is-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Icelandic", locale: "is-IS" },
 };
 
 /** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak ∪ Gemini). */
@@ -478,7 +497,7 @@ export function pendekKeGoogleTts(kode: string | null | undefined, teksBersih: s
   return kataLepasTts(teksBersih);
 }
 /** Bahasa yang suara persona-nya (pria/remaja) juga pindah ke Google untuk teks pendek. */
-export const personaPendekKeGoogle = (kode?: string | null) => /^(ko|ja|zh|vi)$/.test(kodeDasar(kode));
+export const personaPendekKeGoogle = (kode?: string | null) => /^(ko|ja|zh|vi|ms)$/.test(kodeDasar(kode));
 
 /** Nama "voice" untuk KUNCI cache (bukan untuk Google): suara bawaan Google +
  *  kata lepas → `<voice>~kata`. Persona/suara 2/Azure/eSpeak tak berubah. */

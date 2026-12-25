@@ -11,8 +11,9 @@
  *      sekali (27 Okt 2026, 3.451 label; yang netral/ambigu tidak dicatat).
  *   2. gelar di depan nama (Herr/Frau, Pak/Bu, Sr./Sra., …) — untuk dek baru
  *      atau dek buatan pengajar yang namanya belum ada di peta.
- *   3. tak ketahuan → gender yang paling sedikit di dialog itu, supaya dua
- *      pembicara tak pernah bersuara sama.
+ *   3. tak ketahuan (Guru, 김 선생님, A/B) → genderDialog: gender yang paling
+ *      sedikit di dialog itu. Foto avatar (avatarPenutur.ts) memakai fungsi yang
+ *      SAMA, jadi foto pria selalu bersuara pria [dialog-gender-satu-sumber-v1].
  *
  * Dek baru dengan nama baru: tambahkan barisnya ke penuturGender.json.
  * 🔴 KEMBAR di dua repo (landing & admin) — salin utuh, termasuk JSON-nya.
@@ -35,6 +36,24 @@ export function genderPenutur(nama?: string | null): Gender | null {
   if (GELAR_WANITA.test(n)) return "f";
   if (GELAR_PRIA.test(n)) return "m";
   return null;
+}
+
+const rapikan = (nama: (string | null | undefined)[]) =>
+  [...new Set(nama.map((s) => String(s ?? "").trim()).filter(Boolean))];
+
+/** [dialog-gender-satu-sumber-v1] Gender SEMUA pembicara sebuah dialog — sumber tunggal
+ *  untuk suara DAN foto avatar. Dulu keduanya menebak sendiri-sendiri untuk nama yang tak
+ *  dikenal: 김 선생님 berfoto pria tapi bersuara wanita (owner, 25 Des 2026). */
+export function genderDialog(nama: (string | null | undefined)[]): Map<string, Gender> {
+  const urut = rapikan(nama);
+  const tahu = urut.map(genderPenutur);
+  const n: Record<Gender, number> = { f: 0, m: 0 };
+  tahu.forEach((g) => { if (g) n[g]++; });
+  return new Map(urut.map((s, i) => {
+    let g = tahu[i];
+    if (!g) { g = n.f < n.m ? "f" : "m"; n[g]++; }
+    return [s, g] as const;
+  }));
 }
 
 const KOLAM: Record<Gender, string[]> = {
@@ -65,38 +84,30 @@ const KE_KIDS: Record<string, string> = {
 };
 
 function personaDialogAnak(urut: string[]): Map<string, string> {
+  const gender = genderDialog(urut);
   const dewasa = urut.filter((n) => !SUARA_TOKOH_ANAK[n] && DEWASA.test(n));
   const out = new Map<string, string>();
-  if (dewasa.length) personaDialog(dewasa).forEach((v, n) => out.set(n, KE_KIDS[v] ?? "kids-ibu"));
+  if (dewasa.length) bagiSuara(dewasa, gender).forEach((v, n) => out.set(n, KE_KIDS[v] ?? "kids-ibu"));
   const anak = urut.filter((n) => !out.has(n));
   anak.forEach((n) => { if (SUARA_TOKOH_ANAK[n]) out.set(n, SUARA_TOKOH_ANAK[n]); });
   anak.filter((n) => !out.has(n)).forEach((n) => {
     const dipakai = new Set(out.values());
-    const banyak = (g: Gender) => KOLAM_ANAK[g].filter((v) => dipakai.has(v)).length;
-    const g = genderPenutur(n) ?? (banyak("f") <= banyak("m") ? "f" : "m");
+    const g = gender.get(n)!;
     out.set(n, KOLAM_ANAK[g].find((v) => !dipakai.has(v)) ?? KOLAM_ANAK[g][0]);
   });
   return out;
 }
 
+function bagiSuara(urut: string[], gender: Map<string, Gender>): Map<string, string> {
+  const hitung: Record<Gender, number> = { f: 0, m: 0 };
+  return new Map(urut.map((s) => {
+    const g = gender.get(s)!;
+    return [s, KOLAM[g][hitung[g]++ % KOLAM[g].length]] as const;
+  }));
+}
+
 /** Nama pembicara (urut kemunculan) → id persona suara. `kids` = dek anak. */
 export function personaDialog(nama: (string | null | undefined)[], kids = false): Map<string, string> {
-  if (kids) return personaDialogAnak([...new Set(nama.map((s) => String(s ?? "").trim()).filter(Boolean))]);
-  const out = new Map<string, string>();
-  const hitung: Record<Gender, number> = { f: 0, m: 0 };
-  const urut = [...new Set(nama.map((s) => String(s ?? "").trim()).filter(Boolean))];
-  const tahu = urut.map(genderPenutur);
-  // Yang ketahuan dihitung dulu, supaya yang tak ketahuan mengisi gender yang kurang.
-  const sisa: Record<Gender, number> = { f: 0, m: 0 };
-  tahu.forEach((g) => { if (g) sisa[g]++; });
-  urut.forEach((s, i) => {
-    let g = tahu[i];
-    if (!g) {
-      g = sisa.m < sisa.f ? "m" : sisa.f < sisa.m ? "f" : hitung.f <= hitung.m ? "f" : "m";
-      sisa[g]++;
-    }
-    out.set(s, KOLAM[g][hitung[g] % KOLAM[g].length]);
-    hitung[g]++;
-  });
-  return out;
+  const urut = rapikan(nama);
+  return kids ? personaDialogAnak(urut) : bagiSuara(urut, genderDialog(urut));
 }

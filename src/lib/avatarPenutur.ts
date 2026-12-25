@@ -12,7 +12,7 @@
  *
  * 🔴 KEMBAR di dua repo (landing & admin) — salin utuh, termasuk foto-fotonya.
  */
-import { genderPenutur } from "./suaraPenutur";
+import { genderDialog } from "./suaraPenutur";
 
 const WILAYAH_BAHASA: Record<string, string> = {
   id: "indonesia", ms: "indonesia", jv: "indonesia", su: "indonesia", ban: "indonesia", bug: "indonesia",
@@ -57,11 +57,11 @@ export function avatarDialog(nama: (string | null | undefined)[], lang?: string 
   const dek = wilayahBahasa(lang);
   const peta = new Map<string, string>();
   const terpakai = new Map<string, number>();
-  let gilir = 0;
+  const gender = genderDialog(nama); // sumber yang sama dengan suara TTS-nya
   for (const mentah of nama) {
     const n = String(mentah ?? "").trim();
     if (!n || peta.has(n)) continue;
-    const g = genderPenutur(n) ?? (gilir++ % 2 === 0 ? "m" : "f");
+    const g = gender.get(n)!;
     const w = wilayahPenutur(n, dek);
     const kunci = `${w}-${g}`;
     const ke = (terpakai.get(kunci) ?? 0) % 3;
