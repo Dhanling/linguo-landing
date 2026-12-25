@@ -212,7 +212,7 @@ export interface SifatBaris { dasar: string; dasarTr?: string; arti?: string; se
    "satuan + und + puluhan" perlu slide khusus untuk bahasa yang urutannya beda dari Indonesia).
    `bagian` = kata dipotong per peran; tiap peran berwarna sendiri, `nilai` tampil kecil di bawahnya.
    `awas` = contoh jebakan (bingkai merah). `tulis` = ejaan utuh untuk TTS bila beda dari gabungan potongan. */
-export type AngkaPeran = "satuan" | "puluhan" | "sambung" | "kali" | "kurang" | "lain";
+export type AngkaPeran = "satuan" | "puluhan" | "ratusan" | "ribuan" | "jutaan" | "sambung" | "kali" | "kurang" | "lain";
 export interface AngkaBagian { t: string; p: AngkaPeran; nilai?: string }
 export interface AngkaContoh { n: string; bagian: AngkaBagian[]; tulis?: string; catatan?: string; awas?: boolean }
 
@@ -535,7 +535,7 @@ function normVisual(v: any): SlideVisual | undefined {
     } : undefined;
   }
   if (v.kind === "angka") {
-    const PERAN = ["satuan", "puluhan", "sambung", "kali", "kurang", "lain"];
+    const PERAN = ["satuan", "puluhan", "ratusan", "ribuan", "jutaan", "sambung", "kali", "kurang", "lain"];
     const bagian = (x: any): AngkaBagian[] => arr(x).map((b) => ({
       t: typeof b?.t === "string" ? b.t : "", p: (PERAN.includes(b?.p) ? b.p : "lain") as AngkaPeran,
       ...(opt(b?.nilai) ? { nilai: opt(b?.nilai) } : null),

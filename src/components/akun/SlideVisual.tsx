@@ -2158,9 +2158,9 @@ function VisualGender({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "gender
 
 /* [slide-angka-v1] Rumus bilangan: kata dipotong per peran (satuan · penyambung · puluhan · kali),
    tiap peran berwarna sendiri dan nilainya tertulis kecil di bawah — mis. ein·und·zwanzig = 1 + 20. */
-const ANGKA_WARNA: Record<string, string> = { satuan: "#E8590C", puluhan: "#2563EB", sambung: "#7C3AED", kali: "#0F9D74", kurang: "#DB2777", lain: "#475569" };
+const ANGKA_WARNA: Record<string, string> = { satuan: "#E8590C", puluhan: "#2563EB", ratusan: "#0E7490", ribuan: "#15803D", jutaan: "#B45309", sambung: "#7C3AED", kali: "#0F9D74", kurang: "#DB2777", lain: "#475569" };
 const ANGKA_NAMA: Record<string, [string, string]> = {
-  satuan: ["satuan", "units"], puluhan: ["puluhan", "tens"], sambung: ["penyambung", "link"],
+  satuan: ["satuan", "units"], puluhan: ["puluhan", "tens"], ratusan: ["ratusan", "hundreds"], ribuan: ["ribuan", "thousands"], jutaan: ["jutaan", "millions"], sambung: ["penyambung", "link"],
   kali: ["kali", "times"], kurang: ["kurang", "minus"], lain: ["", ""],
 };
 
