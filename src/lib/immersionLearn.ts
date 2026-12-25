@@ -3,6 +3,7 @@
 // kalimat (kelas kata). Semua jalan lewat Edge Function di project Supabase yang
 // sama dengan app mobile (yt-transcript & word-info) — anon key aman di client.
 
+import { versiSuara } from "@/lib/ttsVoice";
 import { findWatchAccessCode, isWatchAccessCodeRedeemable } from "@/lib/watchAccessCodes";
 
 const SUPABASE_URL =
@@ -210,7 +211,8 @@ async function ttsCacheStore(): Promise<Cache | null> {
 
 // URL sintetis sebagai kunci Cache API (POST tak bisa di-cache, jadi kunci GET buatan)
 function ttsCacheKey(text: string, langCode: string): string {
-  return `/api/tts?wl-cache=1&lang=${encodeURIComponent(langCode)}&text=${encodeURIComponent(text)}`;
+  const v = versiSuara(langCode); // [tts-gemini-asia-v1] suara bahasa diganti → rekaman lama di perangkat dilewati
+  return `/api/tts?wl-cache=1&lang=${encodeURIComponent(langCode)}&text=${encodeURIComponent(text)}${v && `&sv=${v}`}`;
 }
 
 async function fetchTtsAudio(text: string, langCode: string): Promise<string> {
@@ -237,8 +239,9 @@ async function fetchTtsAudio(text: string, langCode: string): Promise<string> {
       body: JSON.stringify({ text, lang: langCode }),
     });
     if (!res.ok) throw new Error(`tts ${res.status}`);
-    const data = (await res.json()) as { audioContent?: string };
+    const data = (await res.json()) as { audioContent?: string; sementara?: boolean };
     if (!data.audioContent) throw new Error("no audio");
+    if (data.sementara) return data.audioContent; // suara cadangan: putar, jangan disimpan
     ttsRemember(key, data.audioContent);
     if (store) {
       await store.put(ttsCacheKey(text, langCode), new Response(data.audioContent)).catch(() => {});

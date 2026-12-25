@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Headphones, Loader2, Pause, Play, RotateCw } from "lucide-react";
 import type { ListeningAudio } from "@/data/placement/english";
+import { versiSuara } from "@/lib/ttsVoice";
 
 /** Batas putar per soal — pola tes listening pada umumnya. */
 export const MAKS_PUTAR = 3;
@@ -32,7 +33,7 @@ function ambilAudio(a: ListeningAudio): Promise<string | null> {
   if (ada) return ada;
   const kerja = (async () => {
     // GET, bukan POST: hanya GET yang boleh disimpan CDN Vercel + cache browser.
-    const res = await fetch(`/api/tts?text=${encodeURIComponent(a.text)}&lang=${encodeURIComponent(a.lang)}`);
+    const res = await fetch(`/api/tts?text=${encodeURIComponent(a.text)}&lang=${encodeURIComponent(a.lang)}${versiSuara(a.lang) && `&sv=${versiSuara(a.lang)}`}`);
     if (!res.ok) return null;
     const { audioContent } = await res.json();
     if (!audioContent) return null;

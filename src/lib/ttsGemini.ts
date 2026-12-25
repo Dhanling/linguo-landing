@@ -55,8 +55,14 @@ export async function sintesisGemini(model: string, speaker: string, teks: strin
       } catch { /* coba lagi / jalur polos */ }
     }
   }
-  const { pcm, rate } = await pcmGemini(model, speaker, teks, locale);
-  return pcmKeMp3(pcm, rate);
+  /* [tts-gemini-asia-v1] Teks CJK/Hangul pendek kadang ditambahi kalimat karangan → pagari
+     durasinya; dua kali kepanjangan = lempar, /api/tts turun ke Google (tak disimpan). */
+  const pagar = teks.length <= 12 && /^(ko|ja|cmn)-/.test(locale ?? "") ? 1.5 + teks.length * 0.45 : Infinity;
+  for (let coba = 0; coba < 2; coba++) {
+    const { pcm, rate } = await pcmGemini(model, speaker, teks, locale);
+    if (pcm.length / rate <= pagar) return pcmKeMp3(pcm, rate);
+  }
+  throw new Error("gemini: durasi janggal");
 }
 
 function promptKata(teks: string, bahasa: string): string {

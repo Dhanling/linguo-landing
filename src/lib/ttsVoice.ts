@@ -106,7 +106,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
 /* [tts-gemini-kata-v1] versi naik → kata lepas Gemini lama (lafal Inggris) tak dipakai lagi dari cache perangkat. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1", sq: "gemini1", lv: "gemini1", lt: "gemini1", et: "gemini1", sl: "gemini1", sk: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1", sq: "gemini1", lv: "gemini1", lt: "gemini1", et: "gemini1", sl: "gemini1", sk: "gemini1", ko: "gemini1", ja: "gemini1", zh: "gemini1", vi: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -181,6 +181,13 @@ export const GEMINI_VOICES: Record<string, { voice: string; model: string; speak
   et: { voice: "et-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Estonian", locale: "et-EE" },
   sl: { voice: "sl-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Slovenian", locale: "sl-SI" },
   sk: { voice: "sk-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Slovak", locale: "sk-SK" },
+  /* [tts-gemini-asia-v1] 25 Des 2026 (owner, dek Korea A1.1): Korea/Jepang/Mandarin/Vietnam
+     Chirp → Gemini flash-lite 3.8. Teks terlalu pendek tetap suara Google satu bahasa,
+     lihat pendekKeGoogleTts. KEMBAR 2 repo. */
+  ko: { voice: "ko-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Korean", locale: "ko-KR" },
+  ja: { voice: "ja-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Japanese", locale: "ja-JP" },
+  zh: { voice: "zh-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Mandarin Chinese", locale: "cmn-CN" },
+  vi: { voice: "vi-gemini-flashlite38-kore-v1", model: "gemini-3.8-flash-lite-tts", speaker: "Kore", bahasa: "Vietnamese", locale: "vi-VN" },
 };
 
 /** Semua kode bahasa yang bisa dibunyikan lewat /api/tts (Google ∪ Azure ∪ eSpeak ∪ Gemini). */
@@ -458,6 +465,21 @@ export function kataLepasTts(teksBersih: string): boolean {
   if (!t || t.length > 30 || !/\p{L}/u.test(t) || TANPA_SPASI_TTS.test(t)) return false;
   return t.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length <= MAKS_KATA_FRASA_TTS;
 }
+/* [tts-gemini-asia-v1] Bahasa Gemini: teks yang harus lewat suara Google SATU bahasa. Diuji
+   25 Des 2026: Gemini membaca 水 lepas ala Mandarin di ja-JP, 八 & ㅏ meleset, dan "em"/"anh"
+   Vietnam berlafal Inggris; mulai dua karakter Hangul/Kana/Hanzi hasilnya benar. Karena itu
+   ko/ja/zh hanya SATU karakter yang ke Google (teks Latin mis. pinyin ikut aturan kata lepas);
+   bahasa lain tetap aturan ≤3 kata. 🔴 KEMBAR landing & dashboard + /api/tts. */
+const AKSARA_ASIA = /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+export function pendekKeGoogleTts(kode: string | null | undefined, teksBersih: string): boolean {
+  if (/^(ko|ja|zh)$/.test(kodeDasar(kode)) && AKSARA_ASIA.test(teksBersih)) {
+    return (teksBersih.match(/\p{L}/gu) ?? []).length <= 1;
+  }
+  return kataLepasTts(teksBersih);
+}
+/** Bahasa yang suara persona-nya (pria/remaja) juga pindah ke Google untuk teks pendek. */
+export const personaPendekKeGoogle = (kode?: string | null) => /^(ko|ja|zh|vi)$/.test(kodeDasar(kode));
+
 /** Nama "voice" untuk KUNCI cache (bukan untuk Google): suara bawaan Google +
  *  kata lepas → `<voice>~kata`. Persona/suara 2/Azure/eSpeak tak berubah. */
 export function voiceKunciTts(kode: string | null | undefined, teksBersih: string, voice: string): string {
@@ -470,8 +492,13 @@ export function voiceKunciTts(kode: string | null | undefined, teksBersih: strin
      Kata/frasa pendek bahasa Gemini yang punya locale Google (tr, sv) kini memakai suara Google
      SATU bahasa (jalur [tts-kata-lepas-v1]); kunci = `<voice Google>~kata`. Kazakh tetap Gemini. */
   if (penyediaTts(kode) === "gemini") {
-    if (!kataLepasTts(teksBersih)) return voice;
+    if (!pendekKeGoogleTts(kode, teksBersih)) return voice;
     const google = namaVoiceGoogle(kode);
+    // [tts-gemini-asia-v1] Persona: `<voice gemini>-Charon` / `<locale>-Chirp3-HD-Charon` → kunci Chirp persona.
+    if (google && personaPendekKeGoogle(kode) && voice !== namaVoice(kode) && voice !== google) {
+      const speaker = PERSONA_SUARA.find((p) => voice.endsWith(`-${p.speaker}`) && !voice.startsWith("kids-"))?.speaker;
+      if (speaker) return `${localeChirp(kode)}-Chirp3-HD-${speaker}${SUFIKS_KATA_TTS}`;
+    }
     if (google && (voice === namaVoice(kode) || voice === google)) return google + SUFIKS_KATA_TTS;
     return voice === namaVoice(kode) ? voice + SUFIKS_KATA_TTS : voice;
   }

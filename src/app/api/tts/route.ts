@@ -24,7 +24,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   AZURE_FORMAT, AZURE_VOICES, BATAS_TEKS_TTS, BUCKET_TTS, ESPEAK_VOICES, GEMINI_VOICES, bersihkanTeksTts,
-  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, MODEL_KIDS, localeKids, personaKids, voiceKunciTts, kataLepasTts,
+  jalurCacheTts, kodeDasarTts, localeAksen, localeChirp, namaVoiceGoogle, namaVoicePersona, penyediaTts, personaSuara, MODEL_KIDS, localeKids, personaKids, voiceKunciTts, pendekKeGoogleTts, personaPendekKeGoogle,
 } from "@/lib/ttsVoice";
 
 export const runtime = "nodejs";
@@ -314,7 +314,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   // [tts-turki-gemini-v1] Gemini gagal → bahasa yang punya Chirp (tr, sv) turun ke Google.
   const geminiKeGoogle = penyedia === "gemini" && paksaGoogle && !!localeChirp(langBase);
   // [tts-gemini-kata-v2] Kata/frasa pendek tr/sv → suara Google SATU bahasa (lihat voiceKunciTts).
-  const kataKeGoogle = penyedia === "gemini" && !suaraMentah && !!localeChirp(langBase) && kataLepasTts(text);
+  const kataKeGoogle = penyedia === "gemini" && (!suaraMentah || personaPendekKeGoogle(langBase)) && !!localeChirp(langBase) && pendekKeGoogleTts(langBase, text);
   if (geminiKeGoogle || kataKeGoogle) penyedia = "google";
 
   // ⚠️ Token OAuth SENGAJA tidak diambil di sini. Untuk bahasa ber-Chirp, nama
@@ -329,7 +329,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   const aksen = typeof aksenMentah === "string" ? aksenMentah.slice(0, 8) : null;
   const persona = typeof suaraMentah === "string" ? suaraMentah.slice(0, 16) : null;
   // Cadangan Gemini: namaVoicePersona memberi nama voice Gemini, jadi nama Chirp-nya dirakit di sini.
-  const voicePersona = geminiKeGoogle
+  const voicePersona = geminiKeGoogle || kataKeGoogle
     ? (personaSuara(persona) ? `${localeChirp(langBase)}-Chirp3-HD-${personaSuara(persona)!.speaker}` : null)
     : penyedia === "google" ? namaVoicePersona(langBase, persona, aksen) : null;
   // [tts-gemini-persona-v1] Gemini: persona pria/remaja → speaker & folder cache sendiri.
