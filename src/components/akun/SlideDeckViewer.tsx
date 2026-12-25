@@ -820,12 +820,13 @@ export function SlideBody({ s, kunci, lang }: { s: MateriSlide; kunci?: boolean;
               const kiri = !l.speaker || l.speaker === s.lines?.[0]?.speaker;
               const w = (!kiri && warnaPenutur((s.lines || []).map((x) => x.speaker), tema).get(l.speaker?.trim() ?? "")) || tema;
               // [dialog-avatar-v1] Foto pembicara di samping gelembung (kiri/kanan ikut sisinya).
+              // [dialog-avatar-polos-v1] 25 Des 2026 (owner): tanpa garis luar/bayangan — dulu cincinnya
+              // tergambar di luar foto dan sisi kirinya terpotong tepi kolom gulir.
               const foto = avatarDialog((s.lines || []).map((x) => x.speaker), lang).get(l.speaker?.trim() ?? "");
               const fotoEl = foto && (
                 <img src={foto} alt={l.speaker || ""} loading="lazy" draggable={false}
                   onError={(e) => { e.currentTarget.style.display = "none"; }}
-                  className="h-[3em] w-[3em] shrink-0 self-end rounded-full object-cover shadow-sm ring-2"
-                  style={{ ["--tw-ring-color" as string]: kiri ? TEAL : w.aksen }} />
+                  className="mx-[2px] block h-[3em] w-[3em] shrink-0 self-end rounded-full object-cover" />
               );
               return (
                 /* [dialog-jarak-v1] 24 Des 2026 (owner): jarak antar-gelembung dilonggarkan — dulu mepet. */
