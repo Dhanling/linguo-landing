@@ -390,8 +390,16 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
   if (gemini) {
     let audioContent: string;
     try {
-      const { sintesisGemini } = await import("@/lib/ttsGemini");
-      audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.bahasa, gemini.locale, kataLepas);
+      const { sintesisGemini, sintesisGeminiPria, speakerPria } = await import("@/lib/ttsGemini");
+      if (speakerPria(geminiSpeaker as string)) {
+        // [tts-pria-terukur-v1] Nadanya tetap setinggi wanita → suara pria Google (kalau bahasanya punya).
+        const pria = await sintesisGeminiPria(gemini.model, geminiSpeaker as string, text, gemini.locale);
+        audioContent = pria.audio;
+        if (!pria.lolos && localeChirp(langBase)) {
+          const h = await sintesis(teksMentah, langMentah, suaraMentah, aksenMentah, undefined, true);
+          if (h.status === 200 && h.body.audioContent) audioContent = h.body.audioContent as string;
+        }
+      } else audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.bahasa, gemini.locale, kataLepas);
     } catch (e: any) {
       // [tts-turki-gemini-v1] Suara cadangan: diputar, tapi tak disimpan CDN/klien (`sementara`).
       if (localeChirp(langBase)) {

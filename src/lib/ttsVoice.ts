@@ -113,7 +113,7 @@ const PERSONA_OVERRIDE: Record<string, Record<string, string>> = {
  *  Ikut di kunci Cache API & URL /api/tts (disimpan browser setahun, immutable),
  *  supaya rekaman suara lama di perangkat tak terputar lagi. */
 /* [tts-gemini-kata-v1] versi naik → kata lepas Gemini lama (lafal Inggris) tak dipakai lagi dari cache perangkat. */
-const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5", kk: "gemini3", tr: "gemini3", ga: "gemini1", sq: "gemini1", lv: "gemini1", lt: "gemini1", et: "gemini1", sl: "gemini1", sk: "gemini1", ko: "gemini1", ja: "gemini1", zh: "gemini1", vi: "gemini1", ms: "gemini1", fa: "gemini1", ka: "gemini1", uz: "gemini1", lo: "gemini1", km: "gemini1", my: "gemini1", eu: "gemini1", is: "gemini1" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
+const VERSI_SUARA: Record<string, string> = { he: "wavenet1", sv: "gemini5p", kk: "gemini3p", tr: "gemini3p", ga: "gemini1p", sq: "gemini1p", lv: "gemini1p", lt: "gemini1p", et: "gemini1p", sl: "gemini1p", sk: "gemini1p", ko: "gemini1p", ja: "gemini1p", zh: "gemini1p", vi: "gemini1p", ms: "gemini1p", fa: "gemini1p", ka: "gemini1p", uz: "gemini1p", lo: "gemini1p", km: "gemini1p", my: "gemini1p", eu: "gemini1p", is: "gemini1p" }; // sv: [tts-swedish-gemini-v1] + [tts-gemini-bahasa-v1]
 export function versiSuara(kode?: string | null): string {
   return VERSI_SUARA[String(kode || "").trim().toLowerCase().split(/[-@]/)[0]] ?? "";
 }
@@ -371,8 +371,9 @@ export function namaVoicePersona(kode?: string | null, persona?: string | null, 
      dengan Chirp (Kore/Charon/Puck/…) → dialog tetap pria/wanita. Persona bawaan
      (wanita = Kore) → null = voice Gemini biasa, kunci cache lama tak bergeser.
      🔴 KEMBAR landing & dashboard — klien menghitung folder cache CDN dari sini. */
+  // `p2` = rekaman pria yang sudah lolos uji nada [tts-pria-terukur-v1] (yang lama kadang setinggi wanita).
   const gm = GEMINI_VOICES[String(kode || "").trim().toLowerCase().split("-")[0]];
-  if (gm) return p && p.speaker !== gm.speaker ? `${gm.voice}-${p.speaker}` : null;
+  if (gm) return p && p.speaker !== gm.speaker ? `${gm.voice}-p2-${p.speaker}` : null;
   const locale = localeAksen(kode, aksen);
   if (locale && PERSONA_OVERRIDE[locale]) return p ? PERSONA_OVERRIDE[locale][p.id] ?? null : null;
   if (!locale || VOICE_OVERRIDE[localeChirp(kode) as string] || VOICE_OVERRIDE[locale]) return null;

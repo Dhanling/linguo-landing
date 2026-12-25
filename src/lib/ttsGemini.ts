@@ -65,6 +65,52 @@ export async function sintesisGemini(model: string, speaker: string, teks: strin
   throw new Error("gemini: durasi janggal");
 }
 
+/* [tts-pria-terukur-v1] 25 Des 2026: speaker pria Gemini tak stabil di kalimat pendek —
+   "이건 한글이에요." (Charon) keluar 107–235 Hz, kadang terdengar wanita. Nada dasar tiap
+   rekaman karena itu diukur: dua rekaman, ambil yang terendah; `lolos` = benar-benar pria. */
+const BATAS_NADA_PRIA: Record<string, number> = { Charon: 160, Algenib: 160, Puck: 185 };
+export const speakerPria = (speaker: string) => speaker in BATAS_NADA_PRIA;
+
+/** Median nada dasar (Hz) lewat autokorelasi ternormalisasi; 0 = tak terukur. */
+export function nadaDasar(pcm: Int16Array, rate: number): number {
+  const langkah = Math.max(1, Math.round(rate / 8000)), sr = rate / langkah;
+  const x = new Float64Array(Math.floor(pcm.length / langkah));
+  for (let i = 0; i < x.length; i++) {
+    let j = 0;
+    for (let k = 0; k < langkah; k++) j += pcm[i * langkah + k];
+    x[i] = j / langkah;
+  }
+  const W = 400, min = Math.floor(sr / 330), maks = Math.ceil(sr / 70), nada: number[] = [];
+  for (let i = 0; i + W + maks <= x.length; i += 320) {
+    let e = 0;
+    for (let n = 0; n < W; n++) e += x[i + n] ** 2;
+    if (e < W * 250000) continue;
+    const c: number[] = [];
+    let puncak = 0;
+    for (let k = min; k <= maks; k++) {
+      let s = 0, e2 = 0;
+      for (let n = 0; n < W; n++) { s += x[i + n] * x[i + n + k]; e2 += x[i + n + k] ** 2; }
+      const v = s / (Math.sqrt(e * e2) + 1);
+      c.push(v);
+      if (v > puncak) puncak = v;
+    }
+    if (puncak > 0.8) nada.push(sr / (min + c.findIndex((v) => v >= puncak * 0.95)));
+  }
+  nada.sort((a, b) => a - b);
+  return nada.length ? nada[nada.length >> 1] : 0;
+}
+
+/** Suara pria: dua rekaman serentak, yang nadanya terendah dipakai. */
+export async function sintesisGeminiPria(model: string, speaker: string, teks: string, locale?: string): Promise<{ audio: string; lolos: boolean }> {
+  const h = await Promise.allSettled([0, 1].map(() => pcmGemini(model, speaker, teks, locale)));
+  const pagar = 2.5 + teks.length * 0.45; // kepanjangan = Gemini menambah kalimat
+  const ada = h.flatMap((r) => (r.status === "fulfilled" && r.value.pcm.length / r.value.rate <= pagar ? [r.value] : []))
+    .map((r) => ({ ...r, f: nadaDasar(r.pcm, r.rate) || 999 }))
+    .sort((a, b) => a.f - b.f);
+  if (!ada.length) throw new Error(h[0].status === "rejected" ? String(h[0].reason?.message || h[0].reason) : "gemini: durasi janggal");
+  return { audio: pcmKeMp3(ada[0].pcm, ada[0].rate), lolos: ada[0].f <= BATAS_NADA_PRIA[speaker] };
+}
+
 function promptKata(teks: string, bahasa: string): string {
   return `# AUDIO PROFILE: a clear, friendly native ${bahasa} language teacher.
 
