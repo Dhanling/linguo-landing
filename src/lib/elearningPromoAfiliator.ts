@@ -4,7 +4,8 @@
 // cookie linguo_ref dari link ?ref=) cukup bayar Rp29.000 per bahasa.
 // Diminta Intan (Sosmed) & disetujui owner 11 Nov 2026: brief ke lingfluencer yang
 // sudah jalan menyebut "29rb", padahal paket 1 bulan sudah tidak dijual.
-// Berlaku sampai akhir 2026 — sesudah itu harga kembali normal TANPA deploy.
+// Berlaku sampai 30 Juni 2027 (semula akhir 2026; diperpanjang 6 bulan atas permintaan
+// Intan, disetujui owner 23 Des 2026) — sesudah itu harga kembali normal TANPA deploy.
 //
 // Harga tetap diputuskan SERVER (/api/create-cart-invoice); klien cuma
 // menampilkannya. Tier 12 bulan tidak ikut promo.
@@ -12,8 +13,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const HARGA_PROMO_AFILIATOR_ELEARNING = 29000;
-/** Batas akhir promo: 1 Jan 2027 00.00 WIB. */
-export const PROMO_AFILIATOR_ELEARNING_SAMPAI = Date.parse("2027-01-01T00:00:00+07:00");
+/** Batas akhir promo: 1 Jul 2027 00.00 WIB (30 Juni masih berlaku). */
+export const PROMO_AFILIATOR_ELEARNING_SAMPAI = Date.parse("2027-07-01T00:00:00+07:00");
 
 export function promoAfiliatorElearningAktif(now = Date.now()): boolean {
   return now < PROMO_AFILIATOR_ELEARNING_SAMPAI;
