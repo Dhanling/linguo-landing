@@ -79,7 +79,7 @@ const digital = (r: Pick<Reg, "product" | "product_type">) =>
   r.product_type === "digital" || /e-?book|e-?learning|simulasi/i.test(r.product || "");
 
 /** Registrasi kelas yang sudah dibayar. Trial yang kelasnya baru selesai
- *  ('Non Aktif') tetap ikut: rekaman & materinya justru dibuka dari dashboard. */
+ *  ('Non Aktif') tetap ikut: materinya justru dibuka dari dashboard. */
 export function layakDikirimi(r: Reg): boolean {
   const s = siswaDari(r);
   if (!s || s.is_test || s.is_test_account || s.is_archived) return false;
@@ -105,13 +105,14 @@ export function kontakDari(r: Reg): Kontak[] {
   return hasil;
 }
 
+// Rekaman sengaja tak disebut: itu add-on berbayar, tidak semua siswa punya.
 export function pesanPanduan(r: Reg, k: Kontak): string {
   const kids = /kids/i.test(r.product || "");
   const bp = (r.bahasa_pengantar || "").toLowerCase();
   const en = bp === "en" || (bp !== "id" && /\b(bipa|indonesian)\b/i.test(r.language || ""));
   if (en) {
     return [
-      `Hello${!kids && k.nama ? ` ${k.nama}` : ""} 😊\nMinling from Linguo here. Thank you for joining our class! You can see your schedule, class recordings and materials in your *Student Dashboard*.`,
+      `Hello${!kids && k.nama ? ` ${k.nama}` : ""} 😊\nMinling from Linguo here. Thank you for joining our class! You can see your class schedule and materials in your *Student Dashboard*.`,
       `*How to log in*\n1. Open https://linguo.id/akun\n` +
         (k.email
           ? `2. Enter your registered email: ${k.email}\n3. Tap *Kirim link login* (send login link), then open the link we email you`
@@ -123,7 +124,7 @@ export function pesanPanduan(r: Reg, k: Kontak): string {
   const sapa = !kids && k.nama ? `Halo Kak ${k.nama} 😊` : "Halo Kak 😊";
   const kelas = r.is_trial ? "kelas Trial" : "kelas";
   return [
-    `${sapa}\nMinling dari Linguo di sini. Terima kasih sudah mendaftar ${kelas} di Linguo! Jadwal, rekaman, dan materi kelas${kids ? " ananda" : " kakak"} bisa dilihat di *Dashboard Siswa*.`,
+    `${sapa}\nMinling dari Linguo di sini. Terima kasih sudah mendaftar ${kelas} di Linguo! Jadwal dan materi kelas${kids ? " ananda" : " kakak"} bisa dilihat di *Dashboard Siswa*.`,
     `*Cara masuk*\n1. Buka https://linguo.id/akun\n` +
       (k.email
         ? `2. Isi email yang terdaftar: ${k.email}\n3. Tekan *Kirim link login*, lalu buka link yang masuk ke email itu`
