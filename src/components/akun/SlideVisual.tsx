@@ -2095,6 +2095,147 @@ function VisualArtikel({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "artik
   );
 }
 
+/* ── [slide-kasus-v1] Slide khusus kasus ───────────────────────────────────
+   Permintaan owner 26 Des 2026: materi kasus (nominatif/akusatif/datif/…) punya slide sendiri.
+   Tiap kasus berwarna tetap di semua bahasa supaya siswa mengenalinya dari warnanya. */
+const KASUS_WARNA: Record<string, string> = { nom: "#475569", akk: "#C2410C", dat: "#15803D", gen: "#7C3AED", ins: "#0E7490", lok: "#1D4ED8", vok: "#BE185D", abl: "#A16207", part: "#4D7C0F", lain: "#0F766E" };
+
+/** Kata bertanda `[ ]` = bagian yang berubah; diwarnai (bukan pil) supaya aksara sambung tetap utuh. */
+function TeksKasus({ t, w }: { t: string; w: string }) {
+  return (
+    <span dir="auto" className="[overflow-wrap:anywhere]">
+      {pecahSifat(t).map((p, k) => p.s
+        ? <span key={k} className="rounded-[0.15em]" style={{ color: w, background: `color-mix(in srgb, ${w} 15%, transparent)` }}>{p.t}</span>
+        : <span key={k}>{p.t}</span>)}
+    </span>
+  );
+}
+
+type KataKasus = { t: string; tr?: string; arti?: string };
+
+function VisualKasus({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "kasus" }>; ucap?: Ucap; siapkan?: (t: string) => void }) {
+  const { kotak, isi, skala } = useMuat(v);
+  const en = useSlideEn();
+  const w = KASUS_WARNA[v.kasus] || KASUS_WARNA.lain;
+  const adaLabel = v.baris.some((b) => b.label);
+  const adaContoh = v.baris.some((b) => b.contoh);
+  const kolom = [adaLabel ? "minmax(0,0.72fr)" : "", "minmax(0,0.85fr)", "1.3em", "minmax(0,0.95fr)", adaContoh ? "minmax(0,1.7fr)" : ""].filter(Boolean).join(" ");
+  const sel = (c: KataKasus, warna: string, tebal: boolean) => {
+    const kelas = "flex min-w-0 flex-col justify-center rounded-[0.6em] px-[0.55em] py-[0.25em] leading-tight";
+    const gaya: React.CSSProperties = tebal
+      ? { background: `color-mix(in srgb, ${w} 8%, #FFFFFF)`, border: `1px solid color-mix(in srgb, ${w} 30%, #FFFFFF)` }
+      : { background: "#FFFFFF", border: "1px solid #E5E7EB" };
+    const isiKata = (
+      <>
+        <span className="text-[1.05em] font-extrabold" style={{ color: "#111827" }}><TeksKasus t={c.t} w={warna} /></span>
+        {c.tr && <span className="text-[0.74em] font-bold" style={{ color: warna }}>{c.tr}</span>}
+        {c.arti && <span className="text-[0.76em]" style={{ color: "#4B5563" }}>{c.arti}</span>}
+      </>
+    );
+    const polos = polosSifat(c.t);
+    return ucap
+      ? <Bunyi teks={polos} tr={c.tr} ucap={ucap} siapkan={siapkan} className={kelas} style={gaya}>{isiKata}</Bunyi>
+      : <div className={kelas} style={gaya}>{isiKata}</div>;
+  };
+  return (
+    <div className="flex h-full flex-col gap-[0.8cqh]">
+      <style>{MUNCUL}</style>
+      <div className="sv-anim flex shrink-0 flex-wrap items-center gap-x-[0.7em] gap-y-[0.2em] rounded-[0.8em] px-[0.8em] py-[0.4em] text-white"
+        style={{ background: `linear-gradient(120deg, ${w}, color-mix(in srgb, ${w} 70%, #000))`, animation: "slideVisMuncul .35s ease-out both" }}>
+        <span className="text-[1.25em] font-black uppercase tracking-wide">{v.label}</span>
+        {v.asli && <span dir="auto" className="text-[0.95em] font-semibold text-white/90">{v.asli}</span>}
+        {v.tanya && <span dir="auto" className="rounded-full bg-white px-[0.7em] py-[0.05em] text-[0.95em] font-extrabold" style={{ color: w }}>{v.tanya}</span>}
+        {v.fungsi && <span className="ml-auto text-[0.86em] font-semibold text-white/95">{v.fungsi}</span>}
+      </div>
+      <div ref={kotak} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin]">
+        <div ref={isi} className="grid min-h-full gap-x-[0.4em] gap-y-[0.45em]" style={{ fontSize: `${skala}em`, gridTemplateColumns: kolom, gridAutoRows: "minmax(0,1fr)" }}>
+          {v.baris.map((b, r) => {
+            const wg = (b.g && SIFAT_WARNA[b.g]) || "#475569";
+            return (
+              <Fragment key={r}>
+                {adaLabel && (
+                  <div className="flex min-w-0 flex-col justify-center gap-[0.1em] rounded-[0.6em] px-[0.55em] py-[0.25em] leading-tight"
+                    style={{ background: `color-mix(in srgb, ${wg} 9%, #FFFFFF)`, borderLeft: `0.3em solid ${wg}` }}>
+                    <span className="text-[0.84em] font-extrabold [overflow-wrap:anywhere]" style={{ color: wg }}>{b.label}</span>
+                    {b.aturan && <span dir="auto" className="text-[0.8em] font-bold" style={{ color: "#374151" }}>{b.aturan}</span>}
+                  </div>
+                )}
+                {sel(b.dasar, "#6B7280", false)}
+                <span className="flex items-center justify-center text-[1.1em] font-black" style={{ color: b.tetap ? "#9CA3AF" : w }}>
+                  {b.tetap ? <Equal className="h-[1em] w-[1em]" strokeWidth={3} aria-label={en ? "no change" : "tetap"} /> : "→"}
+                </span>
+                {sel(b.jadi, w, true)}
+                {adaContoh && (b.contoh ? sel(b.contoh, w, false) : <span />)}
+              </Fragment>
+            );
+          })}
+        </div>
+      </div>
+      {v.pemicu && (
+        <div className="flex shrink-0 flex-wrap items-center gap-[0.4em] rounded-[0.75em] px-[0.6em] py-[0.3em]" style={{ background: "#F9FAFB", border: "1px solid #E5E7EB" }}>
+          <span className="text-[0.76em] font-extrabold uppercase tracking-wide" style={{ color: w }}>{en ? "Used after" : "Dipakai sesudah"}</span>
+          {v.pemicu.map((p, k) => (
+            <span key={k} className="rounded-full px-[0.6em] py-[0.05em] text-[0.84em]" style={{ background: `color-mix(in srgb, ${w} 10%, #FFFFFF)`, color: "#111827" }}>
+              <b dir="auto">{polosSifat(p.t)}</b>{p.tr && <span style={{ color: w }}> {p.tr}</span>}{p.arti && <span style={{ color: "#6B7280" }}> · {p.arti}</span>}
+            </span>
+          ))}
+        </div>
+      )}
+      {v.ket && <p className="shrink-0 text-[0.78em] font-medium" style={{ color: "#4B5563" }}>{v.ket}</p>}
+    </div>
+  );
+}
+
+function VisualPetaKasus({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "petakasus" }>; ucap?: Ucap; siapkan?: (t: string) => void }) {
+  const { kotak, isi, skala } = useMuat(v);
+  const en = useSlideEn();
+  const warna = v.kolom.map((k, i) => (k.g && SIFAT_WARNA[k.g]) || SIFAT_CADANGAN[i % SIFAT_CADANGAN.length]);
+  return (
+    <div className="flex h-full flex-col gap-[0.8cqh]">
+      <style>{MUNCUL}</style>
+      {v.aturan && <div className="shrink-0 self-center rounded-full px-[1.1em] py-[0.25em] text-center text-[0.86em] font-bold" style={{ background: "#F3F4F6", color: "#374151" }}>{v.aturan}</div>}
+      <div ref={kotak} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin]">
+        <div ref={isi} className="grid min-h-full gap-[0.35em]" style={{ fontSize: `${skala}em`, gridTemplateColumns: `minmax(0,1.05fr) repeat(${v.kolom.length}, minmax(0,1fr))`, gridTemplateRows: `auto repeat(${v.baris.length}, minmax(0,1fr))` }}>
+          <div className="flex items-end px-[0.3em] text-[0.72em] font-extrabold uppercase tracking-wider" style={{ color: "#9CA3AF" }}>{en ? "Case" : "Kasus"}</div>
+          {v.kolom.map((k, i) => (
+            <div key={i} className="flex min-w-0 flex-col items-center justify-center rounded-[0.6em] px-[0.4em] py-[0.3em] text-center text-white" style={{ background: warna[i] }}>
+              <span className="text-[0.76em] font-extrabold uppercase leading-tight tracking-wider">{k.label}</span>
+              {k.akhiran && <span dir="auto" className="text-[0.76em] font-semibold leading-tight text-white/90">{k.akhiran}</span>}
+            </div>
+          ))}
+          {v.baris.map((b, r) => {
+            const w = KASUS_WARNA[b.kasus] || KASUS_WARNA.lain;
+            return (
+              <Fragment key={r}>
+                <div className="flex min-w-0 flex-col justify-center rounded-[0.6em] px-[0.55em] py-[0.2em] leading-tight" style={{ background: `color-mix(in srgb, ${w} 10%, #FFFFFF)`, borderLeft: `0.3em solid ${w}` }}>
+                  <span className="text-[0.9em] font-extrabold" style={{ color: w }}>{b.label}{b.asli && <span dir="auto" className="text-[0.82em] font-semibold" style={{ color: "#6B7280" }}> {b.asli}</span>}</span>
+                  {b.tanya && <span dir="auto" className="text-[0.74em] font-semibold" style={{ color: "#4B5563" }}>{b.tanya}</span>}
+                </div>
+                {b.sel.map((c, i) => {
+                  const kelas = "flex min-w-0 flex-col items-center justify-center rounded-[0.6em] px-[0.4em] py-[0.2em] text-center leading-tight";
+                  const gaya: React.CSSProperties = { background: "#FFFFFF", border: `1px solid color-mix(in srgb, ${w} 26%, #FFFFFF)` };
+                  if (!c) return <div key={i} className={kelas} style={{ ...gaya, color: "#D1D5DB" }}>—</div>;
+                  const isiSel = (
+                    <>
+                      <span className="text-[1.02em] font-extrabold" style={{ color: "#111827" }}><TeksKasus t={c.t} w={w} /></span>
+                      {c.tr && <span className="text-[0.72em] font-bold" style={{ color: w }}>{c.tr}</span>}
+                      {c.arti && <span className="text-[0.7em]" style={{ color: "#6B7280" }}>{c.arti}</span>}
+                    </>
+                  );
+                  return ucap
+                    ? <Bunyi key={i} teks={polosSifat(c.t)} tr={c.tr} ucap={ucap} siapkan={siapkan} className={kelas} style={gaya}>{isiSel}</Bunyi>
+                    : <div key={i} className={kelas} style={gaya}>{isiSel}</div>;
+                })}
+              </Fragment>
+            );
+          })}
+        </div>
+      </div>
+      {v.ket && <p className="shrink-0 text-[0.78em] font-medium" style={{ color: "#4B5563" }}>{v.ket}</p>}
+    </div>
+  );
+}
+
 function VisualGender({ v, ucap, siapkan }: { v: Extract<Visual, { kind: "gender" }>; ucap?: Ucap; siapkan?: (t: string) => void }) {
   const { kotak, isi, skala } = useMuat(v);
   const en = useSlideEn();
@@ -2281,6 +2422,8 @@ export function SlideVisual({ visual, aksen, ucap, siapkan, lang }: {
       : visual.kind === "banding" ? visual.rows.flatMap((r) => r.target.map((t) => t.t))
       : visual.kind === "tabel" ? visual.baris.flatMap((b) => b.filter((_, i) => visual.kolom[i]?.target).map((c) => c.t))
       : visual.kind === "sifat" || visual.kind === "artikel" ? visual.baris.flatMap((b) => b.sel.map((c) => (c ? polosSifat(c.t) : "")))
+      : visual.kind === "kasus" ? visual.baris.flatMap((b) => [b.dasar.t, b.jadi.t, b.contoh?.t || ""].map(polosSifat))
+      : visual.kind === "petakasus" ? visual.baris.flatMap((b) => b.sel.map((c) => (c ? polosSifat(c.t) : "")))
       : visual.kind === "gender" ? [...visual.ciri.flatMap((c) => c.contoh.map((x) => polosSifat(x.t))), ...(visual.awas || []).map((x) => polosSifat(x.t))]
       : visual.kind === "urutan" ? visual.baris.filter((b) => b.target && !b.salah).map((b) => b.kata.filter(Boolean).join(" "))
       : visual.kind === "angka" ? visual.contoh.map((c) => c.tulis || c.bagian.map((b) => b.t).join(""))
@@ -2310,6 +2453,8 @@ function Isi({ visual, aksen, ucap, siapkan }: { visual: Visual; aksen: string; 
   if (visual.kind === "tabel") return <VisualTabel v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "sifat") return <VisualSifat v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "artikel") return <VisualArtikel v={visual} ucap={ucap} siapkan={siapkan} />;
+  if (visual.kind === "kasus") return <VisualKasus v={visual} ucap={ucap} siapkan={siapkan} />;
+  if (visual.kind === "petakasus") return <VisualPetaKasus v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "gender") return <VisualGender v={visual} ucap={ucap} siapkan={siapkan} />;
   if (visual.kind === "urutan") return <VisualUrutan v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;
   if (visual.kind === "angka") return <VisualAngka v={visual} ucap={ucap} siapkan={siapkan} aksen={aksen} />;

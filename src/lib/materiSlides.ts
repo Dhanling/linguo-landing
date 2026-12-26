@@ -233,7 +233,19 @@ export interface GenderCiri { ciri: string; ket?: string; contoh: GenderContoh[]
 export interface PluralContoh { ikon: string; tunggal: string; jamak: string; tr?: string; trT?: string; arti?: string }
 export interface PluralPola { label: string; ket?: string; contoh: PluralContoh[] }
 
+/* [slide-kasus-v1] Permintaan owner 26 Des 2026 (Meet Duhita Polish, slide "Jem kanapkę"):
+   materi kasus (nominatif, akusatif, datif, …) dibuat slide khusus. "kasus" = SATU kasus:
+   nama + nama asli + pertanyaan + fungsi, lalu baris perubahan (dasar → jadi + contoh kalimat)
+   per gender/pola, dan pemicunya (kata depan / kata kerja). "petakasus" = tabel ringkas
+   beberapa kasus × gender. `[ ]` di `t` = akhiran/artikel yang berubah. */
+export type KasusJenis = "nom" | "akk" | "dat" | "gen" | "ins" | "lok" | "vok" | "abl" | "part" | "lain";
+export interface KasusKata { t: string; tr?: string; arti?: string }
+export interface KasusBaris { label?: string; g?: SifatGender; aturan?: string; dasar: KasusKata; jadi: KasusKata; tetap?: boolean; contoh?: KasusKata }
+export interface PetaKasusBaris { kasus: KasusJenis; label: string; asli?: string; tanya?: string; sel: (SifatSel | null)[] }
+
 export type SlideVisual =
+  | { kind: "kasus"; kasus: KasusJenis; label: string; asli?: string; tanya?: string; fungsi?: string; baris: KasusBaris[]; pemicu?: KasusKata[]; ket?: string }
+  | { kind: "petakasus"; aturan?: string; kolom: SifatKolom[]; baris: PetaKasusBaris[]; ket?: string }
   | { kind: "artikel"; aturan?: string; kolom: SifatKolom[]; baris: ArtikelBaris[]; ket?: string }
   | { kind: "gender"; g: SifatGender; label: string; artikel?: string; ciri: GenderCiri[]; awas?: GenderContoh[]; ket?: string }
   | { kind: "isyarat"; bahasa: string; tanda?: IsyaratTanda[]; baris?: IsyaratBaris[]; nama?: [string, string]; eja?: boolean; tokoh?: "A" | "B"; avatar?: "vrm" }
@@ -570,6 +582,42 @@ function normVisual(v: any): SlideVisual | undefined {
       }),
     })).filter((b) => b.sel.some(Boolean)).slice(0, 6);
     return baris.length ? { kind: "sifat", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
+  }
+  if (v.kind === "kasus" || v.kind === "petakasus") {
+    const G = ["m", "f", "n", "c", "pl", "mpl", "fpl", "def"];
+    const K = ["nom", "akk", "dat", "gen", "ins", "lok", "vok", "abl", "part", "lain"];
+    const jenis = (x: any) => (K.includes(x) ? x : "lain") as KasusJenis;
+    const kata = (x: any): KasusKata | null => {
+      const t = typeof x === "string" ? str(x) : str(x?.t);
+      return t ? { t, ...(opt(x?.tr) ? { tr: opt(x?.tr) } : null), ...(opt(x?.arti) ? { arti: opt(x?.arti) } : null) } : null;
+    };
+    if (v.kind === "kasus") {
+      const baris = arr(v.baris).map((b): KasusBaris | null => {
+        const dasar = kata(b?.dasar), jadi = kata(b?.jadi), contoh = kata(b?.contoh);
+        return dasar && jadi ? {
+          ...(opt(b?.label) ? { label: opt(b?.label) } : null), ...(G.includes(b?.g) ? { g: b.g as SifatGender } : null),
+          ...(opt(b?.aturan) ? { aturan: opt(b?.aturan) } : null), dasar, jadi,
+          ...(b?.tetap === true ? { tetap: true } : null), ...(contoh ? { contoh } : null),
+        } : null;
+      }).filter((b): b is KasusBaris => !!b).slice(0, 6);
+      const pemicu = arr(v.pemicu).map(kata).filter((x): x is KasusKata => !!x).slice(0, 8);
+      return baris.length && str(v.label) ? {
+        kind: "kasus", kasus: jenis(v.kasus), label: str(v.label),
+        ...(opt(v.asli) ? { asli: opt(v.asli) } : null), ...(opt(v.tanya) ? { tanya: opt(v.tanya) } : null),
+        ...(opt(v.fungsi) ? { fungsi: opt(v.fungsi) } : null), baris,
+        ...(pemicu.length ? { pemicu } : null), ...(opt(v.ket) ? { ket: opt(v.ket) } : null),
+      } : undefined;
+    }
+    const kolom: SifatKolom[] = arr(v.kolom).map((k) => ({
+      label: str(k?.label), ...(opt(k?.akhiran) ? { akhiran: opt(k?.akhiran) } : null),
+      ...(G.includes(k?.g) ? { g: k.g as SifatGender } : null),
+    })).filter((k) => k.label).slice(0, 5);
+    const baris: PetaKasusBaris[] = arr(v.baris).map((b) => ({
+      kasus: jenis(b?.kasus), label: str(b?.label),
+      ...(opt(b?.asli) ? { asli: opt(b?.asli) } : null), ...(opt(b?.tanya) ? { tanya: opt(b?.tanya) } : null),
+      sel: kolom.map((_, i) => kata(arr(b?.sel)[i])),
+    })).filter((b) => b.label && b.sel.some(Boolean)).slice(0, 8);
+    return kolom.length && baris.length ? { kind: "petakasus", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
   }
   if (v.kind === "artikel") {
     const G = ["m", "f", "n", "c", "pl", "mpl", "fpl", "def"];
