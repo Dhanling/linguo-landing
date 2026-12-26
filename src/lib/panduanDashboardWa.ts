@@ -99,7 +99,7 @@ export function kontakDari(r: Reg): Kontak[] {
   const hasil: Kontak[] = [];
   for (const m of mentah) {
     const phone = nomorWa(m.wa);
-    if (!phone || hasil.some((k) => k.phone.slice(-9) === phone.slice(-9))) continue;
+    if (!phone || hasil.some((k) => k.phone === phone)) continue;
     hasil.push({ nama: namaDepan(m.nama), email: emailSah(m.email), phone, utama: m.utama });
   }
   return hasil;
@@ -115,7 +115,7 @@ export function pesanPanduan(r: Reg, k: Kontak): string {
       `Hello${!kids && k.nama ? ` ${k.nama}` : ""} 😊\nMinling from Linguo here. Thank you for joining our class! You can see your class schedule and materials in your *Student Dashboard*.`,
       `*How to log in*\n1. Open https://linguo.id/akun\n` +
         (k.email
-          ? `2. Enter your registered email: ${k.email}\n3. Tap *Kirim link login* (send login link), then open the link we email you`
+          ? `2. Enter the email address you registered with\n3. Tap *Kirim link login* (send login link), then open the link we email you`
           : `2. Reply to this chat with your email address so we can connect it to your class`),
       `The attached PDF shows each step with screenshots (in Indonesian). If you get stuck, just reply here 🙏`,
     ].join("\n\n");
@@ -127,7 +127,7 @@ export function pesanPanduan(r: Reg, k: Kontak): string {
     `${sapa}\nMinling dari Linguo di sini. Terima kasih sudah mendaftar ${kelas} di Linguo! Jadwal dan materi kelas${kids ? " ananda" : " kakak"} bisa dilihat di *Dashboard Siswa*.`,
     `*Cara masuk*\n1. Buka https://linguo.id/akun\n` +
       (k.email
-        ? `2. Isi email yang terdaftar: ${k.email}\n3. Tekan *Kirim link login*, lalu buka link yang masuk ke email itu`
+        ? `2. Isi alamat email yang kakak gunakan saat mendaftar\n3. Tekan *Kirim link login*, lalu buka link yang masuk ke email itu`
         : `2. Balas chat ini dengan alamat email kakak, supaya kami hubungkan dulu ke kelasnya`),
     `Panduan lengkap dengan gambar tiap langkahnya ada di PDF terlampir ya kak. Kalau ada kendala, balas chat ini saja 🙏`,
   ].join("\n\n");
@@ -194,14 +194,14 @@ export async function kirimPanduanDashboard(db: SupabaseClient, opsi: { uji?: bo
   for (const r of ((data || []) as unknown as Reg[]).filter(layakDikirimi)) {
     for (const k of kontakDari(r)) {
       if (antre.length >= MAKS_PER_JALAN) break;
-      const ekor = k.phone.slice(-9);
-      if (dilihat.has(ekor)) continue;
-      dilihat.add(ekor);
+      if (dilihat.has(k.phone)) continue;
+      dilihat.add(k.phone);
       try {
         const { data: lama, error: e1 } = await db
           .from("wa_outbound")
           .select("status")
-          .like("phone", `%${ekor}`)
+          // Cocokkan nomor internasional lengkap, bukan sembilan digit terakhir.
+          .in("phone", [k.phone, `+${k.phone}`])
           .ilike("media_name", "Tutorial Dashboard Siswa%")
           .limit(MAKS_COBA);
         if (e1) throw e1;
@@ -213,17 +213,9 @@ export async function kirimPanduanDashboard(db: SupabaseClient, opsi: { uji?: bo
           hitung.sudah_login++;
           continue;
         }
-        // Pakai penulisan nomor yang sudah dipakai utasnya di WA Inbox, supaya
-        // tidak membuka utas kembar (dan nomor luar negeri dipakai apa adanya).
-        const { data: log, error: e2 } = await db
-          .from("whatsapp_inbox_logs")
-          .select("phone")
-          .like("phone", `%${ekor}`)
-          .order("updated_at", { ascending: false })
-          .limit(1);
-        if (e2) throw e2;
-        const utas = String(log?.[0]?.phone ?? "").replace(/\D/g, "");
-        antre.push({ phone: /^[1-9]\d{9,14}$/.test(utas) ? utas : k.phone, body: pesanPanduan(r, k) });
+        // Jangan mengambil alamat tujuan dari utas Inbox: akhiran yang sama
+        // dapat dimiliki nomor di negara berbeda. Kirim hanya ke nomor registrasi.
+        antre.push({ phone: k.phone, body: pesanPanduan(r, k) });
       } catch (e) {
         hitung.gagal++;
         console.error("[panduan-dashboard-otomatis]", r.id, e);
