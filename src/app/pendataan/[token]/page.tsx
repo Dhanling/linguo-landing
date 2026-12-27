@@ -139,8 +139,8 @@ function serializeBlocks(blocks: Set<string>): string {
   return out.join(", ");
 }
 
-/** [trial-jadwal-45-v1] Ada minimal satu rentang ≥ `n` kotak berurutan di hari
- *  yang sama — trial 45 menit butuh 2 kotak (1 jam) supaya muat di dalamnya. */
+/** Ada minimal satu rentang ≥ `n` kotak berurutan di hari yang sama, supaya
+ *  satu sesi trial muat di dalamnya. */
 function hasConsecutiveRun(blocks: Set<string>, n: number): boolean {
   for (const key of blocks) {
     const [d, m] = key.split("|").map(Number);
@@ -964,6 +964,10 @@ export default function PendataanPage() {
    *  satu lewat WhatsApp. Email termasuk — akun belajar & kiriman materinya
    *  bergantung ke sana. */
   const isTrial = /trial/i.test(form?.program || "");
+  // [trial-durasi-paket-v1] Durasi trial ikut paket yang dibeli (30/45/60/90),
+  // bukan angka tetap 45. Durasi belum tercatat → minimal 2 kotak (1 jam).
+  const trialBlocks = sessionMin ? Math.ceil(sessionMin / STEP_MIN) : 2;
+  const trialRange = `${trialBlocks} kotak${trialBlocks > 1 ? " berurutan" : ""} (${trialBlocks * STEP_MIN} menit)`;
 
   const stepError = (stepIndex: number): string => {
     const s = steps[stepIndex]?.kind;
@@ -1024,8 +1028,8 @@ export default function PendataanPage() {
       if (short.length)
         return `Sesimu ${sessionMin} menit, jadi tiap pilihan minimal ${Math.ceil(sessionMin / STEP_MIN)} kotak berurutan. Belum cukup: ${short.join(", ")}`;
     }
-    if (s === 3 && isTrial && !hasConsecutiveRun(blocks, 2))
-      return "Untuk trial 45 menit, pilih minimal 2 kotak berurutan (1 jam), misal 19.00 + 19.30";
+    if (s === 3 && isTrial && !hasConsecutiveRun(blocks, trialBlocks))
+      return `Untuk trial${sessionMin ? ` ${sessionMin} menit` : ""}, pilih minimal ${trialRange}`;
     if (s === 3 && form?.teacher_gender_choice && !teacherPref) return "Pilih preferensi pengajarmu";
     return "";
   };
@@ -1590,15 +1594,15 @@ export default function PendataanPage() {
                       ? `1 kotak = 30 menit. Sesimu ${sessionMin} menit, jadi pilih minimal ${Math.ceil(sessionMin / STEP_MIN)} kotak berurutan (${Math.ceil(sessionMin / STEP_MIN) * STEP_MIN} menit) di tiap waktu yang kamu bisa.`
                       : "1 kotak = 30 menit. Ketuk semua waktu yang kamu bisa (boleh banyak) — pilih rentang sepanjang 1 sesi kelasmu (mis. 60 menit = 2 kotak)."} />
 
-                  {/* [trial-jadwal-45-v1] Siswa trial sering ragu: ini jadwal trial
-                      atau daftar paket? Jelaskan, dan kenapa minimal 2 kotak. */}
+                  {/* [trial-durasi-paket-v1] Siswa trial sering ragu: ini jadwal trial
+                      atau daftar paket? Jelaskan, dan berapa kotak minimalnya. */}
                   {isTrial && (
                     <div className="rounded-2xl border px-3.5 py-3 text-sm leading-relaxed text-slate-700"
                       style={{ borderColor: `${TEAL}55`, background: `${TEAL}0d` }}>
-                      <p className="font-bold text-slate-900">Jadwal ini untuk Trial Class (45 menit), bukan pendaftaran paket.</p>
+                      <p className="font-bold text-slate-900">Jadwal ini untuk Trial Class{sessionMin ? ` (${sessionMin} menit)` : ""}, bukan pendaftaran paket.</p>
                       <p className="mt-1">
-                        Pilih jam kamu luang, minimal <span className="font-bold text-slate-900">2 kotak berurutan (1 jam)</span>.
-                        Kelas trial 45 menit akan dijadwalkan di dalam rentang itu.
+                        Pilih jam kamu luang, minimal <span className="font-bold text-slate-900">{trialRange}</span>.
+                        Kelas trial{sessionMin ? ` ${sessionMin} menit` : ""} akan dijadwalkan di dalam rentang itu.
                       </p>
                     </div>
                   )}
