@@ -139,7 +139,7 @@ export default async function DaftarPage({ params }: PageProps) {
           memakai useSearchParams, jadi dibungkus Suspense — HTML-nya tidak
           penting karena noindex. */}
       {route.step <= 2 ? (
-        <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6">
+        <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-5">
           <Stepper step={route.step} langEn={route.langEn} programSlug={null} level={null} />
           {route.step === 1 ? <StepLang /> : <StepProgram langEn={route.langEn!} />}
         </div>

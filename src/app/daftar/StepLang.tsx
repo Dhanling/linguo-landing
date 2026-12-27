@@ -4,18 +4,19 @@
 //
 // Halaman ini DIINDEKS, jadi daftar bahasanya wajib berupa <a href> yang ada di
 // HTML (bukan tombol router.push): itu satu-satunya cara crawler menemukan 60+
-// halaman /daftar/<bahasa>. [daftar-dropdown-bahasa-v1] Pilihannya kini dropdown:
-// saat tertutup panelnya hanya disembunyikan lewat CSS (class "hidden"), BUKAN
-// dicabut dari DOM, supaya semua tautan tetap ada di HTML awal. Jangan pakai useSearchParams di sini — lihat ui.tsx.
+// halaman /daftar/<bahasa>. [daftar-dropdown-bahasa-v1] Pilihannya kini pop-up
+// <dialog>: saat tertutup isinya hanya tidak ditampilkan browser, BUKAN dicabut
+// dari DOM, supaya semua tautan tetap ada di HTML awal. Jangan pakai useSearchParams di sini — lihat ui.tsx.
 // =============================================================================
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { RectFlag } from "@/components/RectFlag";
 import { REGULER_LANGS } from "@/lib/programLanguages";
 import { useOpenRegulerLangs } from "@/lib/useOpenRegulerLangs";
 import { SEMI_PRIVATE_MIN, SEMI_PRIVATE_MAX } from "@/lib/trial-pricing";
+import { punyaSlide } from "@/data/bahasaPunyaSlide";
 import { regulerLangName } from "@/lib/classLanguage";
 import {
   LANG_CATEGORIES,
@@ -28,19 +29,20 @@ import { Card, getFlagCode, useQueryHints } from "./ui";
 
 // Bahasa favorit tampil paling atas; sisanya urut abjad nama Indonesia.
 const FAVORIT = LANG_CATEGORIES.find((c) => c.label === "Populer")?.langs ?? [];
-const LAINNYA = [...new Set(LANG_CATEGORIES.flatMap((c) => c.langs))]
+// [bahasa-soon-v1] Bahasa yang dek slidenya belum ada → "Soon", belum bisa dipilih.
+const NON_FAVORIT = [...new Set(LANG_CATEGORIES.flatMap((c) => c.langs))]
   .filter((l) => !FAVORIT.includes(l))
   .sort((a, b) => langNameId(a).localeCompare(langNameId(b), "id"));
+const LAINNYA = NON_FAVORIT.filter(punyaSlide);
+const SEGERA = NON_FAVORIT.filter((l) => !punyaSlide(l));
 
 export default function StepLang() {
   const hints = useQueryHints();
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDialogElement>(null);
 
   // Masuk lewat menu "Kelas Reguler" → cuma bahasa yang punya batch reguler.
   const regulerOnly = hints.program === "reguler";
@@ -54,10 +56,11 @@ export default function StepLang() {
   const openReguler = useOpenRegulerLangs();
   const groups = useMemo(() => {
     const semua = regulerOnly
-      ? [{ label: "", langs: openReguler ? REGULER_LANGS.filter((l) => openReguler.includes(l)) : [...REGULER_LANGS] }]
+      ? [{ label: "", soon: false, langs: openReguler ? REGULER_LANGS.filter((l) => openReguler.includes(l)) : [...REGULER_LANGS] }]
       : [
-          { label: "Bahasa favorit", langs: [...FAVORIT] },
-          { label: "Bahasa lainnya", langs: LAINNYA },
+          { label: "Bahasa favorit", langs: [...FAVORIT], soon: false },
+          { label: "Bahasa lainnya", langs: LAINNYA, soon: false },
+          { label: "Segera hadir", langs: SEGERA, soon: true },
         ];
     const q = search.trim().toLowerCase();
     return semua
@@ -71,25 +74,25 @@ export default function StepLang() {
   const labelOf = (l: string) => (regulerOnly ? regulerLangName(l) : langNameId(l));
 
   useEffect(() => {
-    if (!open) return;
-    // Di HP jangan langsung fokus: keyboard akan menutupi daftar bahasanya.
-    if (window.matchMedia("(pointer: fine)").matches) searchRef.current?.focus({ preventScroll: true });
-    panelRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    const onDown = (e: PointerEvent) => {
-      if (!boxRef.current?.contains(e.target as Node)) setOpen(false);
+    const dlg = panelRef.current;
+    if (!open || !dlg) return;
+    // showModal: tampil di lapisan teratas (di atas banner & tombol chat), fokus
+    // terkunci di dalam, Esc menutup, dan fokus kembali ke tombol sesudahnya.
+    dlg.showModal();
+    // Di HP jangan langsung fokus ke pencarian: keyboard menutupi daftarnya.
+    if (window.matchMedia("(pointer: fine)").matches) searchRef.current?.focus();
+    const root = document.documentElement;
+    const lama = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = lama;
+      dlg.close();
     };
-    document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
   }, [open]);
 
-  // Papan ketik: Esc menutup, panah menelusuri daftar, Enter di pencarian = hasil pertama.
+  // Papan ketik: panah menelusuri daftar, Enter di pencarian = hasil pertama.
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!open) return;
-    if (e.key === "Escape") {
-      setOpen(false);
-      triggerRef.current?.focus();
-      return;
-    }
     const links = Array.from(panelRef.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
     if (e.key === "Enter" && e.target === searchRef.current) {
       e.preventDefault();
@@ -123,33 +126,24 @@ export default function StepLang() {
           ? "Bahasa yang punya jadwal Kelas Reguler"
           : semiPrivateEntry
           ? "Pilih bahasa untuk kelas Semi-Private grup kecilmu."
-          : "Pilih bahasa yang kamu minati — 60+ bahasa, pengajar bersertifikat, kelas mulai dari Rp 100.000/sesi."}
+          : "Pengajar bersertifikat, kelas mulai dari Rp 100.000/sesi."}
       </p>
 
       {semiPrivateEntry && (
         <div className="mt-4 rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
-          <p className="text-base font-bold text-amber-900">💡 Info Semi-Private</p>
-          <p className="mt-1 text-sm leading-relaxed text-amber-900/90">
-            Program Semi-Private diperuntukkan bagi kamu yang <b>sudah memiliki anggota grup sendiri</b>,
-            seperti teman, keluarga, atau rekan kerja yang ingin belajar bersama.{" "}
-            <b>Linguo tidak mengumpulkan siswa</b> dari pendaftar lain untuk membentuk grup.
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-amber-900/90">
-            Satu grup berisi <b>{SEMI_PRIVATE_MIN}–{SEMI_PRIVATE_MAX} orang</b>, dan tiap anggota mendaftar
-            serta membayar porsinya masing-masing lewat halaman ini. Belum punya teman belajar?{" "}
-            <Link href="/daftar?program=private" className="font-semibold underline">
-              Kelas Private 1-on-1
-            </Link>{" "}
-            mungkin lebih cocok.
+          <p className="text-sm leading-relaxed text-amber-900">
+            Untuk {SEMI_PRIVATE_MIN}–{SEMI_PRIVATE_MAX} orang yang <b>sudah punya grup sendiri</b>. Linguo tidak
+            mencarikan teman belajar. Belum punya?{" "}
+            <Link href="/daftar?program=private" className="font-semibold underline">Pilih Private</Link>
           </p>
         </div>
       )}
 
-      <div ref={boxRef} onKeyDown={onKeyDown} className="relative mt-6">
+      <div className="mt-6">
         <button
-          ref={triggerRef}
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="daftar-pilihan-bahasa"
           className={`flex w-full items-center gap-4 rounded-2xl border-2 bg-white px-5 py-4 text-left text-lg transition-all hover:border-[#1A9E9E]/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1A9E9E]/20 sm:py-5 sm:text-xl ${open ? "border-[#1A9E9E]" : "border-slate-200"}`}
@@ -158,15 +152,34 @@ export default function StepLang() {
           <span className={`flex-1 font-semibold ${picked ? "text-slate-900" : "text-slate-500"}`}>
             {picked ? labelOf(picked) : "Pilih bahasa"}
           </span>
-          <ChevronDown aria-hidden className={`h-6 w-6 shrink-0 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
+          <ChevronDown aria-hidden className="h-6 w-6 shrink-0 text-slate-400" />
         </button>
 
-        <div
+        <dialog
           ref={panelRef}
           id="daftar-pilihan-bahasa"
-          className={`${open ? "" : "hidden"} absolute inset-x-0 top-full z-20 mt-2 scroll-mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl`}
+          aria-labelledby="daftar-judul-popup"
+          onKeyDown={onKeyDown}
+          onClose={() => setOpen(false)}
+          onClick={(e) => {
+            // Klik di area gelap (elemen dialog itu sendiri) menutup pop-up.
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+          className="m-auto max-h-[min(85dvh,42rem)] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-3xl bg-white p-0 shadow-2xl backdrop:bg-slate-900/50 open:flex"
         >
-          <div className="relative border-b border-slate-100">
+          <div className="flex min-h-0 w-full flex-col">
+          <div className="flex shrink-0 items-center justify-between pb-1 pl-5 pr-3 pt-4 sm:pl-6 sm:pr-4">
+            <h2 id="daftar-judul-popup" className="text-xl font-bold text-slate-900 sm:text-2xl">Pilih bahasa</h2>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Tutup"
+              className="rounded-full p-2.5 text-slate-500 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A9E9E]"
+            >
+              <X aria-hidden className="h-6 w-6" />
+            </button>
+          </div>
+          <div className="relative shrink-0 border-b border-slate-100">
             <Search aria-hidden className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
             <input
               ref={searchRef}
@@ -178,13 +191,20 @@ export default function StepLang() {
               className="w-full bg-transparent py-4 pl-14 pr-5 text-base text-slate-900 focus:outline-none sm:text-lg"
             />
           </div>
-          <div className="max-h-[22rem] overflow-y-auto overscroll-contain p-2">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
             {groups.map((g) => (
               <div key={g.label || "semua"}>
                 {g.label && <p className="px-3 pb-1 pt-3 text-sm font-bold text-slate-500">{g.label}</p>}
-                <ul>
+                <ul className="grid grid-cols-1 sm:grid-cols-2">
                   {g.langs.map((l) => (
                     <li key={l}>
+                      {g.soon ? (
+                        <span className="flex items-center gap-4 px-3 py-3 text-base font-medium text-slate-500 sm:text-lg">
+                          <span className="opacity-60"><RectFlag code={getFlagCode(l)} h={26} /></span>
+                          {labelOf(l)}
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Soon</span>
+                        </span>
+                      ) : (
                       <Link
                         href={hrefFor(l)}
                         onClick={(e) => {
@@ -198,6 +218,7 @@ export default function StepLang() {
                         <RectFlag code={getFlagCode(l)} h={26} />
                         {labelOf(l)}
                       </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -207,15 +228,15 @@ export default function StepLang() {
               <p className="px-3 py-6 text-center text-base text-slate-500">Bahasa &ldquo;{search}&rdquo; tidak ditemukan.</p>
             )}
           </div>
-        </div>
+          </div>
+        </dialog>
       </div>
 
       <p className="mt-6 text-center text-sm text-slate-500 sm:text-base">
         Belum tahu levelmu?{" "}
         <Link href="/silabus/english/coba" className="font-semibold text-[#1A9E9E] hover:underline">
           Ambil tes penempatan gratis
-        </Link>{" "}
-        dulu — hasilnya langsung terpakai di formulir ini.
+        </Link>
       </p>
     </Card>
   );

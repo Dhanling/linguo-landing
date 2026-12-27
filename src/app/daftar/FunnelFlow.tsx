@@ -21,8 +21,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CalendarCheck, ShieldCheck } from "lucide-react";
-import { RectFlag } from "@/components/RectFlag";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { supabase } from "@/lib/supabase-client";
 import {
   getPrivateBase60,
@@ -40,7 +39,6 @@ import {
   SEMI_PRIVATE_MAX,
   offersTeacherTypeChoice,
   supportsAddon,
-  ADDON_EBOOK_RECORDING_PRICE,
   ADDON_EBOOK_PRICE,
   ADDON_RECORDING_PRICE,
   KIDS_PRICE_LEVELS,
@@ -65,8 +63,6 @@ import {
   Row,
   Stepper,
   fmtRp,
-  getFlagCode,
-  levelBadge,
   levelDesc,
   levelLabel,
 } from "./ui";
@@ -98,6 +94,54 @@ type FormData = {
   refCode: string;
 };
 
+type Bagian = "pengajar" | "level" | "level-anak" | "peserta" | "sesi" | "mode" | "ringkasan";
+
+const JUDUL_BAGIAN: Record<Bagian, string> = {
+  pengajar: "Mau diajar siapa?",
+  level: "Level kamu?",
+  "level-anak": "Level bahasa anak?",
+  peserta: "Berapa orang di grupmu?",
+  sesi: "Berapa sesi?",
+  mode: "Online atau offline?",
+  ringkasan: "Ringkasan paket",
+};
+
+/** Kartu pilihan besar (pengajar, level, mode). */
+function Pilihan({ aktif, onClick, judul, ket, harga }: {
+  aktif: boolean;
+  onClick: () => void;
+  judul: React.ReactNode;
+  ket?: React.ReactNode;
+  harga?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={aktif}
+      className={`rounded-2xl border-2 p-4 text-left transition-all sm:p-5 ${aktif ? "border-[#1A9E9E] bg-[#1A9E9E]/[0.05]" : "border-slate-200 hover:border-[#1A9E9E]/50"}`}
+    >
+      <span className="block text-lg font-bold text-slate-900">{judul}</span>
+      {ket && <span className="mt-1 flex flex-wrap items-center gap-1.5 text-base text-slate-500">{ket}</span>}
+      {harga && <span className="mt-2 block text-base font-bold text-[#1A9E9E]">{harga}</span>}
+    </button>
+  );
+}
+
+/** Tombol angka (sesi, durasi, peserta). */
+function Angka({ aktif, onClick, children }: { aktif: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={aktif}
+      className={`relative rounded-xl border-2 py-3 text-lg font-bold transition-all ${aktif ? "border-[#1A9E9E] bg-[#1A9E9E] text-white" : "border-slate-200 text-slate-700 hover:border-[#1A9E9E]/50"}`}
+    >
+      {children}
+    </button>
+  );
+}
+
 const EMPTY_FORM: FormData = { name: "", email: "", wa: "", countryCode: "+62", refCode: "" };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -116,7 +160,7 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
   // ── Pilihan lanjutan: awalnya dari query, lalu jadi state lokal supaya
   // mengklik opsi tidak memicu navigasi bolak-balik ke server tiap ketukan.
   const [teacherType, setTeacherType] = useState<"lokal" | "native">(
-    sp.get("pengajar") === "native" ? "native" : "lokal",
+    sp.get("pengajar") === "native" && isNativeAvailable(langEn || "") ? "native" : "lokal",
   );
   const [duration, setDuration] = useState(Number(sp.get("durasi")) || 60);
   // 16 sesi = 1 sub-level (saran, bukan minimum) → jadi bawaan; 4/8/12 tetap boleh.
@@ -163,17 +207,11 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
     if (level) return level;
     if (!programSlug) return "";
     const opts = levelsForProgram(programSlug);
-    if (opts.includes(suggestedLevel)) return suggestedLevel;
+    const cocok = opts.find((o) => o.toUpperCase() === suggestedLevel);
+    if (cocok) return cocok;
     return programSlug === "kids" ? "" : opts[0] || "";
   });
   const [showRef, setShowRef] = useState(false);
-  // [funnel-naik-v2] "Opsi lain" terbuka sendiri kalau tautan membawa pilihan non-bawaan.
-  const [showMore, setShowMore] = useState(
-    () =>
-      sp.get("mode") === "offline" ||
-      (!!sp.get("durasi") && sp.get("durasi") !== "60") ||
-      ["addon", "modul", "rekaman"].some((k) => sp.get(k) === "1"),
-  );
   const [form, setForm] = useState<FormData>(EMPTY_FORM);
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [formError, setFormError] = useState("");
@@ -335,13 +373,6 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
     : program === "Kelas Reguler" ? REGULER_PRICE
     : 0) + addonAmount;
 
-  const opsiRingkas = [
-    canOffline ? (isOffline ? `Offline${offlineCity.trim() ? ` · ${offlineCity.trim()}` : ""}` : "Online") : "",
-    isSessionProg ? `${duration} menit/sesi` : "",
-    program === "Kelas Private" ? addonLabelDipilih || "tanpa tambahan" : "",
-  ].filter(Boolean).join(" · ");
-
-  const durationProg = program === "Kelas Private" || program === "Kelas Kids";
   const DURATION_OPTS = program === "Kelas Kids" ? [30, 45, 60] : [30, 45, 60, 75, 90];
 
   // [funnel-trial-tawar-v1] Harga trial = tarif 1 sesi online di bahasa/level/durasi yang sama.
@@ -501,501 +532,323 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
 
   const levels = programSlug ? levelsForProgram(programSlug) : [];
 
+  // ── [daftar-per-bagian-v1] Langkah 3 dipecah: satu pertanyaan per layar supaya
+  // tidak perlu menggulir. Bagian aktif disimpan di ?bagian= lewat history bawaan
+  // (tanpa navigasi server), jadi tombol Back browser mundur satu pertanyaan.
+  const bagianList: Bagian[] = [
+    ...(hasTeacherPick && nativeAvailable ? (["pengajar"] as const) : []),
+    "level",
+    ...(program === "Kelas Kids" ? (["level-anak"] as const) : []),
+    ...(program === "Semi Private" ? (["peserta"] as const) : []),
+    ...(isSessionProg ? (["sesi"] as const) : []),
+    ...(canOffline ? (["mode"] as const) : []),
+    ...(isSessionProg ? (["ringkasan"] as const) : []),
+  ];
+  const mauKe = bagianList.indexOf(sp.get("bagian") as Bagian);
+  // Tautan dibuka di tengah jalan tanpa level (Kids) / kota offline → balik ke bagian yang kurang.
+  const batas = !selLevel
+    ? bagianList.indexOf("level")
+    : !offlineReady
+      ? bagianList.indexOf("mode")
+      : bagianList.length - 1;
+  const bagianIdx = Math.min(Math.max(mauKe, 0), batas);
+  const bagian = bagianList[bagianIdx];
+  const terakhir = bagianIdx === bagianList.length - 1;
+
+  const keBagian = (i: number) => {
+    const q = new URLSearchParams(window.location.search);
+    q.set("bagian", bagianList[i]);
+    window.history.pushState(null, "", `${window.location.pathname}?${q}`);
+    window.scrollTo({ top: 0 });
+  };
+  const maju = () => (terakhir ? goForm() : keBagian(bagianIdx + 1));
+
+  // Pilihan ikut ditulis ke URL (tanpa menambah riwayat) supaya tetap ada setelah
+  // muat ulang / Back dari Data diri. Parameter lain (ref, utm, dst.) dibiarkan.
+  const opsi = step === 3 ? optionQuery() : "";
+  useEffect(() => {
+    if (step !== 3) return;
+    const q = new URLSearchParams(window.location.search);
+    ["addon", "modul", "rekaman", "kota"].forEach((k) => q.delete(k));
+    new URLSearchParams(opsi).forEach((v, k) => q.set(k, v));
+    if (selLevel) q.set("level", selLevel);
+    const url = `${window.location.pathname}?${q}`;
+    if (url !== window.location.pathname + window.location.search) window.history.replaceState(null, "", url);
+  }, [step, opsi, selLevel, bagian]);
+
+  // Balik dari Data diri → bagian terakhir, level yang tadi dipilih tetap terpasang.
+  const kembaliKePaket = (() => {
+    const q = new URLSearchParams(optionQuery());
+    if (level) q.set("level", level);
+    q.set("bagian", bagianList[bagianList.length - 1]);
+    return buildFunnelPath({ langEn, programSlug }) + `?${q}`;
+  })();
+
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-5 sm:pb-10">
       <Stepper step={step} langEn={langEn} programSlug={programSlug} level={level} />
 
-      {/* ── LANGKAH 3 — Level, paket & opsi kelas ── */}
+      {/* ── LANGKAH 3 — satu pertanyaan per layar [daftar-per-bagian-v1] ── */}
       {step === 3 && langEn && programSlug && (
         <Card>
-          <BackLink href={buildFunnelPath({ langEn })}>Ganti program</BackLink>
-          <Chosen langEn={langEn} program={program} />
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">
-            {program === "Kelas Kids" ? "Pilih jenis kelas anak" : "Pilih level & paket"}
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            {program === "Kelas Kids" ? "Sesuaikan dengan usia anak" : "Mulai dari mana, dan berapa lama tiap sesi?"}
-          </p>
+          <div className="flex items-center justify-between gap-3">
+            {bagianIdx === 0 ? (
+              <BackLink href={buildFunnelPath({ langEn })}>Ganti program</BackLink>
+            ) : (
+              <button
+                type="button"
+                onClick={() => keBagian(bagianIdx - 1)}
+                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[#1A9E9E] hover:underline"
+              >
+                <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
+                Kembali
+              </button>
+            )}
+            <Chosen langEn={langEn} program={program} />
+          </div>
 
-          {/* [semi-private-mekanisme-grup-v1] Penjelasan mekanisme grup dipasang
-              PALING ATAS, sebelum orang menyentuh harga. Kalimatnya sama persis
-              dengan yang ada di langkah 1 (StepLang) & kartu program — salah
-              paham "Linguo yang mencarikan teman satu grup" adalah keberatan
-              paling sering di WhatsApp, jadi diulang di tiap titik keputusan. */}
-          {program === "Semi Private" && (
-            <div className="mt-5 rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
-              <p className="text-sm font-bold text-amber-900">💡 Info Semi-Private</p>
-              <p className="mt-1 text-[12px] leading-relaxed text-amber-900/90">
-                Program Semi-Private diperuntukkan bagi kamu yang <b>sudah punya anggota grup sendiri</b> —
-                teman, keluarga, atau rekan kerja. <b>Linguo tidak mengumpulkan siswa</b> dari pendaftar lain
-                untuk membentuk grup. Grup berisi {SEMI_PRIVATE_MIN}–{SEMI_PRIVATE_MAX} orang dan tiap anggota
-                mendaftar &amp; membayar porsinya masing-masing.
-              </p>
-            </div>
-          )}
+          <div className="mt-4 flex items-baseline justify-between gap-3">
+            <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              {bagian === "level" && program === "Kelas Kids" ? "Usia anak?" : JUDUL_BAGIAN[bagian]}
+            </h1>
+            {bagianList.length > 1 && (
+              <span className="shrink-0 text-sm text-slate-500">{bagianIdx + 1} dari {bagianList.length}</span>
+            )}
+          </div>
 
-          {/* Tipe pengajar — Private & Kids */}
-          {hasTeacherPick && (
-            <section className="mt-6">
-              <h2 className="text-base font-bold text-slate-900">Tipe pengajar</h2>
-              <p className="mb-3 text-sm text-slate-500">Pengajar lokal bersertifikat, atau penutur asli?</p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                <button
-                  onClick={() => setTeacherType("lokal")}
-                  className={`rounded-xl border-2 p-3 text-left transition-all ${teacherType === "lokal" ? "border-[#1A9E9E] bg-[#1A9E9E]/[0.04]" : "border-slate-100 hover:border-[#1A9E9E]/40"}`}
-                >
-                  <p className="text-sm font-bold text-slate-900">Pengajar Lokal</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500">Pengajar Indonesia berpengalaman & bersertifikat</p>
-                  <p className="mt-1.5 text-[11px] font-bold text-[#1A9E9E]">Tarif normal</p>
-                </button>
-                {nativeAvailable ? (
-                  <button
-                    onClick={() => setTeacherType("native")}
-                    className={`rounded-xl border-2 p-3 text-left transition-all ${teacherType === "native" ? "border-[#fbbf24] bg-[#fbbf24]/[0.06]" : "border-slate-100 hover:border-[#fbbf24]/60"}`}
-                  >
-                    <p className="text-sm font-bold text-slate-900">Pengajar Native</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-slate-500">Diajar langsung penutur asli — full immersion</p>
-                    <p className="mt-1.5 text-[11px] font-bold text-[#1A9E9E]">{NATIVE_MULTIPLIER}× tarif lokal</p>
-                  </button>
-                ) : (
-                  <div className="cursor-not-allowed rounded-xl border-2 border-slate-100 bg-slate-50 p-3 opacity-70">
-                    <p className="text-sm font-bold text-slate-500">Pengajar Native</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-                      Belum tersedia untuk Bahasa {langNameId(langEn)}.
+          <div className="mt-5">
+            {bagian === "pengajar" && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Pilihan
+                  aktif={teacherType === "lokal"}
+                  onClick={() => { setTeacherType("lokal"); maju(); }}
+                  judul="Pengajar Lokal"
+                  ket="Berpengalaman & bersertifikat"
+                  harga="Tarif normal"
+                />
+                <Pilihan
+                  aktif={teacherType === "native"}
+                  onClick={() => { setTeacherType("native"); maju(); }}
+                  judul="Pengajar Native"
+                  ket="Penutur asli"
+                  harga={`${NATIVE_MULTIPLIER}× tarif lokal`}
+                />
+              </div>
+            )}
+
+            {bagian === "level" && (
+              <>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {levels.map((lv) => (
+                    <Pilihan
+                      key={lv}
+                      aktif={selLevel === lv}
+                      onClick={() => {
+                        setSelLevel(lv);
+                        // Bagian terakhir (Reguler/IELTS) menunggu tombol Lanjut; level baru belum ada di state.
+                        if (!terakhir) keBagian(bagianIdx + 1);
+                      }}
+                      judul={levelLabel(lv)}
+                      ket={
+                        <>
+                          {levelDesc(lv)}
+                          <PadananUjianBadge bahasa={langEn} level={lv} size="xs" />{/* [padanan-ujian-v1] */}
+                        </>
+                      }
+                    />
+                  ))}
+                </div>
+                {program !== "Kelas Kids" && program !== "Kelas Reguler" && (
+                  <p className="mt-3 text-sm text-slate-500">
+                    Belum tahu?{" "}
+                    <a href="/silabus/english/coba" className="font-semibold text-[#1A9E9E] hover:underline">Tes penempatan gratis</a>
+                  </p>
+                )}
+              </>
+            )}
+
+            {/* [kids-cefr-level-v1] Usia tidak menentukan level; tarif ikut level ini. */}
+            {bagian === "level-anak" && (
+              <div className="grid grid-cols-2 gap-3">
+                {KIDS_PRICE_LEVELS.map((lv) => (
+                  <Pilihan
+                    key={lv}
+                    aktif={kidsLevel === lv}
+                    onClick={() => { setKidsLevel(lv); maju(); }}
+                    judul={lv}
+                    ket={KIDS_LEVEL_DESC[lv]}
+                  />
+                ))}
+              </div>
+            )}
+
+            {/* [semi-private-mekanisme-grup-v1] Kalimat "tidak mencarikan teman" jangan
+                dihapus: salah paham paling sering di WhatsApp. */}
+            {bagian === "peserta" && (
+              <>
+                <div className="grid grid-cols-5 gap-2 sm:gap-3">
+                  {SEMI_PRIVATE_SIZES.map((n) => (
+                    <Angka key={n} aktif={classSize === n} onClick={() => setClassSize(n)}>{n}</Angka>
+                  ))}
+                </div>
+                {semiSavingPct > 0 && (
+                  <p className="mt-4 text-base font-semibold text-[#1A9E9E]">Hemat {semiSavingPct}% per orang dibanding Private</p>
+                )}
+                <p className="mt-2 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                  Termasuk kamu. Anggota grup dicari sendiri, <b>Linguo tidak mencarikan teman</b>. Tiap orang daftar &amp; bayar porsinya masing-masing.
+                </p>
+              </>
+            )}
+
+            {bagian === "sesi" && (
+              <>
+                <div className="grid grid-cols-5 gap-2 pt-2 sm:gap-3">
+                  {SESSION_OPTS.map((n) => (
+                    <Angka key={n} aktif={sessions === n} onClick={() => setSessions(n)}>
+                      {n}
+                      {n === SESI_SUBLEVEL && (
+                        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-400 px-2 text-xs font-bold leading-5 text-slate-900">Saran</span>
+                      )}
+                    </Angka>
+                  ))}
+                </div>
+                {program !== "Kelas Kids" && (
+                  <p className="mt-2 text-sm text-slate-500">{SESI_SUBLEVEL} sesi = 1 sub-level (mis. A1.1)</p>
+                )}
+                <h2 className="mb-3 mt-6 text-lg font-bold text-slate-900">Menit per sesi</h2>
+                <div className={`grid gap-2 sm:gap-3 ${DURATION_OPTS.length === 3 ? "grid-cols-3" : "grid-cols-5"}`}>
+                  {DURATION_OPTS.map((d) => (
+                    <Angka key={d} aktif={duration === d} onClick={() => setDuration(d)}>{d}</Angka>
+                  ))}
+                </div>
+                {/* [sertifikat-standar-jam-v1] */}
+                {program !== "Kelas Kids" && duration < 60 && (
+                  <p className="mt-3 text-sm text-amber-800">
+                    Sertifikat butuh 16 jam per sub-level, jadi perlu tambah {16 - (16 * duration) / 60} jam (tidak wajib).{" "}
+                    <a href="/harga#standar-sertifikat" target="_blank" className="underline">Detail</a>
+                  </p>
+                )}
+              </>
+            )}
+
+            {/* Private, Semi Private & Kids [kids-offline-v1] */}
+            {bagian === "mode" && (
+              <>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Pilihan
+                    aktif={classMode === "online"}
+                    onClick={() => { setClassMode("online"); maju(); }}
+                    judul="Online"
+                    ket="Live via Zoom"
+                    harga="Tarif normal"
+                  />
+                  <Pilihan
+                    aktif={classMode === "offline"}
+                    onClick={() => setClassMode("offline")}
+                    judul="Offline"
+                    ket="Pengajar datang ke tempatmu"
+                    harga={`+${fmtRp(OFFLINE_SURCHARGE_PER_SESSION)}/sesi`}
+                  />
+                </div>
+                {isOffline && (
+                  <div className="mt-4">
+                    <label htmlFor="kota-kelas" className="mb-1 block text-sm font-medium text-slate-700">Kecamatan &amp; kota</label>
+                    <input
+                      id="kota-kelas"
+                      type="text"
+                      value={offlineCity}
+                      onChange={(e) => setOfflineCity(e.target.value)}
+                      placeholder="Contoh: Bekasi Timur, Kota Bekasi"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
+                    />
+                    <p className="mt-2 text-sm text-slate-500">
+                      Tergantung pengajar di areamu. Kalau belum ada: pindah online (selisih dikembalikan) atau refund penuh.
                     </p>
                   </div>
                 )}
-              </div>
-            </section>
-          )}
-
-          {/* Level */}
-          <section className="mt-6">
-            <h2 className="text-base font-bold text-slate-900">
-              {program === "Kelas Kids" ? "Kelompok usia" : "Level"}
-            </h2>
-            <p className="mb-3 text-sm text-slate-500">
-              {program === "Kelas Kids" ? "Pilih sesuai usia anak" : "Pemula pilih A1. Belum tahu levelmu? Ambil tes penempatan gratis dulu."}
-            </p>
-            <div className="flex flex-col gap-2">
-              {levels.map((lv) => (
-                <button
-                  key={lv}
-                  onClick={() => setSelLevel(lv)}
-                  className={`flex items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all hover:border-[#1A9E9E]/40 ${selLevel === lv ? "border-[#1A9E9E] bg-[#1A9E9E]/[0.04]" : "border-slate-100"}`}
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1A9E9E]/10 text-sm font-bold text-[#1A9E9E]">
-                    {levelBadge(lv)}
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-bold">{levelLabel(lv)}</p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-                      {levelDesc(lv)}
-                      <PadananUjianBadge bahasa={langEn} level={lv} size="xs" />{/* [padanan-ujian-v1] */}
-                    </p>
-                  </div>
-                </button>
-              ))}
-            </div>
-            {program === "Kelas Reguler" && (
-              <p className="mt-3 text-xs text-slate-400">*Kelas Reguler saat ini tersedia untuk level A1</p>
+              </>
             )}
-          </section>
 
-          {/* [kids-cefr-level-v1] Level kemampuan bahasa anak — sumbu kedua Kids.
-              Usia TIDAK menentukan level: anak bilingual bisa saja sudah di A2/B1.
-              Tarifnya ikut level, sama seperti kelas dewasa (KIDS_PRICE_LL/YE). */}
-          {program === "Kelas Kids" && (
-            <section className="mt-6">
-              <h2 className="text-base font-bold text-slate-900">Level bahasa anak</h2>
-              <p className="mb-3 text-sm text-slate-500">
-                Kelompok usia menentukan gaya belajarnya; level ini menentukan materinya.
-                Anak yang sudah terbiasa dua bahasa boleh mulai di level yang lebih tinggi.
-              </p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {KIDS_PRICE_LEVELS.map((lv) => (
-                  <button
-                    key={lv}
-                    onClick={() => setKidsLevel(lv)}
-                    className={`rounded-xl border-2 px-2 py-2.5 text-center transition-all ${kidsLevel === lv ? "border-[#1A9E9E] bg-[#1A9E9E] text-white shadow-md" : "border-slate-100 text-slate-600 hover:border-[#1A9E9E]/40"}`}
-                  >
-                    <span className="block text-sm font-bold">{lv}</span>
-                    <span className={`block text-[10px] leading-tight ${kidsLevel === lv ? "text-white/80" : "text-slate-400"}`}>
-                      {KIDS_LEVEL_DESC[lv]}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <p className="mt-2 text-[11px] text-slate-400">
-                Belum yakin? Pilih {KIDS_PRICE_LEVELS[0]} — pengajar akan menyesuaikan di sesi pertama,
-                dan level bisa dinaikkan tanpa biaya tambahan sebelum kelas dimulai.
-              </p>
-            </section>
-          )}
+            {bagian === "ringkasan" && (
+              <div className="space-y-4">
+                <div className="grid gap-x-8 gap-y-2 rounded-2xl bg-slate-50 p-4 sm:grid-cols-2 sm:p-5">
+                  <Row label={program === "Kelas Kids" ? "Usia" : "Level"} value={levelLabel(selLevel)} />
+                  {program === "Kelas Kids" && <Row label="Level bahasa" value={kidsLevel} />}
+                  {hasTeacherPick && <Row label="Pengajar" value={effTeacherType === "native" ? "Native" : "Lokal"} />}
+                  {program === "Semi Private" && <Row label="Peserta" value={`${classSize} orang`} />}
+                  <Row label="Paket" value={`${sessions} sesi × ${duration} menit`} />
+                  <Row label="Mode" value={isOffline ? `Offline, ${offlineCity.trim()}` : "Online"} />
+                  <Row label={program === "Semi Private" ? "Per orang / sesi" : "Harga / sesi"} value={fmtRp(perSession)} />
+                  {program === "Semi Private" && <Row label="Total satu grup" value={fmtRp(perSession * classSize * sessions)} />}
+                </div>
 
-          {/* Jumlah siswa — khusus Semi Private (semi-class-size-picker-v1) */}
-          {program === "Semi Private" && (
-            <section className="mt-6">
-              <h2 className="text-base font-bold text-slate-900">Jumlah siswa</h2>
-              <p className="mb-3 text-sm text-slate-500">
-                Belajar bareng berapa orang? Makin ramai, makin murah per orangnya.
-              </p>
-              <div className="grid grid-cols-5 gap-2">
-                {SEMI_PRIVATE_SIZES.map((n) => (
-                  <button
-                    key={n}
-                    onClick={() => setClassSize(n)}
-                    className={`rounded-xl border-2 py-2.5 text-sm font-bold transition-all ${classSize === n ? "border-[#1A9E9E] bg-[#1A9E9E] text-white shadow-md" : "border-slate-100 text-slate-600 hover:border-[#1A9E9E]/40"}`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
-                Termasuk kamu. Teman satu grup dicari sendiri ya — Linguo tidak menggabungkan
-                siswa dari pendaftar lain. Tiap anggota bayar porsinya masing-masing.
-              </p>
-              {semiSavingPct > 0 && (
-                <p className="mt-1.5 text-[11px] font-semibold text-[#1A9E9E]">
-                  Hemat {semiSavingPct}% per orang dibanding kelas privat 1-on-1.
+                {/* [private-addon-ebook-recording-v1] nominal dihitung ulang di server. */}
+                {program === "Kelas Private" && (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {[
+                      { on: addEbook, toggle: () => setAddEbook((v) => !v), price: ADDON_EBOOK_PRICE, title: "Modul (E-Book)" },
+                      { on: addRecording, toggle: () => setAddRecording((v) => !v), price: ADDON_RECORDING_PRICE, title: "Recording kelas" },
+                    ].map((opt) => (
+                      <label
+                        key={opt.title}
+                        className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-4 transition-all ${opt.on ? "border-[#1A9E9E] bg-[#1A9E9E]/[0.05]" : "border-slate-200 hover:border-[#1A9E9E]/50"}`}
+                      >
+                        <input type="checkbox" checked={opt.on} onChange={opt.toggle} className="h-5 w-5 shrink-0 accent-[#1A9E9E]" />
+                        <span className="flex-1 text-base font-semibold text-slate-800">{opt.title}</span>
+                        <span className="whitespace-nowrap text-sm font-bold text-[#1A9E9E]">+{fmtRp(opt.price)}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+
+                {/* [jaminan-jadwal-v1] Sejalan dengan /pengembalian-dana bagian 3. */}
+                <p className="flex items-start gap-2 text-sm text-slate-600">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1A9E9E]" />
+                  Jadwal dicocokkan setelah bayar. Tidak ada yang cocok? Dana kembali 100%.
                 </p>
-              )}
-            </section>
-          )}
 
-          {/* Durasi & jumlah sesi — program berbasis sesi */}
-          {isSessionProg && (
-            <>
-              <section className="mt-6">
-                <h2 className="text-base font-bold text-slate-900">Jumlah sesi</h2>
-                <p className="mb-3 text-sm text-slate-500">
-                  {program === "Kelas Kids"
-                    ? "Pilih paket jumlah pertemuan"
-                    : `1 sub-level (mis. A1.1) = ${SESI_SUBLEVEL} sesi. Boleh ambil lebih sedikit dulu, lalu tambah kapan saja.`}
-                </p>
-                <div className="grid grid-cols-5 gap-2">
-                  {SESSION_OPTS.map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => setSessions(s)}
-                      className={`relative rounded-xl border-2 py-2.5 text-sm font-bold transition-all ${sessions === s ? "border-[#1A9E9E] bg-[#1A9E9E] text-white shadow-md" : "border-slate-100 text-slate-600 hover:border-[#1A9E9E]/40"}`}
-                    >
-                      {s}
-                      {s === SESI_SUBLEVEL && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-400 px-1.5 text-[9px] font-extrabold uppercase leading-4 text-white">Saran</span>
-                      )}
+                {/* [funnel-trial-tawar-v1] jalan keluar murah buat yang masih ragu. */}
+                {(program === "Kelas Private" || program === "Kelas Kids") && !isOffline && trialPrice > 0 && sessions > 1 && (
+                  <p className="text-sm text-slate-600">
+                    Masih ragu?{" "}
+                    <button type="button" onClick={openTrial} className="font-bold text-[#1A9E9E] underline">
+                      Coba 1 sesi trial {fmtRp(trialPrice)}
                     </button>
-                  ))}
-                </div>
-                {program !== "Kelas Kids" && <p className="mt-2 text-xs text-slate-500">
-                  {sessions < SESI_SUBLEVEL
-                    ? `${sessions} sesi belum menuntaskan 1 sub-level — sisanya bisa ditambah nanti tanpa mulai ulang.`
-                    : sessions === SESI_SUBLEVEL
-                      ? "Pas 1 sub-level, sampai siap naik ke level berikutnya."
-                      : `${sessions} sesi ≈ ${(sessions / SESI_SUBLEVEL).toLocaleString("id-ID", { maximumFractionDigits: 1 })} sub-level.`}
-                </p>}
-              </section>
-            </>
-          )}
-
-          {/* [jadwal-sesudah-bayar-v1] Kalender jam kosong tidak lagi publik: sesudah bayar siswa
-              mengisi jam yang dia bisa di form pendataan, lalu langsung melihat cocok/tidaknya
-              dengan pengajar. Jam bawaan tautan lama (?jadwal=) tetap ikut tersimpan. */}
-          {program === "Kelas Private" && langEn && (
-            <section className="mt-6 rounded-2xl border border-[#1A9E9E]/20 bg-[#1A9E9E]/5 p-4">
-              <div className="flex items-start gap-3">
-                <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#1A9E9E]" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-slate-900">Jadwal fleksibel, dicocokkan setelah daftar</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
-                    Sesudah pembayaran, kamu isi jam yang kamu bisa di form pendataan. Kami langsung mencocokkannya dengan jam kosong pengajar Bahasa {langNameId(langEn)}, dan kalau belum cocok, admin bantu carikan.
                   </p>
-                  {/* [jaminan-jadwal-v1] Sejalan dengan /pengembalian-dana bagian 3: batal sebelum
-                      sesi pertama = dana kembali 100%. Sengaja tanpa janji jumlah hari. */}
-                  <p className="mt-2 flex items-start gap-1.5 text-sm font-semibold text-[#1A9E9E]">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>Jadwal belum cocok dengan pengajar? Admin bantu carikan. Kalau tetap tidak ada yang cocok sebelum kelas dimulai, dana kembali 100%.</span>
-                  </p>
-                </div>
+                )}
               </div>
-            </section>
-          )}
+            )}
 
-          {/* [funnel-naik-v2] Opsi yang jarang diubah (mode kelas, durasi, tambahan) dilipat
-              jadi satu baris ringkas. Dulu halaman ini 7 bagian berurutan dan tombol Lanjut
-              ada di paling bawah: Okt 2026 hanya 27% sesi di sini yang lanjut ke Data Diri.
-              Terbuka sendiri kalau tautan membawa pilihan non-bawaan (offline, durasi lain,
-              add-on) supaya pilihan itu tidak tersembunyi. */}
-          {(canOffline || isSessionProg || (program === "Kelas Private" && selLevel)) && (
-            <section className="mt-6 rounded-2xl border border-slate-200">
-              <button
-                type="button"
-                onClick={() => setShowMore((v) => !v)}
-                aria-expanded={showMore}
-                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
-              >
-                <span className="min-w-0">
-                  <span className="block text-sm font-bold text-slate-900">Opsi lain (opsional)</span>
-                  <span className="mt-0.5 block truncate text-[12px] text-slate-500">{opsiRingkas}</span>
-                </span>
-                <span className="shrink-0 text-xs font-semibold text-[#1A9E9E]">{showMore ? "Tutup" : "Ubah"}</span>
-              </button>
-              {(showMore || !offlineReady) && (
-                <div className="border-t border-slate-100 px-4 pb-4">
-                  {/* Mode kelas — Private, Semi Private & Kids [kids-offline-v1] */}
-                  {canOffline && (
-                    <section className="mt-5">
-                      <h2 className="text-base font-bold text-slate-900">Mode kelas</h2>
-                      <p className="mb-3 text-sm text-slate-500">Belajar online, atau pengajar yang datang ke tempatmu?</p>
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          onClick={() => setClassMode("online")}
-                          className={`rounded-xl border-2 p-3 text-left transition-all ${classMode === "online" ? "border-[#1A9E9E] bg-[#1A9E9E]/[0.04]" : "border-slate-100 hover:border-[#1A9E9E]/40"}`}
-                        >
-                          <p className="text-sm font-bold text-slate-900">Online</p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-slate-500">Live via Zoom, dari mana saja</p>
-                          <p className="mt-1.5 text-[11px] font-bold text-[#1A9E9E]">Tarif normal</p>
-                        </button>
-                        <button
-                          onClick={() => setClassMode("offline")}
-                          className={`rounded-xl border-2 p-3 text-left transition-all ${classMode === "offline" ? "border-[#1A9E9E] bg-[#1A9E9E]/[0.04]" : "border-slate-100 hover:border-[#1A9E9E]/40"}`}
-                        >
-                          <p className="text-sm font-bold text-slate-900">Offline</p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-slate-500">Pengajar datang ke tempatmu</p>
-                          <p className="mt-1.5 text-[11px] font-bold text-[#1A9E9E]">+{fmtRp(OFFLINE_SURCHARGE_PER_SESSION)}/sesi</p>
-                        </button>
-                      </div>
-                      {isOffline && (
-                        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5">
-                          <p className="text-[11px] leading-relaxed text-amber-900">
-                            <b>Menyesuaikan ketersediaan pengajar.</b> Kelas offline hanya jalan kalau ada pengajar yang bisa
-                            menjangkau daerahmu. Setelah pembayaran, tim kami cek dulu pengajar di area itu — kalau belum ada,
-                            kamu bisa pindah ke kelas online (selisih biaya offline dikembalikan) atau dana direfund penuh.
-                          </p>
-                          <label className="mb-1 mt-3 block text-xs font-semibold text-slate-700">
-                            Kota / area kelas <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            type="text"
-                            value={offlineCity}
-                            onChange={(e) => setOfflineCity(e.target.value)}
-                            placeholder="Contoh: Bekasi Timur, Kota Bekasi"
-                            className="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
-                          />
-                          <p className="mt-1.5 text-[10px] text-amber-800/80">
-                            Sebutkan kecamatan & kota biar tim gampang cari pengajar terdekat.
-                          </p>
-                        </div>
-                      )}
-                    </section>
-                  )}
-                  {isSessionProg && (
-                    <section className="mt-5">
-                      <h2 className="text-base font-bold text-slate-900">Durasi per sesi</h2>
-                      <p className="mb-3 text-sm text-slate-500">Pilih lama belajar tiap sesi</p>
-                      <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-                        {DURATION_OPTS.map((d) => (
-                          <button
-                            key={d}
-                            onClick={() => setDuration(d)}
-                            className={`rounded-xl border-2 py-2.5 text-sm font-bold transition-all ${duration === d ? "border-[#1A9E9E] bg-[#1A9E9E] text-white shadow-md" : "border-slate-100 text-slate-600 hover:border-[#1A9E9E]/40"}`}
-                          >
-                            {d} menit
-                          </button>
-                        ))}
-                      </div>
-                      {/* [sertifikat-standar-jam-v1] */}
-                      {program !== "Kelas Kids" && duration < 60 && (
-                        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-                          Standar sertifikat = 16 jam belajar per sublevel. 16 sesi × {duration} menit = {(16 * duration) / 60} jam,
-                          jadi untuk dapat sertifikat perlu tambah {16 - (16 * duration) / 60} jam (tidak wajib).{" "}
-                          <a href="/harga#standar-sertifikat" target="_blank" className="underline">Detail</a>
-                        </p>
-                      )}
-                    </section>
-                  )}
-                  {/* [private-addon-ebook-recording-v1] Add-on modul + recording untuk
-                      Kelas Private. Sebelumnya opsi ini cuma ada di jalur WhatsApp:
-                      siswa yang daftar sendiri lewat web tidak pernah tahu fasilitasnya
-                      ada, dan admin kehilangan penjualan tambahan. Nominalnya tetap
-                      dihitung ulang di /api/create-funnel-invoice. */}
-                  {program === "Kelas Private" && selLevel && (
-                    <section className="mt-5">
-                      <h2 className="text-base font-bold text-slate-900">Tambahan (opsional)</h2>
-                      <p className="mb-3 text-sm text-slate-500">Bisa ditambahkan sekarang, tanpa transaksi terpisah</p>
-                      {/* [addon-harga-per-jenis-v1] Dua baris terpisah — dulu satu centang
-                          bundel, jadi yang cuma butuh rekaman ikut bayar modul. */}
-                      <div className="space-y-2">
-                        {[
-                          {
-                            on: addEbook,
-                            toggle: () => setAddEbook((v) => !v),
-                            price: ADDON_EBOOK_PRICE,
-                            title: "Modul (E-Book)",
-                            desc: "Modul lengkap sesuai bahasa & levelmu — akses selamanya, bisa dibaca kapan saja.",
-                          },
-                          {
-                            on: addRecording,
-                            toggle: () => setAddRecording((v) => !v),
-                            price: ADDON_RECORDING_PRICE,
-                            title: "Recording Kelas",
-                            desc: "Rekaman semua sesi kelasmu — akses selamanya, bisa diulang kapan saja.",
-                          },
-                        ].map((opt) => (
-                          <button
-                            key={opt.title}
-                            type="button"
-                            onClick={opt.toggle}
-                            className={`group flex w-full items-start justify-between gap-3 rounded-2xl border-2 p-4 text-left transition-all ${opt.on ? "border-[#1A9E9E] bg-[#1A9E9E]/[0.04]" : "border-slate-100 hover:border-[#1A9E9E]/40"}`}
-                          >
-                            <span className="flex items-start gap-2.5">
-                              <span className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border-2 transition-all ${opt.on ? "border-[#1A9E9E] bg-[#1A9E9E]" : "border-slate-300 group-hover:border-[#1A9E9E]/50"}`}>
-                                {opt.on && <svg className="h-3 w-3 text-white" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>}
-                              </span>
-                              <span>
-                                <span className="block text-sm font-bold text-slate-800">{opt.title}</span>
-                                <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{opt.desc}</span>
-                              </span>
-                            </span>
-                            <span className={`whitespace-nowrap text-sm font-bold ${opt.on ? "text-[#1A9E9E]" : "text-slate-400"}`}>
-                              +{fmtRp(opt.price)}
-                            </span>
-                          </button>
-                        ))}
-                        {addEbook && addRecording && (
-                          <p className="px-1 text-[11px] text-slate-500">
-                            Modul + Recording — total tambahan {fmtRp(ADDON_EBOOK_RECORDING_PRICE)}
-                          </p>
-                        )}
-                      </div>
-                    </section>
-                  )}
-                </div>
-              )}
-            </section>
-          )}
-
-          {/* Ringkasan harga */}
-          {selLevel && isSessionProg && perSessionOnline > 0 && (
-            <div className="mt-6 rounded-2xl border-2 border-[#1A9E9E]/20 bg-[#1A9E9E]/[0.03] p-4">
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span>
-                  {program === "Semi Private" ? `Per orang / sesi (${classSize} peserta)` : `Harga / sesi (${duration} menit)`}
-                </span>
-                <span>{fmtRp(perSessionOnline)}</span>
-              </div>
-              {isOffline && (
-                <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
-                  <span>Biaya kelas offline / sesi</span>
-                  <span>+{fmtRp(OFFLINE_SURCHARGE_PER_SESSION)}</span>
-                </div>
-              )}
-              <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
-                <span>Jumlah sesi</span>
-                <span>× {sessions}</span>
-              </div>
-              {addonAmount > 0 && (
-                <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
-                  <span>{addonLabelDipilih}</span>
-                  <span>+{fmtRp(addonAmount)}</span>
-                </div>
-              )}
-              <div className="mt-2.5 flex items-center justify-between border-t border-[#1A9E9E]/15 pt-2.5">
-                <span className="text-sm font-semibold text-slate-700">
-                  Total tagihan{program === "Semi Private" ? " (kamu)" : ""}
-                </span>
-                <span className="text-xl font-extrabold text-[#1A9E9E]">{fmtRp(totalAmount)}</span>
-              </div>
-              {/* Semi-Private: tampilkan juga hitungan satu grup, supaya orang
-                  yang mengumpulkan temannya tahu total yang harus dikumpulkan.
-                  Yang DITAGIH tetap porsi satu orang (perSession × sesi). */}
-              {program === "Semi Private" && (
-                <div className="mt-2.5 rounded-xl bg-white/70 px-3 py-2.5">
-                  <div className="flex items-center justify-between text-[11px] text-slate-500">
-                    <span>Satu grup / sesi ({classSize} orang)</span>
-                    <span>{fmtRp(perSession * classSize)}</span>
-                  </div>
-                  <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500">
-                    <span>Total satu grup ({sessions} sesi)</span>
-                    <span className="font-bold text-slate-700">{fmtRp(perSession * classSize * sessions)}</span>
-                  </div>
-                </div>
-              )}
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
-                Bayar aman via Xendit. Jadwal diatur Admin setelah pembayaran.
-                {program === "Semi Private" && " Tiap anggota grup daftar & bayar porsinya sendiri lewat halaman ini."}
+            {program === "Kelas Reguler" && (
+              <p className="mt-4 text-sm text-slate-500">
+                {REGULER_EB && <>Early bird s.d. 20 Des 2026 (normal {fmtRp(REGULER_NORMAL_PRICE)}). </>}
+                8 sesi @ 90 menit, 1x/minggu. Dibuka minimal {REGULER_MIN_PESERTA} peserta.
               </p>
-            </div>
-          )}
+            )}
+            {program === "IELTS/TOEFL Prep" && (
+              <p className="mt-4 text-sm text-slate-500">
+                {IELTS_EB && <>Early bird s.d. 20 Des 2026 (normal {fmtRp(ETP_NORMAL_PRICE)}). </>}
+                16 sesi @ 90 menit, 2x/minggu. Dibuka minimal {ETP_MIN_PESERTA} peserta.
+              </p>
+            )}
+          </div>
 
-          {/* [funnel-trial-tawar-v1] 19 Nov 2026: langkah 3 → Data Diri cuma 27% (target 35%)
-              dan tagihan Private Rp1,7–1,9 jt yang dibuat tak dibayar, sementara 2 dari 7
-              pembayaran web pekan itu justru trial 1 sesi. Orang yang ragu dengan total paket
-              dikasih jalan keluar murah, bukan menutup tab: wizard trial terbuka dengan
-              bahasa/level/durasi/tipe pengajar yang sama sudah terisi. */}
-          {selLevel && (program === "Kelas Private" || program === "Kelas Kids") && !isOffline && trialPrice > 0 && sessions > 1 && (
-            <div className="mt-3 flex items-center gap-3 rounded-2xl border border-dashed border-[#1A9E9E]/40 bg-white p-3.5">
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-slate-800">Masih ragu? Coba 1 sesi trial dulu</p>
-                <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
-                  Cukup {fmtRp(trialPrice)} untuk 1 sesi{program === "Kelas Private" ? ` ${duration} menit` : ""} bareng pengajar Linguo. Cocok? Baru lanjut ambil paket.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={openTrial}
-                className="shrink-0 rounded-full border-2 border-[#1A9E9E] px-3.5 py-2 text-xs font-bold text-[#1A9E9E] transition-all hover:bg-[#1A9E9E]/5 active:scale-95"
-              >
-                Coba trial
-              </button>
-            </div>
-          )}
-
-          {program === "Kelas Reguler" && (
-            <div className="mt-6 rounded-2xl border-2 border-[#1A9E9E]/20 bg-[#1A9E9E]/5 p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-600">Biaya kelas</span>
-                <div className="text-right">
-                  {REGULER_EB && (
-                    <span className="mr-1.5 text-xs text-slate-400 line-through">Rp {REGULER_NORMAL_PRICE.toLocaleString("id-ID")}</span>
-                  )}
-                  <span className="text-lg font-extrabold text-[#1A9E9E]">Rp {REGULER_PRICE.toLocaleString("id-ID")}</span>
-                  <span className="text-xs font-medium text-slate-400">/8 sesi</span>
-                </div>
-              </div>
-              <p className="mt-1.5 text-[11px] text-slate-400">{REGULER_EB ? "Early bird s.d. 20 Des 2026 • " : ""}8 sesi grup class • 90 menit/sesi • 1x/minggu • dibuka minimal {REGULER_MIN_PESERTA} peserta</p>
-            </div>
-          )}
-
-          {program === "IELTS/TOEFL Prep" && (
-            <div className="mt-6 rounded-2xl border-2 border-[#1A9E9E]/20 bg-[#1A9E9E]/5 p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-600">Biaya program</span>
-                <span className="text-lg font-extrabold text-[#1A9E9E]">
-                  {IELTS_EB && <span className="mr-1.5 text-xs font-semibold text-slate-400 line-through">{fmtRp(ETP_NORMAL_PRICE)}</span>}
-                  {fmtRp(IELTS_PRICE)}
-                </span>
-              </div>
-              <p className="mt-1.5 text-[11px] text-slate-400">{IELTS_EB ? "Early bird s.d. 20 Des 2026 • " : ""}16 sesi @ 90 menit • 2x/minggu • dibuka minimal {ETP_MIN_PESERTA} peserta</p>
-            </div>
-          )}
-
-          {/* [funnel-naik-v2] Total + Lanjut menempel di bawah layar HP — dulu tombolnya baru
-              kelihatan setelah menggulir melewati semua opsi. pr-24: tombol chat Ling
-              (fixed kanan-bawah) jangan menutupi tombol. Di layar lebar tetap di tempat. */}
-          <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-slate-200 bg-white/95 py-3 pl-4 pr-24 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur sm:static sm:mt-6 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
-            {totalAmount > 0 && (
-              <div className="shrink-0 sm:hidden">
-                <p className="text-[10px] leading-none text-slate-400">Total</p>
-                <p className="text-base font-extrabold leading-tight text-[#1A9E9E]">{fmtRp(totalAmount)}</p>
+          {/* [funnel-naik-v2] Total + Lanjut menempel di bawah layar HP. pr-24: tombol chat
+              Ling (fixed kanan-bawah) jangan menutupi tombol. Di layar lebar tetap di tempat. */}
+          <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-slate-200 bg-white/95 py-3 pl-4 pr-24 backdrop-blur sm:static sm:mt-6 sm:gap-6 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+            {totalAmount > 0 && selLevel && (
+              <div className="shrink-0">
+                <p className="text-xs text-slate-500">Total{program === "Semi Private" ? " (kamu)" : ""}</p>
+                <p className="text-lg font-extrabold leading-tight text-[#1A9E9E] sm:text-2xl">{fmtRp(totalAmount)}</p>
               </div>
             )}
             <button
-              onClick={goForm}
-              disabled={!selLevel || !offlineReady}
-              className="w-full rounded-full bg-[#1A9E9E] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#1A9E9E]/25 transition-all hover:bg-[#178888] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              type="button"
+              onClick={maju}
+              disabled={(bagian === "level" && !selLevel) || (bagian === "mode" && !offlineReady)}
+              className="w-full rounded-full bg-[#1A9E9E] py-4 text-base font-bold text-white transition-all hover:bg-[#178888] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {!selLevel ? "Pilih level dulu" : !offlineReady ? "Isi kota/area kelas dulu" : "Lanjut ke Data Diri →"}
+              {bagian === "level" && !selLevel ? "Pilih usia dulu" : bagian === "mode" && !offlineReady ? "Isi kota dulu" : "Lanjut"}
             </button>
           </div>
         </Card>
@@ -1004,79 +857,56 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
       {/* ── LANGKAH 4 — Data diri ── */}
       {step === 4 && langEn && programSlug && (
         <Card>
-          <BackLink href={buildFunnelPath({ langEn, programSlug }) + optionQuery()}>Ganti level</BackLink>
-          <Chosen langEn={langEn} program={program} level={level} />
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Lengkapi data diri</h1>
-          <p className="mt-1 text-sm text-slate-500">Isi data di bawah agar tim kami bisa menghubungimu</p>
-
-          {/* [funnel-naik-v1] Dari 23 sesi yang sampai di sini, cuma 2 yang lanjut ke
-              konfirmasi (Okt 2026). Total & jaminan dulu baru tampil di langkah 5 —
-              sekarang diulang di atas formulir supaya orang tahu apa yang dibayar
-              dan bahwa uangnya aman sebelum menyerahkan nomor WA. */}
-          {totalAmount > 0 && (
-            <div className="mt-4 rounded-2xl border-2 border-[#1A9E9E]/20 bg-[#1A9E9E]/[0.03] p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-700">
-                  Total tagihan{program === "Semi Private" ? " (kamu)" : ""}
-                </span>
-                <span className="text-lg font-extrabold text-[#1A9E9E]">{fmtRp(totalAmount)}</span>
-              </div>
-              <ul className="mt-2 space-y-1 text-[12px] leading-snug text-slate-600">
-                {isSessionProg ? (
-                  <>
-                    <li className="flex items-start gap-1.5"><ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1A9E9E]" />Batal sebelum sesi pertama = dana kembali 100%</li>
-                    <li className="flex items-start gap-1.5"><CalendarCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1A9E9E]" />Jadwal dicocokkan dengan pengajar setelah bayar</li>
-                  </>
-                ) : program === "Kelas Reguler" ? (
-                  <li className="flex items-start gap-1.5"><ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1A9E9E]" />Kuota minimal {REGULER_MIN_PESERTA} peserta belum terpenuhi = pindah batch berikutnya atau refund penuh</li>
-                ) : null}
-                <li className="flex items-start gap-1.5"><ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1A9E9E]" />Bayar aman lewat halaman pembayaran Xendit</li>
-              </ul>
-            </div>
-          )}
+          <div className="flex items-center justify-between gap-3">
+            <BackLink href={kembaliKePaket}>Ubah paket</BackLink>
+            <Chosen langEn={langEn} program={program} level={level} />
+          </div>
+          <h1 className="mt-4 text-2xl font-extrabold text-slate-900 sm:text-3xl">Data diri</h1>
 
           <div className="mt-5 space-y-3">
             <button
               onClick={handleGoogleSignIn}
               type="button"
-              className="flex w-full items-center justify-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base font-medium text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98]"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
               Daftar dengan Google
             </button>
             <div className="flex items-center gap-3">
               <div className="h-px flex-1 bg-slate-200" />
-              <span className="text-xs text-slate-400">atau isi manual</span>
+              <span className="text-sm text-slate-500">atau isi manual</span>
               <div className="h-px flex-1 bg-slate-200" />
             </div>
 
+            <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Nama Lengkap</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">Nama Lengkap</label>
               <input
                 type="text"
                 placeholder="John Doe"
                 value={form.name}
                 onChange={(e) => { saveForm({ ...form, name: e.target.value }); setFormError(""); }}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-base focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Email</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">Email</label>
               <input
                 type="email"
                 placeholder="john@email.com"
                 value={form.email}
                 onChange={(e) => { saveForm({ ...form, email: e.target.value }); setFormError(""); }}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-base focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
               />
             </div>
+            </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Nomor WhatsApp</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">Nomor WhatsApp</label>
               <div className="flex">
                 <select
                   value={form.countryCode}
                   onChange={(e) => saveForm({ ...form, countryCode: e.target.value })}
-                  className="w-[68px] cursor-pointer appearance-none rounded-l-xl border border-r-0 border-slate-200 bg-slate-100 px-3 text-center text-sm font-medium text-slate-600 focus:outline-none"
+                  className="w-[68px] cursor-pointer appearance-none rounded-l-xl border border-r-0 border-slate-200 bg-slate-100 px-3 text-center text-base font-medium text-slate-600 focus:outline-none"
                 >
                   {["+62","+60","+65","+66","+81","+82","+86","+91","+1","+44","+61","+49","+33","+971","+966","+7","+55","+234"].map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -1090,7 +920,7 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
                     saveForm({ ...form, wa: e.target.value.replace(/[^0-9]/g, "").replace(/^0/, "") });
                     setFormError("");
                   }}
-                  className="flex-1 rounded-r-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
+                  className="min-w-0 flex-1 rounded-r-xl border border-slate-200 px-4 py-3 text-base focus:border-[#1A9E9E] focus:outline-none focus:ring-2 focus:ring-[#1A9E9E]/20"
                 />
               </div>
             </div>
@@ -1098,86 +928,90 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
                 kebanyakan orang menambah panjang formulir & bikin ragu. */}
             {showRef || form.refCode ? (
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Kode Referral (opsional)</label>
+                <label className="mb-1 block text-sm font-medium text-slate-700">Kode Referral (opsional)</label>
                 <input
                   type="text"
                   placeholder="Masukkan kode referral jika ada"
                   value={form.refCode}
                   onChange={(e) => saveForm({ ...form, refCode: e.target.value })}
-                  className="w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-sm focus:border-[#1A9E9E] focus:outline-none"
+                  className="w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-base focus:border-[#1A9E9E] focus:outline-none"
                 />
-                <p className="mt-1 text-xs text-slate-400">Dapatkan dari teman atau afiliator Linguo</p>
+                <p className="mt-1 text-sm text-slate-500">Dapatkan dari teman atau afiliator Linguo</p>
               </div>
             ) : (
-              <button type="button" onClick={() => setShowRef(true)} className="text-xs font-medium text-[#1A9E9E] hover:underline">
+              <button type="button" onClick={() => setShowRef(true)} className="text-sm font-medium text-[#1A9E9E] hover:underline">
                 Punya kode referral?
               </button>
             )}
           </div>
 
-          {formError && <p className="mt-2 text-xs text-red-500">{formError}</p>}
-          <button
-            onClick={goConfirm}
-            className="mt-5 w-full rounded-full bg-[#1A9E9E] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#1A9E9E]/25 transition-all hover:bg-[#178888] active:scale-95"
-          >
-            Lanjut ke Konfirmasi →
-          </button>
+          {formError && <p className="mt-2 text-sm text-red-600">{formError}</p>}
+          {/* [funnel-naik-v1] Total & jaminan wajib terlihat sebelum orang menyerahkan nomor WA. */}
+          <p className="mt-4 flex items-start gap-1.5 text-sm text-slate-600">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1A9E9E]" />
+            {isSessionProg
+              ? "Batal sebelum sesi pertama, dana kembali 100%"
+              : program === "Kelas Reguler"
+                ? `Kurang dari ${REGULER_MIN_PESERTA} peserta: pindah batch atau refund penuh`
+                : "Bayar aman lewat Xendit"}
+          </p>
+          <div className="mt-4 flex items-center gap-4 sm:gap-6">
+            <div className="shrink-0">
+              <p className="text-xs text-slate-500">Total{program === "Semi Private" ? " (kamu)" : ""}</p>
+              <p className="text-xl font-extrabold leading-tight text-[#1A9E9E] sm:text-2xl">{fmtRp(totalAmount)}</p>
+            </div>
+            <button
+              onClick={goConfirm}
+              className="w-full rounded-full bg-[#1A9E9E] py-4 text-base font-bold text-white transition-all hover:bg-[#178888] active:scale-95"
+            >
+              Lanjut
+            </button>
+          </div>
         </Card>
       )}
 
       {/* ── LANGKAH 5 — Konfirmasi & bayar ── */}
       {step === 5 && langEn && programSlug && (
         <Card>
-          <BackLink href={buildFunnelPath({ langEn, programSlug, level }) + optionQuery()}>Edit data</BackLink>
-          <h1 className="mt-4 text-center text-2xl font-extrabold text-slate-900">Konfirmasi Pendaftaran</h1>
-          <p className="mt-1 text-center text-sm text-slate-500">Pastikan data di bawah sudah benar</p>
+          <div className="flex items-center justify-between gap-3">
+            <BackLink href={buildFunnelPath({ langEn, programSlug, level }) + optionQuery()}>Edit data</BackLink>
+            <Chosen langEn={langEn} program={program} />
+          </div>
+          <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">Cek &amp; bayar</h1>
 
-          <div className="mt-5 space-y-2.5 rounded-2xl bg-slate-50 p-5">
+          <div className="mt-4 rounded-2xl bg-slate-50 p-5">
+            <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
             <Row label="Nama" value={form.name} />
             <Row label="Email" value={form.email} />
             <Row label="WhatsApp" value={`${form.countryCode}${form.wa}`} />
-            <div className="my-2.5 border-t border-slate-200" />
-            <Row
-              label="Bahasa"
-              value={
-                <span className="flex items-center gap-2">
-                  <RectFlag code={getFlagCode(langEn)} h={16} />
-                  {langDisplay}
-                </span>
-              }
-            />
-            <Row label="Program" value={<span className="text-[#1A9E9E]">{program}</span>} />
+            {isRegulerFlow && langDisplay !== lang && <Row label="Kelas" value={langDisplay} />}
             {hasTeacherPick && <Row label="Pengajar" value={teacherType === "native" ? "Native Speaker" : "Lokal"} />}
-            {canOffline && <Row label="Mode kelas" value={isOffline ? "Offline (pengajar datang)" : "Online (Zoom)"} />}
-            {isOffline && offlineCity.trim() && <Row label="Lokasi kelas" value={offlineCity.trim()} />}
+            {canOffline && <Row label="Mode kelas" value={isOffline ? `Offline, ${offlineCity.trim()}` : "Online (Zoom)"} />}
             {program === "Semi Private" && <Row label="Jumlah peserta" value={`${classSize} orang`} />}
             <Row label={program === "Kelas Kids" ? "Kelompok usia" : "Level"} value={levelLabel(level || "")} />
             {program === "Kelas Kids" && (
               <Row label="Level bahasa" value={`${kidsLevel} — ${KIDS_LEVEL_DESC[kidsLevel] ?? ""}`} />
             )}
-            {isSessionProg && <Row label="Durasi / sesi" value={`${duration} menit`} />}
-            {isSessionProg && <Row label="Jumlah sesi" value={`${sessions} sesi`} />}
+            {isSessionProg && <Row label="Paket" value={`${sessions} sesi × ${duration} menit`} />}
             {program === "Kelas Private" && jadwal && <Row label="Jadwal pilihan" value={jadwal} />}
+            {program === "Kelas Reguler" && <Row label="Durasi" value="8 sesi @ 90 menit" />}
+            </div>
 
             {program === "Kelas Reguler" ? (
               <>
-                <Row label="Durasi" value="8 sesi @ 90 menit" />
-                <div className="mt-2.5 flex items-center justify-between border-t border-slate-200 pt-2.5">
-                  <span className="text-xs text-slate-500">Biaya kelas</span>
-                  <span className="text-sm font-medium">Rp {REGULER_PRICE.toLocaleString("id-ID")} <span className="font-normal text-slate-400">/8 sesi</span></span>
-                </div>
                 {/* [addon-harga-per-jenis-v1] Modul Rp150.000 & Recording Rp100.000
                     dipilih terpisah; dua-duanya = Rp250.000. Harga di layar ini dulu
                     tertulis +Rp150.000 untuk bundel — itu isi laporannya. */}
+                <div className="mt-3 grid gap-x-8 border-t border-slate-200 pt-3 sm:grid-cols-2">
                 {[
-                  { on: addEbook, toggle: () => setAddEbook((v) => !v), price: ADDON_EBOOK_PRICE, title: "Tambah Modul (E-Book)", desc: "Materi lengkap sesuai bahasa & levelmu · akses selamanya" },
-                  { on: addRecording, toggle: () => setAddRecording((v) => !v), price: ADDON_RECORDING_PRICE, title: "Tambah Recording Kelas", desc: "Rekaman semua sesi · akses selamanya" },
+                  { on: addEbook, toggle: () => setAddEbook((v) => !v), price: ADDON_EBOOK_PRICE, title: "Modul (E-Book)", desc: "Akses selamanya" },
+                  { on: addRecording, toggle: () => setAddRecording((v) => !v), price: ADDON_RECORDING_PRICE, title: "Recording kelas", desc: "Rekaman semua sesi, akses selamanya" },
                 ].map((opt) => (
                   <button
                     key={opt.title}
                     type="button"
                     onClick={opt.toggle}
-                    className="group mt-1 flex w-full items-center justify-between gap-3 border-t border-slate-200 pt-3 text-left"
+                    className="group flex w-full items-center justify-between gap-3 py-1 text-left"
                   >
                     <span className="flex items-start gap-2.5">
                       <span className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border-2 transition-all ${opt.on ? "border-[#1A9E9E] bg-[#1A9E9E]" : "border-slate-300 group-hover:border-[#1A9E9E]/50"}`}>
@@ -1185,7 +1019,7 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
                       </span>
                       <span>
                         <span className="block text-sm font-medium text-slate-700">{opt.title}</span>
-                        <span className="mt-0.5 block text-[11px] leading-snug text-slate-400">{opt.desc}</span>
+                        <span className="mt-0.5 block text-sm leading-snug text-slate-400">{opt.desc}</span>
                       </span>
                     </span>
                     <span className={`whitespace-nowrap text-sm font-semibold transition-colors ${opt.on ? "text-[#1A9E9E]" : "text-slate-400"}`}>
@@ -1193,25 +1027,21 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
                     </span>
                   </button>
                 ))}
-                <div className="mt-1 flex items-center justify-between border-t-2 border-slate-200 pt-3">
-                  <span className="text-sm font-bold text-slate-800">Total</span>
-                  <span className="text-base font-extrabold text-[#1A9E9E]">{fmtRp(totalAmount)}</span>
                 </div>
                 <div className="mt-3 space-y-1.5 rounded-xl border border-amber-100 bg-amber-50 p-3">
-                  <p className="text-[11px] leading-relaxed text-amber-900">
-                    <b>Syarat pembukaan kelas:</b> Kelas Reguler dibuka jika minimal <b>{REGULER_MIN_PESERTA} peserta</b> terkumpul. Jika kuota
-                    belum tercapai, kamu akan ditawari batch berikutnya atau <b>refund penuh</b>.
+                  <p className="text-sm leading-relaxed text-amber-900">
+                    Dibuka minimal <b>{REGULER_MIN_PESERTA} peserta</b>; kalau kurang, pindah batch atau <b>refund penuh</b>.
+                    Setelah kelas berjalan, pembayaran tidak bisa di-refund atau dialihkan.
                   </p>
+                  <details>
+                  <summary className="cursor-pointer text-sm font-semibold text-amber-900 underline">Rincian kebijakan</summary>
                   {/* [reguler-pengalihan-saldo-v1] Kalimat lama berbunyi "Namun
                       saldo bisa dialihkan ke Kelas Private atau produk lain" tanpa
                       syarat apa pun — padahal pengalihan HANYA berlaku selama
                       kelasnya belum dimulai. Begitu batch berjalan, saldo tidak
                       bisa dipindah ke mana pun. Dipisah jadi dua kondisi supaya
                       siswa tidak merasa dijanjikan sesuatu yang tak ada. */}
-                  <p className="text-[11px] leading-relaxed text-amber-900">
-                    <b>Kebijakan pembayaran:</b>
-                  </p>
-                  <ul className="ml-3.5 list-disc space-y-1 text-[11px] leading-relaxed text-amber-900">
+                  <ul className="ml-4 mt-2 list-disc space-y-1 text-sm leading-relaxed text-amber-900">
                     <li>
                       <b>Kelas belum dimulai:</b> saldo dapat dialihkan ke Kelas Private atau program lain
                       sesuai kebijakan yang berlaku, dengan mengajukan perubahan program ke tim kami.
@@ -1221,28 +1051,28 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
                       <b>tidak dapat dialihkan</b> ke Kelas Private maupun produk/program lain.
                     </li>
                   </ul>
+                  </details>
                 </div>
               </>
             ) : (
               <>
                 {addonAmount > 0 && (
-                  <div className="mt-2.5 flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs text-slate-500">
+                  <div className="mt-2.5 flex items-center justify-between border-t border-slate-200 pt-2.5 text-sm text-slate-500">
                     <span>{addonLabelDipilih}</span>
                     <span>+{fmtRp(addonAmount)}</span>
                   </div>
                 )}
-                <div className="mt-2.5 flex items-center justify-between border-t-2 border-slate-200 pt-2.5">
-                  <span className="text-sm font-bold text-slate-800">
-                    Total tagihan{program === "Semi Private" ? " (kamu)" : ""}
-                  </span>
-                  <span className="text-base font-extrabold text-[#1A9E9E]">{fmtRp(totalAmount)}</span>
-                </div>
                 {/* [tnc-kelas-private-v1] Ringkasan /pengembalian-dana bagian 3 (Kelas Private &
                     Kelas Anak) + jaminan jadwal. Kalau halaman kebijakan berubah, samakan di sini. */}
                 {isSessionProg && (
                   <div className="mt-3 space-y-1.5 rounded-xl border border-[#1A9E9E]/20 bg-[#1A9E9E]/5 p-3">
-                    <p className="text-[11px] font-bold leading-relaxed text-slate-800">Jadwal &amp; kebijakan kelas:</p>
-                    <ul className="ml-3.5 list-disc space-y-1 text-[11px] leading-relaxed text-slate-700">
+                    <p className="text-sm leading-relaxed text-slate-700">
+                      Batal sebelum sesi pertama: <b>dana kembali 100%</b>. Paket berlaku{" "}
+                      <b>{masaBerlakuBulan(sessions)} bulan</b>, sisa sesi setelahnya hangus. Reschedule paling lambat <b>H-1</b>.
+                    </p>
+                    <details>
+                    <summary className="cursor-pointer text-sm font-semibold text-[#1A9E9E]">Rincian jadwal &amp; kebijakan kelas</summary>
+                    <ul className="ml-4 mt-2 list-disc space-y-1 text-sm leading-relaxed text-slate-700">
                       <li>Jadwal dicocokkan dengan pengajar <b>setelah pembayaran</b>, lewat form pendataan. Kalau belum cocok, admin bantu carikan pengajar atau jam lain.</li>
                       <li>Kalau tetap tidak ada yang cocok sebelum kelas dimulai, <b>dana kembali 100%</b>.</li>
                       <li>Pembatalan sebelum sesi pertama: <b>dana kembali 100%</b>. Setelah sesi pertama berjalan: dikembalikan proporsional atas sisa sesi, dikurangi biaya administrasi payment gateway.</li>
@@ -1252,6 +1082,7 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
                       <li>Paket <b>{sessions} sesi berlaku {masaBerlakuBulan(sessions)} bulan</b> sejak pembayaran dikonfirmasi. Sisa sesi yang belum terpakai setelah itu hangus.</li>
                       <li>Reschedule (siswa maupun pengajar) paling lambat <b>H-1</b> sebelum kelas. Tanpa pemberitahuan, sesi dianggap hangus. Pengecualian kondisi darurat (sakit, pemadaman listrik, force majeure) berlaku <b>maksimal 2 kali</b> per paket.</li>
                     </ul>
+                    </details>
                   </div>
                 )}
               </>
@@ -1259,11 +1090,11 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
           </div>
 
           {program === "Kelas Reguler" && (
-            <button type="button" onClick={() => setAgreeTerms((v) => !v)} className="group mb-3 flex w-full items-start gap-2.5 text-left">
+            <button type="button" onClick={() => setAgreeTerms((v) => !v)} className="group my-4 flex w-full items-start gap-2.5 text-left">
               <span className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border-2 transition-all ${agreeTerms ? "border-[#1A9E9E] bg-[#1A9E9E]" : "border-slate-300 group-hover:border-[#1A9E9E]/50"}`}>
                 {agreeTerms && <svg className="h-3 w-3 text-white" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>}
               </span>
-              <span className="text-[12px] leading-snug text-slate-500">
+              <span className="text-sm leading-snug text-slate-500">
                 Dengan ini saya menyetujui <b className="text-slate-700">syarat pembukaan kelas &amp; kebijakan pembayaran</b> Linguo yang tertera di atas.
               </span>
             </button>
@@ -1272,12 +1103,12 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
           {/* [tnc-kelas-private-v1] Wajib dicentang sebelum bayar. Pakai <label> (bukan <button>)
               supaya tautan kebijakan di dalamnya sah dan tetap bisa dibuka. */}
           {isSessionProg && (
-            <label className="group mb-3 flex w-full cursor-pointer items-start gap-2.5 text-left">
+            <label className="group my-4 flex w-full cursor-pointer items-start gap-2.5 text-left">
               <input type="checkbox" checked={agreeTerms} onChange={(e) => setAgreeTerms(e.target.checked)} className="sr-only" />
               <span className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border-2 transition-all ${agreeTerms ? "border-[#1A9E9E] bg-[#1A9E9E]" : "border-slate-300 group-hover:border-[#1A9E9E]/50"}`}>
                 {agreeTerms && <svg className="h-3 w-3 text-white" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>}
               </span>
-              <span className="text-[12px] leading-snug text-slate-500">
+              <span className="text-sm leading-snug text-slate-500">
                 Saya sudah membaca dan menyetujui{" "}
                 <a href="/syarat-ketentuan" target="_blank" rel="noopener" className="font-bold text-slate-700 underline hover:text-[#1A9E9E]">Syarat &amp; Ketentuan</a>{" "}
                 serta{" "}
@@ -1287,21 +1118,23 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
             </label>
           )}
 
-          {formError && <p className="mb-2 text-center text-xs text-red-500">{formError}</p>}
-          <button
-            onClick={handlePay}
-            disabled={saving || ((program === "Kelas Reguler" || isSessionProg) && !agreeTerms)}
-            className="w-full rounded-full bg-[#fbbf24] py-3.5 text-sm font-bold text-slate-900 shadow-lg transition-all hover:bg-[#f59e0b] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {saving ? "Memproses..." : `Bayar ${fmtRp(totalAmount)} →`}
-          </button>
+          {formError && <p className="mb-2 text-center text-sm text-red-600">{formError}</p>}
+          <div className="flex items-center gap-4 sm:gap-6">
+            <div className="shrink-0">
+              <p className="text-xs text-slate-500">Total{program === "Semi Private" ? " (kamu)" : ""}</p>
+              <p className="text-xl font-extrabold leading-tight text-[#1A9E9E] sm:text-2xl">{fmtRp(totalAmount)}</p>
+            </div>
+            <button
+              onClick={handlePay}
+              disabled={saving || ((program === "Kelas Reguler" || isSessionProg) && !agreeTerms)}
+              className="w-full rounded-full bg-[#fbbf24] py-4 text-base font-bold text-slate-900 transition-all hover:bg-[#f59e0b] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {saving ? "Memproses..." : "Bayar"}
+            </button>
+          </div>
           {(program === "Kelas Reguler" || isSessionProg) && !agreeTerms && (
-            <p className="mt-2 text-center text-[11px] text-slate-400">Centang persetujuan di atas untuk lanjut bayar.</p>
+            <p className="mt-2 text-center text-sm text-slate-500">Centang persetujuan untuk lanjut bayar.</p>
           )}
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Kamu akan diarahkan ke halaman pembayaran Xendit yang aman
-          </p>
         </Card>
       )}
     </div>

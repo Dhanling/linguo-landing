@@ -34,7 +34,7 @@ function programMeta(slug: ProgramSlug, langEn: string) {
   switch (slug) {
     case "private":
       return {
-        desc: "1-on-1 via Zoom, jadwal fleksibel, materi menyesuaikan targetmu",
+        desc: "1-on-1, jadwal fleksibel",
         price: "Mulai " + fmtRp(PRICE_A1_60MIN[cat] ?? 100000) + "/sesi",
         highlight: true,
         note: "",
@@ -59,35 +59,32 @@ function programMeta(slug: ProgramSlug, langEn: string) {
         // [semi-private-mekanisme-grup-v1] Deskripsi kartu menyebut siapa yang
         // mengumpulkan grupnya — supaya salah paham "Linguo yang carikan teman"
         // sudah terbantah di kartu, bukan cuma di halaman berikutnya.
-        desc: "Grup kecil 2–10 orang yang kamu kumpulkan sendiri — lebih hemat per orang",
+        desc: "2–10 orang, grup kamu kumpulkan sendiri",
         price:
           perDua > 0 ? "Mulai " + fmtRp(perDua) + "/orang/sesi" : "Patungan grup — hemat per orang",
         highlight: false,
         note:
-          perSepuluh > 0
-            ? `*Anggota grup dicari sendiri (teman/keluarga/rekan kerja). Makin ramai makin hemat — sampai ${fmtRp(perSepuluh)}/orang di grup 10`
-            : "*Anggota grup dicari sendiri (teman/keluarga/rekan kerja)",
+          perSepuluh > 0 ? `sampai ${fmtRp(perSepuluh)}/orang di grup 10` : "",
       };
     }
     case "reguler":
       return {
-        desc: "Grup class, jadwal tetap, 8 sesi @90 menit (1x/minggu)",
+        desc: `Grup, 8 sesi @90 menit, minimal ${REGULER_MIN_PESERTA} peserta`,
         // [reguler-jan27-harga-v1] EB 250rb s.d. 20 Des 2026, lalu 300rb — otomatis.
         price: getRegulerPriceShort() + "/8 sesi",
         highlight: false,
-        note: (isRegulerEarlyBird() ? "*Early bird s.d. 20 Des 2026 (normal Rp300.000). " : "*")
-          + `Kelas dibuka minimal ${REGULER_MIN_PESERTA} peserta`,
+        note: isRegulerEarlyBird() ? "Early bird s.d. 20 Des 2026 (normal Rp300.000)" : "",
       };
     case "kids":
       return {
-        desc: "1-on-1 untuk anak 5–12 tahun, fun & interaktif",
+        desc: "1-on-1 untuk anak 5–12 tahun",
         price: "Mulai " + fmtRp(getKidsBasePerSession("little-learner", langEn)) + "/sesi",
         highlight: false,
         note: "",
       };
     case "ielts-toefl":
       return {
-        desc: "16 sesi @90 menit, persiapan intensif IELTS / TOEFL",
+        desc: "Persiapan intensif, 16 sesi @90 menit",
         price: "Rp 300.000/2 bulan",
         highlight: false,
         note: "",
@@ -104,16 +101,14 @@ export default function StepProgram({ langEn }: { langEn: string }) {
 
   return (
     <Card>
-      <BackLink href="/daftar">Ganti bahasa</BackLink>
-      <Chosen langEn={langEn} />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl text-slate-900">
+      <div className="flex items-center justify-between gap-3">
+        <BackLink href="/daftar">Ganti bahasa</BackLink>
+        <Chosen langEn={langEn} />
+      </div>
+      <h1 className="mt-4 text-3xl font-extrabold sm:text-3xl text-slate-900">
         Daftar Kursus Bahasa {langId}
       </h1>
-      <p className="mt-2 text-base text-slate-500 sm:text-lg">
-        Pilih jenis kelas yang paling pas. Setelah pembayaran, tim Linguo mengatur jadwal &amp; pengajarmu.
-      </p>
-
-      <div className="mt-5 flex flex-col gap-3">
+      <div className="mt-4 grid gap-2">
         {programsForLang(langEn)
           // [reguler-buka-dari-batch-v1] Reguler disembunyikan kalau batch bahasa ini tidak dibuka.
           .filter((slug) => slug !== "reguler" || !openReguler || openReguler.includes(langEn))
@@ -123,20 +118,24 @@ export default function StepProgram({ langEn }: { langEn: string }) {
             <Link
               key={slug}
               href={`/daftar/${langSlugOf(langEn)}/${slug}${levelQuery}`}
-              className={`flex items-start gap-4 rounded-2xl border-2 p-5 text-left transition-all hover:border-[#1A9E9E]/40 hover:shadow-md ${meta.highlight ? "border-[#1A9E9E]/20 bg-[#1A9E9E]/[0.02]" : "border-slate-100"}`}
+              className={`flex items-center gap-3 rounded-2xl border-2 px-5 py-2.5 text-left transition-all hover:border-[#1A9E9E]/40 hover:shadow-md ${meta.highlight ? "border-[#1A9E9E]/20 bg-[#1A9E9E]/[0.02]" : "border-slate-100"}`}
             >
-              <div className="flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-bold">{PROGRAM_LABELS[slug]}</h2>
-                  {meta.highlight && (
-                    <span className="shrink-0 rounded-full bg-[#1A9E9E] px-2.5 py-0.5 text-xs font-bold text-white">POPULER</span>
-                  )}
+              <div className="flex min-w-0 flex-1 flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-bold">{PROGRAM_LABELS[slug]}</h2>
+                    {meta.highlight && (
+                      <span className="shrink-0 rounded-full bg-[#1A9E9E] px-2.5 py-0.5 text-xs font-bold text-white">Populer</span>
+                    )}
+                  </div>
+                  <p className="text-base text-slate-500">{meta.desc}</p>
                 </div>
-                <p className="mt-1 text-base text-slate-500">{meta.desc}</p>
-                <p className="mt-2 text-lg font-bold text-[#1A9E9E]">{meta.price}</p>
-                {meta.note && <p className="mt-1 text-sm text-slate-500">{meta.note}</p>}
+                <div className="shrink-0 sm:text-right">
+                  <p className="text-lg font-bold text-[#1A9E9E]">{meta.price}</p>
+                  {meta.note && <p className="text-sm text-slate-500">{meta.note}</p>}
+                </div>
               </div>
-              <ChevronRight aria-hidden className="mt-1 h-4 w-4 shrink-0 text-slate-400" />
+              <ChevronRight aria-hidden className="h-5 w-5 shrink-0 text-slate-400" />
             </Link>
           );
         })}

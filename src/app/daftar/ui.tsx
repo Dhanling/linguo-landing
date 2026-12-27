@@ -54,7 +54,7 @@ export function Card({ children }: { children: React.ReactNode }) {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-10"
+      className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8"
     >
       {children}
     </motion.div>
@@ -63,7 +63,7 @@ export function Card({ children }: { children: React.ReactNode }) {
 
 export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-[#1A9E9E] hover:underline">
+    <Link href={href} className="inline-flex items-center shrink-0 gap-1 text-sm font-medium text-[#1A9E9E] hover:underline">
       <ArrowLeft className="h-3.5 w-3.5" />
       {children}
     </Link>
@@ -72,9 +72,9 @@ export function BackLink({ href, children }: { href: string; children: React.Rea
 
 export function Chosen({ langEn, program, level }: { langEn: string; program?: string | null; level?: string | null }) {
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm">
+    <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-1 text-sm">
       <RectFlag code={getFlagCode(langEn)} h={16} />
-      <span className="font-medium">Bahasa {langNameId(langEn)}</span>
+      <span className="font-medium">{langNameId(langEn)}</span>
       {program && (
         <>
           <span className="text-slate-300">•</span>
@@ -84,7 +84,7 @@ export function Chosen({ langEn, program, level }: { langEn: string; program?: s
       {level && (
         <>
           <span className="text-slate-300">•</span>
-          <span>{levelLabel(level)}</span>
+          <span>{level}</span>
         </>
       )}
     </div>
@@ -94,7 +94,7 @@ export function Chosen({ langEn, program, level }: { langEn: string; program?: s
 export function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-3">
-      <span className="shrink-0 text-xs text-slate-500">{label}</span>
+      <span className="shrink-0 text-sm text-slate-500">{label}</span>
       <span className="text-right text-sm font-medium">{value}</span>
     </div>
   );
