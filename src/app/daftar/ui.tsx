@@ -54,7 +54,7 @@ export function Card({ children }: { children: React.ReactNode }) {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-10"
     >
       {children}
     </motion.div>
@@ -72,7 +72,7 @@ export function BackLink({ href, children }: { href: string; children: React.Rea
 
 export function Chosen({ langEn, program, level }: { langEn: string; program?: string | null; level?: string | null }) {
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-4 py-2.5 text-xs">
+    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm">
       <RectFlag code={getFlagCode(langEn)} h={16} />
       <span className="font-medium">Bahasa {langNameId(langEn)}</span>
       {program && (
@@ -122,10 +122,10 @@ export function Stepper({
     <>
       <div className="mb-3 flex gap-1.5">
         {items.map((it) => (
-          <div key={it.n} className={`h-1 flex-1 rounded-full transition-all duration-500 ${it.n <= step ? "bg-[#1A9E9E]" : "bg-slate-200"}`} />
+          <div key={it.n} className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${it.n <= step ? "bg-[#1A9E9E]" : "bg-slate-200"}`} />
         ))}
       </div>
-      <ol className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+      <ol className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400">
         {items.map((it, i) => (
           <li key={it.n} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden className="text-slate-300">/</span>}

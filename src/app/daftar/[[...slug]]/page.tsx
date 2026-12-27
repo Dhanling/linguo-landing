@@ -114,13 +114,13 @@ export default async function DaftarPage({ params }: PageProps) {
       <script type="application/ld+json" {...jsonLd(breadcrumb)} />
 
       <header className="border-b border-slate-100 bg-white">
-        <div className="mx-auto flex max-w-2xl items-center justify-end px-4 py-3">
-          <span className="text-xs font-medium text-slate-400">Pendaftaran kelas</span>
+        <div className="mx-auto flex max-w-3xl items-center justify-end px-4 py-3">
+          <span className="text-sm font-medium text-slate-400">Pendaftaran kelas</span>
         </div>
       </header>
 
       <nav aria-label="Breadcrumb" className="border-b border-slate-100 bg-white/60">
-        <ol className="mx-auto flex max-w-2xl items-center gap-2 px-4 py-2.5 text-xs text-slate-500">
+        <ol className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 text-sm text-slate-500">
           <li><Link href="/" className="hover:text-[#1A9E9E]">Beranda</Link></li>
           <li aria-hidden className="text-slate-300">/</li>
           {langId ? (
@@ -139,18 +139,18 @@ export default async function DaftarPage({ params }: PageProps) {
           memakai useSearchParams, jadi dibungkus Suspense — HTML-nya tidak
           penting karena noindex. */}
       {route.step <= 2 ? (
-        <div className="mx-auto w-full max-w-2xl px-4 pb-24 pt-6">
+        <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6">
           <Stepper step={route.step} langEn={route.langEn} programSlug={null} level={null} />
           {route.step === 1 ? <StepLang /> : <StepProgram langEn={route.langEn!} />}
         </div>
       ) : (
-        <Suspense fallback={<div className="mx-auto max-w-2xl px-4 py-16 text-center text-sm text-slate-400">Memuat…</div>}>
+        <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-16 text-center text-sm text-slate-400">Memuat…</div>}>
           <FunnelFlow route={route} />
         </Suspense>
       )}
 
       {/* Tautan keluar: halaman langkah tetap punya jalur balik yang bisa dirayapi. */}
-      <footer className="mx-auto max-w-2xl px-4 pb-12 text-center text-xs text-slate-400">
+      <footer className="mx-auto max-w-3xl px-4 pb-12 text-center text-sm text-slate-400">
         {kursusSlug && route.langEn && (
           <p className="mb-2">
             Butuh info lengkap dulu?{" "}

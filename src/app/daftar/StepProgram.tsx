@@ -106,10 +106,10 @@ export default function StepProgram({ langEn }: { langEn: string }) {
     <Card>
       <BackLink href="/daftar">Ganti bahasa</BackLink>
       <Chosen langEn={langEn} />
-      <h1 className="mt-4 text-2xl font-extrabold text-slate-900">
+      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl text-slate-900">
         Daftar Kursus Bahasa {langId}
       </h1>
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="mt-2 text-base text-slate-500 sm:text-lg">
         Pilih jenis kelas yang paling pas. Setelah pembayaran, tim Linguo mengatur jadwal &amp; pengajarmu.
       </p>
 
@@ -123,18 +123,18 @@ export default function StepProgram({ langEn }: { langEn: string }) {
             <Link
               key={slug}
               href={`/daftar/${langSlugOf(langEn)}/${slug}${levelQuery}`}
-              className={`flex items-start gap-4 rounded-2xl border-2 p-4 text-left transition-all hover:border-[#1A9E9E]/40 hover:shadow-md ${meta.highlight ? "border-[#1A9E9E]/20 bg-[#1A9E9E]/[0.02]" : "border-slate-100"}`}
+              className={`flex items-start gap-4 rounded-2xl border-2 p-5 text-left transition-all hover:border-[#1A9E9E]/40 hover:shadow-md ${meta.highlight ? "border-[#1A9E9E]/20 bg-[#1A9E9E]/[0.02]" : "border-slate-100"}`}
             >
               <div className="flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold">{PROGRAM_LABELS[slug]}</h2>
+                  <h2 className="text-lg font-bold">{PROGRAM_LABELS[slug]}</h2>
                   {meta.highlight && (
-                    <span className="shrink-0 rounded-full bg-[#1A9E9E] px-2 py-0.5 text-[10px] font-bold text-white">POPULER</span>
+                    <span className="shrink-0 rounded-full bg-[#1A9E9E] px-2.5 py-0.5 text-xs font-bold text-white">POPULER</span>
                   )}
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500">{meta.desc}</p>
-                <p className="mt-2 text-sm font-bold text-[#1A9E9E]">{meta.price}</p>
-                {meta.note && <p className="mt-1 text-[10px] text-slate-400">{meta.note}</p>}
+                <p className="mt-1 text-base text-slate-500">{meta.desc}</p>
+                <p className="mt-2 text-lg font-bold text-[#1A9E9E]">{meta.price}</p>
+                {meta.note && <p className="mt-1 text-sm text-slate-500">{meta.note}</p>}
               </div>
               <ChevronRight aria-hidden className="mt-1 h-4 w-4 shrink-0 text-slate-400" />
             </Link>
@@ -143,7 +143,7 @@ export default function StepProgram({ langEn }: { langEn: string }) {
       </div>
 
       {kursusSlug && (
-        <p className="mt-5 text-center text-xs text-slate-400">
+        <p className="mt-6 text-center text-sm text-slate-500 sm:text-base">
           Masih menimbang?{" "}
           <Link href={`/kursus/bahasa-${kursusSlug}`} className="font-semibold text-[#1A9E9E] hover:underline">
             Lihat detail kursus Bahasa {langId}

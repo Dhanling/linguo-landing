@@ -502,7 +502,7 @@ export default function FunnelFlow({ route }: { route: FunnelRoute }) {
   const levels = programSlug ? levelsForProgram(programSlug) : [];
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-24 pt-6">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6">
       <Stepper step={step} langEn={langEn} programSlug={programSlug} level={level} />
 
       {/* ── LANGKAH 3 — Level, paket & opsi kelas ── */}
