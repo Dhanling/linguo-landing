@@ -44,7 +44,7 @@ function mapResetError(msg: string): string {
   if (m.includes("unable to validate email address") || m.includes("invalid format"))
     return "Format email tidak valid, pastikan ada '@' dan domain yang benar";
   if (m.includes("user not found") || m.includes("signups not allowed"))
-    return "Email ini belum terdaftar di Linguo";
+    return "Email ini belum pernah dipakai masuk ke Linguo. Kalau kakak sudah daftar kelas, minta link login di bawah ini.";
   if (m.includes("rate limit") || m.includes("too many"))
     return "Terlalu banyak percobaan, coba lagi beberapa menit lagi";
   return "Terjadi kesalahan, silakan coba lagi";
@@ -118,6 +118,22 @@ export default function LoginModal({ open, onClose }: { open: boolean; onClose: 
     setLoading(false);
     if (error) { setError(error.message === "Invalid login credentials" ? "Email atau password salah. Belum pernah bikin password atau dulu masuk pakai Google? Pakai \"Lupa password?\" atau tombol Google." : error.message); }
     else { onClose(); window.location.href = "/akun"; }
+  };
+
+  // [login-pertama-link-v1] Siswa yang didaftarkan lewat WA/admin belum punya akun login, jadi
+  // password & "Lupa password" pasti gagal. Sama seperti di /akun: kirim link login, akunnya
+  // dibuat saat itu juga (laporan Endang, 28 Des 2026).
+  const handleLinkLogin = async () => {
+    const e = email.trim().toLowerCase();
+    if (!EMAIL_REGEX.test(e)) { setError("Isi email yang dipakai saat mendaftar dulu ya."); return; }
+    setLoading(true); setError(""); setSuccess("");
+    const { error } = await supabase.auth.signInWithOtp({
+      email: e,
+      options: { emailRedirectTo: window.location.origin + "/akun", shouldCreateUser: true },
+    });
+    setLoading(false);
+    if (error) { setError(mapResetError(error.message)); return; }
+    setSuccess(`Link login sudah dikirim ke ${e}. Buka email itu lalu klik link-nya. Belum ada? Cek folder Spam atau Promosi.`);
   };
 
   // ── Email Sign Up ──
@@ -456,6 +472,14 @@ export default function LoginModal({ open, onClose }: { open: boolean; onClose: 
                       className="w-full bg-[#1A9E9E] hover:bg-[#178585] text-white font-bold py-3.5 rounded-2xl text-sm transition-all shadow-sm hover:shadow-md active:scale-[0.98] disabled:opacity-60 flex items-center justify-center gap-2 mb-5">
                       {loading && <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
                       {view === "forgot" ? "Kirim Kode" : view === "signup" ? "Daftar Sekarang" : tab === "phone" ? "Kirim Kode OTP" : "Masuk"}
+                    </button>
+                  )}
+
+                  {/* [login-pertama-link-v1] Masuk tanpa password */}
+                  {!success && (view === "forgot" || (view === "login" && tab === "email")) && (
+                    <button type="button" onClick={handleLinkLogin} disabled={loading}
+                      className="w-full border-2 border-slate-200 hover:border-[#1A9E9E] text-slate-700 font-semibold py-3 rounded-2xl text-sm transition-all disabled:opacity-60 -mt-2 mb-5">
+                      Belum punya password? Kirim link login
                     </button>
                   )}
 
