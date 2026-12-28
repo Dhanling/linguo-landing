@@ -46,7 +46,7 @@ export default function PersonalPronounSlide({ slide, theme, lang, renderSpeech 
             event.preventDefault(); event.stopPropagation();
             const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
             select(tabs[next].id, false); document.getElementById(`${id}-tab-${next}`)?.focus();
-          }}><Volume2 aria-hidden="true" />{tab.label}<span>{all.filter(entry => entry.tab === tab.id).length}</span></button>)}
+          }}><Volume2 aria-hidden="true" />{tab.label}<span className={styles.count}>{all.filter(entry => entry.tab === tab.id).length}</span></button>)}
       </div>
       <div className={styles.groupDescription}>{active.description}</div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${tabs.indexOf(active)}`} tabIndex={0} className={styles.content}>

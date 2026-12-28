@@ -37,7 +37,7 @@ export default function ArabicPronounSlide({ slide, renderSpeech }: {
             const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (i + (event.key === 'ArrowRight' ? 1 : -1) + 3) % 3;
             select(PRONOUN_GROUPS[next].id, false);
             document.getElementById(`${id}-tab-${next}`)?.focus();
-          }}><Volume2 aria-hidden="true" />{tab.label}<span>{all.filter(pronoun => pronoun.group === tab.id).length}</span></button>)}
+          }}><Volume2 aria-hidden="true" />{tab.label}<span className={styles.count}>{all.filter(pronoun => pronoun.group === tab.id).length}</span></button>)}
       </div>
       <div className={styles.groupDescription}><strong>{current.label}</strong> · {current.description}<span>Klik kata Arab atau ikon suara untuk mendengar.</span></div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${index}`} tabIndex={0} className={styles.content}>

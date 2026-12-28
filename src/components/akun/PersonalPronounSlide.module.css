@@ -7,8 +7,10 @@
 .tabs { display: flex; gap: .7cqw; padding: 1cqh .3cqw; flex-shrink: 0; }
 .tab { display: inline-flex; align-items: center; gap: .6cqw; border: 1px solid #d6e7e7; border-radius: 2cqw; padding: .65cqh 1.3cqw; background: #f2f8f8; color: #48626a; font-size: 1.2cqw; font-weight: 800; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease; }
 .tab svg { width: 1.25cqw; height: 1.25cqw; }
-.tab > span { display: grid; place-items: center; min-width: 1.5cqw; height: 1.5cqw; border-radius: 100%; background: #ffffff70; color: #31595c; font-size: .95cqw; }
+/* [tab-kontras-v1] Pakai kelas, bukan `.tab > span`: potret Meet membungkus label dengan <span>. */
+.count { display: grid; place-items: center; min-width: 1.5cqw; height: 1.5cqw; border-radius: 100%; background: #ffffff70; color: #31595c; font-size: .95cqw; }
 .tab[aria-selected='true'] { background: #1A9E9E; color: white; border-color: #1A9E9E; }
+.tab[aria-selected='true'] .count { background: #fff; color: #0f6b6b; }
 .tab:hover { transform: scale(1.07); box-shadow: 0 .5cqh 1cqw #1a9e9e25; }
 .tab:focus-visible, .sound:focus-visible, .content:focus-visible { outline: 2px solid #7350cc; outline-offset: 3px; }
 .groupDescription { display: flex; align-items: baseline; gap: .4cqw; color: #56627a; font-size: 1.05cqw; margin-bottom: .8cqh; }
