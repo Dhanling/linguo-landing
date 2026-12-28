@@ -49,6 +49,7 @@ import { SUARA_BAWAAN_KIDS, personaDialog } from "@/lib/suaraPenutur";
 import { avatarDialog } from "@/lib/avatarPenutur";
 import { KonteksSuaraKids, useSuaraKids } from "@/lib/suaraKids"; // [tts-anak-v2]
 import { bahasaIbrani, lafalKalimat, lafalKata, translitBertanya, vokalKataIbrani } from "@/lib/ibraniTts";
+import { PENANDA, tanpaJamak } from "@/lib/tanpaJamak";
 // [slide-arti-v1] Arti kata yang SAMA dengan kartu ketuk-kata reader e-book
 // (cache memori → localStorage → cache bersama di server).
 import { artiKataEbook, artiTersimpan, chipGender, type HasilArti } from "@/lib/ebookKata";
@@ -97,7 +98,7 @@ const TEPI = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
    pl., m./f., …) itu catatan untuk dibaca mata, bukan bagian katanya. Penanda
    seperti itu tetap TAMPIL, tapi tidak ikut TTS, tidak bisa diklik, dan tidak
    dihitung karaoke. Kurung yang menempel huruf ("eine(n)") bukan penanda. */
-const PENANDA = /(^|[^\p{L}])\(\s*(?:(?:m|f|n|c|nt|mf|pl|sg|sing|plur|masc|fem|neut|inv)\.?\s*[/,;&]?\s*)+\)/giu;
+// Polanya (termasuk "(kein Plural)") di lib/tanpaJamak.ts [tts-tanpa-jamak-v1].
 function tandaiPenanda(bagian: string[]): boolean[] {
   const rentang: Array<[number, number]> = [];
   for (const m of bagian.join("").matchAll(PENANDA)) {
@@ -319,7 +320,9 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
     const a = audioEbookAktif();
     if (!a) return;
     const src = a.src;
-    const bobot = bagian.map((b, i) => (!penanda[i] && /\p{L}/u.test(b) ? Array.from(b.replace(TEPI, "")).length + 1 : 0));
+    // Sorotan karaoke berhenti di koma kalau bentuk jamaknya tak dibaca. [tts-tanpa-jamak-v1]
+    const koma = jamakBisu && !/[/·]/.test(teks) ? bagian.findIndex((b) => b.includes(",")) : -1;
+    const bobot = bagian.map((b, i) => (!penanda[i] && (koma < 0 || i <= koma) && /\p{L}/u.test(b) ? Array.from(b.replace(TEPI, "")).length + 1 : 0));
     const total = bobot.reduce((x, y) => x + y, 0) || 1;
     const langkah = () => {
       if (ke !== putaran.current) return;
@@ -335,7 +338,9 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
     requestAnimationFrame(langkah);
   };
   // Pemisah tampilan ("·", "/", "→") dibaca sebagai jeda, bukan dieja.
-  const utuh = teks.replace(PENANDA, "$1 ").replace(/\s*[·/→]\s*/g, ", ").replace(/[()]/g, " ").trim();
+  const rapikan = (t: string) => t.replace(/\s*[·/→]\s*/g, ", ").replace(/[()]/g, " ").trim();
+  const tanpaTanda = teks.replace(PENANDA, "$1 ");
+  const utuh = rapikan(tanpaTanda);
 
   const bagian = pecahKata(teks, lang);
   const penanda = tandaiPenanda(bagian);
@@ -350,7 +355,10 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
     if (idxKata.length === 1) trKata.set(idxKata[0], translit.trim());
     else if (idxKata.length === potong.length) idxKata.forEach((i, n) => trKata.set(i, potong[n]));
   }
-  const utuhTts = lafalKalimat(lang, utuh, translit);
+  // [tts-tanpa-jamak-v1] Yang dibunyikan tombol suara: "die Firma, Firmen" → "die Firma".
+  const utuhBunyi = rapikan(tanpaJamak(tanpaTanda, lang));
+  const jamakBisu = utuhBunyi !== utuh;
+  const utuhTts = lafalKalimat(lang, utuhBunyi, translit);
   const banyakKata = bagian.filter((b, i) => !penanda[i] && /\p{L}/u.test(b)).length > 1;
   let urutKata = 0;
 
@@ -361,6 +369,7 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
         if (!/\p{L}/u.test(kata)) return b;
         const ke = urutKata++, pr = peran?.[ke];
         if (penanda[i]) return b; // [tts-tanpa-gender-v1] "(f.)" tampil saja, tak berbunyi
+        if (jamakBisu && /^[-¨]/.test(b)) return b; // [tts-tanpa-jamak-v1] "-en", "¨-e" tampil saja
         const wk = warna?.[ke] ?? (pr ? WARNA_PERAN[pr].teks : null); // [slide-ganti-warna-v1]
         const warnaPeran = wk ? { color: wk, fontWeight: 800 } : undefined;
         const kataTts = !bahasaIbrani(lang) ? kata
@@ -382,7 +391,7 @@ function Ucap({ teks, lang, kalimat = true, peran, warna, translit, suara: suara
         );
       })}
       {kalimat && (/\s/.test(utuh) || banyakKata) && (
-        <button type="button" onClick={bunyikan(utuh, -1, utuhTts)} title={en ? "Listen to the sentence" : "Dengarkan kalimat"} data-ucap={utuh} data-lafal={utuhTts !== utuh ? utuhTts : undefined} data-ucap-kalimat
+        <button type="button" onClick={bunyikan(utuhBunyi, -1, utuhTts)} title={en ? "Listen to the sentence" : "Dengarkan kalimat"} data-ucap={utuhBunyi} data-lafal={utuhTts !== utuhBunyi ? utuhTts : undefined} data-ucap-kalimat
           className="ml-[0.4em] inline-flex translate-y-[0.12em] rounded-full p-[0.15em] opacity-50 transition hover:bg-teal-100 hover:opacity-100"
           style={{ color: aktif === -1 ? "#0E7C7B" : TEAL }}>
           <Volume2 className="h-[0.95em] w-[0.95em]" />
