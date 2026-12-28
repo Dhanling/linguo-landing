@@ -22,6 +22,7 @@ import { previewStudentId } from "@/lib/previewSession";
 // artinya: roomId-nya `sched-<uuid>` dan siswa bisa memanggil route ini langsung.
 import { aksesRekaman, muatWarisanRekaman, ADDON_REG_COLUMNS, type AddonRow } from "@/lib/addonAccess";
 import { parseBatchRoom, registrasiAnggotaBatch } from "@/lib/batchRecordings"; // [rekaman-batch-siswa-v1]
+import { cariPeserta, rekamanUntukSemua } from "@/lib/pesertaSemi"; // [peserta-semi-akun-v1]
 import { amanIlike } from "@/lib/amanIlike"; // [audit9-ilike-escape-v1]
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -125,10 +126,28 @@ export async function POST(req: NextRequest) {
       if (!owns && sched.registration_id) {
         const { data: reg } = await admin
           .from("registrations")
-          .select("student_id")
+          .select("student_id, additional_students, semi_private_size, addons")
           .eq("id", sched.registration_id)
           .maybeSingle();
         owns = !!reg?.student_id && ownedIds.has(reg.student_id);
+        // [peserta-semi-akun-v1] Peserta tambahan Semi Private: rekaman terbuka hanya kalau
+        // Recording dibeli untuk semua orang di kelas itu (add-on dijual per siswa).
+        if (!owns && reg && emailSesi && cariPeserta(reg.additional_students, emailSesi)) {
+          const { data: baris, error: addonErr } = await admin
+            .from("registration_addons")
+            .select("addon_type, payment_status, quantity")
+            .eq("registration_id", sched.registration_id);
+          if (addonErr) {
+            return NextResponse.json({ error: "Data paket kelas belum bisa dibaca — coba lagi sebentar." }, { status: 503 });
+          }
+          if (!rekamanUntukSemua(reg, baris ?? [])) {
+            return NextResponse.json(
+              { error: "Rekaman sesi tidak termasuk paket kelas ini. Tambahan Recording bisa dibeli lewat admin Linguo." },
+              { status: 403 },
+            );
+          }
+          owns = true;
+        }
       }
       // [kelas-b2b-materi-v1] Sesi kelas korporat (registration_id NULL): milik setiap
       // peserta kontrak itu — cocokkan email sesi ke corporate_participants (kolom email

@@ -10,6 +10,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { supabase, resolveSessionForGate } from '@/lib/supabase-client';
+import { jadwalKelasPeserta } from '@/lib/kelasPeserta'; // [peserta-semi-akun-v1]
 import { getFlagUrl, getLangPhoto, langGlyph } from '@/lib/lang-visuals';
 import { displayLanguage } from '@/lib/classLanguage';
 // [kelas-level-switcher-v1] strip pindah level (A1.1 → A2.2) di bahasa yang sama
@@ -347,7 +348,7 @@ export default function ClassDetailView({ reg, initialTab, previewStudentId = nu
       if (!alive) return;
       const setoran = new Set((sub.data || []).map((s: any) => s.schedule_id));
       setCounts({
-        materi: mat.count || 0,
+        materi: Array.isArray(reg.materi_kelas) ? reg.materi_kelas.length : mat.count || 0, // [peserta-semi-akun-v1]
         rapor: rap.count || 0,
         // Badge Kuis = jumlah kuis yang sudah bernilai + PR yang belum disetor,
         // dua-duanya isi tab itu dan sama-sama menunggu dibuka siswa.
@@ -360,11 +361,14 @@ export default function ClassDetailView({ reg, initialTab, previewStudentId = nu
 
   async function fetchData(senyap = false) {
     if (!senyap) setLoading(true);
-    const { data: s } = await supabase
-      .from('schedules')
-      .select('*')
-      .eq('registration_id', reg.id)
-      .order('scheduled_at', { ascending: true });
+    // [peserta-semi-akun-v1] peserta tambahan: jadwal lewat server, RLS hanya mengenal pendaftar.
+    const { data: s } = reg.peserta
+      ? { data: await jadwalKelasPeserta(supabase, reg.id) }
+      : await supabase
+          .from('schedules')
+          .select('*')
+          .eq('registration_id', reg.id)
+          .order('scheduled_at', { ascending: true });
     setSchedules(s || []);
     setLoading(false);
     const token = (await resolveSessionForGate()).session?.access_token;

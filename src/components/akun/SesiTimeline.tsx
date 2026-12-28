@@ -201,6 +201,7 @@ export default function SesiTimeline({
   useEffect(() => {
     if (variant !== 'materi') { setMaterials([]); return; }
     if (materiTetap) { setMaterials(materiTetap); return; }
+    if (Array.isArray(reg.materi_kelas)) { setMaterials(reg.materi_kelas); return; } // [peserta-semi-akun-v1]
     let alive = true;
     setMaterials(null);
     (async () => {
@@ -220,7 +221,7 @@ export default function SesiTimeline({
     })();
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reg.id, variant, !!materiTetap]);
+  }, [reg.id, variant, !!materiTetap, reg.materi_kelas]);
 
   // [dek-siswa-v1] Silabus level (judul sesi + kode sublevel) → dek siap pakai.
   const [judulSesi, setJudulSesi] = useState<string[]>([]);

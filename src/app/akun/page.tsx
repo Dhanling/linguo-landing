@@ -39,6 +39,7 @@ import { RectFlag } from "@/components/RectFlag";
 import KodeAfiliatorField from "@/components/KodeAfiliatorField"; // [kode-afiliator-semua-gerbang-v1]
 import SambutanSiswaLunas from "@/components/akun/SambutanSiswaLunas"; // [sambut-siswa-lunas-v1]
 import EbookPanduan, { type LangkahPanduan } from "@/components/akun/EbookPanduan"; // [sambut-siswa-lunas-v1] tur dashboard
+import { ambilKelasPeserta } from "@/lib/kelasPeserta"; // [peserta-semi-akun-v1]
 import { cekPengujiLingcore, bukaLingcoreBeta } from "@/lib/lingcoreBeta"; // [lingcore-beta-intern-v1]
 import OnboardingBelanja, { type KategoriBelanja } from "@/components/akun/OnboardingBelanja"; // [onboarding-belanja-v1] produk digital ikut ditawarkan di onboarding
 
@@ -241,6 +242,8 @@ type StudentReg = {
   // [linguo-patch:akun-hide-cancelled-typefix-v1] kolom lifecycle dari cron/admin
   pipeline_status?: string | null;
   archived_at?: string | null;
+  /** [peserta-semi-akun-v1] true = diikuti sebagai peserta tambahan (terdaftar atas nama teman). */
+  peserta?: boolean;
   // Batch data for Kelas Reguler
   // [jadwal-batch-kalender-v1] nama kolom mengikuti tabel `regular_batches` yang asli
   // (dulu memakai nama karangan schedule_day/schedule_time dari tabel yang tak ada).
@@ -1521,7 +1524,8 @@ function AkunTab({ user, student, avatarUrl, displayName, firstName, xp, badges,
 
   const regs: StudentReg[] = student?.registrations || [];
   // Guard sama dengan activeRegs/pendingRegs di dashboard: buang yang dibatalkan/diarsip.
-  const liveRegs = regs.filter((r) => r.pipeline_status !== "Batal" && !r.archived_at);
+  // [peserta-semi-akun-v1] kelas sebagai peserta tambahan ditagih ke pendaftarnya, bukan ke sini.
+  const liveRegs = regs.filter((r) => r.pipeline_status !== "Batal" && !r.archived_at && !r.peserta);
   const paidRegs = liveRegs.filter((r) => r.payment_status === "Lunas" || r.payment_status === "Cicilan");
   const cicilanRegs = paidRegs.filter((r) => r.payment_status === "Cicilan");
   const unpaidRegs = liveRegs.filter((r) => r.status === "Menunggu Pembayaran" && (r.payment_status === "Belum Bayar" || !r.payment_status));
@@ -1551,7 +1555,7 @@ function AkunTab({ user, student, avatarUrl, displayName, firstName, xp, badges,
   const riwayat = useMemo(() => {
     const items: Array<{ key: string; label: string; sub: string; ts: number; amount: number; state: "lunas" | "cicilan" | "pending" }> = [];
     for (const r of regs) {
-      if (r.pipeline_status === "Batal" || r.archived_at) continue;
+      if (r.pipeline_status === "Batal" || r.archived_at || r.peserta) continue; // [peserta-semi-akun-v1]
       if (r.payment_status === "Lunas") {
         const d = r.payment_date || r.payment_verified_at || r.registration_date;
         items.push({ key: `reg-${r.id}`, label: progLabel(r), sub: `Lunas · ${fmtTgl(d)}`, ts: new Date(d || 0).getTime(), amount: r.total_amount || 0, state: "lunas" });
@@ -3910,6 +3914,10 @@ export default function AkunPage() {
     if (!silent) setDataLoading(true);
     // [lingcore-beta-intern-v1] dicek sejajar dengan query siswa, bukan menambah antrean
     const pengujiP = cekPengujiLingcore(supabase, email);
+    // [peserta-semi-akun-v1] Peserta ke-2 dst. Semi Private: kelasnya terdaftar atas nama
+    // temannya, jadi tak ketemu lewat student_id. Tanpa ini siswa yang sudah dibayarkan
+    // dilempar ke onboarding (Rifa, Dutch A1.1, 28 Des 2026).
+    const pesertaP = ambilKelasPeserta(supabase);
     try {
       // [akun-student-kembar-v1] JANGAN pakai .maybeSingle() di sini. Tabel
       // `students` tidak punya unique constraint di `email`, dan kenyataannya ada
@@ -3983,6 +3991,12 @@ export default function AkunPage() {
             } catch {}
           }
         }
+      }
+
+      const kelasPeserta = await pesertaP; // [peserta-semi-akun-v1]
+      if (kelasPeserta?.regs.length && kelasPeserta.student) {
+        if (!studentData) studentData = kelasPeserta.student;
+        try { localStorage.setItem(`linguo_onboarded_${user?.id || email}`, "true"); } catch {}
       }
 
       // [lingcore-beta-intern-v1] Anak intern aktif: login pertama langsung ke dashboard —
@@ -4079,7 +4093,12 @@ export default function AkunPage() {
          dan errornya ditelan `try/catch` — jadi `reg.batch` selalu null dan jadwal tetap
          kelas grup tak pernah muncul di /akun. Sumber yang benar: `regular_batches`
          dengan kolom session_day / session_start_time. */
-      const regsWithBatch = (regsData as any) || [];
+      const regsSendiri = (regsData as any[]) || [];
+      // [peserta-semi-akun-v1] kelas yang diikuti sebagai peserta tambahan ikut tampil
+      const regsWithBatch: any[] = [
+        ...regsSendiri,
+        ...(kelasPeserta?.regs || []).filter((p: any) => !regsSendiri.some((r: any) => r.id === p.id)),
+      ];
       const batchIds = regsWithBatch.filter((r: any) => r.batch_id).map((r: any) => r.batch_id);
       const tpBatchIds = regsWithBatch.filter((r: any) => r.test_prep_batch_id).map((r: any) => r.test_prep_batch_id);
       const batchMap: Record<string, any> = {};

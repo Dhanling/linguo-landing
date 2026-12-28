@@ -13,6 +13,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { regPesertaDariEmail } from "@/lib/pesertaSemiServer"; // [peserta-semi-akun-v1]
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -47,14 +48,15 @@ export async function POST(req: NextRequest) {
       .eq("email", user.email);
     if (sErr) throw sErr;
     const studentIds = (students ?? []).map((s: { id: string }) => s.id);
-    if (!studentIds.length) return NextResponse.json({ schedules: [] });
-
-    const { data: regs, error: rErr } = await admin
-      .from("registrations")
-      .select("id")
-      .in("student_id", studentIds);
+    // [peserta-semi-akun-v1] + kelas Semi Private yang diikuti sebagai peserta tambahan.
+    const [{ data: regs, error: rErr }, peserta] = await Promise.all([
+      studentIds.length
+        ? admin.from("registrations").select("id").in("student_id", studentIds)
+        : Promise.resolve({ data: [] as { id: string }[], error: null }),
+      regPesertaDariEmail(admin, user.email),
+    ]);
     if (rErr) throw rErr;
-    const regIds = (regs ?? []).map((r: { id: string }) => r.id);
+    const regIds = [...new Set([...(regs ?? []), ...peserta].map((r: { id: string }) => r.id))];
     if (!regIds.length) return NextResponse.json({ schedules: [] });
 
     const { data: schedules, error: jErr } = await admin
@@ -64,7 +66,11 @@ export async function POST(req: NextRequest) {
       .order("scheduled_at", { ascending: true });
     if (jErr) throw jErr;
 
-    return NextResponse.json({ schedules: schedules ?? [] });
+    // Nilai kuis di baris jadwal milik pendaftar — jangan tampil sebagai nilai peserta lain.
+    const milikSendiri = new Set((regs ?? []).map((r: { id: string }) => r.id));
+    const hasil = (schedules ?? []).map((s) => milikSendiri.has(s.registration_id)
+      ? s : { ...s, quiz_score: null, quiz_max: null, quiz_source: null, quiz_submission_id: null });
+    return NextResponse.json({ schedules: hasil });
   } catch (e) {
     console.error("[akun-jadwal]", e);
     return NextResponse.json({ error: "Gagal memuat jadwal" }, { status: 500 });

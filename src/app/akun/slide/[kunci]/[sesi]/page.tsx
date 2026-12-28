@@ -24,6 +24,7 @@ import { supabase, resolveSessionForGate } from "@/lib/supabase-client";
 import { SlideDeckViewer } from "@/components/akun/SlideDeckViewer";
 import { loadDekSiswa } from "@/lib/dekSilabusSiswa";
 import { regCocokDek } from "@/lib/silabusKelas";
+import { ambilKelasPeserta } from "@/lib/kelasPeserta"; // [peserta-semi-akun-v1]
 import { toLangCode } from "@/lib/quiz/language";
 import { languages as CURRICULUM_LANGUAGES } from "@/data/curriculum/languages";
 import type { MateriSlide } from "@/lib/materiSlides";
@@ -49,11 +50,16 @@ async function punyaKelasBahasa(email: string | null, slug: string): Promise<boo
     const { data: siswa, error: e1 } = await supabase.from("students").select("id").eq("email", email);
     if (e1) return null;
     const ids = ((siswa as any[]) || []).map((r) => r.id).filter(Boolean);
-    if (!ids.length) return false;
+    // [peserta-semi-akun-v1] peserta tambahan Semi Private: kelasnya atas nama pendaftar.
+    const sebagaiPeserta = async (): Promise<boolean | null> => {
+      const k = await ambilKelasPeserta(supabase);
+      return k ? k.regs.some((r) => regCocokDek(r, slug)) : null;
+    };
+    if (!ids.length) return sebagaiPeserta();
     // [slide-batch-v1] Test Prep tersimpan "English"/"TOEFL prep" — regCocokDek memetakannya ke toefl-itp/ielts/pte.
     const { data: regs, error: e2 } = await supabase.from("registrations").select("language, level, product, test_prep_batch_id").in("student_id", ids);
     if (e2) return null;
-    return ((regs as any[]) || []).some((r) => regCocokDek(r, slug));
+    return ((regs as any[]) || []).some((r) => regCocokDek(r, slug)) || sebagaiPeserta();
   } catch {
     return null;
   }

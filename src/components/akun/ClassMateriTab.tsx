@@ -751,6 +751,7 @@ export default function ClassMateriTab({
 
   useEffect(() => {
     let alive = true;
+    if (Array.isArray(reg.materi_kelas)) { setMaterials(reg.materi_kelas); return; } // [peserta-semi-akun-v1]
     (async () => {
       const { data, error } = await supabase
         .from('class_materials')
@@ -771,7 +772,7 @@ export default function ClassMateriTab({
       writeCache(materiKey(reg.id), data || []);
     })();
     return () => { alive = false; };
-  }, [reg.id]);
+  }, [reg.id, reg.materi_kelas]);
 
   // [vc-kuis-simpan-materi-v1] Kuis live yang tersimpan dari Kelas Video.
   // Boleh gagal (tabel belum dimigrasi) — drawer cuma tidak menampilkan bagiannya.

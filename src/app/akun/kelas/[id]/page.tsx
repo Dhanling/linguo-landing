@@ -17,6 +17,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Loader2, RefreshCw } from "lucide-react";
 import { supabase, resolveSessionForGate } from "@/lib/supabase-client"; // [auth-gate-resilient-v1]
+import { ambilKelasPeserta } from "@/lib/kelasPeserta"; // [peserta-semi-akun-v1]
 // [kelas-switch-instan-v1] pasang data handoff sebelum paint → pindah level tanpa kedip
 import { useIsoLayoutEffect, simpanDaftarLevel } from "@/lib/kelasCache";
 import StudentShell, { type AkunTab } from "@/components/akun/StudentShell";
@@ -171,6 +172,14 @@ function KelasDetailInner() {
       const student = idSiswa.size > 0;
       const regData = rRes.data;
       if (!regData || !student || !idSiswa.has(regData.student_id)) {
+        // [peserta-semi-akun-v1] Bukan pendaftar, tapi mungkin peserta tambahan kelas ini.
+        const sebagaiPeserta = (await ambilKelasPeserta(supabase))?.regs.find((r: any) => r.id === params.id);
+        if (!alive) return;
+        if (sebagaiPeserta) {
+          setReg(sebagaiPeserta);
+          try { sessionStorage.setItem(regHandoffKey(params.id), JSON.stringify(sebagaiPeserta)); } catch {}
+          return;
+        }
         // Query SUKSES tapi reg tak terlihat/bukan miliknya. Kalau user baru saja
         // klik card miliknya di beranda (handoff ada), jangan usir — tampilkan
         // data handoff & catat buat debug (kemungkinan besar RLS/data lagi aneh).

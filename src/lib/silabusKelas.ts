@@ -118,15 +118,17 @@ async function silabusLanjutan(
   dasar: SilabusLevel,
 ): Promise<{ silabus: SilabusLevel; posisi: { code: string; n: number }[] } | null> {
   if (!reg?.id) return null;
+  // [peserta-semi-akun-v1] peserta tambahan: riwayat paket pendaftar dititipkan /api/akun-peserta.
+  const titipan = Array.isArray(reg.paket_lama) ? (reg.paket_lama as any[]) : null;
   let studentId = reg.student_id || null;
   let dibuat = reg.created_at || null;
-  if (!studentId || !dibuat) {
+  if (!titipan && (!studentId || !dibuat)) {
     const { data } = await supabase.from("registrations").select("student_id, created_at").eq("id", reg.id).maybeSingle();
     studentId = studentId || (data as any)?.student_id || null;
     dibuat = dibuat || (data as any)?.created_at || null;
   }
-  if (!studentId || !dibuat) return null;
-  const { data: regs } = await supabase
+  if (!titipan && (!studentId || !dibuat)) return null;
+  const { data: regs } = titipan ? { data: titipan } : await supabase
     .from("registrations")
     .select("id, language, level, sessions_used, created_at, batch_id, test_prep_batch_id, is_trial, archived_at")
     .eq("student_id", studentId)
@@ -139,7 +141,7 @@ async function silabusLanjutan(
     const s = await loadSilabusLevel(r.language, r.level).catch(() => null);
     if (s?.code === dasar.code) awal += Math.max(0, Number(r.sessions_used) || 0);
   }
-  const { data: atur } = await supabase.from("registrations").select("silabus_mulai").eq("id", reg.id).maybeSingle();
+  const { data: atur } = titipan ? { data: reg } : await supabase.from("registrations").select("silabus_mulai").eq("id", reg.id).maybeSingle();
   const pilihan = Number((atur as any)?.silabus_mulai) || 0;
   if (pilihan > 0) awal = pilihan - 1;
   if (awal <= 0) return null;
