@@ -10,8 +10,9 @@
 // Isinya: hasil tes (level, skor, waktu) + tawaran mendaftar kelas.
 //
 // Tiap baris `placement_results` dikabari SEKALI: kolom `notified_at` diklaim
-// atomik (PATCH …&notified_at=is.null). Tes ulang oleh nomor/email yang sama
-// dalam JEDA_ULANG_JAM tidak dikabari lagi supaya siswa tak kebanjiran pesan.
+// atomik (PATCH …&notified_at=is.null). Tes ulang BAHASA YANG SAMA oleh
+// nomor/email yang sama dalam JEDA_ULANG_JAM tidak dikabari lagi supaya siswa tak
+// kebanjiran pesan. [placement-notif-per-bahasa-v1] Tes bahasa lain tetap dikabari.
 //
 // Best-effort: gagal kirim tak boleh menggagalkan penyimpanan hasil tes.
 // =============================================================================
@@ -252,9 +253,10 @@ export async function notifyPlacementResult(opts: {
       row.whatsapp ? `whatsapp.eq."${row.whatsapp}"` : null,
       email ? `email.eq."${email.replace(/"/g, "")}"` : null,
     ].filter(Boolean).join(",");
+    const bahasaSama = row.language ? `eq.${encodeURIComponent(row.language)}` : "is.null";
     const dup = await fetch(
       `${url}/rest/v1/placement_results?select=id&id=neq.${encodeURIComponent(id)}` +
-        `&notified_at=gte.${encodeURIComponent(sejak)}&or=(${encodeURIComponent(siapa)})&limit=1`,
+        `&language=${bahasaSama}&notified_at=gte.${encodeURIComponent(sejak)}&or=(${encodeURIComponent(siapa)})&limit=1`,
       { headers },
     );
     if (dup.ok && ((await dup.json().catch(() => [])) as unknown[]).length > 0) return;
