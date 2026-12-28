@@ -58,7 +58,7 @@ export default function PromoPaketLevel({
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 rounded-xl bg-slate-900 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-slate-800"
+          className="promo-paket-cta shrink-0 rounded-xl bg-slate-900 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-slate-800"
         >
           Tanya promo
         </a>

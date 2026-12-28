@@ -763,6 +763,11 @@ export default function StudentShell({
         .lms-dark .bg-\\[\\#1A9E9E\\].text-white,.lms-dark .bg-\\[\\#1FB3B3\\].text-white,.lms-dark .bg-\\[\\#2ABFBF\\].text-white,.lms-dark .bg-teal-400.text-white{background-color:#0f766e !important;}
         .lms-dark .hover\\:bg-\\[\\#147878\\].text-white:hover,.lms-dark .hover\\:bg-\\[\\#0F5A52\\].text-white:hover,.lms-dark .hover\\:bg-\\[\\#178888\\].text-white:hover,.lms-dark .hover\\:bg-\\[\\#158585\\].text-white:hover{background-color:#115e59 !important;}
         .lms-dark .from-\\[\\#1A9E9E\\].text-white,.lms-dark .from-\\[\\#1FB3B3\\].text-white,.lms-dark .from-\\[\\#2ABFBF\\].text-white{--tw-gradient-from:#0f766e !important;}
+        /* [promo-dark-kontras-v1] Kartu promo paket level (gradien amber pucat):
+           teksnya sudah diputihkan di atas, jadi gradiennya wajib ikut gelap. */
+        .lms-dark .from-amber-50.to-orange-50{--tw-gradient-from:#2a2110 !important;--tw-gradient-to:#1c1610 !important;}
+        .lms-dark .promo-paket-cta{background-color:#fbbf24 !important;color:#1c1610 !important;}
+        .lms-dark .promo-paket-cta:hover{background-color:#fcd34d !important;}
         /* Tombol netral "Belum siap": slate-400 nyaris seterang kartu putih → di
            gelap jadi abu pekat, tulisan putihnya tetap kebaca. */
         .lms-dark .bg-slate-400.text-white,.lms-dark .bg-gray-400.text-white{background-color:#2f3338 !important;}
