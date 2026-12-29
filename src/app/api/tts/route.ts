@@ -245,6 +245,9 @@ async function keCache(jalur: string, base64: string) {
     if (error && /bucket/i.test(error.message || "")) {
       await sb.storage.createBucket(BUCKET_TTS, { public: false }).catch(() => {});
       await sb.storage.from(BUCKET_TTS).upload(jalur, isi, opsi);
+    } else if (error) {
+      // [tts-cache-kata-v2] Jangan diam: cache yang tak pernah terisi = semua klik lambat.
+      console.warn("[tts] gagal simpan cache:", jalur, String(error.message || "").slice(0, 120));
     }
   } catch {
     /* diam */
@@ -349,7 +352,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
         ? (voicePersona ?? (namaVoiceGoogle(langBase) as string))
         : await resolveVoice(await getAccessToken());
 
-  // [tts-kata-lepas-v1] Kata lepas → kunci `<voice>~kata` + suara satu bahasa (lihat ttsVoice.ts).
+  // [tts-kata-lepas-v1] Kata lepas → kunci `<voice>-kata` + suara satu bahasa (lihat ttsVoice.ts).
   const kunciVoice = chirpLocale || gemini ? voiceKunciTts(langBase, text, voice) : voice; // gemini: [tts-gemini-kata-v1]
   const kataLepas = kunciVoice !== voice;
   // Sudah pernah disintesis? Balas dari simpanan — nol karakter ditagih.
@@ -399,7 +402,7 @@ async function sintesis(teksMentah: unknown, langMentah: unknown, suaraMentah?: 
           const h = await sintesis(teksMentah, langMentah, suaraMentah, aksenMentah, undefined, true);
           if (h.status === 200 && h.body.audioContent) audioContent = h.body.audioContent as string;
         }
-      } else audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.bahasa, gemini.locale, kataLepas);
+      } else audioContent = await sintesisGemini(gemini.model, geminiSpeaker as string, text, gemini.locale, kataLepas);
     } catch (e: any) {
       // [tts-turki-gemini-v1] Suara cadangan: diputar, tapi tak disimpan CDN/klien (`sementara`).
       if (localeChirp(langBase)) {

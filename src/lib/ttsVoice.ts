@@ -468,10 +468,13 @@ export function jalurCacheTts(voice: string, sha: string): string {
    kata lepas yang juga kata bahasa lain bisa "pindah bahasa". Kata tunggal
    (bahasa ber-spasi) karena itu disintesis dengan suara Google SATU bahasa
    (Neural2/Wavenet/Standard) di locale yang sama; kalimat tetap Chirp. Kunci
-   cache-nya diberi akhiran `~kata` supaya rekaman lama yang melenceng tak
+   cache-nya diberi akhiran `-kata` supaya rekaman lama yang melenceng tak
    terpakai lagi. 🔴 KEMBAR: ttsVoice.ts landing & dashboard + /api/tts. */
 const TANPA_SPASI_TTS = /[\u0E00-\u0EFF\u1000-\u109F\u1780-\u17FF\u3040-\u30FF\u3400-\u9FFF\uF900-\uFAFF]/u;
-export const SUFIKS_KATA_TTS = "~kata";
+/* [tts-cache-kata-v2] 29 Des 2026 (owner, dek Kazakh lambat): akhiran lama "~kata" DITOLAK
+   Supabase Storage (400 InvalidKey), jadi kata/frasa pendek SEMUA bahasa tak pernah tersimpan
+   di cache bersama dan selalu disintesis ulang. 🔴 Nama folder: hanya huruf/angka/-/_ . KEMBAR 2 repo. */
+export const SUFIKS_KATA_TTS = "-kata";
 /* [tts-frasa-pendek-v1] Laporan owner 24 Nov 2026 (dek Italia, Dialog "A tavola
    dalla signora Rossi"): "Dewi, hai fame?" dibaca Chirp it-IT dengan lafal
    Inggris — Whisper mendengarnya "Devi, hi fame!" (en), sedangkan 5 kalimat
@@ -501,16 +504,16 @@ export function pendekKeGoogleTts(kode: string | null | undefined, teksBersih: s
 export const personaPendekKeGoogle = (kode?: string | null) => /^(ko|ja|zh|vi|ms)$/.test(kodeDasar(kode));
 
 /** Nama "voice" untuk KUNCI cache (bukan untuk Google): suara bawaan Google +
- *  kata lepas → `<voice>~kata`. Persona/suara 2/Azure/eSpeak tak berubah. */
+ *  kata lepas → `<voice>-kata`. Persona/suara 2/Azure/eSpeak tak berubah. */
 export function voiceKunciTts(kode: string | null | undefined, teksBersih: string, voice: string): string {
   /* [tts-gemini-kata-v1] 15 Des 2026 (owner, Alfabet Turki di Meet): kata lepas "anne" dibaca
      Gemini sebagai nama Inggris "Anne" walau languageCode tr-TR. Kata/frasa pendek suara
-     Gemini bawaan → kunci `~kata` + prompt penutur asli (lihat ttsGemini.ts). */
+     Gemini bawaan → kunci `-kata` (lihat ttsGemini.ts). */
   /* [tts-gemini-kata-v2] 21 Des 2026 (owner, dek Turki A1.1 di Meet: "adam", "ev", "göz", "Japonca"
      berlafal Inggris): prompt penutur asli v1 IKUT DIBACAKAN Gemini (audio 20–40 dtk, diuji 21 Des
      pada flash-lite & flash) → ditolak pagar durasi → jalur polos tanpa konteks = lafal Inggris.
      Kata/frasa pendek bahasa Gemini yang punya locale Google (tr, sv) kini memakai suara Google
-     SATU bahasa (jalur [tts-kata-lepas-v1]); kunci = `<voice Google>~kata`. Kazakh tetap Gemini. */
+     SATU bahasa (jalur [tts-kata-lepas-v1]); kunci = `<voice Google>-kata`. Kazakh tetap Gemini. */
   if (penyediaTts(kode) === "gemini") {
     if (!pendekKeGoogleTts(kode, teksBersih)) return voice;
     const google = namaVoiceGoogle(kode);
@@ -525,7 +528,7 @@ export function voiceKunciTts(kode: string | null | undefined, teksBersih: strin
   /* [tts-persona-kata-v1] 21 Des 2026 (owner, dialog Finlandia di Meet: Juha "Ai, eno!" dieja
      "A-I-E-N-O"). Suara PERSONA Chirp (pria/remaja/…) pun mengeja frasa pendek huruf per huruf —
      diuji Whisper pada fi-FI-Chirp3-HD-Charon. Frasa ≤3 kata suara persona Chirp kini juga ke
-     suara Google SATU bahasa (gender sesuai persona); kunci `<voice persona>~kata`. */
+     suara Google SATU bahasa (gender sesuai persona); kunci `<voice persona>-kata`. */
   if (penyediaTts(kode) === "google" && /-Chirp3-HD-/.test(voice) && voice !== namaVoiceGoogle(kode) && kataLepasTts(teksBersih)) {
     return voice + SUFIKS_KATA_TTS;
   }
