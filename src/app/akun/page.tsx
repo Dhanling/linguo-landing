@@ -3458,6 +3458,11 @@ export default function AkunPage() {
     // [preview-student-v1] deteksi ?preview=<id> → mode POV siswa tanpa login
     if (typeof window !== "undefined") {
       const pid = new URLSearchParams(window.location.search).get("preview");
+      // [preview-ingat-tab-v1] halaman lain (Lingwords) memulihkan ?preview yang hilang dari sini
+      try {
+        if (pid) sessionStorage.setItem("linguo_preview_aktif", pid);
+        else sessionStorage.removeItem("linguo_preview_aktif");
+      } catch { /* abaikan */ }
       if (pid) { setPreviewId(pid); setAuthLoading(false); return; }
     }
     // [akun-oauth-error-surface-v1] Kalau provider OAuth balik dengan error, Supabase

@@ -46,6 +46,17 @@ export default function KosakataPage() {
       const user = data.session?.user;
       if (!alive) return;
       setUserId(user?.id || null);
+      /* [preview-ingat-tab-v1] Staf yang sedang "Lihat sebagai Siswa" tapi ?preview= hilang
+         dari URL: pulihkan dari tab ini. Datanya tetap dijaga cookie pratinjau di server. */
+      if (!user && !qs.get("preview")) {
+        let pid: string | null = null;
+        try { pid = sessionStorage.getItem("linguo_preview_aktif"); } catch { /* abaikan */ }
+        if (pid) {
+          qs.set("preview", pid);
+          window.history.replaceState(null, "", `/kosakata?${qs}`);
+          setPreviewId(pid);
+        }
+      }
       setSiap(true);
       if (!user) return;
       if (qs.get("preview") || !user.email) return;

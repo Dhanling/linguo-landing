@@ -845,7 +845,7 @@ function IssuedDetail({ ct, studentName, defaultName, onSaveName, lingwordsUserI
       </div>
       {showsSkills(kind) && slide === 0 && <SkillBlock ct={ct} accent={col.accent} />}
       {vocab && (
-        <a href="/kosakata" className="flex items-center gap-3 rounded-2xl bg-[#1A9E9E]/8 px-4 py-3 ring-1 ring-[#1A9E9E]/25 transition hover:bg-[#1A9E9E]/12">
+        <a href={`/kosakata${lingwordsPreviewId ? `?preview=${encodeURIComponent(lingwordsPreviewId)}` : ""}`} className="flex items-center gap-3 rounded-2xl bg-[#1A9E9E]/8 px-4 py-3 ring-1 ring-[#1A9E9E]/25 transition hover:bg-[#1A9E9E]/12">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1A9E9E] text-white"><Award className="h-[18px] w-[18px]" /></span>
           <span className="min-w-0">
             <b className="block text-[14px] text-[#12172B]">{t("Menguasai")} {vocab.n.toLocaleString("id-ID")} {t("kosakata")} {vocab.level}</b>
