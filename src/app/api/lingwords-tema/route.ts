@@ -19,6 +19,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { LW_POS_IDS, LW_THEME_IDS } from "@/lib/lingwordsTemaDaftar";
+import { previewStudentId } from "@/lib/previewSession";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -180,13 +181,18 @@ function admin() {
 
 export async function POST(req: NextRequest) {
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!token) return NextResponse.json({ error: "harus login" }, { status: 401 });
-  const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    global: { headers: { Authorization: `Bearer ${token}` } },
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { data: u, error: authErr } = await userClient.auth.getUser();
-  if (authErr || !u.user) return NextResponse.json({ error: "sesi tidak sah" }, { status: 401 });
+  // Pratinjau POV staf: cookie pratinjau yang sah menggantikan login siswa. Yang ditulis cuma
+  // cache bersama per kata, tak ada data siswa.
+  const staf = !token && !!(await previewStudentId(req));
+  if (!token && !staf) return NextResponse.json({ error: "harus login" }, { status: 401 });
+  if (token) {
+    const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      global: { headers: { Authorization: `Bearer ${token}` } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: u, error: authErr } = await userClient.auth.getUser();
+    if (authErr || !u.user) return NextResponse.json({ error: "sesi tidak sah" }, { status: 401 });
+  }
 
   const body = (await req.json().catch(() => ({}))) as { lang?: string; jenis?: string; words?: { word?: string; meaning?: string }[] };
   const jenis: Jenis = body.jenis === "kelas" ? "kelas" : "tema";

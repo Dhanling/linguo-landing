@@ -83,12 +83,13 @@ function buatCache<T extends string>(lsKey: string, ids: readonly T[], jenis: "t
     const janji = (async () => {
       const { data } = await supabase.auth.getSession();
       const token = data.session?.access_token;
-      if (!token) return;
+      // Pratinjau POV staf tak punya login siswa — rutenya memeriksa cookie pratinjau.
+      if (!token && !new URLSearchParams(window.location.search).has("preview")) return;
       for (let i = 0; i < kurang.length && i < 600; i += 120) {
         const chunk = kurang.slice(i, i + 120);
         const res = await fetch("/api/lingwords-tema", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
           body: JSON.stringify({ lang, jenis, words: chunk.map((w) => ({ word: w.word, meaning: (w.meaning || "").slice(0, 80) })) }),
         }).catch(() => null);
         if (!res || !res.ok) {

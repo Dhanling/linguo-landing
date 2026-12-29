@@ -135,7 +135,7 @@ export default function KosakataPage() {
 
   return (
     <StudentShell active="kosakata" onTabChange={goTab} previewStudentId={previewId}>
-      <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-5 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-5 sm:px-6 lg:pb-4 lg:pt-4">
         <div className="mb-4">
           <h1 className="flex items-center gap-2 text-xl font-bold text-gray-900 sm:text-2xl">
             <Layers className="h-6 w-6 text-[#1A9E9E]" /> Lingwords

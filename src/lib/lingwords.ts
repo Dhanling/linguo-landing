@@ -46,6 +46,8 @@ export interface LwWord {
   lastActive: number | null;
   /** [lingwords-kelas-v1] Keterangan asal, mis. "Sesi 5 · Kak Dhani" (kata dari kelas). */
   note?: string;
+  /** Bentuk pasangan dari slide "tunggal → jamak". */
+  bentuk?: string;
 }
 
 export const LW_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
@@ -412,10 +414,21 @@ export async function fetchActivity(days = 140): Promise<LwActivity[]> {
 
 // ── Gabung + statistik ──────────────────────────────────────────────────────
 
+/**
+ * [lingwords-bentuk-v1] Slide jamak menulis "masă → mese" sebagai satu istilah. Katanya
+ * "masă"; bentuk kedua disimpan terpisah supaya tak kembar dengan "masă" polos dan suara
+ * tak membaca tanda panah. Kata simpanan siswa dibiarkan apa adanya (kuncinya dipakai SRS).
+ */
+export function pisahBentuk(w: LwWord): LwWord {
+  if (w.source === "simpanan" || w.source === "ebook") return w;
+  const m = w.word.match(/^(.+?)\s*(?:→|->)\s*(.+)$/);
+  return m ? { ...w, word: m[1].trim(), bentuk: w.bentuk || m[2].trim() } : w;
+}
+
 /** Gabung kata kembar lintas sumber: status tertinggi menang, waktu paling awal dipakai. */
 export function mergeWords(...lists: LwWord[][]): LwWord[] {
   const map = new Map<string, LwWord>();
-  lists.flat().forEach((w) => {
+  lists.flat().map(pisahBentuk).forEach((w) => {
     const k = keyOf(w.lang, w.word);
     const prev = map.get(k);
     if (!prev) {
@@ -431,6 +444,7 @@ export function mergeWords(...lists: LwWord[][]): LwWord[] {
       source: prev.source === "simpanan" || w.source !== "simpanan" ? prev.source : w.source,
       stage: STAGE_RANK[w.stage] > STAGE_RANK[prev.stage] ? w.stage : prev.stage,
       note: prev.note || w.note,
+      bentuk: prev.bentuk || w.bentuk,
       firstSeen: Math.min(prev.firstSeen, w.firstSeen),
       masteredAt: minNum(prev.masteredAt, w.masteredAt),
       lastActive: maxNum(prev.lastActive, w.lastActive),
@@ -654,7 +668,7 @@ export function fetchKelasWords(userId: string | null | undefined, previewId: st
       hasil = j.words || [];
       if (!j.lanjut) break;
     }
-    return hasil.map((w): LwWord => ({
+    return hasil.map((w): LwWord => pisahBentuk({
       lang: w.lang, word: w.word, meaning: w.meaning || "", translit: w.translit, source: "kelas", stage: "dikenal",
       firstSeen: new Date(w.at).getTime() || Date.now(), masteredAt: null, lastActive: null, note: w.note || undefined,
     }));
