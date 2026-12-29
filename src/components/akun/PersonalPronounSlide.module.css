@@ -23,9 +23,8 @@
 .card[data-tone='coral'] { --soft: #ffd1c9; --ink: #b5231c; }
 .card[data-tone='amber'] { --soft: #ffedbc; --ink: #945f07; }
 .card[data-tone='purple'] { --soft: #e5d5ff; --ink: #6530b0; }
-.identity { width: 4.5cqw; min-height: 8cqh; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .6cqh; border-radius: 1.1cqw; background: var(--soft); color: var(--ink); }
-.identity svg { width: 2.7cqw; height: 2.7cqw; stroke-width: 1.6; }
-.identity span { font-size: .8cqw; font-weight: 800; }
+.identity { width: 4.5cqw; height: 4.5cqw; flex-shrink: 0; display: grid; place-items: center; line-height: 0; border-radius: 1.1cqw; background: var(--soft); color: var(--ink); }
+.identity svg { display: block; width: 2.7cqw; height: 2.7cqw; stroke-width: 1.6; }
 .word { flex: 1; min-width: 0; padding-right: .5cqw; }
 .role { color: var(--ink); font-size: .85cqw; font-weight: 750; line-height: 1.2; }
 .arabic { width: fit-content; font-size: 2.1cqw; font-weight: 800; line-height: 1.45; color: #101436; unicode-bidi: isolate; }

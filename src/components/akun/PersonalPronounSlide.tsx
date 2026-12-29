@@ -52,7 +52,7 @@ export default function PersonalPronounSlide({ slide, theme, lang, renderSpeech 
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${tabs.indexOf(active)}`} tabIndex={0} className={styles.content}>
         <ul key={`${active.id}:${safePage}`} className={styles.grid} style={{ '--rows': Math.ceil(visible.length / 2) } as CSSProperties}>
           {visible.map(({ item, index }) => <li key={index} className={styles.card} data-tone={active.tone}>
-            <div className={styles.identity} aria-hidden="true"><UsersRound /><span>{active.person}</span></div>
+            <div className={styles.identity} aria-hidden="true"><UsersRound /></div>
             <div className={styles.word}>
               <div className={styles.role}>{active.label}</div>
               <div className={styles.arabic} dir="auto" style={{ fontSize: `${Math.max(1.15, Math.min(2.1, 22 / Math.max(1, item.term.length)))}cqw` }}>{renderSpeech(item.term, item.translit)}</div>
