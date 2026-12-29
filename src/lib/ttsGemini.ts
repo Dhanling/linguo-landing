@@ -7,6 +7,8 @@ import type { SiapaKids } from "@/lib/ttsVoice";
 
 const KBPS = 64;
 const RATE_BAWAAN = 24000;
+const MODEL_UTAMA = "gemini-3.8-flash-lite-tts";
+const MODEL_CADANGAN = "gemini-3.8-flash-tts";
 
 /** PCM mono 16-bit dari balasan Gemini; header WAV (kalau ada) dibuang. */
 export function keluarkanPcm(buf: Buffer, mime: string): { pcm: Int16Array; rate: number } {
@@ -127,6 +129,9 @@ async function pcmGemini(model: string, speaker: string, teks: string, locale?: 
   });
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
+    // [tts-gemini-kuota-v1] Kuota harian Flash-Lite TTS (10.000 permintaan) habis → Flash TTS: speaker sama,
+    // kuota per model terpisah. Tanpa ini bahasa tanpa suara Google (kk, fa, ka, ga, sq, …) bisu (29 Des 2026).
+    if (res.status === 429 && model === MODEL_UTAMA) return pcmGemini(MODEL_CADANGAN, speaker, teks, locale);
     throw new Error(`gemini ${res.status}: ${detail.slice(0, 300)}`);
   }
   const j = await res.json();
