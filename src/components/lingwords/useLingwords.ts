@@ -5,7 +5,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { getSavedWords, onSavedWordsChanged, type SavedWord } from '@/lib/immersionLearn';
-import { langsOf, loadLingwords, loadPreviewLingwords, type LwActivity, type LwWord, type RegLike } from '@/lib/lingwords';
+import { fetchKelasWords, langsOf, loadLingwords, loadPreviewLingwords, mergeWords, syncKelasWords, type LwActivity, type LwWord, type RegLike } from '@/lib/lingwords';
 import { primePos, primeThemes } from '@/lib/lingwordsTema';
 
 // Hasil terakhir ditahan di memori modul → balik ke Beranda tak bikin kartu kedip.
@@ -36,8 +36,15 @@ export function useLingwords(
         ? await loadPreviewLingwords(preview).then((r) => { primeThemes(r.themes); primePos(r.pos); return r; })
         : await loadLingwords(userId, saved, opts);
       if (!alive) return;
-      memo.set(key, res);
-      setData(res);
+      // Muat ulang (kata lain disimpan): jangan sampai kata kelas yang sudah tampil hilang sekejap.
+      if (!memo.has(key)) { memo.set(key, res); setData(res); }
+      // [lingwords-kelas-otomatis-v1] Kosakata dari kelas menyusul.
+      const kelas = await fetchKelasWords(preview ? null : userId, preview);
+      if (!preview && userId && opts.sync !== false && kelas.length) void syncKelasWords(userId, kelas, res.words).catch(() => {});
+      if (!alive) return;
+      const lengkap = { ...res, words: mergeWords(kelas, res.words) };
+      memo.set(key, lengkap);
+      setData(lengkap);
     }, data ? 600 : 0); // perubahan beruntun (review flashcard) digabung
     return () => { alive = false; clearTimeout(h); };
     // eslint-disable-next-line react-hooks/exhaustive-deps

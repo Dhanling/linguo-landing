@@ -19,15 +19,20 @@ export const LW_COLORS = {
 };
 
 /** Cincin dua lapis: dikuasai (penuh) + dilatih (pudar) terhadap target. */
-export function LwRing({ stats, size = 132, stroke = 12 }: { stats: LwStats; size?: number; stroke?: number }) {
+export function LwRing({ stats, size = 132, stroke = 12, dipelajari }: {
+  stats: LwStats; size?: number; stroke?: number;
+  /** Kalau diisi, persen & busur pudar menghitung semua kata yang sudah dipelajari, bukan hanya yang dikuasai. */
+  dipelajari?: number;
+}) {
+  const pct = dipelajari == null ? stats.pct : Math.min(100, Math.round((dipelajari / stats.target) * 100));
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const m = Math.min(1, stats.mastered / stats.target);
-  const l = Math.min(1, (stats.mastered + stats.counts.dilatih) / stats.target);
+  const l = Math.min(1, (dipelajari ?? stats.mastered + stats.counts.dilatih) / stats.target);
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img"
-        aria-label={`${stats.pct}% target ${stats.level}`}>
+        aria-label={`${pct}% target ${stats.level}`}>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={LW_COLORS.track} strokeWidth={stroke} />
         {l > 0 && (
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={LW_COLORS.dilatih} strokeOpacity={0.45} strokeWidth={stroke}
@@ -41,7 +46,7 @@ export function LwRing({ stats, size = 132, stroke = 12 }: { stats: LwStats; siz
         )}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-extrabold leading-none text-[#12172B]" style={{ fontSize: size * 0.22 }}>{stats.pct}%</span>
+        <span className="font-extrabold leading-none text-[#12172B]" style={{ fontSize: size * 0.22 }}>{pct}%</span>
         <span className="mt-1 text-[11px] font-semibold text-gray-500">target {stats.level}</span>
       </div>
     </div>

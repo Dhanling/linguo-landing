@@ -430,6 +430,7 @@ export function mergeWords(...lists: LwWord[][]): LwWord[] {
       translit: prev.translit || w.translit,
       source: prev.source === "simpanan" || w.source !== "simpanan" ? prev.source : w.source,
       stage: STAGE_RANK[w.stage] > STAGE_RANK[prev.stage] ? w.stage : prev.stage,
+      note: prev.note || w.note,
       firstSeen: Math.min(prev.firstSeen, w.firstSeen),
       masteredAt: minNum(prev.masteredAt, w.masteredAt),
       lastActive: maxNum(prev.lastActive, w.lastActive),
@@ -622,6 +623,52 @@ export function etaText(s: LwStats): { pace: string | null; suggest: string | nu
     pace: s.etaDays != null ? `${rate} kata/hari → ${etaLabel(s.etaDays)}` : null,
     suggest: `latih 5 kata/hari → selesai ${etaLabel(suggestDays)}`,
   };
+}
+
+const kelasCache = new Map<string, Promise<LwWord[]>>();
+
+/**
+ * [lingwords-kelas-otomatis-v1] Kosakata yang diajarkan di Linguo Meet (sematan, jawaban,
+ * kuis live, slide yang tayang > 5 menit) — dirakit server, /api/lingwords-kelas. Bisa makan
+ * belasan detik saat pertama kali, jadi dimuat MENYUSUL, bukan menahan kartu.
+ */
+export function fetchKelasWords(userId: string | null | undefined, previewId: string | null): Promise<LwWord[]> {
+  const key = previewId ? `preview:${previewId}` : userId || "";
+  if (!key) return Promise.resolve([]);
+  const hit = kelasCache.get(key);
+  if (hit) return hit;
+  const p = (async () => {
+    const headers: Record<string, string> = {};
+    if (!previewId) {
+      const token = (await supabase.auth.getSession()).data.session?.access_token;
+      if (!token) throw new Error("belum login");
+      headers.Authorization = `Bearer ${token}`;
+    }
+    type Baris = { lang: string; word: string; meaning: string; translit?: string; note?: string; at: string };
+    let hasil: Baris[] = [];
+    // `lanjut` = kalimat lama masih banyak yang belum diolah; tiap panggilan menyicil.
+    for (let i = 0; i < 6; i++) {
+      const res = await fetch(`/api/lingwords-kelas${previewId ? `?student=${encodeURIComponent(previewId)}` : ""}`, { headers, cache: "no-store" });
+      if (!res.ok) { if (hasil.length) break; throw new Error(String(res.status)); }
+      const j = (await res.json()) as { words?: Baris[]; lanjut?: boolean };
+      hasil = j.words || [];
+      if (!j.lanjut) break;
+    }
+    return hasil.map((w): LwWord => ({
+      lang: w.lang, word: w.word, meaning: w.meaning || "", translit: w.translit, source: "kelas", stage: "dikenal",
+      firstSeen: new Date(w.at).getTime() || Date.now(), masteredAt: null, lastActive: null, note: w.note || undefined,
+    }));
+  })();
+  kelasCache.set(key, p);
+  // Gagal → boleh dicoba lagi saat Lingwords dibuka ulang.
+  p.catch(() => kelasCache.delete(key));
+  return p.catch(() => []);
+}
+
+/** Kata kelas yang belum ada di dompet → student_words (dipakai portal pengajar & perangkat lain). */
+export function syncKelasWords(userId: string, kelas: LwWord[], ada: LwWord[]): Promise<void> {
+  const punya = new Set(ada.map((w) => keyOf(w.lang, w.word)));
+  return syncSavedWords(userId, kelas.filter((w) => !punya.has(keyOf(w.lang, w.word))));
 }
 
 /** Muat semua sumber sekaligus (+ sinkron kata lokal ke server di latar). */

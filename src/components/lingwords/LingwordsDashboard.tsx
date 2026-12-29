@@ -195,7 +195,7 @@ export default function LingwordsDashboard({
               <Play className="h-3.5 w-3.5" /> {t('Latih')} {kelasWords.length} {t('kata')}
             </button>
           </div>
-          <p className="mb-3 mt-0.5 text-[12.5px] text-gray-500">{t('Kosakata yang ditambahkan pengajarmu sesudah kelas.')}</p>
+          <p className="mb-3 mt-0.5 text-[12.5px] text-gray-500">{t('Dari slide, kalimat sematan, dan kuis yang dibahas pengajarmu di kelas.')}</p>
           <div className="space-y-2.5">
             {kelasGrup.map(([note, ws]) => (
               <div key={note || '-'}>

@@ -100,6 +100,7 @@ export default function LingwordsCard({
 
   const total = stats.mastered + stats.counts.dilatih + stats.counts.dikenal;
   const eta = etaText(stats);
+  const baruPekanIni = langWords.filter((w) => w.firstSeen >= Date.now() - 7 * 86_400_000).length;
 
   return (
     <>
@@ -159,13 +160,15 @@ export default function LingwordsCard({
         </div>
       ) : (
         <div className="mt-4 grid items-center gap-5 @lg:grid-cols-[auto_minmax(0,1fr)] @3xl:grid-cols-[auto_minmax(0,1.15fr)_minmax(0,1fr)] @3xl:gap-7">
-          <div className="flex justify-center"><LwRing stats={stats} size={128} stroke={13} /></div>
+          <div className="flex justify-center"><LwRing stats={stats} size={128} stroke={13} dipelajari={total} /></div>
 
           <div className="min-w-0">
             <p className="flex items-baseline gap-2 leading-none">
-              <span className="text-[34px] font-extrabold tracking-tight text-[#12172B]">{fmt(stats.mastered)}</span>
-              <span className="text-[14.5px] font-semibold text-gray-500">/ {fmt(stats.target)} {t('kata dikuasai')}</span>
+              <span className="text-[34px] font-extrabold tracking-tight text-[#12172B]">{fmt(total)}</span>
+              <span className="text-[14.5px] font-semibold text-gray-500">/ {fmt(stats.target)} {t('kata dipelajari')}</span>
             </p>
+            {/* [lingwords-dipelajari-v1] Angka besar = semua kata yang sudah ditemui; "dikuasai" butuh latihan berulang. */}
+            <p className="mt-1.5 text-[12.5px] font-semibold text-gray-500">{fmt(stats.mastered)} {t('sudah dikuasai')}</p>
             <div className="mt-3.5" title={t('Warna pekat = dikuasai, pudar = masih dilatih/dikenal')}><LwPosBar stats={stats} rows={rows} /></div>
             <div className="mt-2.5"><LwPosLegend stats={stats} rows={rows} t={t} /></div>
             <p className="mt-3.5 flex items-start gap-2 rounded-2xl bg-[#1A9E9E]/8 px-3.5 py-2.5 text-[12.5px] font-semibold text-[#0F5A52]">
@@ -173,7 +176,7 @@ export default function LingwordsCard({
                 <>
                   <Lightbulb className="mt-[1px] h-4 w-4 shrink-0" />
                   <span>
-                    {t('Kurang')} <b>{fmt(stats.remaining)} {t('kata')}</b> {t('ke target')} {stats.level}
+                    {t('Kurang')} <b>{fmt(stats.remaining)} {t('kata dikuasai')}</b> {t('ke target')} {stats.level}
                     {eta.pace && <> · {t('tempo kamu')} {eta.pace}</>}
                     {eta.suggest && <> · <b>{eta.suggest}</b></>}
                   </span>
@@ -196,7 +199,7 @@ export default function LingwordsCard({
                 {t('Target')}: {stats.level} <span className="text-gray-400">·</span>
                 <span className="text-amber-600">{fmt(stats.target)} {t('kata')}</span>
               </span>
-              <span className="text-[11.5px] font-bold text-[#16796E]">+{stats.weekGain} {t('dikuasai pekan ini')}</span>
+              <span className="text-[11.5px] font-bold text-[#16796E]">+{fmt(baruPekanIni)} {t('kata baru pekan ini')}</span>
             </div>
             <LwActivityBars heat={stats.heat} period={period} t={t} selected={pick?.i ?? null}
               onPick={(b, i) => setPick((cur) => (cur?.i === i ? null : { i, b }))} />

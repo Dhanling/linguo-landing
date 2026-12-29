@@ -1854,6 +1854,8 @@ const EN: Record<string, string> = {
   "ke target": "to the",
   "tercapai — lanjut ke level berikutnya!": "goal reached — on to the next level!",
   "dikuasai pekan ini": "mastered this week",
+  "kata baru pekan ini": "new words this week",
+  "Dari slide, kalimat sematan, dan kuis yang dibahas pengajarmu di kelas.": "From the slides, pinned sentences and quizzes your teacher covered in class.",
   "Aktivitas kata": "Word activity",
   // [lingwords-kelas-kata-v1] Bar kelas kata kartu Lingwords.
   "Kata benda": "Nouns",
