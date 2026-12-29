@@ -22,7 +22,7 @@ import crypto from "node:crypto";
 import { readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { AZURE_FORMAT, AZURE_VOICES } from "@/lib/ttsVoice";
+import { AZURE_FORMAT, AZURE_VOICES, GEMINI_VOICES } from "@/lib/ttsVoice";
 import { ambilCacheAudio, kunciAi, simpanCacheAudio } from "@/lib/aiCache"; // [ai-cache-bersama-v1]
 
 export const runtime = "nodejs";
@@ -301,12 +301,29 @@ export async function POST(req: NextRequest) {
         } catch (e: any) {
           console.error("blog-tts: azure gagal:", e?.message || e);
         }
-      } else {
+      } else if (!GEMINI_VOICES[lang]) {
         // Jangan jatuh ke Gemini/suara browser yang bunyinya bahasa lain — kabarkan apa adanya.
         return jsonCors(
           { error: "suara belum tersedia", detail: `Bahasa "${lang}" butuh Azure Speech (AZURE_SPEECH_KEY + AZURE_SPEECH_REGION belum dipasang di server).`, lang },
           { status: 503 },
         );
+      }
+    }
+
+    // 1b') [blog-tts-gemini-bahasa-v1] Bug a81cdfb8 (Intan, 29 Des 2026): kunci Azure prod 401 →
+    //      Persia/Laos/Khmer/… jatuh ke Gemini 2.5 lama TANPA kode bahasa → "no audio" → editor
+    //      blog bilang "Suara Persia sedang tidak tersedia". Pakai jalur yang sama dengan /api/tts:
+    //      GEMINI_VOICES (gemini-3.8-flash-lite-tts + languageCode), balasan mp3.
+    const gm = GEMINI_VOICES[lang];
+    if (gm) {
+      try {
+        const { sintesisGemini } = await import("@/lib/ttsGemini");
+        const speaker = CHIRP_SPEAKERS.has(voice) ? voice : gm.speaker;
+        const audioContent = await sintesisGemini(gm.model, speaker, text, gm.locale, text.length <= 20);
+        const out = { audioContent, mimeType: "audio/mpeg" };
+        return jsonCors(simpan(out), { headers: { ...cacheHeaders, "x-tts-provider": "gemini-bahasa" } });
+      } catch (e: any) {
+        console.error("blog-tts: gemini bahasa gagal:", e?.message || e);
       }
     }
 
