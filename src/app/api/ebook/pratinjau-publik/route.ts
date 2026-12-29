@@ -82,6 +82,9 @@ export async function GET(req: NextRequest) {
         "Content-Disposition": `inline; filename="${slug}-unit1.pdf"`,
         // Gratis & sama untuk semua orang → boleh nginap di CDN sehari.
         "Cache-Control": "public, max-age=3600, s-maxage=86400",
+        // [ebook-pricelist-isi-v1] Dibaca juga dari dashboard admin (halaman "Contoh
+        // isi" di PDF pricelist). Berkasnya publik & tanpa kredensial, jadi "*" aman.
+        "Access-Control-Allow-Origin": "*",
         ...(halaman ? { "X-Halaman": String(halaman) } : {}),
       },
     });
