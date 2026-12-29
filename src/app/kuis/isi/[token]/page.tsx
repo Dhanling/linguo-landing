@@ -52,7 +52,7 @@ import {
   type GradeResult, type QuizAnalysis,
 } from "@/lib/quizPublic";
 import { toLangCode } from "@/lib/quiz/language";
-import { pisahStimulus } from "@/lib/quiz/stimulus";
+import { pisahStimulus, rapikanSoal } from "@/lib/quiz/stimulus";
 import { ambilVisual, IeltsVisual } from "@/components/kuis/IeltsVisual";
 import { bisaTts, teksUntukTts, ucapkan, hentikanTts } from "@/lib/quizTts";
 import ImeTextarea from "@/components/kuis/ImeTextarea";
@@ -771,7 +771,7 @@ export default function QuizTakePage() {
                 </div>
               )}
               <div className="flex items-start gap-2">
-                <p className="min-w-0 flex-1 whitespace-pre-line text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">{curStim.soal}</p>
+                <p className="min-w-0 flex-1 whitespace-pre-line text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">{rapikanSoal(curStim.soal)}</p>
                 {/* Reading & listening menguji membaca/menyimak — tombol dengar di
                     soalnya akan mengubah keterampilan yang diuji. */}
                 {cur.type !== "reading" && cur.type !== "listening" && (
@@ -779,7 +779,7 @@ export default function QuizTakePage() {
                 )}
               </div>
               {showTranslit && cur.prompt_translit && (
-                <p className="mt-1.5 text-base font-medium italic text-slate-500">{cur.prompt_translit}</p>
+                <p className="mt-1.5 whitespace-pre-line text-base font-medium italic text-slate-500">{rapikanSoal(cur.prompt_translit)}</p>
               )}
               </div>
 

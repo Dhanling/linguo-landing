@@ -35,7 +35,7 @@ import type {
   PublicQuiz, PublicQuizQuestion, GradeResult, QuizAnalysis, EssayResponse,
 } from "@/lib/quizPublic";
 import { emailQuizResult, isChoiceQuestion, skillLabel, type IeltsBands, type IeltsSkillBand } from "@/lib/quizPublic";
-import { judulStimulus, pisahStimulus } from "@/lib/quiz/stimulus";
+import { judulStimulus, pisahStimulus, rapikanSoal } from "@/lib/quiz/stimulus";
 
 const BRAND = "#1A9E9E";
 const BRAND_DEEP = "#0F766E";
@@ -962,12 +962,12 @@ function KartuSoal({
             return (
               <span className="mt-1 block whitespace-pre-line text-[13.5px] font-semibold leading-snug text-slate-800">
                 {stimulus && <span className="mr-1 text-[11px] font-bold uppercase text-slate-400">{judulStimulus(stimulus)} ·</span>}
-                {soal}
+                {rapikanSoal(soal)}
               </span>
             );
           })()}
           {showTranslit && q.prompt_translit
-            ? <span className="mt-0.5 block text-[11.5px] italic text-slate-400">{q.prompt_translit}</span>
+            ? <span className="mt-0.5 block whitespace-pre-line text-[11.5px] italic text-slate-400">{rapikanSoal(q.prompt_translit)}</span>
             : null}
         </span>
         <ChevronDown
