@@ -15,12 +15,14 @@ import { LEVEL_VOCAB_TARGET } from '@/lib/vocabProgress';
 import { langLabel } from '@/lib/quiz/language';
 import { LwHeatmap, LwLegend, LwProgressChart, LwRing, LwStackBar, LW_COLORS } from './LwCharts';
 import { useLangPick, useLingwords } from './useLingwords';
+import LwDaftarKata from './LwDaftarKata';
 import LwThemeMap, { type LwThemePractice } from './LwThemeMap';
 
 const card = 'rounded-3xl bg-white p-4 ring-1 ring-slate-200/70 sm:p-5';
 const fmt = (n: number) => n.toLocaleString('id-ID');
 
 export default function LingwordsDashboard({
+  siap = true,
   userId,
   regs,
   previewMode = false,
@@ -28,6 +30,8 @@ export default function LingwordsDashboard({
   onPractice,
   onPracticeTheme,
 }: {
+  /** false = sesi login masih diperiksa (jangan dulu bilang kosong). */
+  siap?: boolean;
   previewStudentId?: string | null;
   userId?: string | null;
   regs: RegLike[];
@@ -36,7 +40,7 @@ export default function LingwordsDashboard({
   onPracticeTheme?: (lang: string, p: LwThemePractice) => void;
 }) {
   const t = useT();
-  const { loading, words, activity, langs, server, regs: effRegs } = useLingwords(previewMode ? null : userId, regs, {
+  const { loading, words, activity, langs, server, gagal, regs: effRegs } = useLingwords(previewMode ? null : userId, regs, {
     sync: !previewMode,
     previewStudentId: previewMode ? previewStudentId : null,
   });
@@ -59,10 +63,32 @@ export default function LingwordsDashboard({
     return Array.from(m.entries()).slice(0, 4);
   }, [kelasWords]);
 
-  if (loading) {
+  if (!siap || loading) {
     return (
       <div className="space-y-4">
         {[220, 120, 260].map((h) => <div key={h} className="animate-pulse rounded-3xl bg-white ring-1 ring-slate-200/70" style={{ height: h }} />)}
+      </div>
+    );
+  }
+
+  // [lingwords-kosong-palsu-v1] Gagal / belum login ≠ kosong.
+  if (gagal || (!previewMode && !userId && !words.length)) {
+    const [judul, isi] = gagal === 'sesi'
+      ? ['Sesi pratinjau sudah berakhir', 'Buka lagi "Lihat sebagai Siswa" dari dashboard admin, lalu masuk ke Lingwords dari sana.']
+      : gagal
+        ? ['Kosakata gagal dimuat', 'Koneksi atau server sedang tersendat. Coba muat ulang.']
+        : ['Masuk dulu untuk melihat kosakatamu', 'Kosakata yang sudah dipelajari tersimpan di akun siswa.'];
+    return (
+      <div className={`${card} text-center`}>
+        <Layers className="mx-auto h-9 w-9 text-[#1A9E9E]" />
+        <h2 className="mt-3 text-lg font-extrabold text-[#12172B]">{t(judul)}</h2>
+        <p className="mx-auto mt-1 max-w-md text-[13.5px] text-gray-500">{t(isi)}</p>
+        {gagal !== 'sesi' && (
+          <button type="button" onClick={() => { if (gagal) window.location.reload(); else window.location.href = '/akun'; }}
+            className="mt-4 inline-flex rounded-xl bg-[#1A9E9E] px-4 py-2.5 text-[13px] font-bold text-white hover:bg-[#16796E]">
+            {t(gagal ? 'Muat ulang' : 'Masuk')}
+          </button>
+        )}
       </div>
     );
   }
@@ -83,6 +109,7 @@ export default function LingwordsDashboard({
   }
 
   const eta = etaText(stats);
+  const dipelajari = stats.mastered + stats.counts.dilatih + stats.counts.dikenal;
   const perDay30 = Math.ceil(stats.remaining / 30);
   const gainDelta = stats.prevWeekGain > 0 ? Math.round(((stats.weekGain - stats.prevWeekGain) / stats.prevWeekGain) * 100) : null;
   const nextMs = stats.milestones.find((m) => !m.reached);
@@ -114,11 +141,12 @@ export default function LingwordsDashboard({
       {/* Hero: cincin + status + perkiraan */}
       <section className={card}>
         <div className="flex flex-wrap items-center gap-6">
-          <LwRing stats={stats} size={164} stroke={14} />
+          <LwRing stats={stats} size={164} stroke={14} dipelajari={dipelajari} />
           <div className="min-w-[240px] flex-1">
             <p className="text-[26px] font-extrabold leading-none text-[#12172B]">
-              {fmt(stats.mastered)} <span className="text-[15px] font-semibold text-gray-400">/ {fmt(stats.target)} {t('kata dikuasai')}</span>
+              {fmt(dipelajari)} <span className="text-[15px] font-semibold text-gray-400">/ {fmt(stats.target)} {t('kata dipelajari')}</span>
             </p>
+            <p className="mt-1.5 text-[13px] font-bold text-gray-500">{fmt(stats.mastered)} {t('sudah dikuasai')}</p>
             <p className="mt-1 text-[12.5px] font-medium text-gray-500">
               {t('Target kosakata level')} {stats.level}{!stats.levelKnown && ` (${t('perkiraan — level kelas belum tercatat')})`}
             </p>
@@ -134,7 +162,7 @@ export default function LingwordsDashboard({
                 <div className="flex items-start gap-2 rounded-2xl bg-[#1A9E9E]/8 px-3 py-2.5 text-[12.5px] font-semibold text-[#0F5A52]">
                   <Clock className="mt-[1px] h-4 w-4 shrink-0" />
                   <span>
-                    {t('Kurang')} <b>{fmt(stats.remaining)} {t('kata')}</b>
+                    {t('Kurang')} <b>{fmt(stats.remaining)} {t('kata dikuasai')}</b>
                     {eta.pace && <> · {t('tempo kamu sekarang')} {eta.pace}</>}
                     {eta.suggest && <> · <b>{eta.suggest}</b></>}
                   </span>
@@ -150,6 +178,8 @@ export default function LingwordsDashboard({
           </div>
         </div>
       </section>
+
+      <LwDaftarKata key={stats.lang} words={langWords} lang={stats.lang} className={card} t={t} />
 
       {/* Tangga level */}
       <section className={card}>

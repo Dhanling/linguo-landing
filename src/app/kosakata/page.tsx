@@ -27,6 +27,7 @@ export default function KosakataPage() {
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [regs, setRegs] = useState<RegLike[]>([]);
+  const [siap, setSiap] = useState(false); // sesi login/pratinjau sudah dipastikan
 
   useEffect(() => {
     const qs = new URLSearchParams(window.location.search);
@@ -37,13 +38,16 @@ export default function KosakataPage() {
       setDeckLang(l);
     }
     setUserId(peekSessionUser()?.id || null);
+    if (qs.get("preview")) setSiap(true);
 
     let alive = true;
     (async () => {
       const { data } = await supabase.auth.getSession();
       const user = data.session?.user;
-      if (!alive || !user) return;
-      setUserId(user.id);
+      if (!alive) return;
+      setUserId(user?.id || null);
+      setSiap(true);
+      if (!user) return;
       if (qs.get("preview") || !user.email) return;
       // Level kelas → target kosakata per bahasa. Gagal = target jatuh ke A1, tetap jalan.
       const { data: st } = await supabase.from("students").select("id").eq("email", user.email);
@@ -130,6 +134,7 @@ export default function KosakataPage() {
           </p>
         </div>
         <LingwordsDashboard
+          siap={siap}
           userId={userId}
           regs={regs}
           previewMode={!!previewId}

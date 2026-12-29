@@ -5,11 +5,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { getSavedWords, onSavedWordsChanged, type SavedWord } from '@/lib/immersionLearn';
-import { fetchKelasWords, langsOf, loadLingwords, loadPreviewLingwords, mergeWords, syncKelasWords, type LwActivity, type LwWord, type RegLike } from '@/lib/lingwords';
+import { fetchKelasWords, langsOf, loadLingwords, loadPreviewLingwords, mergeWords, syncKelasWords, type LwActivity, type LwGagal, type LwWord, type RegLike } from '@/lib/lingwords';
 import { primePos, primeThemes } from '@/lib/lingwordsTema';
 
 // Hasil terakhir ditahan di memori modul → balik ke Beranda tak bikin kartu kedip.
-const memo = new Map<string, { words: LwWord[]; activity: LwActivity[]; server: boolean; regs?: RegLike[] }>();
+type Isi = { words: LwWord[]; activity: LwActivity[]; server: boolean; regs?: RegLike[]; gagal?: LwGagal };
+const memo = new Map<string, Isi>();
 
 export function useLingwords(
   userId: string | null | undefined,
@@ -20,7 +21,11 @@ export function useLingwords(
   const preview = opts.previewStudentId || null;
   const key = preview ? `preview:${preview}` : userId || '';
   const [saved, setSaved] = useState<SavedWord[] | null>(null);
-  const [data, setData] = useState(memo.get(key) || null);
+  /* [lingwords-kosong-palsu-v1] Data ditandai pemiliknya: hasil "belum login" tak boleh tampil
+     sebagai "Lingwords masih kosong" selagi data siswanya masih dimuat. */
+  const [hasil, setHasil] = useState<{ key: string; isi: Isi } | null>(null);
+  const data = hasil?.key === key ? hasil.isi : memo.get(key) || null;
+  const setData = (isi: Isi) => setHasil({ key, isi });
 
   useEffect(() => {
     const refresh = () => setSaved(getSavedWords());
@@ -32,10 +37,11 @@ export function useLingwords(
     if (!saved) return;
     let alive = true;
     const h = setTimeout(async () => {
-      const res = preview
+      const res: Isi = preview
         ? await loadPreviewLingwords(preview).then((r) => { primeThemes(r.themes); primePos(r.pos); return r; })
         : await loadLingwords(userId, saved, opts);
       if (!alive) return;
+      if (res.gagal) { setData(res); return; } // tak disimpan → dicoba lagi saat dibuka ulang
       // Muat ulang (kata lain disimpan): jangan sampai kata kelas yang sudah tampil hilang sekejap.
       if (!memo.has(key)) { memo.set(key, res); setData(res); }
       // [lingwords-kelas-otomatis-v1] Kosakata dari kelas menyusul.
@@ -55,7 +61,7 @@ export function useLingwords(
   const regKey = effRegs.map((r) => `${r.language}|${r.level}`).join(',');
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const langs = useMemo(() => (data ? langsOf(data.words, effRegs) : []), [data, regKey]);
-  return { loading: !data, words: data?.words || [], activity: data?.activity || [], server: !!data?.server, langs, regs: effRegs };
+  return { loading: !data, words: data?.words || [], activity: data?.activity || [], server: !!data?.server, gagal: data?.gagal || null, langs, regs: effRegs };
 }
 
 const LANG_PICK_KEY = 'linguo:lingwords:lang:v1';

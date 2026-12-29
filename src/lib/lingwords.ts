@@ -690,6 +690,9 @@ export async function loadLingwords(
   return { words: mergeWords(local, materi, lingnote, server), activity, server: !serverMissing };
 }
 
+/** Pratinjau gagal: "sesi" = cookie pratinjau kedaluwarsa, "muat" = server/jaringan. */
+export type LwGagal = "sesi" | "muat";
+
 /**
  * [lingwords-pratinjau-v1] Mode pratinjau POV staf: data ASLI siswa lewat
  * /api/preview-lingwords (service role, dikunci cookie pratinjau, hanya-baca).
@@ -698,9 +701,11 @@ export async function loadLingwords(
  */
 export async function loadPreviewLingwords(
   studentId: string
-): Promise<{ words: LwWord[]; activity: LwActivity[]; server: boolean; regs: RegLike[]; themes: Record<string, string>; pos: Record<string, string> }> {
+): Promise<{ words: LwWord[]; activity: LwActivity[]; server: boolean; regs: RegLike[]; themes: Record<string, string>; pos: Record<string, string>; gagal?: LwGagal }> {
+  let gagal: LwGagal = "muat";
   try {
     const res = await fetch(`/api/preview-lingwords?student=${encodeURIComponent(studentId)}`, { cache: "no-store" });
+    if (res.status === 403) gagal = "sesi";
     if (!res.ok) throw new Error(String(res.status));
     const j = (await res.json()) as {
       words?: ServerRow[];
@@ -714,6 +719,6 @@ export async function loadPreviewLingwords(
     const words = mergeWords((j.words || []).map(fromServerRow), lingnoteFromNotes(j.notes || []));
     return { words, activity: j.activity || [], server: !!j.akun, regs: j.regs || [], themes: j.themes || {}, pos: j.pos || {} };
   } catch {
-    return { words: [], activity: [], server: false, regs: [], themes: {}, pos: {} };
+    return { words: [], activity: [], server: false, regs: [], themes: {}, pos: {}, gagal };
   }
 }

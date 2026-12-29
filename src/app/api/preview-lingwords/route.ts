@@ -13,7 +13,7 @@ import { previewStudentId, serviceRest } from "@/lib/previewSession";
 // dicocokkan lewat email siswa, sama dengan RPC teacher_lingwords_siswa.
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 20;
+export const maxDuration = 60;
 
 const EMAIL_AMAN = /^[^\s,()"'\\%*]+@[^\s,()"'\\%*]+$/;
 
