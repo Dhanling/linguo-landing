@@ -5410,9 +5410,6 @@ export default function AkunPage() {
                         </section>
                       )}
 
-                      {/* [promo-paket-level-v1] hilang sendiri sesudah 31 Jan 2027 */}
-                      <PromoPaketLevel program="Private" />
-
                       {/* [beranda-layout-v3] Baris pertama beranda: "Kelas Kamu" (kiri)
                           + "Sesi Mendatang" (kanan). Sebelumnya kartu kelas berdiri
                           sendiri selebar kolom — punya 1 kelas bikin sisa gridnya kosong

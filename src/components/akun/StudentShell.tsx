@@ -992,7 +992,7 @@ export default function StudentShell({
       {/* [poster-popup-akun-v1] Poster promo e-book — muncul tiap dashboard dimuat
           (buka / refresh), persis pola pop-up di landing. Halaman immersive
           (pemutar sesi, reader) dilewati: di sana siswa lagi mengerjakan sesuatu. */}
-      {!immersive && <PosterPopupAkun />}
+      {!immersive && <PosterPopupAkun previewStudentId={previewStudentId} />}
 
       {!immersive && (
         <MobileBottomNav

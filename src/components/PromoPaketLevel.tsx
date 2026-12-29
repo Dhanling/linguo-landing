@@ -19,6 +19,10 @@ export function promoPaketLevelActive(now: Date = new Date()): boolean {
 
 const WA_TEXT = "Halo Min Ling! Saya mau tanya promo paket level (diskon s.d. 14%) untuk kelas ";
 
+export function promoPaketLevelWa(program: string): string {
+  return `https://wa.me/6282116859493?text=${encodeURIComponent(WA_TEXT + program)}`;
+}
+
 export default function PromoPaketLevel({
   program = "Private",
   compact = false,
@@ -29,7 +33,7 @@ export default function PromoPaketLevel({
   className?: string;
 }) {
   if (!promoPaketLevelActive()) return null;
-  const wa = `https://wa.me/6282116859493?text=${encodeURIComponent(WA_TEXT + program)}`;
+  const wa = promoPaketLevelWa(program);
 
   if (compact) {
     return (

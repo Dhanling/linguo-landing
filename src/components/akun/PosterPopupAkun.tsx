@@ -19,12 +19,19 @@
 //     hangus begitu di-refresh. Sengaja BUKAN sessionStorage — itu malah bikin
 //     refresh ikut sunyi.
 //   - Ditunda ~1,2 detik biar dashboard sempat kelihatan dulu.
+//   - [promo-paket-popup-v1] Promo paket level (dulu kartu besar di Beranda) numpang di
+//     sini dalam bentuk poster: SEKALI per login. Pada pemuatan itu ia menggantikan
+//     poster e-book, jadi siswa tak pernah kena dua pop-up beruntun. Sesudahnya (atau
+//     sesudah promo berakhir) kembali ke poster e-book seperti biasa.
 //   - Halaman immersive (pemutar sesi, reader) tak memasangnya sama sekali —
 //     penjagaan itu ada di StudentShell.
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
+import { supabase } from "@/lib/supabase-client";
+import PromoPaketPoster from "@/components/akun/PromoPaketPoster";
+import { promoPaketLevelActive, promoPaketLevelWa } from "@/components/PromoPaketLevel";
 
 // Ganti kalau posternya diperbarui.
 const POSTER_SRC = "/popup-ebook-101.jpg";
@@ -41,19 +48,57 @@ const DELAY_MS = 1200;
 /** Penjaga satu-kali-per-pemuatan-halaman. Lihat catatan di kepala berkas. */
 let sudahTampil = false;
 
-export default function PosterPopupAkun() {
+/** Penanda login terakhir yang sudah melihat promo paket level. */
+const KUNCI_PROMO = "linguo_promo_paket_login";
+
+/**
+ * Identitas login saat ini = klaim `session_id` di access token: tetap sama saat token
+ * di-refresh, baru berganti ketika siswa login ulang.
+ */
+async function idLogin(previewStudentId: string | null): Promise<string | null> {
+  if (previewStudentId) return `preview:${previewStudentId}`;
+  try {
+    const { data } = await supabase.auth.getSession();
+    const isi = data.session?.access_token.split(".")[1];
+    if (!isi) return null;
+    const b64 = isi.replace(/-/g, "+").replace(/_/g, "/");
+    const klaim = JSON.parse(atob(b64.padEnd(Math.ceil(b64.length / 4) * 4, "=")));
+    return klaim.session_id || null;
+  } catch {
+    return null;
+  }
+}
+
+/** true = promo belum dilihat di login ini (sekaligus menandainya sudah dilihat). */
+function ambilGiliranPromo(login: string | null): boolean {
+  if (!login || !promoPaketLevelActive()) return false;
+  try {
+    if (localStorage.getItem(KUNCI_PROMO) === login) return false;
+    localStorage.setItem(KUNCI_PROMO, login);
+    return true;
+  } catch {
+    return false; // penyimpanan diblokir → jangan sampai promo muncul terus-menerus
+  }
+}
+
+export default function PosterPopupAkun({ previewStudentId = null }: { previewStudentId?: string | null }) {
+  const [promo, setPromo] = useState(false);
   const [open, setOpen] = useState(false);
   const [masuk, setMasuk] = useState(false); // pemicu animasi masuk
 
   useEffect(() => {
     if (sudahTampil) return;
-    const id = setTimeout(() => {
+    let batal = false;
+    const id = setTimeout(async () => {
+      const login = await idLogin(previewStudentId);
+      if (batal || sudahTampil) return;
       sudahTampil = true;
+      setPromo(ambilGiliranPromo(login));
       setOpen(true);
       requestAnimationFrame(() => setMasuk(true));
     }, DELAY_MS);
-    return () => clearTimeout(id);
-  }, []);
+    return () => { batal = true; clearTimeout(id); };
+  }, [previewStudentId]);
 
   const close = useCallback(() => {
     setMasuk(false);
@@ -82,7 +127,7 @@ export default function PosterPopupAkun() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Promo e-book Linguo"
+      aria-label={promo ? "Promo paket level Linguo" : "Promo e-book Linguo"}
       onClick={close}
       className={`fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto p-4 backdrop-blur-sm transition-opacity duration-200 ${
         masuk ? "bg-black/70 opacity-100" : "bg-black/0 opacity-0"
@@ -110,25 +155,43 @@ export default function PosterPopupAkun() {
           <X className="h-5 w-5" />
         </button>
 
-        <Link href={CTA_HREF} onClick={close} className="block">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={POSTER_SRC}
-            alt={POSTER_ALT}
-            width={1080}
-            height={1080}
-            className="h-auto w-full rounded-2xl shadow-2xl"
-          />
-        </Link>
+        {promo ? (
+          <>
+            <PromoPaketPoster />
+            <a
+              href={promoPaketLevelWa("Private")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+              style={{ background: "#F2CB05", color: "#12172B" }}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold shadow-lg transition-transform duration-200 hover:scale-[1.03] sm:text-base"
+            >
+              Tanya promo <ArrowRight className="h-4 w-4" />
+            </a>
+          </>
+        ) : (
+          <>
+            <Link href={CTA_HREF} onClick={close} className="block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={POSTER_SRC}
+                alt={POSTER_ALT}
+                width={1080}
+                height={1080}
+                className="h-auto w-full rounded-2xl shadow-2xl"
+              />
+            </Link>
 
-        <Link
-          href={CTA_HREF}
-          onClick={close}
-          style={{ background: "#F2CB05", color: "#12172B" }}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold shadow-lg transition-transform duration-200 hover:scale-[1.03] sm:text-base"
-        >
-          {CTA_LABEL} <ArrowRight className="h-4 w-4" />
-        </Link>
+            <Link
+              href={CTA_HREF}
+              onClick={close}
+              style={{ background: "#F2CB05", color: "#12172B" }}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold shadow-lg transition-transform duration-200 hover:scale-[1.03] sm:text-base"
+            >
+              {CTA_LABEL} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </>
+        )}
 
         <button
           type="button"
