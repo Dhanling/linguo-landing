@@ -13,6 +13,7 @@
 import { teksTtsIbrani } from "@/lib/ibraniTts";
 import { audioEbookAktif } from "@/lib/ebookTts"; // [slide-banding-karaoke-v1]
 import { useSlideEn } from "@/lib/slideUiEn";
+import { benderaSlide } from "@/lib/benderaSlide"; // [slide-konsep-bendera-v1]
 import { createContext, Fragment, lazy, Suspense, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Volume2, Wind, X, Check, Play, Square, RotateCcw, Equal, Shuffle, ChevronLeft, ChevronRight, Target, CircleDashed, Ban, Shapes, TriangleAlert } from "lucide-react";
 import type { BandingBentuk, BandingStatus, BandingToken, HarmoniContoh, HarmoniSisi, Nada, PetaVokalPanel, PetaVokalSel, SlideVisual as Visual } from "@/lib/materiSlides";
@@ -1730,11 +1731,20 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
   const kotak = useRef<HTMLDivElement>(null);
   const isi = useRef<HTMLDivElement>(null);
   const [skala, setSkala] = useState(1);
+  /* [slide-konsep-bendera-v1] Owner 29 Des 2026: tabel perbandingan antar bahasa → tiap sel SATU
+     baris (hurufnya mengecil sampai muat) + bendera di nama bahasa. Kalau di batas terkecil pun
+     belum muat, hanya kolom keterangan yang boleh turun baris. */
+  const konsep = /^(bahasa|language)$/i.test(v.kolom[0]?.label.trim() || "");
+  const [bungkus, setBungkus] = useState(false);
   useLayoutEffect(() => {
     const el = kotak.current, x = isi.current;
     if (!el || !x) return;
+    if (konsep && x.scrollWidth > x.clientWidth + 1) {
+      if (skala > 0.72) { setSkala((k) => Math.max(0.72, +(k - 0.04).toFixed(2))); return; }
+      if (!bungkus) { setBungkus(true); return; }
+    }
     if (x.offsetHeight > el.clientHeight + 1 && skala > 0.6) setSkala((k) => Math.max(0.6, +(k - 0.06).toFixed(2)));
-  }, [skala, v]);
+  }, [skala, v, konsep, bungkus]);
   useEffect(() => {
     const el = kotak.current;
     if (!el) return;
@@ -1742,10 +1752,13 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
     const ro = new ResizeObserver(() => {
       if (el.clientWidth === lebar && el.clientHeight === tinggi) return;
       lebar = el.clientWidth; tinggi = el.clientHeight;
-      setSkala(1);
+      setSkala(1); setBungkus(false);
     });
     ro.observe(el);
-    return () => ro.disconnect();
+    // Font web yang baru selesai dimuat mengubah lebar kata → ukur lagi.
+    const font = () => { setSkala(1); setBungkus(false); };
+    document.fonts?.addEventListener?.("loadingdone", font);
+    return () => { ro.disconnect(); document.fonts?.removeEventListener?.("loadingdone", font); };
   }, []);
   const sorot = v.sorot || [];
   const kembar = useMemo(() => kembarTabel(v), [v]);
@@ -1768,9 +1781,9 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
           (huruf tetap terbaca) dan sisanya bisa digulir; legenda di bawah tetap terpisah. */}
       <div ref={kotak} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin]">
         <div ref={isi} style={{ fontSize: `${skala}em`, ...KARTU, overflow: "hidden" }}>
-          <div className="grid" style={{ gridTemplateColumns: lebarKolom }}>
+          <div className="grid" style={{ gridTemplateColumns: !konsep ? lebarKolom : `repeat(${v.kolom.length - 1}, max-content) ${bungkus ? "minmax(0,1fr)" : "minmax(max-content,1fr)"}` }}>
             {v.kolom.map((k, i) => (
-              <div key={i} className="px-[0.8em] py-[0.4em] text-[0.86em] font-extrabold uppercase tracking-wider text-white"
+              <div key={i} className={`px-[0.8em] py-[0.4em] text-[0.86em] font-extrabold uppercase tracking-wider text-white${konsep ? " whitespace-nowrap" : ""}`}
                 style={{ background: aksen, borderLeft: i ? "1px solid rgba(255,255,255,0.35)" : undefined }}>{k.label}</div>
             ))}
             {v.baris.map((b, r) => b.map((c, i) => {
@@ -1790,9 +1803,16 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
               /* [tabel-huruf-besar-v1] Kembar dashboard: huruf tabel lebih besar; kolom CONTOH
                  menyatukan translit + arti sebaris supaya baris lebih pendek. */
               const contoh = /contoh|kalimat|example/i.test(v.kolom[i]?.label || "");
-              const isiSel = (
+              const ketKonsep = konsep && i === v.kolom.length - 1;
+              const bendera = konsep && i === 0 ? benderaSlide(c.t) : null;
+              const isiSel = konsep && !target ? (
+                <span className={`flex items-center gap-[0.45em] leading-tight ${ketKonsep ? "text-[0.86em] font-semibold" : "text-[1em] font-bold"}`} style={{ color: "#374151" }}>
+                  {bendera && <img src={bendera} alt="" className="shrink-0 rounded-[0.18em] object-cover" style={{ width: "1.45em", height: "1.05em", boxShadow: "0 0 0 1px #0000001a" }} />}
+                  <span dir="auto">{c.t}</span>
+                </span>
+              ) : (
                 <>
-                  <span dir="auto" className={`${target ? "text-[1.22em] font-extrabold" : "text-[1.08em] font-bold"} leading-tight`} style={{ color: kepala && i === kembar.subjek ? wk : target ? "#111827" : "#374151", ...longgar(c.t) }}>
+                  <span dir="auto" className={`${konsep ? "text-[1.08em] font-extrabold" : target ? "text-[1.22em] font-extrabold" : "text-[1.08em] font-bold"} leading-tight`} style={{ color: kepala && i === kembar.subjek ? wk : target ? "#111827" : "#374151", ...longgar(c.t) }}>
                     {target && c.seg?.length ? c.seg.map((p, k) => <span key={k} style={{ color: WARNA_SEG[p[1]] }}>{p[0]}</span>)
                       : target && sorot.length ? potongKata(c.t, sorot).map((b, k) => <span key={k} style={b.s ? { color: warnaSorot } : undefined}>{b.t}</span>)
                       : sama ? <span style={{ color: wk }}>{c.t}</span> : c.t}
@@ -1810,7 +1830,7 @@ function VisualTabel({ v, ucap, siapkan, aksen }: { v: Extract<Visual, { kind: "
                   )}
                 </>
               );
-              const kelas = "sv-anim flex min-w-0 flex-col justify-center gap-[0.12em] px-[0.8em] py-[0.32em]";
+              const kelas = "sv-anim flex min-w-0 flex-col justify-center gap-[0.12em] px-[0.8em] py-[0.32em]" + (konsep ? ` !py-[0.55em]${ketKonsep && bungkus ? "" : " whitespace-nowrap"}` : "");
               return target && ucap && c.t && !c.bisu
                 ? <Bunyi key={`${r}-${i}`} teks={c.t} tr={c.tr} ucap={ucap} siapkan={siapkan} className={`${kelas} !rounded-none !shadow-none`} style={gaya}>{isiSel}</Bunyi>
                 : <div key={`${r}-${i}`} className={kelas} style={gaya}>{isiSel}</div>;
