@@ -5,16 +5,16 @@
 // grafik, heatmap, tonggak) di dalam shell dashboard siswa; flashcard dibuka dari
 // tombol "Latih kosakata" atau langsung lewat /kosakata?latih=1.
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Layers } from "lucide-react";
 import FlashcardDeck from "@/components/watch/FlashcardDeck";
 import StudentShell, { type AkunTab } from "@/components/akun/StudentShell";
 import LingwordsDashboard from "@/components/lingwords/LingwordsDashboard";
 import { supabase, peekSessionUser } from "@/lib/supabase-client";
-import type { RegLike } from "@/lib/lingwords";
+import { langsOf, toCard, type LwWord, type RegLike } from "@/lib/lingwords";
 import type { LwThemePractice } from "@/components/lingwords/LwThemeMap";
-import { getSavedWords, saveWord, type SavedWord } from "@/lib/immersionLearn";
+import { getSavedWords, type SavedWord } from "@/lib/immersionLearn";
 
 // Sama dgn WatchAndLearn — bahasa terakhir dipilih, untuk filter awal deck.
 const LANG_KEY = "linguo:watch:lang:v1";
@@ -23,7 +23,9 @@ export default function KosakataPage() {
   const router = useRouter();
   const [deckLang, setDeckLang] = useState<string | null>(null);
   const [deckOnly, setDeckOnly] = useState<{ label: string; keys: string[] } | null>(null);
-  const [deckGame, setDeckGame] = useState<{ mode: "quiz" | "rain"; words: SavedWord[] } | null>(null);
+  const [deckGame, setDeckGame] = useState<{ mode: "quiz" | "rain" | "tug"; words: SavedWord[] } | null>(null);
+  const [lwWords, setLwWords] = useState<LwWord[]>([]);
+  const latihOtomatis = useRef(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [regs, setRegs] = useState<RegLike[]>([]);
@@ -36,6 +38,7 @@ export default function KosakataPage() {
       let l = "en";
       try { l = localStorage.getItem(LANG_KEY) || l; } catch { /* abaikan */ }
       setDeckLang(l);
+      latihOtomatis.current = true;
     }
     setUserId(peekSessionUser()?.id || null);
     if (qs.get("preview")) setSiap(true);
@@ -79,48 +82,36 @@ export default function KosakataPage() {
     router.push(`/akun?menu=${t}${previewId ? `&preview=${encodeURIComponent(previewId)}` : ""}`);
   };
 
-  /* [lingwords-v2] Latih satu tema: kata tema yang belum ada di simpanan perangkat ini
-     (materi, Lingnote, perangkat lain) dan belum dikuasai dimasukkan dulu sebagai
-     kartu baru — flashcard/SRS hanya bekerja di atas simpanan lokal. */
+  /* [lingwords-latih-semua-v1] Flashcard & game memakai SEMUA kata Lingwords (pool),
+     bukan cuma simpanan perangkat ini. Kartu baru masuk simpanan saat dinilai. */
+  const pool = useMemo(() => lwWords.map(toCard), [lwWords]);
   const practiceTheme = (lang: string, p: LwThemePractice) => {
     const key = (w: string) => `${lang}::${w.trim().toLowerCase()}`;
-    /* [lingwords-v3] Kuis / Hujan Kata per tema: murni permainan (tak menyentuh SRS),
-       jadi pakai SEMUA kata tema — termasuk yang dikuasai — tanpa menambah simpanan.
-       Versi simpanan lokal didahulukan karena sering punya translit (wajib untuk
-       mengetik kata non-Latin di Hujan Kata). */
-    if (p.mode === "quiz" || p.mode === "rain") {
-      const local = new Map(getSavedWords().map((w) => [key(w.word), w]));
-      const words: SavedWord[] = p.words
+    if (p.mode && p.mode !== "flashcard") {
+      // Simpanan lokal didahulukan: sering punya translit (wajib di Hujan Kata non-Latin).
+      const local = new Map((previewId ? [] : getSavedWords()).map((w) => [key(w.word), w]));
+      const words = p.words
         .filter((w) => w.meaning?.trim())
         .map((w) => {
           const s = local.get(key(w.word));
-          return s
+          return s && s.langCode === lang
             ? { ...s, meaning: s.meaning || w.meaning, translit: s.translit || w.translit }
-            : { word: w.word, meaning: w.meaning, translit: w.translit, langCode: lang, example: "", ts: w.firstSeen || Date.now() };
+            : toCard(w);
         });
       setDeckOnly(null);
       setDeckGame({ mode: p.mode, words });
-      setDeckLang(lang);
-      return;
+    } else {
+      setDeckGame(null);
+      setDeckOnly({ label: p.label, keys: p.words.map((w) => key(w.word)) });
     }
-    setDeckGame(null);
-    if (!previewId) {
-      const have = new Set(getSavedWords().map((w) => key(w.word)));
-      p.words
-        .filter((w) => w.stage !== "dikuasai" && !have.has(key(w.word)))
-        .slice(0, 40)
-        .forEach((w) => saveWord({
-          word: w.word,
-          meaning: w.meaning,
-          translit: w.translit,
-          langCode: lang,
-          example: "",
-          ...(w.source === "lingnote" || w.source === "ebook" ? { origin: w.source } : {}),
-        }));
-    }
-    setDeckOnly({ label: p.label, keys: p.words.map((w) => key(w.word)) });
     setDeckLang(lang);
   };
+  // /kosakata?latih=1: bahasa tontonan terakhir belum tentu punya kata → pakai yang terbanyak.
+  useEffect(() => {
+    if (!latihOtomatis.current || !lwWords.length) return;
+    latihOtomatis.current = false;
+    setDeckLang((l) => (!l || lwWords.some((w) => w.lang === l) ? l : langsOf(lwWords, [])[0] || l));
+  }, [lwWords]);
 
   const closeDeck = () => {
     setDeckLang(null);
@@ -152,9 +143,10 @@ export default function KosakataPage() {
           previewStudentId={previewId}
           onPractice={(l) => setDeckLang(l)}
           onPracticeTheme={practiceTheme}
+          onWords={setLwWords}
         />
       </main>
-      {deckLang && <FlashcardDeck initialLang={deckLang} onClose={closeDeck} only={deckOnly} game={deckGame} />}
+      {deckLang && <FlashcardDeck initialLang={deckLang} onClose={closeDeck} only={deckOnly} game={deckGame} pool={pool} pratinjau={!!previewId} />}
     </StudentShell>
   );
 }

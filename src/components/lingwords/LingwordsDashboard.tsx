@@ -5,12 +5,12 @@
 // aktivitas + hari beruntun, kata yang baru dikuasai, dan tonggak. Latihan
 // (flashcard, kuis arti, Hujan Kata) tetap di FlashcardDeck, dibuka dari tombol "Latih".
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Award, CalendarDays, Check, Clock, Flame, Layers, Lock, Play, Target, TrendingUp, CloudOff,
 } from 'lucide-react';
 import { useT } from '@/lib/uiLang';
-import { computeStats, etaText, LW_LEVELS, type RegLike } from '@/lib/lingwords';
+import { computeStats, etaText, LW_LEVELS, type LwWord, type RegLike } from '@/lib/lingwords';
 import { LEVEL_VOCAB_TARGET } from '@/lib/vocabProgress';
 import { langLabel } from '@/lib/quiz/language';
 import { LwHeatmap, LwLegend, LwProgressChart, LwRing, LwStackBar, LW_COLORS } from './LwCharts';
@@ -36,6 +36,7 @@ export default function LingwordsDashboard({
   previewStudentId = null,
   onPractice,
   onPracticeTheme,
+  onWords,
 }: {
   /** false = sesi login masih diperiksa (jangan dulu bilang kosong). */
   siap?: boolean;
@@ -45,6 +46,8 @@ export default function LingwordsDashboard({
   previewMode?: boolean;
   onPractice: (lang: string) => void;
   onPracticeTheme?: (lang: string, p: LwThemePractice) => void;
+  /** [lingwords-latih-semua-v1] Semua kata Lingwords yang termuat — bahan flashcard & game. */
+  onWords?: (words: LwWord[]) => void;
 }) {
   const t = useT();
   const { loading, words, activity, langs, server, gagal, regs: effRegs } = useLingwords(previewMode ? null : userId, regs, {
@@ -53,6 +56,10 @@ export default function LingwordsDashboard({
   });
   const [lang, setLang] = useLangPick(langs);
   const [tab, setTab] = useState<Tab>('kata');
+  useEffect(() => {
+    if (!loading) onWords?.(words);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, words]);
   const regKey = effRegs.map((r) => `${r.language}|${r.level}`).join(',');
   const stats = useMemo(
     () => (lang ? computeStats(words, lang, effRegs, activity) : null),

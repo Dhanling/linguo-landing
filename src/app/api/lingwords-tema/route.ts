@@ -46,6 +46,7 @@ function urutan(): Penyedia[] {
 }
 
 type Jenis = "tema" | "kelas";
+const POTONG = 40; // kata per panggilan AI, dijalankan paralel
 
 const SISTEM_KELAS =
   "You tag the part of speech of vocabulary saved by a language learner. " +
@@ -53,7 +54,7 @@ const SISTEM_KELAS =
   "benda = noun (including proper nouns and noun phrases); kerja = verb (any form, including infinitives and conjugated forms); " +
   "sifat = adjective; lainnya = adverbs, pronouns, numbers, prepositions, conjunctions, particles, greetings, " +
   "interjections and multi-word expressions or sentences. Judge by the word in the given language, using the meaning to disambiguate. " +
-  'Reply with ONLY a JSON object {"pos":["<id>", ...]} with exactly one id per input line, in the same order.';
+  'Reply with ONLY a JSON object {"pos":{"1":"<id>","2":"<id>", ...}} keyed by the input line number, one id for every line.';
 
 const SISTEM =
   "You sort vocabulary of a language learner into topic groups. " +
@@ -65,7 +66,7 @@ const SISTEM =
   "sapaan = greetings, polite phrases, fixed expressions, interjections; kata_umum = common verbs, adjectives, adverbs, " +
   "prepositions, conjunctions and grammar words that do not belong to a topic above; lainnya = anything else. " +
   "Prefer a concrete topic over kata_umum when the word clearly belongs to it. " +
-  'Reply with ONLY a JSON object {"themes":["<id>", ...]} with exactly one id per input line, in the same order.';
+  'Reply with ONLY a JSON object {"themes":{"1":"<id>","2":"<id>", ...}} keyed by the input line number, one id for every line.';
 
 const pesan = (bahasa: string, kata: { word: string; meaning: string }[]) =>
   `Language code: ${bahasa}\n` + kata.map((k, i) => `${i + 1}. ${k.word}${k.meaning ? ` — ${k.meaning}` : ""}`).join("\n");
@@ -136,8 +137,14 @@ function urai(teks: string, n: number, jenis: Jenis): string[] | null {
     const p = JSON.parse(teks.slice(a, b + 1)) as { themes?: unknown; pos?: unknown };
     const arr = jenis === "kelas" ? p.pos : p.themes;
     const ids: string[] = jenis === "kelas" ? LW_POS_IDS : LW_THEME_IDS;
-    if (!Array.isArray(arr) || arr.length !== n) return null;
-    return arr.map((x) => (ids.includes(String(x)) ? String(x) : "lainnya"));
+    if (!arr || typeof arr !== "object") return null;
+    if (Array.isArray(arr) && arr.length !== n) return null; // tanpa nomor, urutannya tak bisa dipercaya
+    const nilai = Array.isArray(arr)
+      ? arr
+      : Array.from({ length: n }, (_, i) => (arr as Record<string, unknown>)[String(i + 1)]);
+    // [lingwords-tema-nomor-v1] Baris yang terlewat AI = "" (dicoba lagi lain kali), bukan membuang semuanya.
+    if (nilai.filter(Boolean).length < n * 0.7) return null;
+    return nilai.map((x) => (!x ? "" : ids.includes(String(x)) ? String(x) : "lainnya"));
   } catch {
     return null;
   }
@@ -226,16 +233,26 @@ export async function POST(req: NextRequest) {
   }
   const belum = kata.filter((k) => !themes[k.word.toLowerCase()]);
   if (belum.length) {
-    let hasil: string[];
-    try {
-      hasil = await klasifikasi(lang, belum, jenis);
-    } catch (e) {
+    const hasil: string[] = new Array(belum.length).fill("");
+    const potong: number[] = [];
+    for (let i = 0; i < belum.length; i += POTONG) potong.push(i);
+    const jadi = await Promise.allSettled(
+      potong.map(async (i) => {
+        const h = await klasifikasi(lang, belum.slice(i, i + POTONG), jenis);
+        h.forEach((x, k) => (hasil[i + k] = x));
+      })
+    );
+    const gagal = jadi.find((x): x is PromiseRejectedResult => x.status === "rejected");
+    if (gagal && !hasil.some(Boolean)) {
+      const e = gagal.reason;
       // Sebagian sudah terjawab dari cache → tetap dikirim; klien coba lagi lain kali.
       if (Object.keys(themes).length) return NextResponse.json({ [kunciJawab]: themes, partial: true });
       return NextResponse.json({ error: String((e as Error)?.message || e).slice(0, 300) }, { status: 502 });
     }
-    const baris = belum.map((k, i) => ({ lang, word_key: k.word.toLowerCase(), [kolom]: hasil[i] }));
-    belum.forEach((k, i) => (themes[k.word.toLowerCase()] = hasil[i]));
+    const baris = belum
+      .map((k, i) => ({ lang, word_key: k.word.toLowerCase(), [kolom]: hasil[i] }))
+      .filter((b) => b[kolom]);
+    belum.forEach((k, i) => { if (hasil[i]) themes[k.word.toLowerCase()] = hasil[i]; });
     if (sb) await sb.from(tabel).upsert(baris, { onConflict: "lang,word_key", ignoreDuplicates: true }).then(() => {}, () => {});
   }
   return NextResponse.json({ [kunciJawab]: themes });

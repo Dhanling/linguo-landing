@@ -2951,7 +2951,9 @@ export interface SavedWord {
   videoId?: string;
   // [lingwords-v2] Asal kata selain Watch & Learn — 'ebook' = disimpan dari kartu
   // ketuk-kata reader e-book. Dibawa ke student_words.source saat sinkron Lingwords.
-  origin?: "ebook" | "lingnote";
+  // [lingwords-latih-semua-v1] 'kelas'/'materi' = kata dompet Lingwords yang masuk
+  // simpanan karena dilatih — tak memakan kuota simpan gratis.
+  origin?: "ebook" | "lingnote" | "kelas" | "materi";
   ts: number;
   // State spaced-repetition (SM-2). Opsional: kata lama (sebelum fitur SRS) tak
   // punya field ini → diperlakukan "baru" / jatuh tempo langsung saat direview.
@@ -3388,7 +3390,8 @@ export function getWatchPlan(id: string): WatchPlan | undefined {
 
 /** Jumlah total kosakata tersimpan (semua bahasa) — buat badge kuota. */
 export function savedWordCount(): number {
-  return getSavedWords().length;
+  // Kata dari kelas/materi/pengajar bukan "simpanan" siswa → tak dihitung ke kuota.
+  return getSavedWords().filter((w) => !w.origin || w.origin === "ebook").length;
 }
 
 /** Sisa kuota simpan gratis (0 kalau habis; -1 = tak terbatas/premium). */
@@ -3440,8 +3443,11 @@ export function saveWord(item: Omit<SavedWord, "ts" | "srs">): SaveWordResult {
  * Nilai sebuah kartu (SRS) lalu simpan state barunya ke localStorage. Balikin
  * daftar terbaru. Dipakai flashcard review — tiap nilai menjadwal ulang kartu.
  */
-export function gradeSavedWord(word: string, langCode: string, grade: SrsGrade): SavedWord[] {
-  const list = getSavedWords();
+export function gradeSavedWord(word: string, langCode: string, grade: SrsGrade, seed?: SavedWord): SavedWord[] {
+  let list = getSavedWords();
+  // [lingwords-latih-semua-v1] Kartu dari Lingwords yang belum ada di perangkat ini →
+  // baru disimpan saat dinilai, supaya jadwal SRS-nya tercatat.
+  if (seed && !list.some((w) => keyOf(w.word, w.langCode) === keyOf(word, langCode))) list = [seed, ...list];
   const next = list.map((w) => {
     if (keyOf(w.word, w.langCode) !== keyOf(word, langCode)) return w;
     return { ...w, srs: gradeCard(w.srs ?? newSrsState(), grade) };

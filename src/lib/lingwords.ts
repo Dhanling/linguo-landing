@@ -88,6 +88,37 @@ export function fromSaved(saved: SavedWord[]): LwWord[] {
 }
 
 /**
+ * [lingwords-latih-semua-v1] Kata Lingwords → kartu flashcard. Kata dari kelas/perangkat
+ * lain tak membawa jadwal SRS; jadwalnya diperkirakan dari statusnya supaya kata yang
+ * sudah dilatih/dikuasai tak kembali jadi "Baru".
+ */
+export function toCard(w: LwWord): SavedWord {
+  const hari = w.stage === "dikuasai" ? 21 : w.stage === "dilatih" ? 1 : 0;
+  const last = w.lastActive ?? w.masteredAt ?? w.firstSeen;
+  return {
+    word: w.word,
+    meaning: w.meaning,
+    translit: w.translit,
+    langCode: w.lang,
+    example: "",
+    ts: w.firstSeen,
+    ...(w.source === "ebook" || w.source === "lingnote" || w.source === "kelas" || w.source === "materi" ? { origin: w.source } : {}),
+    ...(hari
+      ? {
+          srs: {
+            reps: hari === 21 ? 4 : 1,
+            intervalDays: hari,
+            ease: 2.5,
+            dueAt: new Date(last + hari * DAY).toISOString(),
+            lastReviewedAt: new Date(last).toISOString(),
+            reviewCount: 0,
+          },
+        }
+      : {}),
+  };
+}
+
+/**
  * Kapan kata pertama kali menyentuh interval ≥ 21 hari. SRS tak menyimpannya, dan
  * review terakhir BUKAN jawabannya (kata yang sudah dikuasai tetap direview → tanggalnya
  * terus maju, grafik jadi naik palsu). Mundur dari review terakhir: interval sebelumnya

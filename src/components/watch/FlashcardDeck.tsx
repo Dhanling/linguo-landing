@@ -23,6 +23,7 @@ import {
   Clock,
   Download,
   Info,
+  Swords,
   Layers,
   PartyPopper,
   Repeat2,
@@ -37,6 +38,7 @@ import DeckLibrary from "./DeckLibrary";
 import { useWlPanel } from "@/lib/wlAnalytics";
 import VocabQuiz from "./VocabQuiz";
 import WordRain from "./WordRain";
+import TugOfWar from "./TugOfWar";
 import {
   FREE_SAVE_LIMIT,
   getSavedWords,
@@ -53,6 +55,7 @@ import {
 } from "@/lib/immersionLearn";
 import {
   cardStage,
+  gradeCard,
   gradePreviewLabel,
   isDue,
   MASTERED_INTERVAL_DAYS,
@@ -141,8 +144,15 @@ function buildOrder(words: SavedWord[], reviewAhead: boolean): SavedWord[] {
   return cards
     .map((c) => ({ c, k: Math.random() }))
     .sort((a, b) => a.k - b.k)
-    .map((x) => x.c);
+    .map((x) => x.c)
+    .slice(0, SESI_MAKS);
 }
+
+/** Kartu per sesi review — dompet Lingwords bisa ratusan kata, sesi harus tetap bisa selesai. */
+const SESI_MAKS = 20;
+/** Jumlah kata yang ditampilkan per tahap di daftar. */
+const DAFTAR_MUAT = 60;
+const kunciKata = (w: { word: string; langCode: string }) => `${w.langCode}::${w.word.trim().toLowerCase()}`;
 
 const srsOf = (w: SavedWord): SrsState => w.srs ?? newSrsState();
 
@@ -271,7 +281,7 @@ function exportVocabPdf(words: SavedWord[], title: string) {
 }
 
 type Tab = "belajar" | "deck" | "analisa";
-type ViewMode = "home" | "review" | "done" | "quiz" | "rain";
+type ViewMode = "home" | "review" | "done" | "quiz" | "rain" | "tug";
 
 export default function FlashcardDeck({
   initialLang,
@@ -279,6 +289,8 @@ export default function FlashcardDeck({
   onChange,
   only,
   game,
+  pool,
+  pratinjau = false,
 }: {
   initialLang: string;
   onClose: () => void;
@@ -289,10 +301,37 @@ export default function FlashcardDeck({
   /** [lingwords-v3] Langsung buka Kuis Arti / Hujan Kata dengan kata ini (mis. semua
    *  kata satu tema, termasuk yang sudah dikuasai & belum ada di simpanan). Keluar
    *  dari permainan = tutup dek, kembali ke Lingwords. */
-  game?: { mode: "quiz" | "rain"; words: SavedWord[] } | null;
+  game?: { mode: "quiz" | "rain" | "tug"; words: SavedWord[] } | null;
+  /** [lingwords-latih-semua-v1] Seluruh kata Lingwords (kelas, materi, Lingnote,
+   *  perangkat lain) — digabung dengan simpanan perangkat ini supaya bisa dilatih. */
+  pool?: SavedWord[];
+  /** Pratinjau staf: hanya kata siswa (pool); nilai kartu cukup di memori, tak disimpan. */
+  pratinjau?: boolean;
 }) {
   const t = useT(); // [ui-lang-switcher-v1]
-  const [all, setAll] = useState<SavedWord[]>([]);
+  const [lokal, setAll] = useState<SavedWord[]>([]);
+  // Tambahan di memori: translit/arti hasil backfill kata pool, dan nilai kartu saat pratinjau.
+  const [ekstra, setEkstra] = useState<Record<string, Partial<SavedWord>>>({});
+  const tambahEkstra = useCallback((baru: Record<string, Partial<SavedWord>>) => {
+    setEkstra((e) => {
+      const n = { ...e };
+      for (const [k, v] of Object.entries(baru)) n[k] = { ...n[k], ...v };
+      return n;
+    });
+  }, []);
+  const dicoba = useRef(new Set<string>()); // backfill sekali per kata per pembukaan
+  const all = useMemo(() => {
+    if (!pool) return lokal;
+    const m = new Map<string, SavedWord>();
+    for (const w of pool) m.set(kunciKata(w), w);
+    if (!pratinjau) {
+      for (const w of lokal) {
+        const p = m.get(kunciKata(w));
+        m.set(kunciKata(w), p ? { ...w, meaning: w.meaning || p.meaning, translit: w.translit || p.translit } : w);
+      }
+    }
+    return [...m.entries()].map(([k, w]) => (ekstra[k] ? { ...w, ...ekstra[k] } : w));
+  }, [pool, lokal, ekstra, pratinjau]);
   const [filter, setFilter] = useState<string>("all"); // "all" atau kode bahasa
   const [tab, setTab] = useState<Tab>("belajar");
 
@@ -303,6 +342,7 @@ export default function FlashcardDeck({
   // Analitik WL: kuis kosakata & pustaka Deck komunitas.
   useWlPanel("watch_vocab_quiz", view === "quiz");
   useWlPanel("watch_word_rain", view === "rain");
+  useWlPanel("watch_tug_of_war", view === "tug");
   useWlPanel("watch_deck_library", tab === "deck");
   const [pos, setPos] = useState(0);
   const [knew, setKnew] = useState(0);
@@ -321,7 +361,7 @@ export default function FlashcardDeck({
   useEffect(() => {
     const list = getSavedWords();
     setAll(list);
-    if (getImmersionLang(initialLang)) {
+    if (pool || getImmersionLang(initialLang)) {
       setFilter(initialLang);
     } else if (list.length > 0) {
       const counts: Record<string, number> = {};
@@ -331,6 +371,7 @@ export default function FlashcardDeck({
     } else {
       setFilter("all");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialLang]);
 
   // [watch-vocab-durable-v1] Ikut segar saat kosakata berubah dari tempat lain —
@@ -373,9 +414,9 @@ export default function FlashcardDeck({
   // mengisinya lazily via /api/translit lalu men-persist ke localStorage. Best-effort:
   // gagal = kartu tetap tampil tanpa bacaan. Hanya menyentuh kata yang kosong.
   useEffect(() => {
-    const missing = words.filter((w) => isNonLatin(w.langCode) && !w.translit);
+    const missing = words.filter((w) => isNonLatin(w.langCode) && !w.translit && !dicoba.current.has(`t:${kunciKata(w)}`));
     if (!missing.length) return;
-    let cancelled = false;
+    missing.forEach((w) => dicoba.current.add(`t:${kunciKata(w)}`));
     // Kelompokkan per bahasa — transliterateLines memproses satu bahasa per panggilan.
     const byLang = new Map<string, SavedWord[]>();
     for (const w of missing) {
@@ -389,18 +430,19 @@ export default function FlashcardDeck({
           ws.map((w) => w.word),
           code
         );
-        if (cancelled) return;
+        const baru: Record<string, Partial<SavedWord>> = {};
+        const simpan = new Set(pratinjau ? [] : getSavedWords().map(kunciKata));
         ws.forEach((w, i) => {
           const r = readings[i];
-          if (r) setSavedWordTranslit(w.word, w.langCode, r);
+          if (!r) return;
+          baru[kunciKata(w)] = { translit: r };
+          if (simpan.has(kunciKata(w))) setSavedWordTranslit(w.word, w.langCode, r);
         });
+        tambahEkstra(baru);
       })
-    ).then(() => {
-      if (!cancelled) setAll(getSavedWords());
+    ).catch(() => {
+      /* kuota/gagal — kartu tetap tampil tanpa bacaan */
     });
-    return () => {
-      cancelled = true;
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [words]);
 
@@ -408,13 +450,14 @@ export default function FlashcardDeck({
   // yang lookup-nya balik kosong saat disimpan. Sekali per kata (hasil di-persist),
   // best-effort & serial biar tak menembak word-info beramai-ramai / kena kuota.
   useEffect(() => {
-    const missing = words.filter((w) => !w.meaning);
+    // Maks 20 kata per pembukaan: dompet Lingwords bisa memuat banyak kata tanpa arti.
+    const missing = words
+      .filter((w) => !w.meaning && !dicoba.current.has(`a:${kunciKata(w)}`))
+      .slice(0, Math.max(0, 20 - [...dicoba.current].filter((k) => k.startsWith("a:")).length));
     if (!missing.length) return;
-    let cancelled = false;
+    missing.forEach((w) => dicoba.current.add(`a:${kunciKata(w)}`));
     void (async () => {
-      let changed = false;
       for (const w of missing) {
-        if (cancelled) break;
         try {
           const m = await getWordMeaning({
             word: w.word,
@@ -422,18 +465,15 @@ export default function FlashcardDeck({
             langCode: w.langCode,
           });
           if (m.meaning) {
-            setSavedWordMeaning(w.word, w.langCode, m.meaning);
-            changed = true;
+            tambahEkstra({ [kunciKata(w)]: { meaning: m.meaning } });
+            if (!pratinjau && getSavedWords().some((s) => kunciKata(s) === kunciKata(w)))
+              setSavedWordMeaning(w.word, w.langCode, m.meaning);
           }
         } catch {
           /* kuota/gagal — biarkan kosong, coba lagi lain kali */
         }
       }
-      if (!cancelled && changed) setAll(getSavedWords());
     })();
-    return () => {
-      cancelled = true;
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [words]);
 
@@ -463,21 +503,27 @@ export default function FlashcardDeck({
       const card = deck[pos];
       if (card) {
         const before = cardStage(card.srs);
-        const next = gradeSavedWord(card.word, card.langCode, grade);
-        setAll(next);
-        onChange?.();
+        let srsBaru: SrsState | undefined;
+        if (pratinjau) {
+          srsBaru = gradeCard(srsOf(card), grade);
+          tambahEkstra({ [kunciKata(card)]: { srs: srsBaru } });
+        } else {
+          const next = gradeSavedWord(card.word, card.langCode, grade, card);
+          setAll(next);
+          onChange?.();
+          srsBaru = next.find((w) => kunciKata(w) === kunciKata(card))?.srs;
+        }
         if (grade !== "again") setKnew((k) => k + 1);
         // Deteksi kenaikan status → "Dikuasai" (interval kartu ≥ 21 hari). `card.srs`
         // masih state pra-nilai (deck dibekukan saat sesi mulai), jadi bandingkan
         // dengan state baru dari daftar hasil.
-        const updated = next.find((w) => w.word === card.word && w.langCode === card.langCode);
-        if (before !== "mastered" && cardStage(updated?.srs) === "mastered") {
+        if (before !== "mastered" && cardStage(srsBaru) === "mastered") {
           setMasteredThisSession((m) => (m.includes(card.word) ? m : [...m, card.word]));
         }
       }
       setPos((p) => p + 1);
     },
-    [deck, pos, onChange]
+    [deck, pos, onChange, pratinjau, tambahEkstra]
   );
 
   // Deck habis → layar ringkasan.
@@ -490,7 +536,7 @@ export default function FlashcardDeck({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (game) onClose();
-        else if (view === "review" || view === "done" || view === "quiz" || view === "rain") setView("home");
+        else if (view === "review" || view === "done" || view === "quiz" || view === "rain" || view === "tug") setView("home");
         else onClose();
       }
     };
@@ -541,7 +587,7 @@ export default function FlashcardDeck({
           accuracy={accuracy}
           masteredWords={masteredThisSession}
           onDone={() => setView("home")}
-          onReplay={() => startReview(true)}
+          onReplay={() => startReview(stats.dueCount === 0)}
         />
       </Shell>
     );
@@ -561,6 +607,15 @@ export default function FlashcardDeck({
     return (
       <Shell>
         {game ? <WordRain words={game.words} onExit={onClose} /> : <WordRain words={words} onExit={() => setView("home")} />}
+      </Shell>
+    );
+  }
+
+  // ── TARIK TAMBANG ───────────────────────────────────────────────────────────
+  if (view === "tug") {
+    return (
+      <Shell>
+        <TugOfWar words={game ? game.words : words} onExit={game ? onClose : () => setView("home")} />
       </Shell>
     );
   }
@@ -588,8 +643,8 @@ export default function FlashcardDeck({
             <div>
               <p className="text-[15px] font-extrabold text-white">{t("Kosakata Saya")}</p>
               <p className="text-[11.5px]" style={{ color: SUB }}>
-                {isWatchPremium()
-                  ? `${totalWords} ${t("kata tersimpan")}`
+                {pool || isWatchPremium()
+                  ? `${totalWords} ${t(pool ? "kata" : "kata tersimpan")}`
                   : `${totalWords}/${FREE_SAVE_LIMIT} ${t("kata gratis")}`}
               </p>
             </div>
@@ -758,6 +813,7 @@ export default function FlashcardDeck({
                   onStart={startReview}
                   onQuiz={() => setView("quiz")}
                   onRain={() => setView("rain")}
+                  onTug={() => setView("tug")}
                 />
               ) : (
                 <AnalisaTab words={words} stats={stats} />
@@ -778,6 +834,7 @@ function BelajarTab({
   onStart,
   onQuiz,
   onRain,
+  onTug,
 }: {
   words: SavedWord[];
   stats: DeckStats;
@@ -785,6 +842,7 @@ function BelajarTab({
   onStart: (reviewAhead: boolean) => void;
   onQuiz: () => void;
   onRain: () => void;
+  onTug: () => void;
 }) {
   const t = useT(); // [ui-lang-switcher-v1]
   const due = stats.dueCount;
@@ -794,6 +852,7 @@ function BelajarTab({
 
   // Kartu yang sedang dibuka detailnya (popup) — null = tertutup.
   const [detail, setDetail] = useState<SavedWord | null>(null);
+  const [muat, setMuat] = useState(DAFTAR_MUAT);
 
   return (
     // Desktop: 2 kolom — panel review (kiri, sticky) + daftar kata (kanan, grid).
@@ -825,10 +884,10 @@ function BelajarTab({
         )}
         <button
           onClick={() => onStart(due === 0)}
-          className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-white py-3.5 text-[15px] font-bold transition-opacity hover:opacity-90"
-          style={{ color: TEAL_DARK }}
+          className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-2xl py-3.5 text-[15px] font-bold transition-opacity hover:opacity-90"
+          style={{ backgroundColor: "#fff", color: TEAL_DARK }}
         >
-          {due > 0 ? t("Mulai review") : t("Ulang lebih awal")}
+          {due > 0 ? t("Mulai review") : t("Ulang lebih awal")} · {Math.min(SESI_MAKS, due || stats.total)} {t("kartu")}
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -883,6 +942,19 @@ function BelajarTab({
           <p className="text-[14px] font-extrabold leading-tight text-white">{t("Main Hujan Kata")}</p>
           <p className="text-[11.5px] leading-snug text-white/80">{t("Ketik kata sebelum jatuh ke tanah — makin lama makin deras")}</p>
         </button>
+        <button
+          onClick={onTug}
+          className="col-span-2 flex min-w-0 items-center gap-3 rounded-2xl p-3.5 text-left transition-opacity hover:opacity-90"
+          style={{ background: "linear-gradient(135deg,#D9822B,#A8521A)" }}
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20">
+            <Swords className="h-4 w-4 text-white" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[14px] font-extrabold leading-tight text-white">{t("Main Tarik Tambang")}</span>
+            <span className="mt-0.5 block text-[11.5px] leading-snug text-white/85">{t("Jawab benar & cepat untuk menarik tali — lawan komputer")}</span>
+          </span>
+        </button>
       </div>
       </div>
 
@@ -903,10 +975,20 @@ function BelajarTab({
           )}
         </div>
         <div className="space-y-2.5 xl:grid xl:grid-cols-2 xl:gap-2.5 xl:space-y-0">
-          {words.map((w) => (
+          {words.slice(0, muat).map((w) => (
             <WordListCard key={`${w.langCode}::${w.word}`} word={w} onOpen={() => setDetail(w)} />
           ))}
         </div>
+        {words.length > muat && (
+          <button
+            type="button"
+            onClick={() => setMuat((m) => m + DAFTAR_MUAT)}
+            className="mt-3 w-full rounded-2xl py-3 text-[13px] font-bold transition-colors hover:bg-white/10"
+            style={{ border: `1px solid ${BORDER}`, color: "#7FE0E0" }}
+          >
+            {t("Tampilkan lebih banyak")} ({words.length - muat})
+          </button>
+        )}
       </div>
 
       {detail && <WordDetailModal word={detail} onClose={() => setDetail(null)} />}
@@ -916,14 +998,13 @@ function BelajarTab({
 
 // ── Kartu kata di daftar ──────────────────────────────────────────────────────
 // Satu baris kata: titik tahap, kata + transliterasi + arti, tombol dengar, badge
-// tahap, bendera. Diketuk → buka popup detail. Transliterasi diambil lazily lewat
-// useTranslit supaya bacaan Latin (romaji/pinyin/dll) tampil walau kata belum
-// sempat di-backfill — berlaku untuk semua bahasa non-Latin.
+// tahap, bendera. Diketuk → buka popup detail. Bacaan Latin yang belum ada
+// dilengkapi backfill sekali jalan di FlashcardDeck (bukan satu panggilan per kartu).
 function WordListCard({ word, onOpen }: { word: SavedWord; onOpen: () => void }) {
   const t = useT(); // [ui-lang-switcher-v1]
   const accent = STAGE[cardStage(word.srs)];
   const lang = getImmersionLang(word.langCode);
-  const translit = useTranslit(word.word, word.langCode, word.translit);
+  const translit = word.translit; // dilengkapi backfill sekali jalan di induk
   return (
     <div
       role="button"

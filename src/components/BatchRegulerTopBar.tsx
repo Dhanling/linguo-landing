@@ -159,7 +159,7 @@ export default function BatchRegulerTopBar() {
           <span className="tabular-nums text-white/90">
             Tutup <span className="font-bold">{hitungMundurPendek(sisa)}</span> lagi
           </span>
-          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFD43B] px-2.5 py-0.5 text-[11px] font-extrabold text-slate-900">
+          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFD43B] px-2.5 py-0.5 text-[11px] font-extrabold text-[#3B2F00]">
             Lihat Jadwal <ArrowRight className="h-3 w-3" />
           </span>
         </span>
@@ -197,7 +197,7 @@ export default function BatchRegulerTopBar() {
           Pendaftaran ditutup <span className="font-bold">{hitungMundur(sisa)}</span> lagi
         </span>
 
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFD43B] px-3.5 py-1 text-[12px] font-extrabold text-slate-900 transition-transform duration-200 hover:scale-110 sm:text-[13px]">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFD43B] px-3.5 py-1 text-[12px] font-extrabold text-[#3B2F00] transition-transform duration-200 hover:scale-110 sm:text-[13px]">
           Lihat Jadwal <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </Link>
