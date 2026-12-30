@@ -246,7 +246,7 @@ export interface PetaKasusBaris { kasus: KasusJenis; label: string; asli?: strin
 export type SlideVisual =
   | { kind: "kasus"; kasus: KasusJenis; label: string; asli?: string; tanya?: string; fungsi?: string; baris: KasusBaris[]; pemicu?: KasusKata[]; ket?: string }
   | { kind: "petakasus"; aturan?: string; kolom: SifatKolom[]; baris: PetaKasusBaris[]; ket?: string }
-  | { kind: "artikel"; aturan?: string; kolom: SifatKolom[]; baris: ArtikelBaris[]; ket?: string }
+  | { kind: "artikel"; badge?: string; aturan?: string; kolom: SifatKolom[]; baris: ArtikelBaris[]; ket?: string }
   | { kind: "gender"; g: SifatGender; label: string; artikel?: string; ciri: GenderCiri[]; awas?: GenderContoh[]; ket?: string }
   | { kind: "isyarat"; bahasa: string; tanda?: IsyaratTanda[]; baris?: IsyaratBaris[]; nama?: [string, string]; eja?: boolean; tokoh?: "A" | "B"; avatar?: "vrm" }
   | { kind: "nada"; rows: VisualNadaRow[] }
@@ -636,7 +636,7 @@ function normVisual(v: any): SlideVisual | undefined {
         return t ? { t, ...(opt(x?.tr) ? { tr: opt(x?.tr) } : null), ...(opt(x?.arti) ? { arti: opt(x?.arti) } : null) } : null;
       }),
     })).filter((b) => b.sel.some(Boolean)).slice(0, 5);
-    return baris.length ? { kind: "artikel", ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
+    return baris.length ? { kind: "artikel", ...(opt(v.badge) ? { badge: opt(v.badge) } : null), ...(opt(v.aturan) ? { aturan: opt(v.aturan) } : null), kolom, baris, ...(opt(v.ket) ? { ket: opt(v.ket) } : null) } : undefined;
   }
   if (v.kind === "plural") {
     const pola: PluralPola[] = arr(v.pola).map((g) => ({
