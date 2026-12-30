@@ -195,6 +195,7 @@ const CatatanWorkspace = dynamic(() => import('@/components/akun/CatatanWorkspac
 const LatihanMenulisTab = dynamic(() => import('@/components/akun/LatihanMenulisTab'), { ssr: false, loading: TabLoading });
 import AttentionAlert from '@/components/akun/AttentionAlert';
 import { getRegulerPrice, REGULER_MIN_PESERTA, REGULER_MAX_PESERTA } from '@/lib/regulerPricing';
+import { getEtpPrice } from '@/lib/etpPricing'; // [akun-etp-harga-v1]
 import { jamBerzona } from '@/lib/jamSiswa';
 // ── Supabase Client ──────────────────────────────────────────────────────
 // [akun-batalkan-hard-delete-v1] pakai client anon kanonik dari @/lib/supabase-client
@@ -417,7 +418,7 @@ const PROGRAMS: { key: string; label: string; desc: string; icon: LucideIcon; ti
   { key: "Kelas Private", label: "Kelas Private", desc: "1-on-1 dengan pengajar, jadwal fleksibel", icon: User, tint: "bg-teal-50 text-teal-600", price: "Mulai Rp45k/sesi (30 mnt)" },
   { key: "Kelas Reguler", label: "Kelas Reguler", desc: `Belajar bersama ${REGULER_MIN_PESERTA}–${REGULER_MAX_PESERTA} siswa, jadwal tetap`, icon: Users, tint: "bg-blue-50 text-blue-600", price: `Rp${Math.round(getRegulerPrice() / 1000)}k / 8 sesi (±2 bulan)` },
   { key: "Kelas Kids", label: "Kelas Kids", desc: "Untuk anak usia 5-12 tahun", icon: Baby, tint: "bg-purple-50 text-purple-600", price: "Mulai Rp75k/sesi" },
-  { key: "English Test Preparation", label: "IELTS/TOEFL Prep", desc: "Persiapan tes bahasa Inggris", icon: ClipboardList, tint: "bg-amber-50 text-amber-600", price: "Rp300k / 2 bulan (16 sesi)" },
+  { key: "English Test Preparation", label: "IELTS/TOEFL Prep", desc: "Persiapan tes bahasa Inggris", icon: ClipboardList, tint: "bg-amber-50 text-amber-600", price: `Rp${getEtpPrice() / 1000}k / 2 bulan (16 sesi)` },
 ];
 
 const POPULAR_LANGUAGES = [
@@ -458,7 +459,7 @@ const WIZARD_PROGRAMS: { key: string; label: string; icon: LucideIcon; iconTint:
   { key: "Kelas Private", label: "Kelas Private 1-on-1", icon: User, iconTint: "bg-teal-50 text-teal-600", desc: "Belajar langsung dengan pengajar, jadwal fleksibel", price: "Mulai Rp45k/sesi (30 menit)", badge: "Paling Populer" },
   { key: "Kelas Reguler", label: "Kelas Reguler", icon: Users, iconTint: "bg-blue-50 text-blue-600", desc: `Belajar bersama ${REGULER_MIN_PESERTA}–${REGULER_MAX_PESERTA} siswa, lebih hemat`, price: `Rp${Math.round(getRegulerPrice() / 8).toLocaleString("id-ID")}/sesi (8 sesi @90 mnt / ±2 bulan)` },
   { key: "Kelas Kids", label: "Kelas Kids", icon: Baby, iconTint: "bg-purple-50 text-purple-600", desc: "Untuk anak usia 5–12 tahun", price: "Mulai Rp75k/sesi" },
-  { key: "English Test Preparation", label: "IELTS / TOEFL Prep", icon: ClipboardList, iconTint: "bg-amber-50 text-amber-600", desc: "Persiapan tes bahasa Inggris bersertifikat", price: "Rp300k/2 bulan (16 sesi @90 mnt)" },
+  { key: "English Test Preparation", label: "IELTS / TOEFL Prep", icon: ClipboardList, iconTint: "bg-amber-50 text-amber-600", desc: "Persiapan tes bahasa Inggris bersertifikat", price: `Rp${getEtpPrice() / 1000}k/2 bulan (16 sesi @90 mnt)` },
 ];
 // [onboarding-belanja-v1] Produk yang bisa dibeli & dipakai DETIK ITU JUGA.
 // Sebelumnya langkah "Program" cuma menawarkan empat kelas dengan pengajar dan

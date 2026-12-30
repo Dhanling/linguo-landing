@@ -1,4 +1,5 @@
 import { getRegulerPrice } from "./regulerPricing";
+import { getEtpPrice } from "./etpPricing"; // [akun-etp-harga-v1]
 import { getLanguageCategory } from "./trial-pricing";
 // [edge-auth-gate-v1] Harga pendaftaran kelas baru dari /akun — dipakai wizard
 // (tampilan) DAN /api/enroll (nominal yang ditagih), jadi klien tak bisa lagi
@@ -56,7 +57,7 @@ export const pricePerSession: Record<string,Record<string,number>> = {
   "Kelas Private": { "30":45000, "45":65000, "60":85000, "75":105000, "90":125000 },
   "Kelas Reguler": { "90":31250 }, // [reguler-jan27-harga-v1] 250rb EB / 8 sesi (info saja; tagihan pakai flat)
   "Kelas Kids": { "30":75000, "45":85000 },
-  "English Test Preparation": { "90":18750 },
+  "English Test Preparation": { "90":37500 }, // 600rb / 16 sesi (info saja; tagihan pakai flat)
 };
 
 // Reguler & Test Prep: flat price per 2 bulan, bukan per sesi
@@ -66,7 +67,8 @@ export const isFixedPriceProgram = (program: string): boolean =>
 // getter supaya peralihan early bird → normal (21 Des 2026) terjadi otomatis.
 export const flatPrice: Record<string, number> = {
   get "Kelas Reguler"() { return getRegulerPrice(); },
-  "English Test Preparation": 300000,
+  // [akun-etp-harga-v1] dulu 300000 tetap → pendaftar /akun ditagih harga lama.
+  get "English Test Preparation"() { return getEtpPrice(); },
 };
 
 // Total yang ditagih untuk satu pendaftaran: Reguler/Test Prep flat, sisanya

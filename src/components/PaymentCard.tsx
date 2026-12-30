@@ -41,7 +41,8 @@ export function calculateDefaultAmount(
     return perSesi * PAKET_SESI_DEFAULT;
   }
   if (product === "Kelas Reguler") return getRegulerPrice(); // [reguler-jan27-harga-v1]
-  if (product === "IELTS/TOEFL Prep") return getEtpPrice();
+  // [akun-etp-harga-v1] wizard menyimpan "English Test Preparation", bukan cuma "IELTS/TOEFL Prep".
+  if (/ielts|toefl|test prep/i.test(product || "") && !/private/i.test(product)) return getEtpPrice();
   if (product === "Kelas Kids") {
     const lvl = (level || "").toLowerCase();
     if (lvl.includes("young")) return 680000;
