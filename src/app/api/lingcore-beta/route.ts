@@ -53,7 +53,23 @@ export async function POST(req: NextRequest) {
       .eq("status", "active")
       .limit(1);
     if (iErr) throw iErr;
-    const intern = interns?.[0];
+    let intern: { name: string | null; phone: string | null } | undefined = interns?.[0];
+    if (!intern) {
+      // [lingfluencer-lingcore-v1] Lingfluencer program Lingcore yang aksesnya sedang berjalan
+      // (syarat yang sama dengan RPC lingcore_beta_akses).
+      const hariIniWib = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+      const { data: lf, error: lErr } = await admin
+        .from("lingfluencers")
+        .select("name, whatsapp")
+        .ilike("email", pola)
+        .eq("type", "lingcore")
+        .not("elearning_sent_at", "is", null)
+        .is("elearning_removed_at", null)
+        .gte("elearning_expires_at", hariIniWib)
+        .limit(1);
+      if (lErr) throw lErr;
+      if (lf?.[0]) intern = { name: lf[0].name, phone: lf[0].whatsapp };
+    }
     if (!intern) return NextResponse.json({ penguji: false });
 
     const wa = rapikanWa(intern.phone);

@@ -79,11 +79,12 @@ const PLATFORMS = [
   { id: "threads", label: "Threads", subLabel: "post/thread", icon: ThreadsLogo },
 ] as const;
 
-export type LingfluencerProgram = "e_learning" | "e_book";
+// [lingfluencer-lingcore-v1] + Lingcore (/lingfluencer/lingcore), alurnya sama dengan E-Book.
+export type LingfluencerProgram = "e_learning" | "e_book" | "lingcore";
 const ProgramCtx = createContext<LingfluencerProgram>("e_learning");
 const useProgram = () => useContext(ProgramCtx);
-/** "e-learning" / "e-book" — dipakai di teks komitmen & ringkasan. */
-const hadiahLabel = (p: LingfluencerProgram) => (p === "e_book" ? "e-book" : "e-learning");
+/** "e-learning" / "e-book" / "Lingcore" — dipakai di teks komitmen & ringkasan. */
+const hadiahLabel = (p: LingfluencerProgram) => (p === "lingcore" ? "Lingcore" : p === "e_book" ? "e-book" : "e-learning");
 
 /** Pilihan e-book program Lingfluencer. `value` = nama bahasa (Inggris) yang
  *  dibaca ebook_product_for_language di DB → e-book "<Bahasa> 101 - A1".
@@ -101,6 +102,38 @@ export const EBOOK_LANGUAGES = [
   { value: "Turkish", label: "Turki", flag: "🇹🇷" },
   { value: "Arabic", label: "Arab", flag: "🇸🇦" },
 ] as const;
+
+/** [lingfluencer-lingcore-v1] Bahasa Lingcore yang dibuka untuk Lingfluencer. Tersimpan di kolom
+ *  yang sama (`ebook_language`); dicek ulang di /api/lingfluencer-apply. */
+export const LINGCORE_LANGUAGES = [
+  { value: "Japanese", label: "Jepang", flag: "🇯🇵" },
+  { value: "English", label: "Inggris", flag: "🇬🇧" },
+] as const;
+
+/** Teks per program yang memilih SATU bahasa (E-Book & Lingcore). null = E-Learning. */
+const PILIH_BAHASA = {
+  e_learning: null,
+  e_book: {
+    daftar: EBOOK_LANGUAGES,
+    nama: "E-Book",
+    kecil: "e-book",
+    hero: "pilih satu e-book bahasa (akses 1 bulan)",
+    kartu: "Pilih 1 dari 11 bahasa + komunitas",
+    petunjuk: "E-book level A1 (pemula). Akses berlaku 1 bulan sejak dikirim tim Linguo.",
+    ringkas: "A1, akses 1 bulan",
+    barisReview: "E-book pilihan",
+  },
+  lingcore: {
+    daftar: LINGCORE_LANGUAGES,
+    nama: "Lingcore",
+    kecil: "Lingcore",
+    hero: "pilih satu bahasa di Lingcore (akses 1 bulan)",
+    kartu: "Pilih Jepang atau Inggris + komunitas",
+    petunjuk: "Lingcore dibuka di browser HP atau laptop. Akses berlaku 1 bulan sejak dikirim tim Linguo.",
+    ringkas: "akses 1 bulan",
+    barisReview: "Lingcore pilihan",
+  },
+} as const;
 
 const STEPS = [
   { id: 1, label: "Profil" },
@@ -330,7 +363,7 @@ export default function LingfluencerForm({ program = "e_learning" }: { program?:
 
 function LingfluencerPage() {
   const program = useProgram();
-  const isEbook = program === "e_book";
+  const pilihan = PILIH_BAHASA[program];
   const searchParams = useSearchParams();
   const picFromUrl = searchParams.get("pic") || "";
 
@@ -396,7 +429,7 @@ function LingfluencerPage() {
           form.whatsapp_cc === "62"
             ? "Nomor tidak valid. Ketik tanpa 0 di depan, contoh: 81234567890"
             : "Nomor WhatsApp tidak valid — masukkan angka saja, tanpa kode negara.";
-      if (isEbook && !form.ebook_language) e.ebook_language = "Pilih satu bahasa e-book";
+      if (pilihan && !form.ebook_language) e.ebook_language = `Pilih satu bahasa ${pilihan.kecil}`;
     } else if (step === 2) {
       if (form.content_platforms.length === 0)
         e.content_platforms = "Pilih minimal 1 platform";
@@ -517,7 +550,7 @@ function LingfluencerPage() {
         body: JSON.stringify({
           ...form,
           program,
-          ebook_language: isEbook ? form.ebook_language : null,
+          ebook_language: pilihan ? form.ebook_language : null,
           whatsapp: buildFullWa(form.whatsapp_cc, form.whatsapp),
           gmail: form.gmail.trim().toLowerCase(),
         }),
@@ -571,8 +604,8 @@ function LingfluencerPage() {
           <span className="text-[#1A9E9E]">Komisi 10%</span> Tiap Pembelian
         </h1>
         <p className="text-slate-600 text-base md:text-lg leading-relaxed">
-          {isEbook
-            ? "Join program kolaborasi Linguo — pilih satu e-book bahasa (akses 1 bulan) & gabung komunitas eksklusif. Sebagai feedback, kamu share pengalaman belajar via konten sosmed."
+          {pilihan
+            ? `Join program kolaborasi Linguo — ${pilihan.hero} & gabung komunitas eksklusif. Sebagai feedback, kamu share pengalaman belajar via konten sosmed.`
             : "Join program kolaborasi Linguo — dapet akses paket e-learning 10+ bahasa & komunitas eksklusif. Sebagai feedback, kamu share pengalaman belajar via konten sosmed."}
         </p>
 
@@ -585,12 +618,12 @@ function LingfluencerPage() {
           >
             <Gift className="text-[#1A9E9E] mb-2" size={24} />
             <div className="font-bold text-slate-900 text-sm">
-              {isEbook ? "E-Book FREE 1 bulan" : "Paket E-learning FREE"}
+              {pilihan ? `${pilihan.nama} FREE 1 bulan` : "Paket E-learning FREE"}
             </div>
             {/* [aeo-klaim-toko-v1] Dulu "10+ bahasa + komunitas" — sisa dari zaman
                 paket e-learning semua-bahasa yang sudah tidak dijual. */}
             <div className="text-xs text-slate-500 mt-1">
-              {isEbook ? "Pilih 1 dari 11 bahasa + komunitas" : "Pilih bahasamu + komunitas"}
+              {pilihan ? pilihan.kartu : "Pilih bahasamu + komunitas"}
             </div>
           </motion.div>
           <motion.div
@@ -713,7 +746,7 @@ function LingfluencerPage() {
 
         <p className="text-xs text-slate-400 text-center leading-relaxed mt-6 px-4">
           Setelah submit, tim Linguo akan WhatsApp kamu dalam 1-7 hari untuk
-          konfirmasi & kirim {isEbook ? "akses e-book (lewat email)" : "paket e-learning"} + kode affiliate kamu.
+          konfirmasi & kirim {pilihan ? `akses ${pilihan.kecil} (lewat email)` : "paket e-learning"} + kode affiliate kamu.
         </p>
       </motion.section>
     </div>
@@ -787,7 +820,7 @@ function Step1Profil({
   updateField: (key: any, value: any) => void;
   changeCc: (dial: string) => void;
 }) {
-  const isEbook = useProgram() === "e_book";
+  const pilihan = PILIH_BAHASA[useProgram()];
   const fullWa = buildFullWa(form.whatsapp_cc, form.whatsapp);
   return (
     <>
@@ -812,8 +845,8 @@ function Step1Profil({
         required
         error={errors.gmail}
         hint={
-          isEbook
-            ? "Wajib @gmail.com — akses e-book dikirim ke email ini & dipakai untuk masuk ke linguo.id/akun"
+          pilihan
+            ? `Wajib @gmail.com — akses ${pilihan.kecil} dikirim ke email ini & dipakai untuk masuk ke linguo.id/akun`
             : "Wajib @gmail.com — dipakai buat kontak & akses paket e-learning Linguo"
         }
       >
@@ -870,15 +903,15 @@ function Step1Profil({
         )}
       </Field>
 
-      {isEbook && (
+      {pilihan && (
         <Field
-          label="Pilih E-Book (1 bahasa)"
+          label={`Pilih ${pilihan.nama} (1 bahasa)`}
           required
           error={errors.ebook_language}
-          hint="E-book level A1 (pemula). Akses berlaku 1 bulan sejak dikirim tim Linguo."
+          hint={pilihan.petunjuk}
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" data-error={!!errors.ebook_language}>
-            {EBOOK_LANGUAGES.map((l) => {
+            {pilihan.daftar.map((l) => {
               const checked = form.ebook_language === l.value;
               return (
                 <button
@@ -1147,7 +1180,8 @@ function Step4Review({ form }: { form: any }) {
   const platformLabels = form.content_platforms
     .map((id: string) => PLATFORM_BY_ID[id] || id)
     .join(", ");
-  const ebook = EBOOK_LANGUAGES.find((l) => l.value === form.ebook_language);
+  const pilihan = PILIH_BAHASA[program];
+  const bahasa = pilihan?.daftar.find((l) => l.value === form.ebook_language);
 
   const rows: Array<{ key: string; value: string }> = [
     { key: "Nama lengkap", value: form.name || "—" },
@@ -1158,8 +1192,8 @@ function Step4Review({ form }: { form: any }) {
         ? "+" + buildFullWa(form.whatsapp_cc, form.whatsapp)
         : "—",
     },
-    ...(program === "e_book"
-      ? [{ key: "E-book pilihan", value: ebook ? `${ebook.flag} ${ebook.label} (A1, akses 1 bulan)` : "—" }]
+    ...(pilihan
+      ? [{ key: pilihan.barisReview, value: bahasa ? `${bahasa.flag} ${bahasa.label} (${pilihan.ringkas})` : "—" }]
       : []),
     { key: "Platform konten", value: platformLabels || "—" },
     { key: "Username sosmed", value: form.socmed_username || "—" },
@@ -1315,7 +1349,7 @@ function ConsentBox({
 
 function SuccessView({ name }: { name: string }) {
   const firstName = name.trim().split(" ")[0] || "kamu";
-  const isEbook = useProgram() === "e_book";
+  const pilihan = PILIH_BAHASA[useProgram()];
 
   return (
     <motion.div
@@ -1342,7 +1376,7 @@ function SuccessView({ name }: { name: string }) {
             Hi <span className="font-semibold text-slate-900">{firstName}</span>
             , makasih udah join Lingfluencer. Tim Linguo akan WhatsApp kamu
             dalam <span className="font-semibold">1-7 hari</span> untuk
-            konfirmasi kolaborasi, kirim {isEbook ? "akses e-book (cek email kamu ya)" : "paket e-learning"}, dan kasih kode
+            konfirmasi kolaborasi, kirim {pilihan ? `akses ${pilihan.kecil} (cek email kamu ya)` : "paket e-learning"}, dan kasih kode
             affiliate kamu.
           </p>
 

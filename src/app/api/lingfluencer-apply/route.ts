@@ -67,10 +67,12 @@ const EBOOK_LANGUAGES: Record<string, string> = {
   Korean: "Korea", German: "Jerman", Italian: "Italia", Thai: "Thailand",
   French: "Prancis", Turkish: "Turki", Arabic: "Arab",
 };
-type Program = "e_learning" | "e_book";
-const asProgram = (v: unknown): Program => (v === "e_book" ? "e_book" : "e_learning");
+// [lingfluencer-lingcore-v1] Program Lingcore = LINGCORE_LANGUAGES di LingfluencerForm.tsx.
+const LINGCORE_LANGUAGES: Record<string, string> = { Japanese: "Jepang", English: "Inggris" };
+type Program = "e_learning" | "e_book" | "lingcore";
+const asProgram = (v: unknown): Program => (v === "e_book" || v === "lingcore" ? v : "e_learning");
 /** Cek dobel per program: pendaftar e-learning lama tetap boleh ikut program e-book. */
-const programFilter = (p: Program) => (p === "e_book" ? "&type=eq.e_book" : "&type=neq.e_book");
+const programFilter = (p: Program) => (p === "e_learning" ? "&type=not.in.(e_book,lingcore)" : `&type=eq.${p}`);
 
 /**
  * Build structured `notes` content — captures data yang gak punya kolom dedicated
@@ -83,16 +85,20 @@ function buildNotes(opts: {
   socmed_review_consent: boolean;
   gbusiness_review_consent: boolean;
   ebook_language?: string | null;
+  program: Program;
 }): string {
   const labels = opts.content_platforms
     .map((p) => PLATFORM_LABELS[p] || p)
     .join(", ");
   const today = new Date().toISOString().slice(0, 10);
   return [
-    opts.ebook_language
+    opts.program === "lingcore"
+      ? `[Auto] Daftar via form publik linguo.id/lingfluencer/lingcore (${today})`
+      : opts.ebook_language
       ? `[Auto] Daftar via form publik linguo.id/lingfluencer/ebook (${today})`
       : `[Auto] Daftar via form publik linguo.id/lingfluencer (${today})`,
-    ...(opts.ebook_language ? [`E-book pilihan: ${EBOOK_LANGUAGES[opts.ebook_language] ?? opts.ebook_language} (A1, akses 1 bulan)`] : []),
+    ...(opts.program === "lingcore" && opts.ebook_language ? [`Lingcore pilihan: ${LINGCORE_LANGUAGES[opts.ebook_language] ?? opts.ebook_language} (akses 1 bulan)`] : []),
+    ...(opts.program === "e_book" && opts.ebook_language ? [`E-book pilihan: ${EBOOK_LANGUAGES[opts.ebook_language] ?? opts.ebook_language} (A1, akses 1 bulan)`] : []),
     `PIC outreach: ${opts.pic_name}`,
     `Platforms terpilih: ${labels}`,
     `Username sosmed (raw): ${opts.socmed_username}`,
@@ -178,7 +184,11 @@ export async function POST(req: NextRequest) {
       gbusiness_review_consent,
     } = body;
     const program = asProgram(body.program);
-    const ebookLanguage = program === "e_book" ? String(body.ebook_language ?? "").trim() : null;
+    // Kolom ebook_language dipakai bersama: bahasa e-book ATAU bahasa Lingcore.
+    const ebookLanguage = program === "e_learning" ? null : String(body.ebook_language ?? "").trim();
+    if (program === "lingcore" && !LINGCORE_LANGUAGES[ebookLanguage ?? ""]) {
+      return NextResponse.json({ error: "Pilih satu bahasa Lingcore dulu" }, { status: 400 });
+    }
     if (program === "e_book" && !EBOOK_LANGUAGES[ebookLanguage ?? ""]) {
       return NextResponse.json({ error: "Pilih satu bahasa e-book dulu" }, { status: 400 });
     }
@@ -296,7 +306,7 @@ export async function POST(req: NextRequest) {
         tiktok_handle: usesTiktok ? username : null,
         platform: primaryPlatform,
         status: "registered", // valid per CHECK constraint (default new submission)
-        type: program,        // CHECK: e_learning | private | e_book
+        type: program,        // CHECK: e_learning | private | e_book | lingcore
         // kolom hanya dikirim untuk program e-book — form e-learning tetap jalan
         // walau migrasi kolom ini belum ada
         ...(ebookLanguage ? { ebook_language: ebookLanguage } : {}),
@@ -309,6 +319,7 @@ export async function POST(req: NextRequest) {
           socmed_review_consent,
           gbusiness_review_consent,
           ebook_language: ebookLanguage,
+          program,
         }),
       }),
     });
