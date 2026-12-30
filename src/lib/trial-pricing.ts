@@ -279,9 +279,7 @@ export const SIGN_LANGUAGE_VARIANTS = ["Sign Language - BISINDO", "Sign Language
 // dan API pembayaran kelas menolak bahasa ini; siswa diarahkan ke CS. Hapus dari sini
 // begitu pengajarnya sudah memastikan bisa.
 // Dicocokkan per kata, jadi "Bahasa Isyarat SIBI" (placement/speaking test) ikut tertahan.
-// [jual-dialek-arab-v1] Dialek Arab selain Mesir: hapus namanya dari pola ini begitu pengajarnya ada —
-// trial, /daftar, keranjang, dan tombol di /silabus langsung terbuka.
-const WAJIB_CEK_PENGAJAR = /\bsibi\b|\b(?:levantine|gulf|moroccan|hijazi) arabic\b/i;
+const WAJIB_CEK_PENGAJAR = /\bsibi\b/i;
 export const PESAN_CEK_PENGAJAR =
   "Kelas ini belum bisa dibayar online karena ketersediaan pengajarnya perlu dicek dulu. Silakan hubungi CS Linguo, ya.";
 export function wajibCekPengajar(language: unknown): boolean {
