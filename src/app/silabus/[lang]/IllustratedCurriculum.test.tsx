@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getCurriculum, languages, displayLangTitle } from "@/data/curriculum";
+import { DIALEK_ARAB, DIALEK_ARAB_TANYA_CS } from "@/data/curriculum/languages";
 import { daftarSlugFromLanguageSlug } from "@/lib/funnelRouting";
 import { SILABUS_SCENES, sceneForSession } from "@/lib/silabusScene";
 import IllustratedCurriculum from "./IllustratedCurriculum";
@@ -16,8 +17,10 @@ describe("Halaman silabus berilustrasi", () => {
     // business-english meminjam adegan English & tidak punya grid first-chapter sendiri.
     // SIBI meminjam adegan BIPA, daftar lewat CS, dan belum punya placement [isyarat-sibi-v1].
     const sibi = slug === "sibi";
-    const borrowed = slug === "business-english" || sibi;
-    expect(html).toContain(`/images/silabus/scenes-v1/${sibi ? "bipa" : borrowed ? "english" : slug}.webp`);
+    const dialek = DIALEK_ARAB.has(slug); // [silabus-dialek-arab-v1]
+    const lewatCs = sibi || DIALEK_ARAB_TANYA_CS.has(slug);
+    const borrowed = slug === "business-english" || sibi || dialek;
+    expect(html).toContain(`/images/silabus/scenes-v1/${sibi ? "bipa" : dialek ? "arabic" : borrowed ? "english" : slug}.webp`);
     if (!borrowed) {
       expect(html).toContain(`/images/silabus/first-chapter-v1/${slug}.webp`);
       expect(new Set([...html.matchAll(/data-scene="(session-\d+)"/g)].map(m => m[1])).size).toBe(16);
@@ -27,11 +30,12 @@ describe("Halaman silabus berilustrasi", () => {
     expect(html).toContain(displayLangTitle(curriculum.meta));
     const registration = ["ielts", "toefl-itp"].includes(slug)
       ? "/daftar/inggris/ielts-toefl"
-      : sibi ? "https://wa.me/6282116859493?text="
+      : lewatCs ? "https://wa.me/6282116859493?text="
+      : dialek ? "/daftar/arab-mesir"
       : borrowed ? "/daftar/inggris"
       : `/daftar/${daftarSlugFromLanguageSlug(slug) || ""}`.replace(/\/$/, "");
-    expect(html).toContain(sibi ? `href="${registration}` : `href="${registration}"`);
-    if (sibi) expect(html).not.toContain(`href="/silabus/${slug}/coba"`);
+    expect(html).toContain(lewatCs ? `href="${registration}` : `href="${registration}"`);
+    if (sibi || dialek) expect(html).not.toContain(`href="/silabus/${slug}/coba"`);
     else expect(html).toContain(`href="/silabus/${slug}/coba"`);
     const chapter = curriculum.levels[0].sublevels[0];
     expect((html.match(/aria-controls="[^"]+-session-/g) || []).length).toBe(chapter.sessions.length);

@@ -79,6 +79,18 @@ const ALIAS: Record<string, string> = {
   "mesir kuno": "ancient-egyptian",
   "bahasa mesir kuno": "ancient-egyptian",
   hieroglif: "ancient-egyptian",
+  // [silabus-dialek-arab-v1] registrations.language = "Egyptian Arabic Dialect"
+  "egyptian arabic dialect": "arabic-egyptian",
+  "egyptian arabic": "arabic-egyptian",
+  "arab dialek mesir": "arabic-egyptian",
+  "levantine arabic": "arabic-levantine", "arab levantine": "arabic-levantine",
+  "arab syam": "arabic-levantine",
+  "gulf arabic": "arabic-gulf",
+  "arab teluk": "arabic-gulf",
+  "moroccan arabic": "arabic-moroccan",
+  "arab maroko": "arabic-moroccan",
+  darija: "arabic-moroccan",
+  "hijazi arabic": "arabic-hijazi",
 };
 
 // slug ↔ nama Indonesia ↔ nama asli, langsung dari master kurikulum (jangan

@@ -10,6 +10,7 @@ export const FLAG_CODE_BY_SLUG: Record<string, string> = {
   // IELTS = ujian Inggris British Council/IDP → bendera UK. TOEFL = ETS, Amerika → bendera US.
   english: "gb", "business-english": "gb", ielts: "gb", pte: "gb", "toefl-itp": "us", japanese: "jp", korean: "kr",
   mandarin: "cn", spanish: "es", french: "fr", german: "de", italian: "it",
+  "arabic-egyptian": "eg", "arabic-levantine": "lb", "arabic-gulf": "ae", "arabic-moroccan": "ma", "arabic-hijazi": "sa",
   arabic: "sa", hebrew: "il", persian: "ir", javanese: "id", sundanese: "id",
   betawi: "id", bipa: "id", georgian: "ge", greek: "gr", "portuguese-pt": "pt",
   "portuguese-br": "br", dutch: "nl", russian: "ru", swedish: "se", norwegian: "no",

@@ -16,7 +16,7 @@ export const languages: LanguageMeta[] = [
   { slug: "french",     name: "Prancis",   nativeName: "Français",    flag: "🇫🇷", region: "european",       featured: true, available: true,  description: "DELF/DALF prep, budaya Prancis, percakapan sehari-hari." },
   { slug: "german",     name: "Jerman",    nativeName: "Deutsch",     flag: "🇩🇪", region: "european",       featured: true, available: true,  description: "Goethe A1–B2, persiapan studi di Jerman.", aliases: ["jerman","deutsch","goethe"] },
   { slug: "italian",    name: "Italia",    nativeName: "Italiano",    flag: "🇮🇹", region: "european",       featured: true, available: true, description: "Dari ciao sampai conversazione — CILS ready." }, // __PATCH_ITALIAN_BUNDLE__
-  { slug: "arabic",     name: "Arab",      nativeName: "العربية",      flag: "🇸🇦", region: "middle-eastern", featured: true, available: true,  description: "Fusha & Ammiyah, untuk agama, studi, atau karier.", aliases: ["arab","fusha","ammiyah"] },
+  { slug: "arabic",     name: "Arab",      nativeName: "العربية",      flag: "🇸🇦", region: "middle-eastern", featured: true, available: true,  description: "Fusha (Arab baku) untuk agama, studi, atau karier.", aliases: ["arab","fusha","msa"] },
   { slug: "hebrew",     name: "Ibrani",    nativeName: "עברית",        flag: "🇮🇱", region: "middle-eastern", featured: true, available: true,  description: "Modern Hebrew dengan fokus percakapan & literasi.", aliases: ["israel","ivrit"] },
   { slug: "persian",    name: "Persia",    nativeName: "فارسی",        flag: "🇮🇷", region: "middle-eastern", featured: true, available: true,  description: "Farsi — bahasa sastra Rumi, puisi klasik & modern.", aliases: ["farsi","iran","parsi"] },
   { slug: "javanese",   name: "Jawa",      nativeName: "Basa Jawa",   flag: "🇮🇩", region: "nusantara",      featured: true, available: true, description: "Ngoko, Krama, Krama Inggil — filosofi Jawa lengkap.", aliases: ["jawa","hanacaraka"] },
@@ -45,6 +45,14 @@ export const languages: LanguageMeta[] = [
   { slug: "icelandic",  name: "Islandia",  nativeName: "Íslenska",    flag: "🇮🇸", region: "european", available: true,  description: "Bahasa Skandinavia paling archaic — preserve Old Norse paling lengkap (native bisa BACA Sagas abad ke-13!). 32 huruf incl þ thorn + ð eth, 4 cases, 3 genders, subjunctive preserved, patronymic naming (no surnames), language purism aggressive. Próf í íslensku + citizenship track ready." }, // __PATCH_ICELANDIC_BUNDLE__
   { slug: "irish",      name: "Irlandia",  nativeName: "Gaeilge",     flag: "🇮🇪", region: "european", available: true,  description: "Bahasa resmi PERTAMA Republik Irlandia & bahasa resmi Uni Eropa — bahasa tertulis tertua di Eropa Barat sesudah Latin & Yunani. 18 huruf saja, kata kerja di AWAL kalimat (VSO), TIDAK ADA kata 'ya'/'tidak', tidak ada kata kerja 'punya', dan huruf pertama kata berubah (séimhiú & urú). Jalur TEG + Ardteistiméireacht siap.", aliases: ["irlandia","irish","gaeilge","gaelic","gaelik","irlandia gaelik","eire","éire","dublin","celtic","keltik"] }, // linguo-patch:silabus-irish-v1
   { slug: "bosnian",    name: "Bosnia",    nativeName: "Bosanski",    flag: "🇧🇦", region: "european", available: true,  description: "Bahasa resmi Bosnia dan Herzegovina — saling paham dengan Kroasia, Serbia & Montenegro, jadi satu bahasa membuka empat negara. Ejaan fonemis (tulis seperti diucapkan), 30 huruf, tujuh kasus, aspek kata kerja, dan ratusan serapan Turki (čaršija, komšija, sevdah) yang akrab di telinga Indonesia.", aliases: ["bosnia","bosnian","bosanski","bosnia herzegovina","bosnia dan herzegovina","bosna","bih","sarajevo","bosniak"] }, // linguo-patch:silabus-bosnian-v1
+
+  // === Dialek Arab ===
+  // [silabus-dialek-arab-v1] Dialek (ammiyah). Alias "ammiyah" polos hanya di Mesir supaya tidak ambigu.
+  { slug: "arabic-egyptian", name: "Arab Mesir", nativeName: "العامية المصرية", flag: "🇪🇬", region: "middle-eastern", available: true, description: "Dialek Arab yang paling luas dipahami, dari percakapan Kairo sampai film dan lagu.", aliases: ["ammiyah", "amiyah", "masri", "egyptian arabic", "arab dialek mesir", "dialek mesir"] },
+  { slug: "arabic-levantine", name: "Arab Levantine (Syam)", nativeName: "اللهجة الشامية", flag: "🇱🇧", region: "middle-eastern", available: true, description: "Dialek Suriah, Lebanon, Yordania, dan Palestina untuk percakapan sehari-hari.", aliases: ["levantine", "levantine arabic", "arab syam", "syam", "shami", "arab ammiyah levantine", "arab amiyah levantine", "lebanon", "suriah", "yordania", "palestina"] },
+  { slug: "arabic-gulf", name: "Arab Teluk (Khaleeji)", nativeName: "اللهجة الخليجية", flag: "🇦🇪", region: "middle-eastern", available: true, description: "Dialek UEA, Qatar, Kuwait, dan Bahrain untuk kerja dan hidup di kawasan Teluk.", aliases: ["khaleeji", "gulf arabic", "arab teluk", "teluk", "arab ammiyah teluk", "arab amiyah teluk", "dubai", "uni emirat arab", "qatar", "kuwait", "bahrain"] },
+  { slug: "arabic-moroccan", name: "Arab Maroko (Darija)", nativeName: "الدارجة المغربية", flag: "🇲🇦", region: "middle-eastern", available: true, description: "Darija Maroko untuk percakapan sehari-hari, dengan aksara Arab dan Latin.", aliases: ["darija", "moroccan arabic", "arab maroko", "maroko", "arab ammiyah maroko", "arab amiyah maroko"] },
+  { slug: "arabic-hijazi", name: "Arab Hijazi", nativeName: "اللهجة الحجازية", flag: "🇸🇦", region: "middle-eastern", available: true, description: "Dialek Makkah, Madinah, dan Jeddah untuk umrah, haji, studi, dan kerja.", aliases: ["hijazi", "hijazi arabic", "hejazi", "arab ammiyah hijazi", "arab amiyah hijazi", "makkah", "mekkah", "madinah", "jeddah"] },
 
   // === Asian ===
   { slug: "cantonese",  name: "Kanton",    nativeName: "廣東話",       flag: "🇭🇰", region: "asian", available: true, aliases: ["kanton","cantonese","hongkong","hong kong","macau","guangzhou","jyutping"] },
@@ -117,6 +125,11 @@ export const examSlugs = new Set(["ielts", "toefl-itp", "business-english"]);
 export function displayLangTitle(l: { slug: string; name: string }) {
   return examSlugs.has(l.slug) ? l.name : `Bahasa ${l.name}`;
 }
+
+/** [silabus-dialek-arab-v1] Silabus dialek Arab: ilustrasi meminjam Arab, placement test belum ada. */
+export const DIALEK_ARAB = new Set(["arabic-egyptian", "arabic-levantine", "arabic-gulf", "arabic-moroccan", "arabic-hijazi"]);
+/** Yang sudah ada di daftar harga hanya Mesir ("Egyptian Arabic Dialect"); sisanya tanya CS dulu. */
+export const DIALEK_ARAB_TANYA_CS = new Set([...DIALEK_ARAB].filter((s) => s !== "arabic-egyptian"));
 
 export const featuredLanguages = languages.filter((l) => l.featured);
 export function getLanguageBySlug(slug: string) {

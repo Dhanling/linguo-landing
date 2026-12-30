@@ -14,6 +14,12 @@ import ielts from "./data/ielts";
 import toeflItp from "./data/toefl-itp";
 import persian from "./data/persian";
 import arabic from "./data/arabic";
+// [silabus-dialek-arab-v1]
+import arabicEgyptian from "./data/arabic-egyptian";
+import arabicLevantine from "./data/arabic-levantine";
+import arabicGulf from "./data/arabic-gulf";
+import arabicMoroccan from "./data/arabic-moroccan";
+import arabicHijazi from "./data/arabic-hijazi";
 import hebrew from "./data/hebrew";
 import vietnamese from "./data/vietnamese";
 import thai from "./data/thai";
@@ -80,6 +86,11 @@ const registry: Record<string, LanguageCurriculum> = {
   "toefl-itp": toeflItp,
   persian,
   arabic,
+  "arabic-egyptian": arabicEgyptian,
+  "arabic-levantine": arabicLevantine,
+  "arabic-gulf": arabicGulf,
+  "arabic-moroccan": arabicMoroccan,
+  "arabic-hijazi": arabicHijazi,
   hebrew,
   vietnamese,
   thai,

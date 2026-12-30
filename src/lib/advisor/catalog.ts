@@ -11,7 +11,7 @@
 // /llms.txt (lihat languageRows di src/lib/llms-txt.ts).
 
 import { BRAND_FACTS } from "@/lib/brand-facts";
-import { languages } from "@/data/curriculum/languages";
+import { DIALEK_ARAB, languages } from "@/data/curriculum/languages";
 import { getAllLanguageDetailSlugs, getLanguageDetailBySlug } from "@/data/languages-detail";
 import { PRICELIST_TO_CURRICULUM, PRICELIST_ONLY } from "@/lib/llms-txt";
 import {
@@ -130,7 +130,9 @@ export function listLanguages(): LanguageEntry[] {
   }
 
   // 2. Bahasa yang punya kurikulum tapi belum masuk pricelist (harga jatuh ke kategori C).
+  // [silabus-dialek-arab-v1] Dialek Arab punya silabus tapi (kecuali Mesir) belum dijual — jangan ditawarkan.
   for (const l of languages) {
+    if (DIALEK_ARAB.has(l.slug)) continue;
     if (l.available === false || NOT_A_LANGUAGE.has(l.slug) || out.has(l.slug)) continue;
     const nameEn = l.slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
     out.set(
@@ -157,7 +159,7 @@ export function findLanguage(query: string | null | undefined): LanguageEntry | 
     if (keys.includes(q) || (canon && keys.includes(canon))) return l;
   }
   const curAlias = languages.find((l) => (l.aliases || []).some((a) => norm(a) === q));
-  if (curAlias) return all.find((l) => l.id === curAlias.slug) || null;
+  if (curAlias) return all.find((l) => l.id === (DIALEK_ARAB.has(curAlias.slug) ? "arabic" : curAlias.slug)) || null;
   return all.find((l) => norm(l.name).startsWith(q) || norm(l.nameEn).startsWith(q)) || null;
 }
 

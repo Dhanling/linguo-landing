@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getCurriculum, getLanguageBySlug, resolveLanguageSlug } from "@/data/curriculum";
+import { DIALEK_ARAB } from "@/data/curriculum/languages";
 import { CEFR_QUESTIONS } from "./cefrQuestions";
 import CobaClient from "./CobaClient";
 
@@ -16,6 +17,8 @@ export default async function PlacementTestPage({ params }: Props) {
   if (lang === "business-english") redirect("/silabus/english/coba");
   // [isyarat-sibi-v1] Belum ada soal SIBI; tanpa ini halamannya jatuh ke tes Inggris.
   if (lang === "sibi") redirect("/silabus/sibi");
+  // [silabus-dialek-arab-v1] Soal Arab yang ada menguji Fusha, bukan dialek.
+  if (DIALEK_ARAB.has(lang)) redirect(`/silabus/${lang}`);
   const questions = CEFR_QUESTIONS[lang] ?? null;
   // linguo-patch:placement-all-v1 — <PlacementTest/> cuma pakai curriculum.meta,
   // jadi kirim stub (overview/levels kosong) — bukan seluruh silabus.
