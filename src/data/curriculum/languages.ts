@@ -128,8 +128,14 @@ export function displayLangTitle(l: { slug: string; name: string }) {
 
 /** [silabus-dialek-arab-v1] Silabus dialek Arab: ilustrasi meminjam Arab, placement test belum ada. */
 export const DIALEK_ARAB = new Set(["arabic-egyptian", "arabic-levantine", "arabic-gulf", "arabic-moroccan", "arabic-hijazi"]);
-/** Yang sudah ada di daftar harga hanya Mesir ("Egyptian Arabic Dialect"); sisanya tanya CS dulu. */
-export const DIALEK_ARAB_TANYA_CS = new Set([...DIALEK_ARAB].filter((s) => s !== "arabic-egyptian"));
+/** [jual-dialek-arab-v1] Slug silabus → nama di pricelist (lib/trial-pricing). */
+export const NAMA_HARGA_DIALEK: Record<string, string> = {
+  "arabic-egyptian": "Egyptian Arabic Dialect",
+  "arabic-levantine": "Levantine Arabic",
+  "arabic-gulf": "Gulf Arabic",
+  "arabic-moroccan": "Moroccan Arabic",
+  "arabic-hijazi": "Hijazi Arabic",
+};
 
 export const featuredLanguages = languages.filter((l) => l.featured);
 export function getLanguageBySlug(slug: string) {

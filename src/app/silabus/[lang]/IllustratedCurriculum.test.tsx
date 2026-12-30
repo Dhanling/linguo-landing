@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getCurriculum, languages, displayLangTitle } from "@/data/curriculum";
-import { DIALEK_ARAB, DIALEK_ARAB_TANYA_CS } from "@/data/curriculum/languages";
-import { daftarSlugFromLanguageSlug } from "@/lib/funnelRouting";
+import { DIALEK_ARAB, NAMA_HARGA_DIALEK } from "@/data/curriculum/languages";
+import { daftarSlugFromLanguageSlug, langSlugOf } from "@/lib/funnelRouting";
+import { wajibCekPengajar } from "@/lib/trial-pricing";
 import { SILABUS_SCENES, sceneForSession } from "@/lib/silabusScene";
 import IllustratedCurriculum from "./IllustratedCurriculum";
 
@@ -18,7 +19,7 @@ describe("Halaman silabus berilustrasi", () => {
     // SIBI meminjam adegan BIPA, daftar lewat CS, dan belum punya placement [isyarat-sibi-v1].
     const sibi = slug === "sibi";
     const dialek = DIALEK_ARAB.has(slug); // [silabus-dialek-arab-v1]
-    const lewatCs = sibi || DIALEK_ARAB_TANYA_CS.has(slug);
+    const lewatCs = sibi || wajibCekPengajar(NAMA_HARGA_DIALEK[slug]);
     const borrowed = slug === "business-english" || sibi || dialek;
     expect(html).toContain(`/images/silabus/scenes-v1/${sibi ? "bipa" : dialek ? "arabic" : borrowed ? "english" : slug}.webp`);
     if (!borrowed) {
@@ -31,7 +32,7 @@ describe("Halaman silabus berilustrasi", () => {
     const registration = ["ielts", "toefl-itp"].includes(slug)
       ? "/daftar/inggris/ielts-toefl"
       : lewatCs ? "https://wa.me/6282116859493?text="
-      : dialek ? "/daftar/arab-mesir"
+      : dialek ? `/daftar/${langSlugOf(NAMA_HARGA_DIALEK[slug])}`
       : borrowed ? "/daftar/inggris"
       : `/daftar/${daftarSlugFromLanguageSlug(slug) || ""}`.replace(/\/$/, "");
     expect(html).toContain(lewatCs ? `href="${registration}` : `href="${registration}"`);

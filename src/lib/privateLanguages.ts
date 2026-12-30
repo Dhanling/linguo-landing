@@ -125,6 +125,10 @@ export const LANG_META: Record<string, { flag: string; region: LangRegion }> = {
   "English - British": { flag: "gb", region: "eropa" },
   "English - Conversation": { flag: "gb", region: "eropa" },
   "Egyptian Arabic Dialect": { flag: "eg", region: "timur-tengah" },
+  "Levantine Arabic": { flag: "lb", region: "timur-tengah" },
+  "Gulf Arabic": { flag: "ae", region: "timur-tengah" },
+  "Moroccan Arabic": { flag: "ma", region: "timur-tengah" },
+  "Hijazi Arabic": { flag: "sa", region: "timur-tengah" },
   "Portuguese - Brazilian": { flag: "br", region: "amerika" },
 };
 

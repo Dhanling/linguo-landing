@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronRight, ChartNoAxesColumnIncreasing, Clock3, Users, Target } from "lucide-react";
 import type { LanguageCurriculum, SessionPreview } from "@/data/curriculum";
-import { DIALEK_ARAB, DIALEK_ARAB_TANYA_CS, displayLangTitle } from "@/data/curriculum/languages";
-import { daftarSlugFromLanguageSlug } from "@/lib/funnelRouting";
+import { DIALEK_ARAB, NAMA_HARGA_DIALEK, displayLangTitle } from "@/data/curriculum/languages";
+import { daftarSlugFromLanguageSlug, langSlugOf } from "@/lib/funnelRouting";
+import { wajibCekPengajar } from "@/lib/trial-pricing";
 import { SILABUS_SCENES, sceneForSession } from "@/lib/silabusScene";
 import PadananUjianBadge from "@/components/PadananUjianBadge";
 import { LangSlugFlag } from "@/components/RectFlag";
@@ -70,8 +71,8 @@ export default function IllustratedCurriculum({ curriculum }: { curriculum: Lang
   const registrationUrl = meta.slug === "ielts" || meta.slug === "toefl-itp"
     ? "/daftar/inggris/ielts-toefl"
     : meta.slug === "sibi" ? `https://wa.me/6282116859493?text=${encodeURIComponent("Halo, saya mau tanya ketersediaan pengajar Bahasa Isyarat SIBI")}` // [isyarat-sibi-v1]
-    : DIALEK_ARAB_TANYA_CS.has(meta.slug) ? `https://wa.me/6282116859493?text=${encodeURIComponent(`Halo, saya mau tanya ketersediaan pengajar Bahasa ${meta.name}`)}` // [silabus-dialek-arab-v1]
-    : meta.slug === "arabic-egyptian" ? "/daftar/arab-mesir"
+    : wajibCekPengajar(NAMA_HARGA_DIALEK[meta.slug]) ? `https://wa.me/6282116859493?text=${encodeURIComponent(`Halo, saya mau tanya ketersediaan pengajar Bahasa ${meta.name}`)}` // [silabus-dialek-arab-v1]
+    : NAMA_HARGA_DIALEK[meta.slug] ? `/daftar/${langSlugOf(NAMA_HARGA_DIALEK[meta.slug])}`
     : meta.slug === "business-english" ? "/daftar/inggris" // [silabus-business-english-v1]
     : registrationSlug ? `/daftar/${registrationSlug}` : "/daftar";
   const [overviewExpanded, setOverviewExpanded] = useState(false);

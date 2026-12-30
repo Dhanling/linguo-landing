@@ -50,6 +50,12 @@ const LANGUAGES: LangEntry[] = [
   { code: "fr", name: "French",           cat: "C" },
   { code: "de", name: "German",           cat: "C" },
   { code: "sa", name: "Arabic",           cat: "C" },
+  // [jual-dialek-arab-v1]
+  { code: "eg", name: "Egyptian Arabic",  cat: "C", price: "Egyptian Arabic Dialect" },
+  { code: "lb", name: "Levantine Arabic", cat: "C" },
+  { code: "ae", name: "Gulf Arabic",      cat: "C" },
+  { code: "ma", name: "Moroccan Arabic",  cat: "C" },
+  { code: "sa", name: "Hijazi Arabic",    cat: "C" },
   // B — populer Eropa & Asia
   { code: "es", name: "Spanish",          cat: "B" },
   { code: "it", name: "Italian",          cat: "B" },

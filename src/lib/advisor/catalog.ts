@@ -65,6 +65,7 @@ const SKIP_PRICE_NAMES = new Set([
   "English - British",
   "English - Conversation",
   "Egyptian Arabic Dialect",
+  "Levantine Arabic", "Gulf Arabic", "Moroccan Arabic", "Hijazi Arabic",
   "Portuguese - Brazilian",
   "Farsi",
 ]);

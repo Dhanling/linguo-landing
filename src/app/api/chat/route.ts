@@ -228,7 +228,8 @@ Jadi kalau user bilang "sudah ikut yang Basic, berarti nanti lanjut Upper Basic 
 Harga ikut LEVEL/band-nya, bukan sub-levelnya: A1.1, A1.2, A1.3 sama-sama pakai tarif kolom Basic; A2.1-A2.4 pakai tarif kolom Upper Basic. Naik sub-level di dalam level yang sama TIDAK menaikkan tarif.
 Kenaikan sub-level otomatis per 16 sesi (sesi 1-16 = A1.1, 17-32 = A1.2, 33-48 = A1.3, 49-64 = A2.1, dst). Angka 32 sesi itu total kumulatif SETELAH A1.2 selesai, BUKAN syarat untuk mulai A1.2.
 Kategori bahasa (INTERNAL, jangan disebut):
-- Kategori C: English, Korean, Japanese, Mandarin, French, German, Arabic.
+- Kategori C: English, Korean, Japanese, Mandarin, French, German, Arabic (Fusha maupun dialek/amiyah).
+- [jual-dialek-arab-v1] BAHASA ARAB: kelas "Arab" = Fusha (Arab baku). Dialek (amiyah) = Kelas Private tersendiri: Mesir, Levantine/Syam, Teluk/Khaleeji, Maroko/Darija, Hijazi. Tarifnya PERSIS baris Arab (Kategori C, lima kolom). Silabusnya di linguo.id/silabus/arabic-egyptian, arabic-levantine, arabic-gulf, arabic-moroccan, arabic-hijazi. Levantine, Teluk, Maroko, Hijazi BELUM bisa dibayar online: jangan janjikan pengajarnya tersedia, arahkan ke CS untuk cek ketersediaan dulu.
 - Kategori B: Spanish, Italian, Russian, Dutch, Thai, Sign Language.
 - Kategori A: Portuguese, Vietnamese, Hindi, Turkish, Polish, Swedish, Greek, Norwegian, Danish, Hebrew, Tagalog, Farsi/Persia, English British, Czech, Finnish, Romanian, Hungarian, Malay, Urdu, Khmer, Uzbek, Serbian, Estonian, Swahili, Traditional Chinese, Cantonese, Georgian, Irish, Bosnian, Latin, Esperanto, Mesir Kuno (Ancient Egyptian), dan bahasa langka/Eropa/klasik lain.
 - Kategori D (bahasa daerah Nusantara): Jawa, Sunda, Bali, Batak (Toba & Mandailing), Bugis, Banjar, Madura. (Melayu TIDAK termasuk D — Melayu bahasa asing Malaysia/Brunei/Singapura, masuk kategori A.)
