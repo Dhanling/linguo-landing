@@ -10,6 +10,7 @@ import { LABEL_NEW_EDITION, adalahNewEdition } from "@/lib/ebookEdisi";
 import TautanLegal from "@/components/TautanLegal"; // [xendit-legal-links-v1]
 import { HARGA_PAKET_LENGKAP, LEVEL_PAKET, seriModulPaket } from "@/lib/bundelEbook";
 import type { PaketLengkapTawaran } from "./CheckoutSection";
+import { petaEbookA1, type BarisEbook } from "@/lib/ebookSepadan";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -129,6 +130,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const fileUrl = (product as { file_url?: string | null }).file_url ?? null;
   const bisaDicicipi =
     isEbook && pricingTiers.length > 0 && (await punyaPratinjau(fileUrl));
+  // [elearning-bukan-ebook-v1] E-book A1 bahasa yang sama, ditawarkan di checkout E-Learning.
+  let ebookSlug: string | null = null;
+  if (!isEbook && product.language) {
+    const { data: eb } = await supabase
+      .from("digital_products")
+      .select("title, slug, language")
+      .eq("type", "ebook")
+      .eq("is_active", true)
+      .eq("language", product.language)
+      .like("title", "% 101 - A1");
+    ebookSlug = petaEbookA1((eb as BarisEbook[] | null) ?? [])[product.language.trim().toLowerCase()] ?? null;
+  }
   const TypeIcon = isEbook ? BookOpen : Clapperboard;
   const paketLengkap = isEbook ? await getPaketLengkap(product.language ?? null, product.title) : null;
   // [ebook-new-edition-label-v1] Label edisi, dari pola judul (tak ada kolomnya).
@@ -191,7 +204,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               <div className="mb-2 flex items-center gap-2">
                 <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded bg-teal-50 text-teal-700">
                   <TypeIcon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                  {isEbook ? "E-Book" : "E-Learning"}
+                  {isEbook ? "E-Book" : "E-Learning · video rekaman"}
                 </span>
                 {product.level && (
                   <span className="text-xs font-medium px-2 py-1 rounded bg-gray-100 text-gray-600">
@@ -272,6 +285,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 }}
                 pricingTiers={pricingTiers}
                 paketLengkap={paketLengkap}
+                ebookSlug={ebookSlug}
               />
 
               {/* [ebook-pratinjau-unit1-v1] Cicipan cuma untuk modul yang dibaca

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CreditCard, Mail, Sparkles, X } from "lucide-react";
+import InfoIsiElearning from "@/components/InfoIsiElearning";
 import { normalisasiWa } from "@/lib/waPembeli";
 import {
   DISKON_AFILIATOR_EBOOK,
@@ -33,13 +34,15 @@ interface Props {
     type: "ebook" | "elearning";
   };
   pricingTiers: PricingTier[];
+  /** [elearning-bukan-ebook-v1] e-book A1 bahasa yang sama (khusus E-Learning). */
+  ebookSlug?: string | null;
 }
 
 function formatRupiah(n: number) {
   return new Intl.NumberFormat("id-ID").format(n);
 }
 
-export default function CheckoutSection({ product, pricingTiers, paketLengkap = null }: Props) {
+export default function CheckoutSection({ product, pricingTiers, paketLengkap = null, ebookSlug = null }: Props) {
   const [selectedTier, setSelectedTier] = useState<PricingTier | null>(
     pricingTiers[0] ?? null
   );
@@ -96,6 +99,13 @@ export default function CheckoutSection({ product, pricingTiers, paketLengkap = 
 
   const hargaDipilih = pilihPaket && paketLengkap ? paketLengkap.total : hargaTier(selectedTier);
   const labelDipilih = pilihPaket && paketLengkap ? "Selamanya · A1–B2" : selectedTier.display_label;
+
+  const infoElearning = product.type === "elearning" ? (
+    <InfoIsiElearning
+      bahasa={/E-Learning Bahasa ([^—]+)/i.exec(product.title)?.[1].replace(/\s*Linguo\s*$/i, "").trim()}
+      ebookSlug={ebookSlug}
+    />
+  ) : null;
 
   async function handleCheckout(e: React.FormEvent) {
     e.preventDefault();
@@ -246,6 +256,8 @@ export default function CheckoutSection({ product, pricingTiers, paketLengkap = 
         </button>
       )}
 
+      {infoElearning && <div className="mb-3">{infoElearning}</div>}
+
       {/* Selected price */}
       <div className="mb-3 flex items-baseline justify-between gap-3 rounded-2xl bg-teal-50 px-4 py-3">
         <div>
@@ -302,6 +314,8 @@ export default function CheckoutSection({ product, pricingTiers, paketLengkap = 
                 </div>
               )}
             </div>
+
+            {infoElearning && <div className="mb-4">{infoElearning}</div>}
 
             <form onSubmit={handleCheckout} className="space-y-3">
               <div>

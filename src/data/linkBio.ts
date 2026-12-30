@@ -41,8 +41,8 @@ export const BIO_LINKS: BioLink[] = [
   { illustration: "private", label: "Pendaftaran Private Class (Online/Offline)", note: `Mulai ${BRAND_FACTS.price.fromLabel} per sesi`, href: "/kelas-trial" },
   { illustration: "native", label: "Kelas Bersama Native Teacher", note: "Private dengan penutur asli", href: "/harga" },
   { illustration: "corporate", label: "Linguo for Corporate (B2B)", note: "Pelatihan bahasa untuk tim perusahaan", href: "/corporate" },
-  { illustration: "elearning", label: "Paket E-Learning 10+ Bahasa", note: "Berlangganan 1 tahun · cuma 29k", href: "/toko/paket-elearning" },
-  { illustration: "ebook", label: "E-book Belajar Bahasa", note: "Cuma 99k", href: "/toko" },
+  { illustration: "elearning", label: "E-Learning: Video Rekaman Kelas", note: "Ditonton, bukan e-book · 79rb/6 bulan per bahasa", href: "/toko/paket-elearning" },
+  { illustration: "ebook", label: "E-book Belajar Bahasa", note: "Buku digital · cuma 99k", href: "/toko?jenis=ebook" },
   { illustration: "karir", label: "Lowongan Kerja Linguo", note: "Karir & rekrutmen pengajar", href: "/karir" },
   { illustration: "pengaduan", label: "Layanan Pengaduan, Saran & Keluhan", note: "WhatsApp tim kurikulum", href: PENGADUAN_WA },
 ];

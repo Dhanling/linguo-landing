@@ -26,6 +26,7 @@ import { FLAG_CODE_BY_SLUG, RectFlag } from '@/components/RectFlag';
 // di dashboard siswa & katalog Perpustakaan (public/lang/<slug>.jpg).
 import { getLangPhoto } from '@/lib/lang-visuals';
 import type { ElearningProduct, PricingTier } from './page';
+import InfoIsiElearning from '@/components/InfoIsiElearning';
 import TautanLegal from "@/components/TautanLegal"; // [xendit-legal-links-v1]
 import { normalisasiWa } from '@/lib/waPembeli';
 import {
@@ -96,7 +97,11 @@ function tierPada(p: ElearningProduct, idx: number): PricingTier | null {
   return t[idx] ?? t[0] ?? null;
 }
 
-export default function ElearningLangClient({ products }: { products: ElearningProduct[] }) {
+export default function ElearningLangClient({ products, ebookPerBahasa = {} }: {
+  products: ElearningProduct[];
+  /** [elearning-bukan-ebook-v1] bahasa (huruf kecil) → slug e-book A1. */
+  ebookPerBahasa?: Record<string, string>;
+}) {
   const [search, setSearch] = useState('');
   // ── Keranjang: id produk yang dicentang + pilihan durasi (indeks tier).
   // Durasinya SATU untuk seisi keranjang: harga e-learning rata untuk semua
@@ -310,6 +315,9 @@ export default function ElearningLangClient({ products }: { products: ElearningP
             satu pembayaran.
           </p>
 
+          {/* [elearning-bukan-ebook-v1] */}
+          <InfoIsiElearning className="mx-auto mt-6 max-w-xl text-left" />
+
           {/* Dua pilihan durasi — harga sama untuk semua bahasa */}
           <div className="mt-8 grid gap-3 sm:grid-cols-2 max-w-xl mx-auto">
             {(tierContoh.length ? tierContoh : []).map((t, i) => (
@@ -508,7 +516,7 @@ export default function ElearningLangClient({ products }: { products: ElearningP
                       <div className="flex items-end justify-between gap-2">
                         <div>
                           <div className="text-xs text-slate-500">
-                            {tier && p.ready ? `akses ${tier.display_label}` : 'Segera hadir'}
+                            {tier && p.ready ? `Video rekaman · ${tier.display_label}` : 'Segera hadir'}
                           </div>
                           <div className="font-bold text-slate-900 text-lg leading-none">
                             {tier ? <Harga t={tier} /> : '—'}
@@ -647,7 +655,7 @@ export default function ElearningLangClient({ products }: { products: ElearningP
               <div>
                 <h2 className="text-lg font-bold text-slate-900">
                   {terpilih.length === 1
-                    ? `E-Learning Bahasa ${namaBahasa(terpilih[0])}`
+                    ? `Video E-Learning Bahasa ${namaBahasa(terpilih[0])}`
                     : `Keranjang · ${terpilih.length} bahasa`}
                 </h2>
                 <p className="text-[13px] leading-snug text-slate-500">
@@ -663,6 +671,12 @@ export default function ElearningLangClient({ products }: { products: ElearningP
                 <X className="h-5 w-5" />
               </button>
             </div>
+
+            <InfoIsiElearning
+              className="mb-4"
+              bahasa={terpilih.length === 1 ? namaBahasa(terpilih[0]) : null}
+              ebookSlug={terpilih.length === 1 ? ebookPerBahasa[(terpilih[0].language ?? '').trim().toLowerCase()] : null}
+            />
 
             {/* [elearning-beli-satu-halaman-v1] Durasi dipilih di sini juga supaya
                 pembelian satu bahasa selesai tanpa pindah halaman. */}

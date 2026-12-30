@@ -169,6 +169,11 @@ const SIM_ITEMS: Paket[] = PAKET.filter((p) => !p.soon);
 export default function TokoClient({ products }: { products: Product[] }) {
   const [filter, setFilter] = useState<FilterKey>('all');
   const [search, setSearch] = useState('');
+  // [elearning-bukan-ebook-v1] /toko?jenis=ebook langsung membuka tabnya.
+  useEffect(() => {
+    const j = new URLSearchParams(window.location.search).get('jenis');
+    if (j === 'ebook' || j === 'elearning' || j === 'simulasi') setFilter(j);
+  }, []);
   const [halaman, setHalaman] = useState(1);
   const gridRef = useRef<HTMLElement>(null);
 
@@ -425,7 +430,7 @@ export default function TokoClient({ products }: { products: Product[] }) {
                 const isEbook = product.type === 'ebook';
                 const newEdition = adalahNewEdition(product.title, product.type);
                 const meta = [
-                  isEbook ? 'E-Book' : 'E-Learning',
+                  isEbook ? 'E-Book' : 'Video E-Learning',
                   product.language ? labelBahasa(product.language) : null,
                 ]
                   .filter(Boolean)

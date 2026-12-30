@@ -3,6 +3,7 @@ import { ELEARNING_BUNDLE_SLUG } from '@/lib/elearningBundle';
 import { materialReady } from '@/lib/digitalAccess';
 import BreadcrumbLd from "@/components/BreadcrumbLd"; // [aeo-schema-v1]
 import ElearningLangClient from './ElearningLangClient';
+import { petaEbookA1, type BarisEbook } from '@/lib/ebookSepadan';
 
 // Product/pricing data changes rarely, so cache the rendered page and
 // revalidate hourly (ISR). This makes navigation from /toko instant — the
@@ -75,6 +76,15 @@ export default async function ElearningPage() {
     .order('is_featured', { ascending: false })
     .order('title');
 
+  // [elearning-bukan-ebook-v1] E-book A1 per bahasa, untuk yang ternyata mencari e-book.
+  const { data: ebook } = await supabase
+    .from('digital_products')
+    .select('title, slug, language')
+    .eq('type', 'ebook')
+    .eq('is_active', true)
+    .like('title', '% 101 - A1');
+  const ebookPerBahasa = petaEbookA1((ebook as BarisEbook[] | null) ?? []);
+
   if (error) {
     console.error('[/toko/paket-elearning] fetch error:', error.message);
   }
@@ -98,7 +108,7 @@ export default async function ElearningPage() {
           { name: "E-Learning", path: "/toko/paket-elearning" },
         ]}
       />
-      <ElearningLangClient products={products} />
+      <ElearningLangClient products={products} ebookPerBahasa={ebookPerBahasa} />
     </>
   );
 }
