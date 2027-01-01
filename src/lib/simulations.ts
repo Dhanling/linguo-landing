@@ -190,11 +190,11 @@ export const SKILL_HOWTO: Record<Skill, string> = {
 // Review kurikulum 22 Sep 2026: "instruksi pada menu sebelum memulai test sedikit
 // membingungkan" — dulu semuanya satu daftar centang berisi kalimat panjang
 // beranak-pinak, jadi yang penting (urutan subtes, timer, layar penuh) tenggelam.
-export const GENERAL_RULES: { title: string; text: string; timed?: boolean }[] = [
-  { title: "Navigasi soal", text: "Pakai panel Navigasi Soal untuk berpindah nomor dan melihat mana yang belum dijawab." },
-  { title: "Sebelum mengumpulkan", text: "Nomor yang masih kosong ditandai merah di panel navigasi — periksa dulu sebelum mengirim." },
-  { title: "Mikrofon", text: "Di bagian Speaking, izinkan akses mikrofon saat browser meminta." },
-  { title: "Waktu habis", text: "Jawaban terkumpul otomatis begitu waktu habis. Sisa waktu selalu terlihat di pojok kanan atas.", timed: true },
+export const GENERAL_RULES: { title: string; ringkas: string; text: string; timed?: boolean }[] = [
+  { title: "Navigasi soal", ringkas: "Pindah nomor lewat panel Navigasi Soal.", text: "Pakai panel Navigasi Soal untuk berpindah nomor dan melihat mana yang belum dijawab." },
+  { title: "Sebelum mengumpulkan", ringkas: "Periksa nomor merah, artinya belum dijawab.", text: "Nomor yang masih kosong ditandai merah di panel navigasi — periksa dulu sebelum mengirim." },
+  { title: "Mikrofon", ringkas: "Izinkan akses saat bagian Speaking.", text: "Di bagian Speaking, izinkan akses mikrofon saat browser meminta." },
+  { title: "Waktu habis", ringkas: "Jawaban terkumpul otomatis.", text: "Jawaban terkumpul otomatis begitu waktu habis. Sisa waktu selalu terlihat di pojok kanan atas.", timed: true },
 ];
 
 // [sim-fetch-retry-v1] Ulangi query yang GAGAL (bukan yang kosong). Kenapa:

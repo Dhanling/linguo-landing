@@ -28,6 +28,8 @@ import {
   User, Mail, Phone, Lock, ShieldAlert,
 } from "lucide-react";
 
+import SubtesKartu from "@/components/akun/simulasi/SubtesKartu"; // [simulasi-subtes-kartu-v1]
+
 const TEAL = "#1A9E9E";
 const TEAL_DEEP = "#0F6E56";
 const YELLOW = "#FFC93C";
@@ -88,12 +90,12 @@ let leavingSim = false;
 // kalimat majemuk sepanjang paragraf (urutan subtes + kunci waktu + layar penuh
 // + sanksi jadi satu butir), dan pengajar melaporkan petunjuknya membingungkan.
 const extraRules = () => [
-  { title: tr("Urutan subtes"), text: tr("Subtes dikerjakan berurutan seperti ujian aslinya — misalnya Listening → Reading → Writing → Speaking. Subtes berikutnya terbuka setelah subtes sekarang diselesaikan, dan subtes yang sudah selesai tidak bisa dibuka lagi.") },
-  { title: tr("Waktu tiap subtes"), text: tr("Tiap subtes punya batas waktunya sendiri. Waktu berjalan sejak kamu menekan Mulai dan tidak bisa dijeda.") },
-  { title: tr("Pindah subtes"), text: `${tr("Tombol Selesaikan Subtes terbuka setelah")} ${SECTION_LOCK_MINUTES} ${tr("menit — atau lebih cepat, begitu semua soal di subtes itu sudah kamu jawab.")}` },
-  { title: tr("Mode layar penuh"), text: `${tr("Ujian berjalan dalam layar penuh. Kalau kamu pindah tab, pindah aplikasi, minimize, atau keluar dari layar penuh, muncul hitung mundur")} ${Math.round(RETURN_GRACE_MS / 1000)} ${tr("detik untuk kembali.")}` },
-  { title: tr("Peringatan & pelanggaran"), text: `${tr("Kembali sebelum hitungan habis hanya dicatat sebagai peringatan —")} ${FREE_WARNINGS}× ${tr("pertama dimaafkan. Tidak kembali dihitung 1 pelanggaran, dan")} ${MAX_VIOLATIONS}× ${tr("pelanggaran membuat jawabanmu otomatis dikumpulkan.")}` },
-  { title: tr("Yang dimatikan"), text: tr("Klik kanan, menyalin teks soal, menempel jawaban dari luar, mencetak halaman, dan pintasan devtools dimatikan selama ujian. Gunakan tombol di layar ujian saja.") },
+  { title: tr("Urutan subtes"), ringkas: tr("Berurutan, yang selesai tidak bisa dibuka lagi."), text: tr("Subtes dikerjakan berurutan seperti ujian aslinya — misalnya Listening → Reading → Writing → Speaking. Subtes berikutnya terbuka setelah subtes sekarang diselesaikan, dan subtes yang sudah selesai tidak bisa dibuka lagi.") },
+  { title: tr("Waktu tiap subtes"), ringkas: tr("Jalan sejak Mulai, tidak bisa dijeda."), text: tr("Tiap subtes punya batas waktunya sendiri. Waktu berjalan sejak kamu menekan Mulai dan tidak bisa dijeda.") },
+  { title: tr("Pindah subtes"), ringkas: `${tr("Setelah")} ${SECTION_LOCK_MINUTES} ${tr("menit, atau semua soal terjawab.")}`, text: `${tr("Tombol Selesaikan Subtes terbuka setelah")} ${SECTION_LOCK_MINUTES} ${tr("menit — atau lebih cepat, begitu semua soal di subtes itu sudah kamu jawab.")}` },
+  { title: tr("Mode layar penuh"), ringkas: `${tr("Keluar layar? Kembali dalam")} ${Math.round(RETURN_GRACE_MS / 1000)} ${tr("detik.")}`, text: `${tr("Ujian berjalan dalam layar penuh. Kalau kamu pindah tab, pindah aplikasi, minimize, atau keluar dari layar penuh, muncul hitung mundur")} ${Math.round(RETURN_GRACE_MS / 1000)} ${tr("detik untuk kembali.")}` },
+  { title: tr("Peringatan & pelanggaran"), ringkas: `${MAX_VIOLATIONS}× ${tr("pelanggaran = jawaban otomatis dikumpulkan.")}`, text: `${tr("Kembali sebelum hitungan habis hanya dicatat sebagai peringatan —")} ${FREE_WARNINGS}× ${tr("pertama dimaafkan. Tidak kembali dihitung 1 pelanggaran, dan")} ${MAX_VIOLATIONS}× ${tr("pelanggaran membuat jawabanmu otomatis dikumpulkan.")}` },
+  { title: tr("Yang dimatikan"), ringkas: tr("Klik kanan, salin-tempel, cetak, devtools."), text: tr("Klik kanan, menyalin teks soal, menempel jawaban dari luar, mencetak halaman, dan pintasan devtools dimatikan selama ujian. Gunakan tombol di layar ujian saja.") },
 ];
 
 // Render deskripsi/intro dengan format ringan (aman, tanpa HTML mentah):
@@ -1482,12 +1484,12 @@ export default function SimulasiRunnerPage() {
         )}
 
         <h2 className="mt-6 mb-3 text-sm font-bold text-slate-800">{t("Subtes yang diujikan")}</h2>
-        <div className="space-y-3">
-          {skillGroups.map((g) => {
-            const Icon = SKILL_ICON[g.skill];
-            const gQs = groupQuestions(g);
-            const ans = groupAnswered(g);
-            const dur = groupDurationMin(g);
+        {/* [simulasi-subtes-kartu-v1] satu kartu per layar; kartu pertama = subtes giliran sekarang */}
+        <SubtesKartu
+          key={nextGroup?.skill ?? "selesai"}
+          awal={nextGroup ? skillGroups.indexOf(nextGroup) : 0}
+          onMulai={(skill) => startGroup(skill as Skill)}
+          kartu={skillGroups.map((g) => {
             const done = groupDone.has(g.skill);
             const started = groupDeadlines[g.skill] != null && !done;
             // Terkunci bila bukan giliran (belum tiba urutannya) atau ada subtes
@@ -1495,52 +1497,25 @@ export default function SimulasiRunnerPage() {
             const myTurn = nextGroup?.skill === g.skill;
             const blocked = !done && !started && (!myTurn || !!inProgress);
             const waitFor = !myTurn && nextGroup ? nextGroup : inProgress;
-            return (
-              <div key={g.skill} className={`flex items-center gap-4 rounded-2xl border bg-white p-4 sm:p-5 ${done ? "border-emerald-200" : started ? "border-teal-300" : "border-slate-200"}`}>
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${done ? "bg-emerald-50 text-emerald-600" : "bg-teal-50 text-teal-700"}`}>
-                  {done ? <CheckCircle2 className="h-6 w-6" /> : <Icon className="h-6 w-6" />}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-slate-900">{SKILL_LABEL[g.skill]}</p>
-                  <p className="mt-0.5 text-xs font-medium text-slate-500 tabular-nums">
-                    {ans}/{gQs.length} {t("Soal")} · {dur} {t("Menit")}{g.secIdxs.length > 1 ? ` · ${g.secIdxs.length} part` : ""}
-                  </p>
-                  <span className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                    done ? "bg-emerald-50 text-emerald-600" : started ? "bg-amber-50 text-amber-700" : blocked ? "bg-slate-100 text-slate-400" : "bg-slate-100 text-slate-500"
-                  }`}>
-                    {done ? t("Selesai") : started ? t("Sedang dikerjakan") : blocked ? t("Terkunci") : t("Belum Dikerjakan")}
-                  </span>
-                </div>
-                {!done && (blocked ? (
-                  <span
-                    title={waitFor ? `${t("Selesaikan subtes")} ${SKILL_LABEL[waitFor.skill]} ${t("dulu")}` : undefined}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-bold text-slate-400"
-                  >
-                    <Lock className="h-4 w-4" />{t("Terkunci")}
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => startGroup(g.skill)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold text-white"
-                    style={{ background: started ? TEAL_DEEP : TEAL }}
-                  >
-                    {started ? t("Lanjutkan") : t("Mulai")} <ArrowRight className="h-4 w-4" />
-                  </button>
-                ))}
-              </div>
-            );
+            return {
+              key: g.skill, nama: SKILL_LABEL[g.skill], Icon: SKILL_ICON[g.skill],
+              terjawab: groupAnswered(g), soal: groupQuestions(g).length, menit: groupDurationMin(g), part: g.secIdxs.length,
+              status: done ? "selesai" as const : started ? "berjalan" as const : blocked ? "terkunci" as const : "siap" as const,
+              tunggu: waitFor ? SKILL_LABEL[waitFor.skill] : undefined,
+            };
           })}
-        </div>
+        />
 
-        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-          <span>
+        <details className="group mx-auto mt-5 max-w-xl text-xs leading-relaxed text-slate-500">
+          <summary className="flex cursor-pointer list-none items-center justify-center gap-1.5 font-semibold text-slate-600 [&::-webkit-details-marker]:hidden">
+            <Info className="h-4 w-4 text-teal-600" />{t("Aturan subtes")}<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <p className="mt-2">
             {t("Subtes dikerjakan")} <b className="font-bold">{t("berurutan")}</b> {t("seperti ujian aslinya")}
             {skillGroups.length > 1 && <> ({skillGroups.map((g) => SKILL_LABEL[g.skill]).join(" → ")})</>} — {t("subtes berikutnya baru terbuka setelah subtes sebelumnya diselesaikan. Tiap subtes punya batas waktu sendiri dan dikunci minimal")}{" "}
             {SECTION_LOCK_MINUTES} {t("menit setelah dimulai — kunci itu langsung terbuka begitu semua soal subtesnya kamu jawab. Subtes yang sudah diselesaikan tidak bisa dibuka lagi, dan saat subtes terakhir selesai seluruh jawaban otomatis dikumpulkan.")}
-          </span>
-        </p>
+          </p>
+        </details>
 
         {/* [sim-draft-tak-mengunci-v1] Sesi yang belum dikumpulkan tak boleh jadi
             jalan buntu: waktu subtes tetap berjalan saat tab ditutup, jadi peserta
@@ -1968,10 +1943,12 @@ function IntroWizard({ sim, sections, questions, onStart, promo }: {
 }) {
   const t = useT(); // [ui-lang-switcher-v1]
   const [step, setStep] = useState(0);
+  // [simulasi-persetujuan-v1] wajib dicentang sebelum lanjut dari Petunjuk
+  const [setuju, setSetuju] = useState(false);
   const hasSpeaking = useMemo(() => sections.some((s) => s.skill === "speaking"), [sections]);
   const effDuration = useMemo(() => effectiveDurationMinutes(sim, sections), [sim, sections]);
   // + aturan mode subtes & proctoring (EXTRA_RULES) supaya siswa tahu sebelum mulai.
-  const rules = [...extraRules(), ...GENERAL_RULES.filter((r) => !r.timed || effDuration > 0).map((r) => ({ title: t(r.title), text: t(r.text) }))];
+  const rules = [...extraRules(), ...GENERAL_RULES.filter((r) => !r.timed || effDuration > 0).map((r) => ({ title: t(r.title), ringkas: t(r.ringkas), text: t(r.text) }))];
 
   // Kelompokkan bagian per skill → accordion biar daftar yang panjang (mis. 13
   // bagian) tidak membanjiri layar. Default skill pertama yang terbuka.
@@ -2045,18 +2022,22 @@ function IntroWizard({ sim, sections, questions, onStart, promo }: {
             <Info className="h-4 w-4 text-teal-600" />{t("Petunjuk Pengerjaan")}
           </h3>
           <p className="mt-1 text-xs text-slate-500">{t("Baca sekali sebelum mulai — aturan ini berlaku sampai ujian selesai.")}</p>
-          <ul className="mt-3 space-y-2.5">
-            {rules.map((r, i) => (
-              <li key={i} className="flex gap-2.5 rounded-lg bg-slate-50 px-3 py-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-500" />
-                <span className="text-sm text-slate-600">
-                  <b className="font-semibold text-slate-900">{r.title}</b>
-                  <span className="mx-1.5 text-slate-300">·</span>
-                  {r.text}
-                </span>
-              </li>
+          {/* Ringkasnya selalu terlihat; ketuk baris untuk penjelasan lengkap. */}
+          <div className="mt-3 divide-y divide-slate-100">
+            {rules.map((r) => (
+              <details key={r.title} className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-2.5 py-2.5 [&::-webkit-details-marker]:hidden">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-500" />
+                  <span className="min-w-0 flex-1 text-sm text-slate-600">
+                    <b className="block font-semibold text-slate-900 sm:inline">{r.title}</b>
+                    <span className="sm:ml-2">{r.ringkas}</span>
+                  </span>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="pb-3 pl-[26px] pr-6 text-[13px] leading-relaxed text-slate-500">{r.text}</p>
+              </details>
             ))}
-          </ul>
+          </div>
 
           {hasSpeaking && (
             <div className="mt-5 border-t border-slate-100 pt-5">
@@ -2067,6 +2048,11 @@ function IntroWizard({ sim, sections, questions, onStart, promo }: {
               <MicCheck />
             </div>
           )}
+
+          <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl bg-teal-50 px-4 py-3.5">
+            <input type="checkbox" checked={setuju} onChange={(e) => setSetuju(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer" style={{ accentColor: TEAL }} />
+            <span className="text-sm font-semibold text-slate-900">{t("Saya sudah membaca dan menyetujui aturan pengerjaan ini.")}</span>
+          </label>
         </div>
       )}
 
@@ -2131,7 +2117,13 @@ function IntroWizard({ sim, sections, questions, onStart, promo }: {
             <CheckCircle2 className="h-4 w-4" />{t("Saya Mengerti, Mulai Simulasi")}
           </button>
         ) : (
-          <button onClick={() => setStep((s) => s + 1)} className="inline-flex items-center gap-1.5 rounded-xl px-6 py-2.5 text-sm font-bold text-white" style={{ background: TEAL }}>
+          <button
+            onClick={() => setStep((s) => s + 1)}
+            disabled={step === 1 && !setuju}
+            title={step === 1 && !setuju ? t("Centang persetujuan dulu") : undefined}
+            className="inline-flex items-center gap-1.5 rounded-xl px-6 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+            style={{ background: TEAL }}
+          >
             {t("Lanjut")} <ArrowRight className="h-4 w-4" />
           </button>
         )}

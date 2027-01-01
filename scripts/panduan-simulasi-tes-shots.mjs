@@ -14,7 +14,7 @@ const require = createRequire((process.env.PLAYWRIGHT_FROM || process.env.HOME +
 const { chromium } = require("playwright-core");
 const OUT = process.env.SHOTS_OUT || new URL("../public/panduan/simulasi/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
-const BASE = "https://linguo.id";
+const BASE = process.env.BASE || "https://linguo.id"; // BASE=http://localhost:3217 untuk memotret versi lokal
 const exam = JSON.parse(readFileSync(process.env.EXAM_JSON, "utf8"));
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -92,7 +92,7 @@ async function halaman({ w = 1280, h = 800, hp = false } = {}) {
       if (url.pathname.includes("/storage/v1/object/public/")) return route.continue();
       return json({});
     }
-    if (url.hostname === "linguo.id" || url.hostname === "www.linguo.id") {
+    if (url.hostname === "linguo.id" || url.hostname === "www.linguo.id" || url.hostname === "localhost") {
       if (url.pathname.startsWith("/api/")) return json({}); // jangan sentuh API produksi
       const headers = { ...req.headers() }; delete headers.cookie;
       return route.continue({ headers });
@@ -119,6 +119,7 @@ const tugas = {
     const p = await halaman(); await buka(p, `/akun/simulasi/${ID}`, "Total Soal"); await potret(p, "ikhtisar", { x: 260, y: 0, width: 760, height: 450 });
     await klik(p, /^Lanjut$/); await potret(p, "petunjuk", { x: 260, y: 0, width: 760, height: 800 });
     // Daftar Listening memuat cuplikan soal asli → dilipat dulu.
+    await p.getByRole("checkbox").first().check(); // [simulasi-persetujuan-v1]
     await klik(p, /^Lanjut$/); await klik(p, /^Listening/); await atas(p); await potret(p, "rincian", { x: 260, y: 0, width: 760, height: 480 });
     await klik(p, /Saya Mengerti/); await tidur(1200); await atas(p); await potret(p, "subtes", { x: 260, y: 0, width: 760, height: 800 });
     await klik(p, /^Mulai$/); await tidur(1200);

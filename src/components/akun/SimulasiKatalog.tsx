@@ -2,7 +2,7 @@
 
 // [simulasi-inshell-v1] Katalog simulasi versi in-shell (dipakai di tab /akun, sidebar tetap tampil).
 // Sebelumnya cuma ada di route terpisah /akun/simulasi yang nutup sidebar.
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase-client";
 import {
@@ -10,12 +10,13 @@ import {
   TEST_TYPE_LABEL, testTypeLabel, type Simulation, type TestType,
 } from "@/lib/simulations";
 import {
-  ClipboardCheck, ArrowRight, Layers, ListChecks, Clock, Globe, Loader2, Lock, Sparkles, PlayCircle,
+  ClipboardCheck, ArrowRight, Layers, ListChecks, Clock, Loader2, Lock, Sparkles, PlayCircle, Ticket,
 } from "lucide-react";
 import SimulasiBeliModal from "./SimulasiBeliModal";
 // [sim-riwayat-v1] daftar skor pengerjaan sebelumnya (tak tampil di mode pratinjau)
 import RiwayatSkor from "./simulasi/RiwayatSkor";
-import { SIM_TEST_TYPES, testTypeLive } from "@/lib/simulasiPakets";
+import { SimulasiDetailModal, IkonInfo, KotakInfo } from "./simulasi/SimulasiDetailModal"; // [simulasi-kartu-ringkas-v1]
+import { SIM_TEST_TYPES, testTypeLive, PAKET, SKILL_META, applyLive } from "@/lib/simulasiPakets";
 import { useSimTersedia } from "@/lib/useSimTersedia";
 import { readProgress, readAnyProgress, answeredCount } from "@/lib/simProgress";
 import { useT } from "@/lib/uiLang"; // [ui-lang-switcher-v1]
@@ -26,12 +27,6 @@ const PRICE = 79000;
 const formatRp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
 // [sim-ujian-bahasa-v1] Semua jenis tes yang dijual (lib/simulasiPakets).
 const ALL_TYPES: TestType[] = [...SIM_TEST_TYPES];
-// Warna badge per jenis tes di kartu paket yang dimiliki.
-const TYPE_COLOR: Partial<Record<TestType, string>> = {
-  toefl: "#2563eb", ielts: "#e11d48", pte: "#0B7FA3", hsk: "#D94F30", jlpt: "#C2185B",
-  topik: "#1E5AA8", goethe: "#2E7D32", tocfl: "#00838F", delf: "#3949AB", dele: "#C77700",
-};
-
 // [perf:simulasi-cache-v1] cache module-level: pindah tab lalu balik → render instan
 // dari cache (tanpa spinner), data tetap di-refresh di belakang layar.
 let simCache: { sims: Simulation[]; owned: TestType[]; authed: boolean; covers: Partial<Record<TestType, string>> } | null = null;
@@ -87,23 +82,31 @@ export async function prewarmSimulasiPreview(studentId: string) {
   }
 }
 
-// Kartu simulasi: link biasa untuk siswa, kotak mati saat pratinjau staf —
-// halaman pengerjaan butuh sesi login, jadi tautannya cuma berujung layar masuk.
-const SIM_CARD_CLASS =
-  "group flex flex-col overflow-hidden rounded-2xl bg-white transition hover:border-gray-200 hover:shadow-md";
+// [simulasi-kartu-ringkas-v1] Kartu ringkas: sampul, nama, ikon + tooltip, satu tombol.
+// Klik di mana saja pada kartu = popup rincian; tombolnya langsung ke aksi.
+const KARTU =
+  "group flex cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white transition hover:border-slate-300 hover:shadow-md";
+const TOMBOL =
+  "inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-bold text-white transition";
 
-function SimCard({ preview, href, children }: { preview: boolean; href: string; children: ReactNode }) {
-  if (preview) {
-    return (
-      <div className={SIM_CARD_CLASS} title="Mode pratinjau — hanya tampilan">
-        {children}
-      </div>
-    );
-  }
+// "Simulasi IELTS Academic — Full Test (Paket 1)" → ["IELTS Academic", "Full Test (Paket 1)"]
+function pecahJudul(title: string): [string, string] {
+  const [a, ...sisa] = title.split(" — ");
+  return [a.replace(/^Simulasi\s+/i, ""), sisa.join(" — ")];
+}
+
+function Sampul({ src, alt, className = "" }: { src?: string | null; alt: string; className?: string }) {
   return (
-    <Link href={href} className={SIM_CARD_CLASS}>
-      {children}
-    </Link>
+    <div className={`relative aspect-[16/7] w-full overflow-hidden bg-slate-100 ${className}`}>
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={alt} className="h-full w-full object-cover" />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${TEAL_DEEP}, ${TEAL})` }}>
+          <ClipboardCheck className="h-10 w-10 text-white/40" />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -121,6 +124,8 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
   const [authed, setAuthed] = useState<boolean | null>(preview ? true : simCache ? simCache.authed : null);
   // Popup "Beli Paket": simpan jenis tes yang mau dibeli (null = tertutup).
   const [beliType, setBeliType] = useState<TestType | null>(null);
+  // [simulasi-kartu-ringkas-v1] kartu yang rinciannya sedang dibuka
+  const [detail, setDetail] = useState<{ jenis: "kunci"; t: TestType } | { jenis: "sim"; id: string } | null>(null);
   // Progres berjalan yang tersimpan lokal (per simulasi): utk progress bar "Lanjut".
   const [uid, setUid] = useState<string | null>(null);
   // Email akun yang sedang login — ditampilkan di kartu terkunci supaya siswa
@@ -253,6 +258,34 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
   const live = useSimTersedia();
   const lockedTypes = ALL_TYPES.filter((t) => !owned.includes(t) && testTypeLive(t, live));
 
+  const persen = (p: { answered: number; total: number }) => (p.total > 0 ? Math.min(100, Math.round((p.answered / p.total) * 100)) : 0);
+
+  // Tombol dipakai di kartu dan di popup rincian. stopPropagation: jangan ikut membuka popup.
+  const tombolBeli = (t: TestType) => (
+    <button
+      type="button"
+      onClick={(e) => { e.stopPropagation(); setDetail(null); setBeliType(t); }}
+      disabled={preview}
+      title={preview ? tl("Mode pratinjau — pembelian hanya bisa dari akun siswa sendiri.") : undefined}
+      className={`${TOMBOL} ${preview ? "cursor-not-allowed opacity-60" : "active:scale-95"}`}
+      style={{ background: TEAL }}
+    >
+      <Sparkles className="h-4 w-4" /> {tl("Beli Paket")}
+    </button>
+  );
+  const tombolMulai = (s: Simulation) => {
+    const isi = (
+      <>{progressMap[s.id] ? tl("Lanjutkan") : jatah[s.test_type]?.blocked ? tl("Beli lagi") : tl("Mulai")} <ArrowRight className="h-4 w-4" /></>
+    );
+    // Pratinjau staf: halaman pengerjaan butuh sesi login, tautannya cuma berujung layar masuk.
+    return preview ? (
+      <span className={`${TOMBOL} cursor-not-allowed opacity-60`} style={{ background: TEAL_DEEP }} title={tl("Mode pratinjau — hanya tampilan")}>{isi}</span>
+    ) : (
+      <Link href={`/akun/simulasi/${s.id}`} onClick={(e) => e.stopPropagation()} className={`${TOMBOL} active:scale-95`} style={{ background: TEAL_DEEP }}>{isi}</Link>
+    );
+  };
+  const simDetail = detail?.jenis === "sim" ? sims.find((s) => s.id === detail.id) : undefined;
+
   return (
     <div className="w-full">
       {/* Header (tanpa tombol back — sidebar shell tetap tampil) */}
@@ -283,155 +316,45 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
         {/* [simulasi-ielts-open-v1] 4 kartu per baris di layar lebar supaya kartu
             terkunci + kartu paket yang dimiliki tetap kompak (kartu 16/7 jadi kecil). */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {/* Paket terkunci (belum dibeli) → CTA ke halaman checkout */}
-          {lockedTypes.map((t) => {
-            const comingSoon = !testTypeLive(t, live); // semua paket jenis tes ini masih "soon"
-            return (
-            <div key={`lock-${t}`} className={`flex flex-col overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-white ${comingSoon ? "opacity-90" : ""}`}>
-              {/* Cover — pakai foto per-jenis dari admin bila ada (mis. logo IELTS);
-                  fallback gradasi teal. Badge kunci/Segera di-overlay di atasnya. */}
-              <div className="relative aspect-[16/7] w-full overflow-hidden bg-slate-100">
-                {covers[t] ? (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={covers[t]} alt={TEST_TYPE_LABEL[t]} className="h-full w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-                  </>
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${TEAL_DEEP}, ${TEAL})` }}>
-                    <ClipboardCheck className="h-10 w-10 text-white/40" />
-                  </div>
-                )}
-                <div className="absolute left-2 top-2 flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur">
-                    <Lock className="h-3 w-3" />{TEST_TYPE_LABEL[t]}
-                  </span>
-                  {comingSoon && (
-                    <span className="inline-flex items-center rounded-full bg-amber-400/95 px-2.5 py-1 text-[11px] font-bold text-amber-950 shadow-sm">{tl("Segera")}</span>
-                  )}
-                </div>
-              </div>
+          {/* Paket terkunci (belum dibeli). lockedTypes hanya memuat jenis tes yang sudah terbit. */}
+          {lockedTypes.map((t) => (
+            <div key={`lock-${t}`} className={KARTU} onClick={() => setDetail({ jenis: "kunci", t })}>
+              <Sampul src={covers[t]} alt="" className="rounded-t-2xl" />
               <div className="flex flex-1 flex-col p-4">
-                <h2 className="font-bold text-slate-900">{tl("Simulasi")} {TEST_TYPE_LABEL[t]}</h2>
-                <p className="text-[13px] text-slate-500">{tl("Format tes asli · penilaian AI")}</p>
-                {comingSoon ? (
-                  <>
-                    <p className="mt-3 text-sm text-slate-500">{tl("Masih dalam pengembangan. Segera hadir!")}</p>
-                    <button disabled
-                      className="mt-4 inline-flex cursor-not-allowed items-center justify-center gap-1.5 rounded-xl bg-slate-200 py-2.5 text-sm font-bold text-slate-500">
-                      {tl("Segera Hadir")}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-3 text-sm text-slate-500">{tl("Sekali bayar, bisa dikerjakan 3 kali.")}</p>
-                    <div className="mt-3 flex items-baseline gap-1.5">
-                      <span className="text-lg font-extrabold text-slate-900">{formatRp(PRICE)}</span>
-                      <span className="text-xs text-slate-400">/ {tl("sekali bayar")}</span>
-                    </div>
-                    <button
-                      onClick={() => setBeliType(t)}
-                      disabled={preview}
-                      title={preview ? tl("Mode pratinjau — pembelian hanya bisa dari akun siswa sendiri.") : undefined}
-                      className={`mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-bold text-white transition ${preview ? "cursor-not-allowed opacity-60" : "active:scale-95"}`}
-                      style={{ background: TEAL }}
-                    >
-                      <Sparkles className="h-4 w-4" /> {tl("Beli Paket")}
-                    </button>
-                    {/* Tombol beli memang MATI di pratinjau POV siswa (staf tak
-                        boleh checkout atas nama orang). Tanpa keterangan ini
-                        tombolnya cuma "tidak bereaksi" dan terbaca sebagai rusak. */}
-                    {preview && (
-                      <p className="mt-2 text-center text-[11px] leading-snug text-amber-600">
-                        {tl("Mode pratinjau — tombol beli dimatikan. Di akun siswa sendiri tombol ini membuka form checkout.")}
-                      </p>
-                    )}
-                    {/* Akses dicocokkan by email — kalau siswa checkout pakai email lain,
-                        baris ini yang bikin dia (dan admin) langsung tahu penyebabnya. */}
-                    {email && (
-                      <p className="mt-2 text-center text-[11px] leading-snug text-slate-400">
-                        {tl("Sudah beli? Akses terhubung ke email pembelian — kamu login sebagai")}{" "}
-                        <span className="font-semibold text-slate-500">{email}</span>.
-                      </p>
-                    )}
-                  </>
-                )}
+                <h2 className="flex items-center justify-between gap-2">
+                  <button type="button" aria-haspopup="dialog" className="text-left font-bold text-slate-900 group-hover:text-teal-700">{TEST_TYPE_LABEL[t]}</button>
+                  <span title={tl("Belum dibeli")}><Lock className="h-4 w-4 text-slate-400" /></span>
+                </h2>
+                <p className="mb-4 mt-1 text-sm font-semibold text-slate-600">{formatRp(PRICE)}</p>
+                <div className="mt-auto">{tombolBeli(t)}</div>
               </div>
             </div>
-            );
-          })}
+          ))}
           {sims.map((s) => {
             const prog = progressMap[s.id];
-            const pct = prog && prog.total > 0 ? Math.min(100, Math.round((prog.answered / prog.total) * 100)) : 0;
+            const j = jatah[s.test_type];
+            const [nama, paket] = pecahJudul(s.title);
             return (
-            <SimCard key={s.id} preview={preview} href={`/akun/simulasi/${s.id}`}>
-              {/* Cover — pakai gambar dari admin (cover_url); fallback gradasi teal + ikon.
-                  aspect-[16/7] menyamai kartu admin biar tak terlalu tinggi. */}
-              <div className="relative aspect-[16/7] w-full overflow-hidden bg-slate-100">
-                {s.cover_url ? (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={s.cover_url}
-                      alt={s.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  </>
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${TEAL_DEEP}, ${TEAL})` }}>
-                    <ClipboardCheck className="h-10 w-10 text-white/40" />
-                  </div>
-                )}
-                {prog && (
-                  <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-teal-600/95 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur">
-                    <PlayCircle className="h-3 w-3" />{tl("Sedang dikerjakan")}
-                  </span>
-                )}
-              </div>
-
-              <div className="flex flex-1 flex-col p-4">
-              <div className="mb-3 flex items-center gap-2">
-                <span
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white"
-                  style={{ background: TYPE_COLOR[s.test_type] ?? "#e11d48" }}
-                >
-                  <Globe className="h-3 w-3" />{testTypeLabel(s.test_type, s.test_variant)}
-                </span>
-                {s.level && <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">{s.level}</span>}
-              </div>
-              <h2 className="font-bold text-slate-900 group-hover:text-teal-700">{s.title}</h2>
-              {s.description && <p className="mt-1 line-clamp-2 text-sm text-slate-500">{s.description}</p>}
-              <div className="mt-3 flex items-center gap-4 text-xs text-slate-500">
-                <span className="flex items-center gap-1"><Layers className="h-3.5 w-3.5" />{s.section_count} {tl("bagian")}</span>
-                <span className="flex items-center gap-1"><ListChecks className="h-3.5 w-3.5" />{s.question_count} {tl("soal")}</span>
-                {s.duration_minutes > 0 && <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{s.duration_minutes}m</span>}
-              </div>
-
-              {/* Progress bar — muncul bila ada sesi tersimpan yang belum dikumpulkan. */}
-              {prog && (
-                <div className="mt-3">
-                  <div className="mb-1 flex items-center justify-between text-[11px] font-medium">
-                    <span className="text-teal-700">{tl("Progres tersimpan")}</span>
-                    <span className="tabular-nums text-slate-500">{prog.answered}/{prog.total} {tl("soal")} · {pct}%</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full transition-[width]" style={{ width: `${pct}%`, background: TEAL }} />
-                  </div>
+              <div key={s.id} className={KARTU} onClick={() => setDetail({ jenis: "sim", id: s.id })}>
+                <div className="relative">
+                  <Sampul src={s.cover_url} alt="" className="rounded-t-2xl" />
+                  {prog && (
+                    <div className="absolute inset-x-0 bottom-0 h-1.5 bg-slate-200" title={`${tl("Progres tersimpan")}: ${prog.answered}/${prog.total} ${tl("soal")}`}>
+                      <div className="h-full" style={{ width: `${persen(prog)}%`, background: TEAL }} />
+                    </div>
+                  )}
                 </div>
-              )}
-
-              {jatah[s.test_type] && (
-                <p className="mt-3 text-xs font-medium text-slate-500">
-                  {tl("Sisa")} {jatah[s.test_type]!.remaining} {tl("dari")} {jatah[s.test_type]!.limit}× {tl("kesempatan.")}
-                </p>
-              )}
-
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700">
-                {prog ? tl("Lanjutkan") : jatah[s.test_type]?.blocked ? tl("Beli lagi") : tl("Mulai")} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-              </span>
+                <div className="flex flex-1 flex-col p-4">
+                  <h2><button type="button" aria-haspopup="dialog" title={s.title} className="line-clamp-1 text-left font-bold text-slate-900 group-hover:text-teal-700">{nama}</button></h2>
+                  {paket && <p className="line-clamp-1 text-xs text-slate-500">{paket}</p>}
+                  <div className="mb-4 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <IkonInfo icon={<ListChecks className="h-3.5 w-3.5" />} nilai={s.question_count} tip={`${s.question_count} ${tl("soal")}`} />
+                    {s.duration_minutes > 0 && <IkonInfo icon={<Clock className="h-3.5 w-3.5" />} nilai={`${s.duration_minutes}m`} tip={`${s.duration_minutes} ${tl("menit")}`} />}
+                    {j && <IkonInfo icon={<Ticket className="h-3.5 w-3.5" />} nilai={`${j.remaining}/${j.limit}`} tip={`${tl("Sisa")} ${j.remaining} ${tl("dari")} ${j.limit}× ${tl("kesempatan.")}`} />}
+                  </div>
+                  <div className="mt-auto">{tombolMulai(s)}</div>
+                </div>
               </div>
-            </SimCard>
             );
           })}
           {sims.length === 0 && lockedTypes.length === 0 && (
@@ -443,6 +366,95 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
         </div>
         </>
       )}
+
+      {/* [simulasi-kartu-ringkas-v1] Rincian kartu */}
+      {detail?.jenis === "kunci" && (() => {
+        const varian = applyLive(PAKET.filter((p) => p.testType === detail.t), live);
+        const utama = varian.find((p) => !p.soon) ?? varian[0];
+        return (
+          <SimulasiDetailModal
+            cover={<Sampul src={covers[detail.t]} alt={TEST_TYPE_LABEL[detail.t]} />}
+            title={`${tl("Simulasi")} ${TEST_TYPE_LABEL[detail.t]}`}
+            subtitle={tl("Format tes asli · penilaian AI")}
+            onClose={() => setDetail(null)}
+            footer={tombolBeli(detail.t)}
+          >
+            {varian.length > 1 && (
+              <div className="flex flex-wrap gap-1.5">
+                {varian.map((p) => (
+                  <span key={p.variant} className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${p.soon ? "bg-slate-100 text-slate-500" : "bg-teal-50 text-teal-700"}`}>
+                    {p.short}{p.soon && ` · ${tl("Segera")}`}
+                  </span>
+                ))}
+              </div>
+            )}
+            {utama && (
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                {utama.skills.map((k) => {
+                  const Icon = SKILL_META[k].icon;
+                  return (
+                    <span key={k} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600">
+                      <Icon className="h-4 w-4 text-teal-700" /> {utama.skillLabel?.[k] ?? SKILL_META[k].label}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+            <div>
+              <p className="text-xl font-extrabold text-slate-900">{formatRp(PRICE)}</p>
+              <p className="text-[13px] text-slate-500">{tl("Sekali bayar, bisa dikerjakan 3 kali.")}</p>
+            </div>
+            {/* Tombol beli memang MATI di pratinjau POV siswa; tanpa keterangan terbaca rusak. */}
+            {preview && (
+              <p className="text-xs leading-snug text-amber-600">
+                {tl("Mode pratinjau — tombol beli dimatikan. Di akun siswa sendiri tombol ini membuka form checkout.")}
+              </p>
+            )}
+            {/* Akses dicocokkan by email: siswa yang checkout pakai email lain langsung tahu penyebabnya. */}
+            {email && (
+              <p className="text-xs leading-snug text-slate-500">
+                {tl("Sudah beli? Akses terhubung ke email pembelian — kamu login sebagai")}{" "}
+                <span className="break-words font-semibold text-slate-600">{email}</span>.
+              </p>
+            )}
+          </SimulasiDetailModal>
+        );
+      })()}
+      {simDetail && (() => {
+        const prog = progressMap[simDetail.id];
+        const j = jatah[simDetail.test_type];
+        return (
+          <SimulasiDetailModal
+            cover={<Sampul src={simDetail.cover_url} alt={testTypeLabel(simDetail.test_type, simDetail.test_variant)} />}
+            title={simDetail.title}
+            subtitle={simDetail.level ? `Level ${simDetail.level}` : null}
+            onClose={() => setDetail(null)}
+            footer={tombolMulai(simDetail)}
+          >
+            <div className="grid grid-cols-3 gap-2">
+              <KotakInfo icon={<Layers className="h-4 w-4" />} nilai={simDetail.section_count} label={tl("bagian")} />
+              <KotakInfo icon={<ListChecks className="h-4 w-4" />} nilai={simDetail.question_count} label={tl("soal")} />
+              {simDetail.duration_minutes > 0 && <KotakInfo icon={<Clock className="h-4 w-4" />} nilai={simDetail.duration_minutes} label={tl("menit")} />}
+            </div>
+            {simDetail.description && <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">{simDetail.description}</p>}
+            {prog && (
+              <p className="flex items-center gap-2 text-[13px] font-medium text-teal-700">
+                <PlayCircle className="h-4 w-4 shrink-0" />
+                {tl("Progres tersimpan")}: {prog.answered}/{prog.total} {tl("soal")} · {persen(prog)}%
+              </p>
+            )}
+            {j && (
+              <p className="flex items-start gap-2 text-[13px] font-medium text-slate-600">
+                <Ticket className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  {tl("Sisa")} {j.remaining} {tl("dari")} {j.limit}× {tl("kesempatan.")}
+                  {j.blocked && ` ${tl("Beli lagi untuk menambah 3 kesempatan.")}`}
+                </span>
+              </p>
+            )}
+          </SimulasiDetailModal>
+        );
+      })()}
 
       <SimulasiBeliModal
         open={beliType !== null}

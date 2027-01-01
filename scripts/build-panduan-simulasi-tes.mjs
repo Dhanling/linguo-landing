@@ -90,7 +90,7 @@ ${halaman(1, `
     "Belum punya / lupa password? Isi email, tekan <b>Kirim link login</b>, lalu buka link yang masuk ke email itu.",
   )}
   <div class="catatan"><b>Penting:</b> pakai email yang <b>sama persis</b>. Akses simulasi menempel ke email, bukan ke nomor WhatsApp.</div>
-  ${bagian(2, "Buka menu Simulasi Tes", "Pilih <b>Belajar → Simulasi Tes</b>, lalu tekan <b>Mulai</b> pada kartu tes yang kamu beli.")}
+  ${bagian(2, "Buka menu Simulasi Tes", "Pilih <b>Belajar → Simulasi Tes</b>, lalu tekan <b>Mulai</b> pada kartu tes yang kamu beli. Ketuk kartunya untuk melihat rincian tes.")}
   ${img("simulasi/katalog", 74)}
 `)}
 
@@ -100,13 +100,14 @@ ${halaman(2, `
   ${img("simulasi/petunjuk", 66)}
   ${poin(
     "Ada bagian Speaking? Tekan <b>Tes mikrofon</b> di bawah petunjuk dan izinkan akses mikrofon.",
+    "Centang <b>Saya sudah membaca dan menyetujui aturan</b> di layar Petunjuk supaya tombol Lanjut aktif.",
     "Di layar Rincian, tekan <b>Saya Mengerti, Mulai Simulasi</b>.",
   )}
   <div class="catatan"><b>Apakah ini sudah terhitung tes?</b> Belum. Membuka halaman dan membaca petunjuk tidak mengurangi kesempatanmu, dan waktunya belum berjalan.</div>
 `)}
 
 ${halaman(3, `
-  ${bagian(4, "Mulai subtes pertama", "Waktu berjalan begitu kamu menekan <b>Mulai</b> di sebuah subtes, dan <b>tidak bisa dijeda</b>.")}
+  ${bagian(4, "Mulai subtes pertama", "Tiap subtes tampil sebagai satu kartu; tekan panah untuk melihat kartu berikutnya. Waktu berjalan begitu kamu menekan <b>Mulai</b> di sebuah subtes, dan <b>tidak bisa dijeda</b>.")}
   ${img("simulasi/subtes", 44)}
   ${bagian(5, "Kerjakan soalnya")}
   ${img("simulasi/soal", 72)}
@@ -146,7 +147,7 @@ ${halaman(5, `
     "Pakai <b>headset</b> untuk Listening &amp; Speaking, di ruangan yang tenang.",
   )}
   <h2>Pertanyaan yang sering muncul</h2>
-  ${tanya("Kartunya bergembok / diminta Beli Paket lagi.", "Kemungkinan kamu masuk dengan email lain. Lihat tulisan kecil di kartu (&ldquo;kamu login sebagai …&rdquo;), lalu masuk lagi dengan email pembelian. Kalau tetap terkunci, kabari CS.")}
+  ${tanya("Kartunya bergembok / diminta Beli Paket lagi.", "Kemungkinan kamu masuk dengan email lain. Ketuk kartunya dan lihat keterangan &ldquo;kamu login sebagai …&rdquo;, lalu masuk lagi dengan email pembelian. Kalau tetap terkunci, kabari CS.")}
   ${tanya("Waktu habis saat saya keluar di tengah tes.", "Buka lagi simulasinya. Selama belum dikumpulkan, kamu boleh mulai ulang dari awal.")}
   ${tanya("Mikrofon tidak terdeteksi.", "Izinkan mikrofon untuk linguo.id di pengaturan browser, lalu tekan Tes mikrofon lagi.")}
   <p class="sub" style="margin-top:3mm">Skor dan soal pada gambar di panduan ini hanya contoh.</p>
