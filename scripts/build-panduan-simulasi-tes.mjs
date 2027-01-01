@@ -2,7 +2,8 @@
 // → public/panduan/panduan-simulasi-tes.pdf (linguo.id/panduan/panduan-simulasi-tes.pdf)
 //
 // Dikirim OTOMATIS lewat WA + email begitu pembelian Simulasi Tes lunas
-// (linguo-app xendit-webhook/panduanSimulasi.ts). PDF-nya dirakit SEKALI lalu dipakai
+// (linguo-app xendit-webhook/panduanSimulasi.ts), atau begitu siswa mengaktifkan akses
+// dari link WA (src/lib/panduanSimulasiWa.ts). [v2] 5 halaman, aturan 3x pengerjaan. PDF-nya dirakit SEKALI lalu dipakai
 // ulang untuk semua pembeli: webhook menyalinnya ke bucket wa-media
 // (panduan/panduan-simulasi-tes.pdf) saat pertama dipakai. Habis merakit ulang, hapus
 // salinan di wa-media supaya webhook mengambil versi baru:
@@ -24,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KELUAR = path.join(ROOT, "public/panduan/panduan-simulasi-tes.pdf");
 const CHROME = process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const HAL = 3;
+const HAL = 5;
 
 const b64 = (rel) => readFileSync(path.join(ROOT, rel)).toString("base64");
 const logo = b64("public/images/logo-linguo-white-full.png");
@@ -67,6 +68,7 @@ const html = `<!doctype html>
   .no { flex: none; width: 7mm; height: 7mm; border-radius: 50%; background: #1A9E9E; color: #fff; font-size: 9.5pt; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   .sub { color: #4A5468; margin-bottom: 2.5mm; }
   .shot { margin: 2mm auto 0; border-radius: 3mm; border: .3mm solid #DDE3EA; box-shadow: 0 1.5mm 5mm rgba(18,23,43,.08); display: block; }
+  .dua { display: flex; gap: 4mm; align-items: flex-start; } .dua .shot { flex: 1; min-width: 0; }
   ul { margin: 2.5mm 0 0 5mm; color: #2E3648; }
   li { margin: .8mm 0; }
   .catatan { margin-top: 3mm; background: #E8F6F6; border-radius: 3mm; padding: 3mm 4mm; font-size: 9.6pt; color: #0F5E5E; }
@@ -79,65 +81,75 @@ const html = `<!doctype html>
 </style></head><body>
 
 ${halaman(1, `
-  <h1>Panduan Simulasi Tes TOEFL &amp; IELTS</h1>
-  <p class="lead">Terima kasih sudah membeli Simulasi Tes Linguo! Aksesnya berlaku <b>selamanya</b> dan terhubung ke <b>email yang kamu pakai saat membeli</b>. Ikuti langkah di bawah untuk mulai mengerjakan.</p>
+  <h1>Panduan Simulasi Tes</h1>
+  <p class="lead">Terima kasih sudah membeli Simulasi Tes Linguo! Simulasinya bisa dikerjakan <b>kapan saja</b>, sampai <b>3 kali</b>, lewat akun dengan <b>email yang kamu pakai saat membeli atau mengaktifkan akses</b>.</p>
   ${bagian(1, "Masuk ke linguo.id/akun")}
-  ${img("siswa/login", 88)}
+  ${img("siswa/login", 74)}
   ${poin(
-    "Buka <b>linguo.id/akun</b> di laptop atau HP (Chrome / Safari).",
-    "Tekan <b>Masuk dengan Google</b> kalau email pembelianmu Gmail, atau isi email + password.",
-    "Belum punya / lupa password? Isi email lalu tekan <b>Kirim link login</b>, buka email dari Linguo, dan klik link-nya.",
+    "Tekan <b>Masuk dengan Google</b> kalau emailmu Gmail, atau isi email + password.",
+    "Belum punya / lupa password? Isi email, tekan <b>Kirim link login</b>, lalu buka link yang masuk ke email itu.",
   )}
-  <div class="catatan"><b>Penting:</b> masuk dengan email yang <b>sama persis</b> dengan email saat membeli. Akses simulasi menempel ke email itu, bukan ke nomor WhatsApp.</div>
-  ${bagian(2, "Buka menu Simulasi Tes", "Menu <b>Belajar → Simulasi Tes</b> (di HP: lewat menu bawah / menu samping).")}
-  ${img("simulasi/katalog", 88) || img("siswa/simulasi", 88)}
-  ${poin(
-    (img("simulasi/katalog") ? "" : "Gambar di atas tampilan <b>sebelum</b> membeli. ") +
-      "Kartu tes yang sudah kamu beli <b>tidak bergembok</b> lagi dan tombol <b>Beli Paket</b> berubah jadi <b>Mulai</b>.",
-    "Pilih simulasi TOEFL atau IELTS sesuai paket yang kamu beli.",
-  )}
+  <div class="catatan"><b>Penting:</b> pakai email yang <b>sama persis</b>. Akses simulasi menempel ke email, bukan ke nomor WhatsApp.</div>
+  ${bagian(2, "Buka menu Simulasi Tes", "Pilih <b>Belajar → Simulasi Tes</b>, lalu tekan <b>Mulai</b> pada kartu tes yang kamu beli.")}
+  ${img("simulasi/katalog", 74)}
 `)}
 
 ${halaman(2, `
-  ${bagian(3, "Baca petunjuk, lalu mulai", "Sebelum tes dimulai kamu akan melihat rincian bagian, jumlah soal, dan durasinya.")}
-  ${img("simulasi/petunjuk", 84)}
+  ${bagian(3, "Baca ikhtisar &amp; petunjuk", "Ada tiga layar pembuka: Ikhtisar, Petunjuk, dan Rincian. Tekan <b>Lanjut</b> untuk berpindah.")}
+  <div class="dua">${img("simulasi/ikhtisar")}${img("simulasi/rincian")}</div>
+  ${img("simulasi/petunjuk", 66)}
   ${poin(
-    "Isi <b>nama lengkap</b>; nama ini tampil di hasil &amp; sertifikat simulasimu.",
-    "Ada bagian Speaking? Tekan <b>Tes mikrofon</b> dan izinkan akses mikrofon di browser.",
-    "Tekan <b>Saya Mengerti, Mulai Simulasi</b>. Tes berjalan dalam <b>layar penuh</b>, seperti ujian aslinya.",
+    "Ada bagian Speaking? Tekan <b>Tes mikrofon</b> di bawah petunjuk dan izinkan akses mikrofon.",
+    "Di layar Rincian, tekan <b>Saya Mengerti, Mulai Simulasi</b>.",
   )}
-  ${bagian(4, "Kerjakan tiap subtes berurutan")}
-  ${img("simulasi/soal", 84)}
-  ${poin(
-    "Tiap subtes (Listening, Reading, Writing, Speaking / Structure) punya <b>batas waktu sendiri</b>; sisa waktunya terlihat di atas.",
-    "Jawaban &amp; sisa waktu <b>tersimpan otomatis</b>. Kalau koneksi putus, buka lagi simulasinya dan tekan <b>Lanjutkan</b>.",
-    "Selesai satu subtes? Tekan <b>Selesaikan Subtes</b>. Subtes yang sudah diselesaikan tidak bisa dibuka lagi.",
-    "Writing: ketik esai di kotak jawaban. Speaking: tekan <b>Mulai rekam</b>, bicara, lalu simpan.",
-  )}
-  <div class="awas"><b>Jangan pindah tab / aplikasi</b> dan jangan keluar dari layar penuh selama tes. Sistem mencatatnya sebagai pelanggaran, dan kalau terlalu sering jawabanmu otomatis dikumpulkan.</div>
+  <div class="catatan"><b>Apakah ini sudah terhitung tes?</b> Belum. Membuka halaman dan membaca petunjuk tidak mengurangi kesempatanmu, dan waktunya belum berjalan.</div>
 `)}
 
 ${halaman(3, `
-  ${bagian(5, "Lihat skor, pembahasan &amp; sertifikat", "Begitu subtes terakhir selesai, jawabanmu dinilai otomatis (Writing &amp; Speaking dinilai AI).")}
-  ${img("simulasi/hasil", 84)}
+  ${bagian(4, "Mulai subtes pertama", "Waktu berjalan begitu kamu menekan <b>Mulai</b> di sebuah subtes, dan <b>tidak bisa dijeda</b>.")}
+  ${img("simulasi/subtes", 44)}
+  ${bagian(5, "Kerjakan soalnya")}
+  ${img("simulasi/soal", 72)}
   ${poin(
-    "<b>Perkiraan skor</b> TOEFL / band IELTS, plus <b>nilai per subtes</b>.",
-    "<b>Pembahasan jawaban</b>: kunci jawaban, jawabanmu, dan catatan penilai untuk tiap soal.",
-    "Tekan <b>Unduh Laporan Skor</b> atau <b>Unduh Sertifikat hasil simulasi (PDF)</b>.",
-    "Semua hasil tersimpan di <b>Riwayat Skor</b> (tab Simulasi Tes), jadi kamu bisa membandingkan progres dari waktu ke waktu.",
+    "Sisa waktu ada di kanan atas. Klik nomor soal untuk berpindah; <b>Lanjut</b> membuka bagian berikutnya.",
+    "<b>Selesaikan Subtes</b> terbuka setelah 30 menit, atau begitu semua soal terjawab. Subtes yang selesai tidak bisa dibuka lagi.",
+    "Jawaban tersimpan otomatis. Koneksi putus? Buka lagi simulasinya lalu tekan <b>Lanjutkan</b>.",
   )}
-  <h2>Tips supaya hasilnya akurat</h2>
+  <div class="awas"><b>Jangan pindah tab</b> atau keluar dari layar penuh. Kamu punya 25 detik untuk kembali; 3 pelanggaran membuat jawaban otomatis dikumpulkan.</div>
+`)}
+
+${halaman(4, `
+  ${bagian(6, "Lihat nilai", "Begitu subtes terakhir selesai, jawaban dikumpulkan dan dinilai otomatis. Writing &amp; Speaking dinilai AI.")}
+  ${img("simulasi/hasil", 48)}
   ${poin(
-    "Kerjakan di <b>laptop</b> dengan koneksi stabil, sisihkan waktu ±2–3 jam tanpa gangguan.",
+    "Skor besar di atas = <b>perkiraan skor</b> total, dan di bawahnya nilai tiap subtes. Ini perkiraan, bukan skor resmi lembaga tes.",
+    "Tersedia juga <b>Laporan Skor</b> dan <b>Sertifikat hasil simulasi</b> dalam bentuk PDF.",
+  )}
+  ${bagian(7, "Baca pembahasan jawaban", "Gulir ke bawah di halaman hasil. Pilih subtes, atau tekan <b>Hanya yang salah</b>.")}
+  ${img("simulasi/pembahasan", 54)}
+`)}
+
+${halaman(5, `
+  ${bagian(8, "Buka lagi nilai lama", "Semua hasil tersimpan di <b>Riwayat Skor</b>, di bagian atas menu Simulasi Tes. Klik salah satunya untuk melihat skor &amp; pembahasannya lagi.")}
+  ${img("simulasi/riwayat", 92)}
+  <h2>Aturan 3 kali pengerjaan</h2>
+  ${poin(
+    "Setiap jenis tes yang dibeli bisa dikerjakan <b>sampai 3 kali</b>.",
+    "Satu kesempatan terpakai saat jawaban <b>dikumpulkan</b>, baik olehmu maupun otomatis.",
+    "Keluar sebelum dikumpulkan? Kamu bisa <b>Lanjutkan</b> atau <b>Mulai ulang dari awal</b>, dan jatahmu tidak berkurang.",
+    "Nilai dan pembahasan lama tetap bisa dibuka kapan saja.",
+  )}
+  <h2>Supaya hasilnya akurat</h2>
+  ${poin(
+    "Kerjakan di <b>laptop</b> dengan koneksi stabil, dan sisihkan 2–3 jam tanpa gangguan.",
     "Pakai <b>headset</b> untuk Listening &amp; Speaking, di ruangan yang tenang.",
-    "Perlakukan seperti ujian sungguhan: jangan buka kamus atau tab lain.",
   )}
   <h2>Pertanyaan yang sering muncul</h2>
-  ${tanya("Simulasinya masih bergembok / diminta Beli Paket lagi.", "Kamu kemungkinan masuk dengan email lain. Lihat tulisan kecil di bawah kartu (&ldquo;kamu login sebagai …&rdquo;). Keluar, lalu masuk lagi dengan email saat membeli. Kalau tetap terkunci, kabari CS beserta email pembeliannya.")}
-  ${tanya("Waktu habis atau saya keluar di tengah tes.", "Buka lagi simulasinya. Jawaban yang sudah tersimpan bisa dilanjutkan atau dikumpulkan untuk dinilai.")}
-  ${tanya("Mikrofon tidak terdeteksi.", "Izinkan akses mikrofon untuk linguo.id di pengaturan browser, lalu tekan Tes mikrofon lagi.")}
-  ${tanya("Bisa diulang?", "Bisa. Aksesnya selamanya, dan setiap pengerjaan tercatat di Riwayat Skor.")}
-  <div class="catatan" style="margin-top:4mm"><b>Butuh bantuan?</b> Hubungi CS Linguo lewat WhatsApp <a href="https://wa.me/6282116859493">0821-1685-9493</a>.</div>
+  ${tanya("Kartunya bergembok / diminta Beli Paket lagi.", "Kemungkinan kamu masuk dengan email lain. Lihat tulisan kecil di kartu (&ldquo;kamu login sebagai …&rdquo;), lalu masuk lagi dengan email pembelian. Kalau tetap terkunci, kabari CS.")}
+  ${tanya("Waktu habis saat saya keluar di tengah tes.", "Buka lagi simulasinya. Selama belum dikumpulkan, kamu boleh mulai ulang dari awal.")}
+  ${tanya("Mikrofon tidak terdeteksi.", "Izinkan mikrofon untuk linguo.id di pengaturan browser, lalu tekan Tes mikrofon lagi.")}
+  <p class="sub" style="margin-top:3mm">Skor dan soal pada gambar di panduan ini hanya contoh.</p>
+  <div class="catatan"><b>Butuh bantuan?</b> Hubungi CS Linguo lewat WhatsApp <a href="https://wa.me/6282116859493">0821-1685-9493</a>.</div>
 `)}
 </body></html>`;
 

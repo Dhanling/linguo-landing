@@ -15,7 +15,9 @@
 //   POST /api/simulasi/aktivasi           -> { token, email } terbitkan akses
 
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
 import { isSimTestType } from "@/lib/simulasiPakets";
+import { kirimPanduanSimulasiWa } from "@/lib/panduanSimulasiWa";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +36,7 @@ const HEADERS = {
 type Invoice = {
   id: string;
   student_name: string | null;
+  student_whatsapp: string | null;
   program: string | null;
   language: string | null;
   level: string | null;
@@ -48,7 +51,7 @@ async function rest(path: string, init?: RequestInit) {
 
 async function loadInvoice(token: string): Promise<Invoice | null> {
   const res = await rest(
-    `manual_invoices?select=id,student_name,program,language,level,status,amount,addons_amount&id=eq.${token}&limit=1`,
+    `manual_invoices?select=id,student_name,student_whatsapp,program,language,level,status,amount,addons_amount&id=eq.${token}&limit=1`,
   );
   if (!res.ok) return null;
   const rows = await res.json();
@@ -165,6 +168,12 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({ email }),
       }),
     ]);
+
+    // [panduan-simulasi-aktivasi-v1] Akses baru terbit → cara pakai + PDF ke WA pembeli.
+    await kirimPanduanSimulasiWa(
+      createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } }),
+      { nama: inv.student_name, wa: inv.student_whatsapp, email, testType },
+    );
 
     return NextResponse.json({ ...describe(inv, testType, email), activated: true });
   } catch (err) {
