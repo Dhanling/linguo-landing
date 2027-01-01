@@ -781,6 +781,8 @@ export default function PendataanPage() {
   const [done, setDone] = useState(false);
   // [jadwal-sesudah-bayar-v1] Hasil pencocokan jam pilihan dengan jam kosong pengajar.
   const [match, setMatch] = useState<HasilCocok | null>(null);
+  // [pendataan-link-batch-v1] Link kelas Reguler sudah diantre ke WhatsApp siswa.
+  const [linkWa, setLinkWa] = useState<{ terkirim: boolean; grup: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -1096,7 +1098,7 @@ export default function PendataanPage() {
         }),
       });
       const body = await res.json().catch(() => ({}));
-      if (res.ok) { setMatch(body?.match ?? null); setDone(true); return; }
+      if (res.ok) { setMatch(body?.match ?? null); setLinkWa(body?.link ?? null); setDone(true); return; }
       if (res.status === 409) { setAlreadyDone(true); return; }
       setError(body?.error || "Gagal menyimpan. Coba lagi.");
     } catch {
@@ -1170,7 +1172,9 @@ export default function PendataanPage() {
           <HasilJadwal match={match} nama={fullName || form?.contact_name || ""} bahasa={form?.language || ""} jadwal={scheduleText} />
         ) : (
           <p className="mb-6 text-base text-slate-700">
-            {form?.is_batch
+            {linkWa?.terkirim
+              ? `Terima kasih! ${linkWa.grup ? "Link grup WhatsApp dan link kelasnya" : "Link kelasnya"} sedang kami kirim ke WhatsApp kamu. Cek chat dari Linguo ya.`
+              : form?.is_batch
               ? "Terima kasih! Menjelang kelas dimulai, kamu akan kami masukkan ke grup WhatsApp kelas — link kelas & info lainnya dibagikan di sana."
               : "Tim Linguo akan menghubungi kamu via WhatsApp untuk konfirmasi jadwal dan pembuatan grup kelas."}
           </p>

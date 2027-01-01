@@ -9,6 +9,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { cocokkanJadwal, programBerbatch, type HasilCocok } from "@/lib/cocokJadwal";
+import { kirimLinkBatch } from "@/lib/linkKelasBatch"; // [pendataan-link-batch-v1]
 import { amanIlike } from "@/lib/amanIlike"; // [audit9-ilike-escape-v1]
 
 export const dynamic = "force-dynamic";
@@ -515,7 +516,9 @@ export async function POST(req: NextRequest) {
     // [jadwal-sesudah-bayar-v1] Cocokkan jam pilihan siswa dengan jam kosong pengajar.
     // Form sudah tersimpan di atas — gagal/lambatnya pencocokan tidak boleh menggagalkannya.
     const match = batch || !schedule ? null : await cocokkanForm(token, modeRows[0], schedule);
-    return NextResponse.json({ success: true, match });
+    // [pendataan-link-batch-v1] Kelas Reguler yang sudah pasti dibuka → link grup + link kelas.
+    const link = batch ? await kirimLinkBatch(sb, token) : null;
+    return NextResponse.json({ success: true, match, link });
   } catch (err) {
     console.error("Pendataan error:", err);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
