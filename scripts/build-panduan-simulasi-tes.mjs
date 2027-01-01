@@ -138,6 +138,7 @@ ${halaman(5, `
     "Satu kesempatan terpakai saat jawaban <b>dikumpulkan</b>, baik olehmu maupun otomatis.",
     "Keluar sebelum dikumpulkan? Kamu bisa <b>Lanjutkan</b> atau <b>Mulai ulang dari awal</b>, dan jatahmu tidak berkurang.",
     "Nilai dan pembahasan lama tetap bisa dibuka kapan saja.",
+    "Kesempatan habis? Beli lagi untuk menambah 3 kesempatan.",
   )}
   <h2>Supaya hasilnya akurat</h2>
   ${poin(

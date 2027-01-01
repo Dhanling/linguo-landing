@@ -80,7 +80,7 @@ async function halaman({ w = 1280, h = 800, hp = false } = {}) {
     if (url.hostname.endsWith(".supabase.co")) {
       if (req.method() === "OPTIONS") return json({});
       if (url.pathname.startsWith("/auth/v1/")) return json(url.pathname.endsWith("/user") ? USER : SESI);
-      if (url.pathname.startsWith("/rest/v1/rpc/")) return json(url.pathname.endsWith("get_simulation_covers") ? exam.covers : null);
+      if (url.pathname.startsWith("/rest/v1/rpc/")) return json(url.pathname.endsWith("get_simulation_covers") ? exam.covers : url.pathname.endsWith("my_sim_jatah") ? { used: 2, limit: 3, remaining: 1, blocked: false, promo: false } : null);
       if (url.pathname.startsWith("/rest/v1/")) {
         const satu = (req.headers().accept || "").includes("pgrst.object");
         let isi = tabel(url.pathname.split("/").pop(), url);

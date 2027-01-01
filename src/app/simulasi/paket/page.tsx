@@ -12,7 +12,7 @@ import { supabase } from "@/lib/supabase-client";
 import { PAKET, PRICE, PROMO, FEATURES, SKILL_META, TEST_GROUPS, formatRp, getFreePromo, paketsFor, defaultVariantFor, applyLive, testTypeLive, type Variant } from "@/lib/simulasiPakets";
 import { useSimTersedia } from "@/lib/useSimTersedia";
 import { PromoMerdekaRibbon, usePromoMerdeka } from "@/components/PromoMerdeka";
-import { fetchMyEntitlements, type TestType } from "@/lib/simulations";
+import { fetchMyEntitlements, getSimAttemptStatus, type TestType } from "@/lib/simulations";
 
 const TEAL = "#1A9E9E";
 const TEAL_DEEP = "#0F6E56";
@@ -55,7 +55,12 @@ export default function SimulasiPaketPage() {
       if (user?.email) setEmail(user.email);
       const fn = (user?.user_metadata?.full_name as string) || "";
       if (fn) setName(fn);
-      try { setOwned(await fetchMyEntitlements()); } catch { /* gagal cek ≠ belum punya — biarkan tombol Beli */ }
+      try {
+        // [simulasi-batas-3x-v1] Jatah 3x habis → boleh beli lagi, jadi tak dianggap "sudah dimiliki".
+        const milik = await fetchMyEntitlements();
+        const jatah = await Promise.all(milik.map(getSimAttemptStatus));
+        setOwned(milik.filter((_, i) => !jatah[i]?.blocked));
+      } catch { /* gagal cek ≠ belum punya — biarkan tombol Beli */ }
     })();
   }, []);
 

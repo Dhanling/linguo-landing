@@ -7,11 +7,11 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import {
   fetchSimulation, getStudentInfo, createAttempt, uploadRecording,
-  peekSimulationAccess, startGuestSession, getPromoAttemptStatus,
+  peekSimulationAccess, startGuestSession, getSimAttemptStatus,
   gradeObjective, gradeWithAI, saveAnswers, finalizeAttempt, fetchAttemptState, abandonAttempt,
   AUTO_GRADED, SKILL_LABEL, testTypeLabel, effectiveDurationMinutes,
   TEST_OVERVIEW, SKILL_HOWTO, GENERAL_RULES,
-  type Simulation, type Section, type Question, type AnswerPayload, type StudentInfo, type Skill, type PromoAttemptStatus,
+  type Simulation, type Section, type Question, type AnswerPayload, type StudentInfo, type Skill, type SimAttemptStatus,
 } from "@/lib/simulations";
 import { readProgress, readAnyProgress, saveProgress, clearAllProgress, answeredCount, type SavedProgress } from "@/lib/simProgress";
 import { tr, useT } from "@/lib/uiLang"; // [ui-lang-switcher-v1]
@@ -664,7 +664,7 @@ export default function SimulasiRunnerPage() {
   const warningsRef = useRef(0);
   const [graceLeft, setGraceLeft] = useState<number | null>(null);
   const [graceMsg, setGraceMsg] = useState("");
-  const [promo, setPromo] = useState<PromoAttemptStatus | null>(null); // jatah gratis (null = tak dibatasi)
+  const [promo, setPromo] = useState<SimAttemptStatus | null>(null); // [simulasi-batas-3x-v1] jatah pengerjaan (null = tak dibatasi)
   const [guestTitle, setGuestTitle] = useState<string>(""); // judul sim di form identitas tamu
   const [guestBusy, setGuestBusy] = useState(false);
   const submittingRef = useRef(false);
@@ -702,10 +702,10 @@ export default function SimulasiRunnerPage() {
     const init: Record<string, AnswerState> = {};
     shownQs.forEach((q) => { init[q.id] = { selected_index: null, text: "", audioBlob: null, audioUrl: null }; });
     setAnswers(init);
-    // promo-code-v1: kalau akses dari kode gratis, ambil sisa jatah utk ditampilkan
-    // di intro & dicek ulang saat mulai. Non-promo/berbayar → null (tak dibatasi).
+    // [simulasi-batas-3x-v1] sisa jatah (promo & pembelian baru 3x) ditampilkan di
+    // intro & dicek ulang saat mulai. Pembelian lama → null (tak dibatasi).
     if (!preview && studentInfo.user_id) {
-      try { setPromo(await getPromoAttemptStatus(simulation.test_type)); } catch { setPromo(null); }
+      try { setPromo(await getSimAttemptStatus(simulation.test_type)); } catch { setPromo(null); }
     }
     // Ada progres berjalan yang tersimpan? → lanjutkan dari sisa waktu & jawaban
     // sebelumnya (lompati layar intro). Audio rekaman lokal tak ikut dipulihkan.
@@ -984,7 +984,7 @@ export default function SimulasiRunnerPage() {
     // promo-code-v1: cek ulang jatah gratis tepat sebelum mulai (hindari race /
     // buka tab lama). Jatah habis → layar "kesempatan gratis habis".
     if (!preview && info.user_id) {
-      const ps = await getPromoAttemptStatus(sim.test_type);
+      const ps = await getSimAttemptStatus(sim.test_type);
       setPromo(ps);
       if (ps?.blocked) { setPhase("promoexhausted"); return; }
     }
@@ -1376,9 +1376,11 @@ export default function SimulasiRunnerPage() {
     <Centered>
       <div className="text-center">
         <Sparkles className="mx-auto h-8 w-8 text-slate-400" />
-        <p className="mt-2 font-semibold text-slate-800">{t("Kesempatan gratis sudah habis")}</p>
+        <p className="mt-2 font-semibold text-slate-800">{promo && !promo.promo ? t("3 kesempatan sudah terpakai") : t("Kesempatan gratis sudah habis")}</p>
         <p className="mt-1 text-sm text-slate-500">
-          {t("Kamu sudah memakai")} {promo?.limit ?? 3}× {t("kesempatan coba gratis untuk tes ini. Beli paket untuk akses penuh tanpa batas.")}
+          {promo && !promo.promo
+            ? t("Beli lagi untuk menambah 3 kesempatan. Skor dan pembahasan sebelumnya tetap bisa dibuka di Riwayat Skor.")
+            : <>{t("Kamu sudah memakai")} {promo?.limit ?? 3}× {t("kesempatan coba gratis untuk tes ini. Beli paket untuk 3 kesempatan baru.")}</>}
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Link href="/simulasi/paket" className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white" style={{ background: TEAL }}>
@@ -1962,7 +1964,7 @@ function GuestIdentityForm({ title, busy, onSubmit }: {
 const INTRO_STEPS = ["Ikhtisar", "Petunjuk", "Rincian"] as const;
 
 function IntroWizard({ sim, sections, questions, onStart, promo }: {
-  sim: Simulation; sections: Section[]; questions: Question[]; onStart: () => void; promo: PromoAttemptStatus | null;
+  sim: Simulation; sections: Section[]; questions: Question[]; onStart: () => void; promo: SimAttemptStatus | null;
 }) {
   const t = useT(); // [ui-lang-switcher-v1]
   const [step, setStep] = useState(0);
@@ -1989,13 +1991,13 @@ function IntroWizard({ sim, sections, questions, onStart, promo }: {
 
   return (
     <div>
-      {/* promo-code-v1: badge sisa jatah gratis (hanya utk akses via kode promo) */}
+      {/* promo-code-v1: badge sisa jatah (kode promo & pembelian baru) */}
       {promo && (
         <div className="mb-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800">
           <Sparkles className="h-4 w-4 shrink-0" />
           <span>
-            {t("Akses gratis (kode promo) — sisa")} <b>{promo.remaining}</b> {t("dari")} {promo.limit}× {t("kesempatan.")}
-            {promo.remaining <= 0 && ` ${t("Jatah habis, beli paket untuk lanjut.")}`}
+            {promo.promo ? t("Akses gratis (kode promo) — sisa") : t("Sisa")} <b>{promo.remaining}</b> {t("dari")} {promo.limit}× {t("kesempatan.")}
+            {promo.remaining <= 0 && ` ${(promo.promo ? t("Jatah habis, beli paket untuk lanjut.") : t("Beli lagi untuk menambah 3 kesempatan."))}`}
           </span>
         </div>
       )}

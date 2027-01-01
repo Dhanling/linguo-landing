@@ -69,8 +69,8 @@ const SIM_HARGA = 79000;
 // lib/simulasiPakets — file itu menyeret ikon lucide lewat SKILL_META, jadi
 // yang dibutuhkan di sini disalin seperlunya (dua jenis tes saja).
 const SIM_PAKET: { testType: "toefl" | "ielts"; judul: string; sub: string; flag: string }[] = [
-  { testType: "toefl", judul: "Simulasi TOEFL", sub: "Format ITP & iBT — sekali bayar, akses selamanya", flag: "us" },
-  { testType: "ielts", judul: "Simulasi IELTS", sub: "Academic & General — sekali bayar, akses selamanya", flag: "gb" },
+  { testType: "toefl", judul: "Simulasi TOEFL", sub: "Format ITP & iBT — sekali bayar, 3x pengerjaan", flag: "us" },
+  { testType: "ielts", judul: "Simulasi IELTS", sub: "Academic & General — sekali bayar, 3x pengerjaan", flag: "gb" },
 ];
 
 const KATEGORI_META: Record<KategoriBelanja, { label: string; icon: typeof BookMarked; tint: string; desc: string }> = {
@@ -158,7 +158,7 @@ export default function OnboardingBelanja({
     if (punya(key)) { setKeranjang((isi) => isi.filter((x) => x.key !== key)); return; }
     setKeranjang((isi) => [...isi, {
       kind: "simulasi", key, testType: s.testType, judul: s.judul,
-      sub: "Simulasi Tes · akses selamanya", harga: SIM_HARGA,
+      sub: "Simulasi Tes · 3x pengerjaan", harga: SIM_HARGA,
     }]);
     toast.success(`${s.judul} masuk keranjang`);
   };

@@ -65,17 +65,17 @@ const MAKS_ITEM = 20;
 const SIM_HARGA_NORMAL = 79000;
 const hargaSimulasi = (t: SimTestType) => promoAmountFor(`simulasi-${t}`) ?? SIM_HARGA_NORMAL;
 const SIM_LABEL: Record<SimTestType, string> = {
-  toefl: "Simulasi TOEFL — ITP & iBT (akses selamanya)",
-  ielts: "Simulasi IELTS — Academic & General (akses selamanya)",
-  pte: "Simulasi PTE Academic (akses selamanya)",
+  toefl: "Simulasi TOEFL — ITP & iBT (3x pengerjaan)",
+  ielts: "Simulasi IELTS — Academic & General (3x pengerjaan)",
+  pte: "Simulasi PTE Academic (3x pengerjaan)",
   // [sim-ujian-bahasa-v1]
-  hsk: "Simulasi HSK 1–9, standar HSK 3.0 (akses selamanya)",
-  jlpt: "Simulasi JLPT N5–N1 (akses selamanya)",
-  topik: "Simulasi TOPIK I & II (akses selamanya)",
-  goethe: "Simulasi Goethe-Zertifikat A1–C1 (akses selamanya)",
-  tocfl: "Simulasi TOCFL Band A & B (akses selamanya)",
-  delf: "Simulasi DELF A1–B2 (akses selamanya)",
-  dele: "Simulasi DELE A1–B2 (akses selamanya)",
+  hsk: "Simulasi HSK 1–9, standar HSK 3.0 (3x pengerjaan)",
+  jlpt: "Simulasi JLPT N5–N1 (3x pengerjaan)",
+  topik: "Simulasi TOPIK I & II (3x pengerjaan)",
+  goethe: "Simulasi Goethe-Zertifikat A1–C1 (3x pengerjaan)",
+  tocfl: "Simulasi TOCFL Band A & B (3x pengerjaan)",
+  delf: "Simulasi DELF A1–B2 (3x pengerjaan)",
+  dele: "Simulasi DELE A1–B2 (3x pengerjaan)",
 };
 
 // [ebook-modul-dashboard-v1] Tab Pembayaran WA Inbox (dashboard.linguo.id) memakai
@@ -264,18 +264,20 @@ async function buatInvoice(req: NextRequest): Promise<NextResponse> {
     .map((r) => (Array.isArray(r.digital_products) ? r.digital_products[0] : r.digital_products))
     .filter((d): d is ModulDimiliki => !!d);
 
-  // [onboarding-belanja-v1] Simulasi yang sudah dimiliki tidak dijual ulang —
-  // aksesnya lifetime per jenis tes, jadi bayar kedua kali tidak menambah apa
-  // pun. Kuncinya EMAIL (sama seperti has_simulation_access()).
+  // [onboarding-belanja-v1] Simulasi yang masih bisa dikerjakan tidak dijual ulang.
+  // [simulasi-batas-3x-v1] Jatah 3x-nya habis → boleh dibeli lagi (menambah 3).
+  // Kuncinya EMAIL (sama seperti has_simulation_access()).
   const simSah: SimTestType[] = [];
   const simDitolak: string[] = [];
   if (simMinta.length > 0) {
-    const { data: entitled } = await admin
-      .from("simulation_entitlements")
-      .select("test_type")
-      .ilike("email", amanIlike(email))
-      .eq("status", "active");
-    const punya = new Set((entitled ?? []).map((r: { test_type: string }) => String(r.test_type).toLowerCase()));
+    const jatah = await Promise.all(
+      simMinta.map(async (t) => {
+        const { data, error } = await admin.rpc("sim_jatah", { p_uid: null, p_email: email, p_test_type: t });
+        if (error) throw error;
+        return [t, data as { blocked: boolean } | null] as const;
+      }),
+    );
+    const punya = new Set(jatah.filter(([, j]) => j && !j.blocked).map(([t]) => t));
     for (const t of simMinta) {
       if (punya.has(t)) simDitolak.push(`Simulasi ${t.toUpperCase()} sudah bisa kamu akses`);
       // [sim-ujian-bahasa-v1] belum ada satu pun paket terbit → jangan ditagih.

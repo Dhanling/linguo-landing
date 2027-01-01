@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase-client";
 import {
-  fetchPublishedSimulations, fetchMyEntitlements, fetchSimulationCovers,
+  fetchPublishedSimulations, fetchMyEntitlements, fetchSimulationCovers, getSimAttemptStatus, type SimAttemptStatus,
   TEST_TYPE_LABEL, testTypeLabel, type Simulation, type TestType,
 } from "@/lib/simulations";
 import {
@@ -126,6 +126,16 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
   // Email akun yang sedang login — ditampilkan di kartu terkunci supaya siswa
   // (dan admin yang membantu) langsung sadar bila login-nya beda dari email checkout.
   const [email, setEmail] = useState<string | null>(null);
+  // [simulasi-batas-3x-v1] Sisa kesempatan per jenis tes (tak ada = tanpa batas).
+  const [jatah, setJatah] = useState<Partial<Record<TestType, SimAttemptStatus>>>({});
+  useEffect(() => {
+    if (preview || owned.length === 0) return;
+    let alive = true;
+    void Promise.all(owned.map(async (t) => [t, await getSimAttemptStatus(t)] as const)).then((rows) => {
+      if (alive) setJatah(Object.fromEntries(rows.filter(([, j]) => j)) as Partial<Record<TestType, SimAttemptStatus>>);
+    });
+    return () => { alive = false; };
+  }, [preview, owned]);
   const [progressMap, setProgressMap] = useState<Record<string, { answered: number; total: number }>>({});
 
   const refresh = async () => {
@@ -314,7 +324,7 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
                   </>
                 ) : (
                   <>
-                    <p className="mt-3 text-sm text-slate-500">{tl("Beli sekali, akses selamanya.")}</p>
+                    <p className="mt-3 text-sm text-slate-500">{tl("Sekali bayar, bisa dikerjakan 3 kali.")}</p>
                     <div className="mt-3 flex items-baseline gap-1.5">
                       <span className="text-lg font-extrabold text-slate-900">{formatRp(PRICE)}</span>
                       <span className="text-xs text-slate-400">/ {tl("sekali bayar")}</span>
@@ -411,8 +421,14 @@ export default function SimulasiKatalog({ previewStudentId = null }: { previewSt
                 </div>
               )}
 
+              {jatah[s.test_type] && (
+                <p className="mt-3 text-xs font-medium text-slate-500">
+                  {tl("Sisa")} {jatah[s.test_type]!.remaining} {tl("dari")} {jatah[s.test_type]!.limit}× {tl("kesempatan.")}
+                </p>
+              )}
+
               <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700">
-                {prog ? tl("Lanjutkan") : tl("Mulai")} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                {prog ? tl("Lanjutkan") : jatah[s.test_type]?.blocked ? tl("Beli lagi") : tl("Mulai")} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </span>
               </div>
             </SimCard>

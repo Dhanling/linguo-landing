@@ -46,20 +46,20 @@ const PRODUCT_PRICES: Record<string, { amount: number; description: string }> = 
     "e-learning-6": { amount: 99000, description: "E-Learning 6 Bulan" },
     "e-learning-12": { amount: 179000, description: "E-Learning 12 Bulan" },
   "e-book": { amount: 29000, description: "E-Book Digital" },
-  // ── simulasi-paywall-v1: produk simulasi tes berbayar (akses lifetime, dinilai AI) ──
-  "simulasi-toefl": { amount: 79000, description: "Simulasi TOEFL iBT — penilaian AI (akses lifetime)" },
-  "simulasi-ielts": { amount: 79000, description: "Simulasi IELTS — penilaian AI (akses lifetime)" },
-  "simulasi-pte": { amount: 79000, description: "Simulasi PTE Academic — penilaian AI (akses lifetime)" }, // [pte-sim-beli-v1]
+  // ── simulasi-paywall-v1: produk simulasi tes berbayar (3x pengerjaan, dinilai AI) ──
+  "simulasi-toefl": { amount: 79000, description: "Simulasi TOEFL iBT — penilaian AI (3x pengerjaan)" },
+  "simulasi-ielts": { amount: 79000, description: "Simulasi IELTS — penilaian AI (3x pengerjaan)" },
+  "simulasi-pte": { amount: 79000, description: "Simulasi PTE Academic — penilaian AI (3x pengerjaan)" }, // [pte-sim-beli-v1]
   // [sim-ujian-bahasa-v1] Ujian bahasa non-Inggris — harga sama dengan PTE; 1x bayar
   // = semua level ujian itu (entitlement per test_type). Level yang belum terbit
   // tak bisa dibeli: lihat simTestTypeSellable() di bawah.
-  "simulasi-hsk": { amount: 79000, description: "Simulasi HSK 1–9 (HSK 3.0) — penilaian AI (akses lifetime)" },
-  "simulasi-jlpt": { amount: 79000, description: "Simulasi JLPT N5–N1 — akses lifetime" },
-  "simulasi-topik": { amount: 79000, description: "Simulasi TOPIK I & II — penilaian AI (akses lifetime)" },
-  "simulasi-goethe": { amount: 79000, description: "Simulasi Goethe-Zertifikat A1–C1 — penilaian AI (akses lifetime)" },
-  "simulasi-tocfl": { amount: 79000, description: "Simulasi TOCFL Band A & B — akses lifetime" },
-  "simulasi-delf": { amount: 79000, description: "Simulasi DELF A1–B2 — penilaian AI (akses lifetime)" },
-  "simulasi-dele": { amount: 79000, description: "Simulasi DELE A1–B2 — penilaian AI (akses lifetime)" },
+  "simulasi-hsk": { amount: 79000, description: "Simulasi HSK 1–9 (HSK 3.0) — penilaian AI (3x pengerjaan)" },
+  "simulasi-jlpt": { amount: 79000, description: "Simulasi JLPT N5–N1 — 3x pengerjaan" },
+  "simulasi-topik": { amount: 79000, description: "Simulasi TOPIK I & II — penilaian AI (3x pengerjaan)" },
+  "simulasi-goethe": { amount: 79000, description: "Simulasi Goethe-Zertifikat A1–C1 — penilaian AI (3x pengerjaan)" },
+  "simulasi-tocfl": { amount: 79000, description: "Simulasi TOCFL Band A & B — 3x pengerjaan" },
+  "simulasi-delf": { amount: 79000, description: "Simulasi DELF A1–B2 — penilaian AI (3x pengerjaan)" },
+  "simulasi-dele": { amount: 79000, description: "Simulasi DELE A1–B2 — penilaian AI (3x pengerjaan)" },
   // ── ebook-xendit-v3: SKU bundle e-book per-edisi (id=Bahasa Indonesia, en=English) ──
   // [ebook-harga-katalog-sync-v1] angkanya TIDAK lagi ditulis di sini — halaman
   // /produk/ebook dan route ini membaca tabel yang sama (src/lib/ebookPricing),
@@ -306,7 +306,7 @@ export async function POST(req: NextRequest) {
       ? (typeof variant === "string" ? SIM_VARIANT_LABEL[variant] : undefined)
       : PAKET.find((p) => p.productKey === productKey && p.variant === variant)?.short;
     const baseDescription = variantLabel
-      ? `Simulasi ${variantLabel} — akses lifetime`
+      ? `Simulasi ${variantLabel} — 3x pengerjaan`
       : product.description;
 
     // ── promo-merdeka-v1: harga promo Kemerdekaan ditegakkan DI SERVER ────────

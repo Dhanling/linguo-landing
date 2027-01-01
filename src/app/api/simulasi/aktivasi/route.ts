@@ -70,7 +70,7 @@ const externalIdOf = (inv: Invoice) => `LINGUO-INV-${inv.id}`;
 
 async function activatedEmail(inv: Invoice): Promise<string | null> {
   const res = await rest(
-    `simulation_entitlements?select=email&source_external_id=eq.${encodeURIComponent(externalIdOf(inv))}&status=eq.active&limit=1`,
+    `simulation_entitlements?select=email&grant_sources=cs.${encodeURIComponent(`{${externalIdOf(inv)}}`)}&status=eq.active&limit=1`,
   );
   if (!res.ok) return null;
   const rows = await res.json();
@@ -131,15 +131,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const ins = await rest("simulation_entitlements", {
+    // [simulasi-batas-3x-v1] Akses baru = 3x pengerjaan; email yang sudah punya akses = +3.
+    const ins = await rest("rpc/sim_entitlement_grant", {
       method: "POST",
-      headers: { Prefer: "return=minimal" },
       body: JSON.stringify({
-        email,
-        test_type: testType,
-        status: "active",
-        source_external_id: externalIdOf(inv),
-        amount: (inv.amount ?? 0) + (inv.addons_amount ?? 0),
+        p_email: email,
+        p_test_type: testType,
+        p_source: externalIdOf(inv),
+        p_amount: (inv.amount ?? 0) + (inv.addons_amount ?? 0),
       }),
     });
     if (!ins.ok) {

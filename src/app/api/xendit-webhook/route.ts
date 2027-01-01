@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { amanIlike } from "@/lib/amanIlike"; // [audit9-ilike-escape-v1]
 
 // ⚠️ BACA DULU — route ini BUKAN webhook Xendit yang aktif.
 // Bukti (30 Jul 2026): pembayaran simulasi LINGUO-SIM-toefl-1785391868375 masuk
@@ -98,36 +97,14 @@ async function grantSimulationEntitlement(externalId: string): Promise<void> {
     const email = Array.isArray(leadRows) ? leadRows[0]?.email : null;
     if (!email) { console.error("Sim entitlement: email tidak ditemukan utk", externalId); return; }
 
-    // Idempotensi: skip kalau sudah ada entitlement aktif utk email+test_type.
-    const existRes = await fetch(
-      `${SUPABASE_URL}/rest/v1/simulation_entitlements?email=ilike.${encodeURIComponent(amanIlike(email))}&test_type=eq.${testType}&status=eq.active&select=id&limit=1`,
-      { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
-    );
-    if (existRes.ok) {
-      const exist = await existRes.json();
-      if (Array.isArray(exist) && exist[0]?.id) {
-        console.log(`Sim entitlement sudah ada: ${email} (${testType}) — skip`);
-        return;
-      }
-    }
-
-    const insRes = await fetch(`${SUPABASE_URL}/rest/v1/simulation_entitlements`, {
+    // [simulasi-batas-3x-v1] Akses baru = 3x; beli lagi = +3. Aman untuk webhook ulang.
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/sim_entitlement_grant`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-      },
-      body: JSON.stringify({
-        email,
-        test_type: testType,
-        status: "active",
-        source_external_id: externalId,
-        amount: Array.isArray(leadRows) ? leadRows[0]?.amount ?? null : null,
-      }),
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+      body: JSON.stringify({ p_email: email, p_test_type: testType, p_source: externalId, p_amount: leadRows[0]?.amount ?? null }),
     });
-    if (!insRes.ok) console.error("Sim entitlement insert failed:", await insRes.text());
-    else console.log(`Sim entitlement granted: ${email} (${testType})`);
+    if (!res.ok) console.error("Sim entitlement grant failed:", await res.text());
+    else console.log(`Sim entitlement ${await res.text()}: ${email} (${testType})`);
   } catch (e) {
     console.error("grantSimulationEntitlement error (non-fatal):", e);
   }

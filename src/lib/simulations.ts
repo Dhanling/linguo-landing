@@ -3,7 +3,6 @@
 // simulation_attempts / simulation_answers). Penilaian Writing/Speaking via
 // edge function grade-simulation (transcribe speaking + AI scoring).
 import { supabase } from "@/lib/supabase-client";
-import { PROMO_SOURCE_PREFIX, FREE_PROMOS } from "@/lib/simulasiPakets";
 // Hanya tipe (dihapus saat kompilasi) — simScore mengimpor tipe dari file ini,
 // jadi impor nilai akan jadi lingkaran.
 import type { SkillRaw } from "@/lib/simScore";
@@ -426,49 +425,23 @@ export async function fetchMyEntitlements(): Promise<TestType[]> {
   return Array.from(new Set((data || []).map((r) => r.test_type))) as TestType[];
 }
 
-// ── promo-code-v1: cap attempt utk entitlement gratis (mis. LINGUOHEMAT) ──────
-export interface PromoAttemptStatus {
-  used: number;      // berapa kali user sudah mengerjakan tes jenis ini
-  limit: number;     // jatah dari promo
-  remaining: number; // sisa kesempatan
+// ── [simulasi-batas-3x-v1] Jatah pengerjaan per jenis tes ─────────────────────
+// Dihitung & DITEGAKKAN di database (admin sql/20270101_simulasi_batas_3x.sql):
+// pembelian sejak 1 Jan 2027 dan kode promo = 3x; pembelian sebelumnya tanpa batas.
+export interface SimAttemptStatus {
+  used: number;      // berapa kali sudah DIKUMPULKAN sejak akses terbit
+  limit: number;
+  remaining: number;
   blocked: boolean;  // true bila jatah habis
+  promo: boolean;    // akses gratis dari kode promo (bukan pembelian)
 }
 
-// Cek status jatah gratis utk sebuah jenis tes. Return null bila:
-// - user belum login, ATAU
-// - entitlement bukan promo (mis. sudah bayar → unlimited, tak dibatasi).
-// Kalau entitlement-nya promo, kembalikan pemakaian vs jatah.
-export async function getPromoAttemptStatus(testType: TestType): Promise<PromoAttemptStatus | null> {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-
-  // RLS "Self read entitlement" sudah memfilter ke baris milik user.
-  const { data: ents } = await supabase
-    .from("simulation_entitlements")
-    .select("source_external_id")
-    .eq("status", "active")
-    .eq("test_type", testType);
-  if (!ents || ents.length === 0) return null;
-
-  const isPromoSrc = (s: unknown) => typeof s === "string" && s.startsWith(PROMO_SOURCE_PREFIX);
-  // Ada pembelian berbayar (non-promo)? → akses penuh, tak dibatasi.
-  if (ents.some((e) => !isPromoSrc(e.source_external_id))) return null;
-
-  const promoRow = ents.find((e) => isPromoSrc(e.source_external_id))!;
-  const code = String(promoRow.source_external_id).slice(PROMO_SOURCE_PREFIX.length);
-  const limit = FREE_PROMOS[code]?.attemptLimit ?? 3;
-
-  // Hitung attempt yang BENAR-BENAR sudah dikumpulkan (submitted_at terisi) untuk
-  // jenis tes ini. Attempt yang masih "in_progress" (mulai lalu keluar tanpa submit)
-  // TIDAK dihitung — jatah baru terpakai saat siswa menekan "Selesai & Kirim".
-  const { count } = await supabase
-    .from("simulation_attempts")
-    .select("id, test_simulations!inner(test_type)", { count: "exact", head: true })
-    .eq("user_id", user.id)
-    .eq("test_simulations.test_type", testType)
-    .not("submitted_at", "is", null);
-  const used = count ?? 0;
-  return { used, limit, remaining: Math.max(0, limit - used), blocked: used >= limit };
+// null = tidak dibatasi (pembelian lama), belum login, tak punya akses, atau gagal
+// dibaca — server tetap menolak pengerjaan baru kalau jatahnya memang habis.
+export async function getSimAttemptStatus(testType: TestType): Promise<SimAttemptStatus | null> {
+  const { data, error } = await supabase.rpc("my_sim_jatah", { p_test_type: testType });
+  if (error || !data || (data as { limit: number | null }).limit == null) return null;
+  return data as SimAttemptStatus;
 }
 
 export async function createAttempt(simulationId: string, info: StudentInfo): Promise<string | null> {

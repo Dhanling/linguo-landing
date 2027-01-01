@@ -181,7 +181,7 @@ export const promoPriceFor = (productKey: string, now: number = Date.now()): num
 export const FEATURES = [
   "Sesuai format tes asli ujiannya",
   "Skor & pembahasan langsung keluar",
-  "Akses selamanya (sekali bayar)",
+  "Bisa dikerjakan 3 kali (sekali bayar)",
 ];
 
 export const formatRp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
@@ -189,8 +189,8 @@ export const formatRp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
 // ── promo-code-v1 ────────────────────────────────────────────────────────────
 // Kode promo GRATIS: alih-alih bayar, user dapat akses coba beberapa kali.
 // `source_external_id` entitlement diprefix "PROMO-" supaya bisa dibedakan dari
-// pembelian berbayar (yang unlimited) → cap attempt hanya berlaku utk promo.
-// Prefix ini juga dipakai enforcement di simulations.ts (jangan diubah).
+// pembelian berbayar. Batasnya ditegakkan DB (attempt_limit, sql/20270101_simulasi_batas_3x.sql
+// di repo admin) yang mengenali prefix ini — jangan diubah.
 export const PROMO_SOURCE_PREFIX = "PROMO-";
 // `testType` (opsional) = kode cuma berlaku untuk satu jenis tes. Tanpa itu kode
 // bisa dipakai di semua jenis tes yang sudah aktif. Ditegakkan di SERVER
