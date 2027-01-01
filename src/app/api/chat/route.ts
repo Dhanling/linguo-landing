@@ -1451,6 +1451,30 @@ async function callChatLLM(system: string, msgs: ChatMsg[]): Promise<string> {
   );
 }
 
+// [upsell-wajib-daftar-v2] Aturan upsell di prompt saja terbukti terlewat (prompt ±40 ribu
+// token): siswa menjawab "Reguler", AI langsung ke pendaftaran. Kode mengenali momennya dan
+// menempelkan pengingat di ujung prompt. Kembar: suggest-reply (linguo-app) & api/chat (landing).
+const SUDAH_TAWAR_PAKET_RE =
+  /\b(mau|ingin|tertarik|ambil|tambah|sekalian)\b[^\n?]*\b(recording|rekaman|e-?book|audio ?book)\b[^\n?]*\?/i;
+const PILIH_KELAS_RE =
+  /^(?:(?:ok|oke|iya|ya|yang|yg|ambil|pilih|mau|jadi|jadinya|kelas|kak|ka)[\s,]+)*(?:reguler|regular|semi[\s-]?privat(?:e)?|privat(?:e)?)(?:[\s,]+(?:aja|aj|saja|dulu|deh|ya|kak|ka|1 on 1))*[\s.!🙏😊]*$/iu;
+const MAU_DAFTAR_RE =
+  /\b(?:mau|ingin|jadi|langsung|lanjut|siap|fix)\s+(?:(?:ikut|ambil|langsung|untuk|buat)\s+)?(?:daftar|mendaftar|ambil|bayar)\b|\b(?:link|cara)\s+(?:bayar|pembayaran|daftar)|\b(?:transfer|tf|bayar)(?:nya)?\s+ke\s*mana|^(?:jadi|lanjut|deal|gas)(?:\s+(?:ya|kak|ka|aja))*[\s.!]*$/iu;
+const BUKAN_SAATNYA_RE =
+  /\b(?:tidak|tdk|nggak|ngga|ga|gak|batal|pikir|nanti|besok|bulan|minggu depan|gajian|trial|offline|tatap muka|pengajar|refund|sudah|udah|e-?book|simulasi|komplain)\b/iu;
+
+function perluTawarPaket(pesanSiswa: string, pesanKita: string[]): boolean {
+  const t = pesanSiswa.trim();
+  if (!t || t.length > 200 || BUKAN_SAATNYA_RE.test(t)) return false;
+  if (pesanKita.some((p) => SUDAH_TAWAR_PAKET_RE.test(p))) return false;
+  // "Reguler" di awal obrolan baru memilih topik; sesudah harga/jadwal dijelaskan = mau ambil.
+  const sudahDijelaskan = pesanKita.some((p) => /rp\.?\s?\d|\bWIB\b|\d+\s?x\s?(?:pertemuan|sesi)/i.test(p));
+  return MAU_DAFTAR_RE.test(t) || (sudahDijelaskan && PILIH_KELAS_RE.test(t));
+}
+
+const PENGINGAT_TAWAR_PAKET =
+  `PENGINGAT UNTUK BALASAN INI (WAJIB) [upsell-wajib-daftar-v2]: siswa baru saja memastikan mau ambil kelas dan paket tambahannya BELUM pernah ditanyakan. Konfirmasi pilihannya singkat, lalu tanyakan: mau sekalian tambah paket Recording + E-book (rekaman semua sesi bisa ditonton ulang; e-book ada audio pelafalannya)? Sebut harganya: Rp250.000 untuk keduanya, atau Recording saja Rp100.000, dan bahwa ini opsional. Bahasa tanpa e-book, pernah klaim diskon e-book gratis, atau sudah punya e-book level itu → tawarkan Recording Rp100.000 saja. Jangan mengulang kuota/jadwal yang sudah dijelaskan. Abaikan pengingat ini HANYA kalau kelasnya trial, offline, atau Kids, kalau siswa sudah bayar / sudah punya paketnya, atau kalau yang dibahas bukan kelas Reguler / Private / Semi-Private.`;
+
 export async function POST(req: Request) {
   try {
     // [audit9-ai-pagar-v1] Ling tetap publik tanpa login, tapi dijatah per IP —
@@ -1624,7 +1648,12 @@ export async function POST(req: Request) {
       const etpHarga = isEtpEarlyBird()
         ? `HARGA KELAS GRUP TOEFL/IELTS HARI INI: EARLY BIRD Rp ${getEtpPrice().toLocaleString("id-ID")} (16x pertemuan) — berlaku s.d. 20 Desember 2026 23.59 WIB; mulai 21 Desember 2026 harga normal Rp ${ETP_NORMAL_PRICE.toLocaleString("id-ID")}. Sebutkan batas early bird-nya.`
         : `HARGA KELAS GRUP TOEFL/IELTS HARI INI: Rp ${getEtpPrice().toLocaleString("id-ID")} (16x pertemuan, harga normal). Early bird Rp 500.000 SUDAH BERAKHIR 20 Desember 2026.`;
-      return [SYSTEM, regulerHarga, etpHarga, contact, recruitContextBlock(page), sched, offline, teacher, fxBlock].filter(Boolean).join("\n\n");
+      return [SYSTEM, regulerHarga, etpHarga, contact, recruitContextBlock(page), sched, offline, teacher, fxBlock,
+        perluTawarPaket(
+          msgs[msgs.length - 1].content,
+          msgs.filter((m) => m.role === "assistant").map((m) => m.content),
+        ) ? PENGINGAT_TAWAR_PAKET : "",
+      ].filter(Boolean).join("\n\n");
     })();
 
     const rawText = await callChatLLM(systemPrompt, msgs);
