@@ -126,7 +126,7 @@ function ItemRow({ it }: { it: Item }) {
           <Play className="h-3.5 w-3.5 shrink-0 text-gray-400 group-hover:text-[#16796E]" strokeWidth={2.2} />
         </button>
         {buka && (dek
-          ? <SlideDeckViewer slides={dek.slides} title={it.title} lang={dek.lang} onClose={() => setBuka(false)} />
+          ? <SlideDeckViewer bisaUnduh slides={dek.slides} title={it.title} lang={dek.lang} onClose={() => setBuka(false)} />
           : <TeksMateriOverlay m={it} onClose={() => setBuka(false)} />)}
       </>
     );
@@ -168,7 +168,7 @@ function SlideSesiRow({ no, slides, judul, lang }: { no: number; slides: MateriS
         <Play className="h-3.5 w-3.5 shrink-0 text-gray-400 group-hover:text-[#16796E]" strokeWidth={2.2} />
       </button>
       {buka && (
-        <SlideDeckViewer slides={slides} lang={lang} title={judul || `${t('Sesi')} ${no}`} subtitle={`${t('Sesi')} ${no}`} onClose={() => setBuka(false)} />
+        <SlideDeckViewer bisaUnduh slides={slides} lang={lang} title={judul || `${t('Sesi')} ${no}`} subtitle={`${t('Sesi')} ${no}`} onClose={() => setBuka(false)} />
       )}
     </>
   );

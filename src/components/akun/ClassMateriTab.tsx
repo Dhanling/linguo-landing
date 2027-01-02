@@ -183,7 +183,7 @@ function MaterialCard({ m, teacherName }: { m: any; teacherName?: string }) {
           <Play className="h-4 w-4 shrink-0 text-gray-300 group-hover:text-[#16796E]" strokeWidth={2} />
         </button>
         {baca && (
-          <SlideDeckViewer
+          <SlideDeckViewer bisaUnduh
             slides={dek.slides}
             lang={dek.lang}
             title={m.title}
@@ -380,7 +380,7 @@ function SlideSesiCard({ no, slides, judul, lang, terbuka, terpakai }: {
         <Play className="h-4 w-4 shrink-0 text-gray-300 group-hover:text-[#16796E]" strokeWidth={2} />
       </button>
       {buka && (
-        <SlideDeckViewer
+        <SlideDeckViewer bisaUnduh
           slides={slides}
           lang={lang}
           title={judul || `${t('Sesi')} ${no}`}

@@ -392,6 +392,8 @@ const EN: Record<string, string> = {
   "Materi belajar": "Learning material",
   "Materi Belajar": "Learning Material",
   "Slide Materi": "Material Slides",
+  "PDF tersimpan di folder unduhan": "PDF saved to your downloads folder",
+  "PDF gagal dibuat. Coba lagi sebentar lagi.": "Couldn't create the PDF. Please try again shortly.",
   "Slide materi terkunci": "Slides locked",
   "Terbuka setelah sesi ini berjalan": "Unlocks once this session has taken place",
   "sesi sudah berjalan": "sessions done",

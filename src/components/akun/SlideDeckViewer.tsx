@@ -29,7 +29,7 @@ import { isImagegenA2GoalCover } from "../../data/imagegenA2Cover";
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import {
-  ChevronLeft, ChevronRight, X, Maximize2, Minimize2, Eye, EyeOff, Volume2, Check, RotateCcw, Copy,
+  ChevronLeft, ChevronRight, X, Maximize2, Minimize2, Eye, EyeOff, Volume2, Check, RotateCcw, Copy, Download,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { MateriSlide, SlideType } from "@/lib/materiSlides";
@@ -1016,7 +1016,7 @@ const TUNGGU_COVER = 150;
 /* ── Slideshow ───────────────────────────────────────────────────────────── */
 
 function SlideDeckViewerSession({
-  slides: slidesAsli, title, subtitle, lang, onClose,
+  slides: slidesAsli, title, subtitle, lang, onClose, bisaUnduh = false,
 }: {
   slides: MateriSlide[];
   /** [slide-tts-v1] Kode bahasa target ("es") — tanpa ini kata tidak bisa diklik. */
@@ -1024,6 +1024,9 @@ function SlideDeckViewerSession({
   title: string;
   subtitle?: string;
   onClose: () => void;
+  /** [slide-pdf-v1] Tampilkan tombol Unduh PDF. Hanya dari tab Materi kelas siswa sendiri;
+   *  halaman link yang dibagikan (/akun/slide) tetap mode baca saja. */
+  bisaUnduh?: boolean;
 }) {
   const t = useT(); // [ui-lang-switcher-v1]
   // [slide-terjemah-en-v2] Arti & penjelasan: Indonesia atau English (bawaan ikut bahasa UI).
@@ -1119,6 +1122,27 @@ function SlideDeckViewerSession({
   useEffect(() => () => { hentikanEbookTts(); }, []);
   const bisaTts = !!lang && bisaDibunyikan(lang);
 
+  // [slide-pdf-v1] null = diam; angka = jumlah slide yang sudah jadi.
+  const [pdf, setPdf] = useState<number | null>(null);
+  const unduh = async () => {
+    if (pdf !== null) return;
+    setPdf(0);
+    try {
+      const [{ unduhSlidePdf }, { supabase }] = await Promise.all([import("@/lib/slidePdf"), import("@/lib/supabase-client")]);
+      const { data } = await supabase.auth.getSession();
+      await unduhSlidePdf({
+        slides, lang, judul: title, subjudul: subtitle, kunci,
+        pemilik: data.session?.user?.email, onProgres: (n) => setPdf(n),
+      });
+      toast.success(t("PDF tersimpan di folder unduhan"));
+    } catch (e) {
+      console.error("[slide-pdf-v1]", e);
+      toast.error(t("PDF gagal dibuat. Coba lagi sebentar lagi."));
+    } finally {
+      setPdf(null);
+    }
+  };
+
   const s = slides[i];
   if (!s) return null;
 
@@ -1159,6 +1183,14 @@ function SlideDeckViewerSession({
             <button onClick={() => setKunci((k) => !k)} title={kunci ? "Sembunyikan kunci jawaban" : "Tampilkan kunci jawaban"}
               className="rounded-lg p-1.5 text-gray-400 transition hover:bg-gray-800 hover:text-white">
               {kunci ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          )}
+          {bisaUnduh && (
+            <button onClick={unduh} disabled={pdf !== null} title={t("Unduh PDF")} aria-label={t("Unduh PDF")}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A9E9E] px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#158585] disabled:opacity-80">
+              {pdf !== null
+                ? <><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-white/50 border-t-transparent" /><span className="tabular-nums">{pdf}/{total}</span></>
+                : <><Download size={14} /><span className="hidden sm:inline">{t("Unduh PDF")}</span><span className="sm:hidden">PDF</span></>}
             </button>
           )}
           <span className="px-1 text-xs tabular-nums text-gray-500">{i + 1} / {total}</span>
