@@ -2677,7 +2677,7 @@ function EnrollWizard({ showEnroll, setShowEnroll, enrollStep, setEnrollStep, en
                         </p>
                         <div className="space-y-1.5">
                           {availBatches.slice(0, 3).map((b: any) => {
-                            const seatsLeft = (b.max_capacity || 15) - (b.current_enrolled || 0);
+                            const seatsLeft = (b.max_capacity || REGULER_MAX_PESERTA) - (b.current_enrolled || 0);
                             const startDate = b.start_date ? new Date(b.start_date).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "-";
                             return (
                               <div key={b.id} className="bg-white rounded-lg px-3 py-2 text-xs border border-blue-100">

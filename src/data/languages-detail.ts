@@ -104,7 +104,7 @@ const defaultPricing: PricingTier[] = [
     name: "Reguler (Grup)",
     pricePerSession: 50000,
     sessionDuration: "60 menit",
-    classSize: "4–15 siswa",
+    classSize: "4–10 siswa",
     features: [
       "Belajar bareng komunitas",
       "Jadwal fix mingguan",

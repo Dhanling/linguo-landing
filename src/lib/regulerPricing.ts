@@ -4,7 +4,7 @@
 // 1x/minggu, ±2 bulan):
 //   - EARLY BIRD Rp250.000 sampai 20 Des 2026 23:59 WIB
 //   - NORMAL     Rp300.000 mulai 21 Des 2026 00:00 WIB
-//   - Kelas dibuka minimal 4 peserta (dulu 8), maksimal 15.
+//   - Kelas dibuka minimal 4 peserta (dulu 8), maksimal 10 (dulu 15) [reguler-maks-10-v1].
 //   - Tidak ada gelombang Desember. Harga lama Rp150.000 hanya untuk pendaftar
 //     batch lama (mereka tetap membayar harga yang sudah dibayar).
 //
@@ -20,7 +20,7 @@ export const REGULER_EB_PRICE = 250000;
 export const REGULER_NORMAL_PRICE = 300000;
 export const REGULER_EB_END = new Date("2026-12-20T23:59:59+07:00");
 export const REGULER_MIN_PESERTA = 4;
-export const REGULER_MAX_PESERTA = 15;
+export const REGULER_MAX_PESERTA = 10;
 export const REGULER_TOTAL_SESI = 8;
 /** Batch dengan batch_month >= ini memakai harga baru (EB/normal). */
 export const REGULER_NEW_PRICING_FROM_MONTH = "2027-01-01";

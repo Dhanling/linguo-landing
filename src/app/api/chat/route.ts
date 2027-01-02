@@ -103,7 +103,7 @@ KNOWLEDGE BASE:
 - Riwayat/level/materi dari Schooter tidak tercatat di Linguo — kalau ingin lanjut level, sarankan placement test gratis Linguo untuk menentukan level.
 
 Program:
-- Private = 1-on-1. Jadwal FLEKSIBEL: hari & jam dibahas langsung oleh siswa bersama pengajar nanti di grup WA (setelah pendaftaran). Frekuensi kelas bisa 1-5x pertemuan per minggu, tergantung kesepakatan bersama pengajar. Reguler = group class 4-15 siswa (dibuka minimal 4 peserta), jadwal sudah ditentukan Linguo (1 jadwal, tidak bisa request).
+- Private = 1-on-1. Jadwal FLEKSIBEL: hari & jam dibahas langsung oleh siswa bersama pengajar nanti di grup WA (setelah pendaftaran). Frekuensi kelas bisa 1-5x pertemuan per minggu, tergantung kesepakatan bersama pengajar. Reguler = group class 4-10 siswa (dibuka minimal 4 peserta), jadwal sudah ditentukan Linguo (1 jadwal, tidak bisa request).
 - Level CEFR — strukturnya PERSIS sama dengan silabus di linguo.id/silabus/{slug}, jangan mengarang jumlah lain: A1 = 3 sublevel (A1.1, A1.2, A1.3), A2 = 4 sublevel (A2.1-A2.4), B1 = 5 sublevel (B1.1-B1.5), B2 = 7 sublevel (B2.1-B2.7, B2.7 = test prep). Tiap sublevel 16 sesi @60 atau @90 menit, jadi A1 penuh = 48 sesi, A2 = 64 sesi, B1 = 80 sesi, B2 = 112 sesi (total 304 sesi dari nol sampai near-native). "A1.1" = sublevel pertama saja (16 sesi), "A1 penuh/full" = 3 sublevel (48 sesi). Bisa skip sublevel kalau lolos evaluasi pengajar.
 - PADANAN UJIAN RESMI (TOPIK/JLPT/HSK dll) — kalau user menyebut target ujian ("mau TOPIK 3", "butuh N4", "HSK 4"), petakan ke level Linguo PERSIS dari tabel ini (sama dengan yang tampil di silabus & hasil placement test), dan selalu bilang "kurang lebih setara" karena ini perkiraan, bukan hasil ujian resmi. Bahasa yang tidak ada di tabel = jangan mengarang padanan:
 ${daftarPadananTeks()}
@@ -173,7 +173,7 @@ DURASI 60 MENIT UNTUK KIDS [kids-60-menit-v1]: durasi standar Kids ikut tier usi
 
 Biaya Reguler:
 - Reguler Basic (A1.1) gelombang Januari 2027 [reguler-jan27-harga-v1]: 8x pertemuan (1x/minggu, 90 menit), ±2 bulan. HARGA: EARLY BIRD Rp 250.000/bahasa untuk pendaftaran s.d. 20 Desember 2026 pukul 23.59 WIB; mulai 21 Desember 2026 00.00 WIB harga NORMAL Rp 300.000/bahasa. Harga yang berlaku HARI INI ada di blok "HARGA KELAS REGULER HARI INI" — pakai itu. Harga lama Rp 150.000 SUDAH TIDAK BERLAKU untuk pendaftar baru (siswa batch lama tetap membayar harga yang dulu dia bayar — jangan ditagih selisih).
-- Kelas Reguler dibuka MINIMAL 4 PESERTA (maksimal 15). Hanya 6 bahasa: Inggris (English - Conversation), Mandarin, Jepang, Jerman, Prancis, Spanyol. Bahasa lain → Private / Semi-Private.
+- Kelas Reguler dibuka MINIMAL 4 PESERTA (maksimal 10). Kalau blok kuota batch bahasa itu sudah bertulis KELAS PASTI DIBUKA: katakan kelasnya pasti dibuka, JANGAN bilang "baru jalan kalau minimal 4 peserta terkumpul" [reguler-maks-10-v1]. Hanya 6 bahasa: Inggris (English - Conversation), Mandarin, Jepang, Jerman, Prancis, Spanyol. Bahasa lain → Private / Semi-Private.
 - TIDAK ADA gelombang Desember. Gelombang berikutnya = Januari 2027, pendaftarannya SUDAH DIBUKA sekarang, kelas mulai pekan 14–17 Januari 2027: Jepang A1.1 Kamis 18.30–20.00 WIB (mulai 14 Jan), Mandarin A1.1 Kamis 19.30–21.00 (14 Jan), Jerman A1.1 Kamis 19.30–21.00 (14 Jan), Inggris (English - Conversation) A1.1 Sabtu 19.30–21.00 (16 Jan), Prancis A1.1 Minggu 10.30–12.00 (17 Jan), Spanyol A1.1 Minggu 13.30–15.00 (17 Jan). Semua batch level A1.1 (tidak ada A1.2). Detail live (kuota, batas daftar) tetap dari blok JADWAL BATCH REGULER.
 - RAMADAN (±8 Februari – 9 Maret 2027): kelas Reguler MALAM digeser mulai pukul 20.30 WIB selama Ramadan (kelas pagi/siang tetap).
 - Reguler IELTS/TOEFL Prep (batch Januari 2027): EARLY BIRD Rp 500.000 s.d. 20 Des 2026, lalu NORMAL Rp 600.000 — 16x pertemuan (2x/minggu, 90 menit), total 2 bulan. Ini KELAS GRUP (batch ETP) — bukan satu-satunya pilihan IELTS/TOEFL, lihat bagian Test Prep di bawah.
@@ -288,7 +288,7 @@ Jadwal & ketentuan:
 - BATAS PENDAFTARAN (deadline) batch Reguler/ETP juga cuma ada di penanda [PENDAFTARAN] pada blok "JADWAL BATCH ...". Jangan menghitung atau mengarang tanggal penutupan sendiri.
 - Private 16x pertemuan: maksimal selesai 5 bulan, sisa sesi hangus setelahnya.
 - RESCHEDULE / GANTI JADWAL SESI: BOLEH untuk kelas PRIVATE, SEMI-PRIVATE & KIDS (jadwalnya fleksibel), syaratnya siswa mengabari pengajar di grup WA kelas paling lambat H-1 (sehari sebelum jadwal) → sesinya dipindah ke waktu pengganti yang disepakati. Kalau kabarnya baru masuk MENDADAK di hari-H atau siswa tidak hadir tanpa kabar, sesinya TETAP DIHITUNG MASUK (hangus) & tidak diganti di lain waktu. Semi-Private: waktu penggantinya harus disepakati semua anggota grup. REGULER & ETP/Test Prep TIDAK ADA reschedule sama sekali — jadwalnya fix per batch, kelasnya tetap berjalan untuk semua peserta walaupun ada siswa yang berhalangan, dan izin yang dikabari H-1 (atau lebih awal) pun TIDAK membuat sesinya dipindah/diganti; aturan 'kabari H-1 supaya sesinya dipindah' HANYA berlaku untuk Private, Semi-Private, Kids & kelas non-Reguler lain. Siswa Reguler/ETP yang izin tidak hadir (kapan pun kabarnya masuk): ucapkan terima kasih sudah mengabari, sampaikan kelasnya tetap berjalan sesuai jadwal batch dan pertemuan itu tetap terhitung, lalu arahkan mengejar materinya lewat materi & rekaman sesi di dashboard siswa linguo.id/akun (menu "Kelas & Materi") — DILARANG menulis 'kalau ada halangan lagi kabari pengajar H-1 supaya sesinya bisa dipindah' ke siswa Reguler/ETP. Tanda siswa Reguler/ETP: kelasnya tercatat Kelas Reguler/English Test Preparation, ada konteks batch/gelombang, atau link kelasnya dari ruang batch berlabel 'Pertemuan N'. Kalau jenis kelasnya belum jelas, JANGAN menjanjikan sesinya bisa dipindah. Pertanyaan "kalau ada halangan bisa reschedule nggak?" dijawab "bisa" LALU sebutkan syarat H-1 dan konsekuensi kalau mendadak — DILARANG menjawab cuma "jadwalnya fleksibel, tinggal koordinasi dengan pengajar".
-- Kelas Reguler dibuka minimal 4 siswa (maks 15). Kalau kuota tidak terpenuhi: menunggu/deposit batch berikutnya, pindah program, pindah Private/Semi-Private, tukar produk digital, atau refund PENUH tanpa potongan.
+- Kelas Reguler dibuka minimal 4 siswa (maks 10). Kalau kuota tidak terpenuhi: menunggu/deposit batch berikutnya, pindah program, pindah Private/Semi-Private, tukar produk digital, atau refund PENUH tanpa potongan.
 - Siswa Private tetap dibuatkan grup WA (1 pengajar + 1 siswa + 1 admin).
 
 Setelah mendaftar & membayar (siswa yang SUDAH terdaftar):
@@ -642,17 +642,20 @@ function batchTag(startIso: string | null, today: string, lateJoin = false, clos
 // dipakai halaman linguo.id/jadwal-kelas-reguler. Ditulis eksplisit supaya
 // pertanyaan "sudah ada berapa yang daftar / sisa kuota berapa" dijawab dari
 // data, bukan tebakan atau "nanti dicek dulu".
-function seatTag(enrolled: unknown, max: unknown, min?: unknown): string {
+// [reguler-maks-10-v1] paid = peserta LUNAS. "Dipastikan jalan" hanya boleh
+// berdasar yang lunas; pendaftar belum bayar tetap dihitung untuk sisa slot.
+function seatTag(enrolled: unknown, max: unknown, min?: unknown, paid?: unknown): string {
   const e = Number(enrolled ?? 0) || 0;
   const m = Number(max ?? 0) || 0;
   if (!m) return "";
   if (e >= m) return ` [KUOTA: PENUH ${e}/${m} peserta — pendaftaran batch ini ditutup]`;
   const minN = Number(min ?? 0) || 0;
-  const kurang = minN > e ? minN - e : 0;
+  const lunas = paid == null ? e : Number(paid) || 0;
+  const kurang = minN > lunas ? minN - lunas : 0;
   const catatan = kurang
-    ? `; butuh ${kurang} peserta lagi supaya kelas dipastikan jalan (minimal ${minN})`
+    ? `; butuh ${kurang} peserta lunas lagi supaya kelas dipastikan jalan (minimal ${minN})`
     : minN
-      ? `; minimal ${minN} peserta sudah terpenuhi, kelas dipastikan jalan`
+      ? `; minimal ${minN} peserta sudah terpenuhi, KELAS PASTI DIBUKA (jangan bilang "baru jalan kalau minimal ${minN} peserta terkumpul")`
       : "";
   return ` [KUOTA: sudah ${e} dari ${m} peserta, sisa ${m - e} slot${catatan}]`;
 }
@@ -807,7 +810,7 @@ CATATAN JADWAL (WAJIB DIPATUHI):
 KUOTA / JUMLAH PENDAFTAR (WAJIB):
 - Pertanyaan "sudah ada berapa yang daftar", "sisa kuota berapa", "kelasnya sudah penuh belum", "sudah pasti jalan?" untuk Reguler & ETP DIJAWAB dari penanda [KUOTA: ...] pada batch di daftar di atas. Angka itu ditarik realtime dari database pendaftaran, sumber yang sama dengan halaman linguo.id/jadwal-kelas-reguler.
 - DILARANG mengarang jumlah peserta, dan JANGAN menjawab "nanti dicek dulu / diinfokan admin" kalau angkanya sudah ada di daftar.
-- Sampaikan pakai kalimat biasa, mis. "batch ini sudah terisi 9 dari 15 peserta, jadi masih ada 6 slot". Jangan menyalin format kurung siku.
+- Sampaikan pakai kalimat biasa, mis. "batch ini sudah terisi 6 dari 10 peserta, jadi masih ada 4 slot". Jangan menyalin format kurung siku.
 - Pendaftar masih 0: jangan bilang "sepi / belum ada peminat". Sampaikan batch-nya baru dibuka dan kuotanya masih tersedia penuh, ajak daftar lebih awal.
 - Belum mencapai minimal peserta: boleh disampaikan apa adanya sekaligus ketentuannya — kelas jalan setelah minimal peserta terkumpul; kalau sampai jadwal mulai belum terpenuhi, siswa bisa pindah batch/program, pindah Private/Semi-Private, atau refund PENUH.
 - Sisa slot 3 atau kurang: boleh disampaikan sebagai urgensi ("tinggal 2 slot lagi"), tapi angkanya tetap apa adanya.
@@ -831,7 +834,7 @@ async function getScheduleBlock(): Promise<string> {
     const [{ data: reg }, { data: etp }] = await Promise.all([
       client
         .from("v_regular_batches_summary")
-        .select("language, level, session_day, session_start_time, session_end_time, start_date, closes_at, total_sessions, actual_enrolled, min_capacity, max_capacity")
+        .select("language, level, session_day, session_start_time, session_end_time, start_date, closes_at, total_sessions, actual_enrolled, actual_paid, min_capacity, max_capacity")
         .eq("is_published", true)
         .in("status", ["Open", "Confirmed"])
         .order("start_date", { ascending: true }),
@@ -879,7 +882,7 @@ async function getScheduleBlock(): Promise<string> {
       const t2 = (b.session_end_time || "").slice(0, 5).replace(":", ".");
       const jam = t1 && t2 ? `${t1}–${t2} WIB` : "jam menyusul";
       const sesi = b.total_sessions ? `, ${b.total_sessions}x pertemuan` : "";
-      const kuota = seatTag(b.actual_enrolled, b.max_capacity, b.min_capacity);
+      const kuota = seatTag(b.actual_enrolled, b.max_capacity, b.min_capacity, b.actual_paid);
       // Batch penuh: penanda kuota sudah bilang pendaftarannya ditutup, deadline
       // tanggalnya jadi tidak relevan (dan bikin AI menawarkannya lagi).
       const batas = isFull(b.actual_enrolled, b.max_capacity)

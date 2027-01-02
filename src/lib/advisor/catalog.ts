@@ -245,7 +245,7 @@ function programsFor(lang: LanguageEntry): ProgramOffer[] {
       program: "Kelas Reguler",
       format: "reguler",
       language: lang.name,
-      description: "Kelas grup 4–15 siswa (dibuka minimal 4 peserta), 90 menit, 8 pertemuan 1x/minggu per batch, jadwal tetap. Gelombang Januari 2027: English, Mandarin, Jepang, Jerman, Prancis, Spanyol.",
+      description: "Kelas grup 4–10 siswa (dibuka minimal 4 peserta), 90 menit, 8 pertemuan 1x/minggu per batch, jadwal tetap. Gelombang Januari 2027: English, Mandarin, Jepang, Jerman, Prancis, Spanyol.",
       session_minutes: 90,
       price_per_session_idr: null,
       package_price_idr: BRAND_FACTS.price.reguler,
